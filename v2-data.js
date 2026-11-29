@@ -1235,9 +1235,9 @@
   name: 'Muhammad Ziaul Haque',
   group: 'Peer & Batchmate Research Collaborators',
   profilePage: 'network-ziaul-haque.html',
-  profileBadges: ['PhD Student', 'Research Collaborator', 'Co-author', 'Batchmate'],
+  profileBadges: ['PhD Student', 'Research Collaborator', 'Co-author', 'Batchmate', 'Course Partner'],
   headline: 'PhD Student · Mathematical Sciences · Research Collaborator',
-  roles: ['PhD Student', 'Research Collaborator', 'Co-author', 'Batchmate'],
+  roles: ['PhD Student', 'Research Collaborator', 'Co-author', 'Batchmate', 'Course Partner'],
 
   affiliation: 'PhD Program in Mathematical Sciences, Sunway University, Malaysia',
 
@@ -1345,21 +1345,22 @@
   ],
 
   relationship: {
-        title: 'Batchmate, co-author & research collaborator',
-        detail: 'Muhammad Ziaul Haque and Md. Razu Ahmed are PUST peers and collaborators in computational forecasting and applied AI projects.'
+        title: 'Batchmate, co-author, research collaborator & course partner',
+        detail: 'Muhammad Ziaul Haque and Md. Razu Ahmed are PUST peers, research collaborators and course partners in the AI Navigator Autumn Cohort 2026. They jointly developed BazarBondhu AI under Team SocioNova.'
       } ,
       collaborationStats: [
         { value: '1', label: 'Published journal article' },
         { value: '1', label: 'Manuscript under review' },
         { value: '1', label: 'Collaborative AI prototype' }
       ],
-      collaborationOverview: 'They have worked on dengue hospital-admission forecasts, operational preparedness modelling and BazarBondhu AI, an applied household-budgeting and grocery-planning prototype.',
+      collaborationOverview: 'They have worked on dengue hospital-admission forecasts, operational preparedness modelling and the AI Navigator Autumn Cohort 2026 capstone, BazarBondhu AI, an applied household-budgeting and grocery-planning prototype developed jointly under Team SocioNova.',
 
   relationshipPath: [
         'Research peers at PUST',
         'Interdisciplinary statistical and computational modelling',
         'Dengue forecasting collaboration',
-        'Applied-AI prototype collaboration'
+        'AI Navigator Autumn Cohort 2026 · course partners',
+        'Team SocioNova · BazarBondhu AI capstone'
       ],
 
   sharedPublications: [
@@ -1375,7 +1376,7 @@
     }
   ],
 
-  shared: ['BazarBondhu AI — Team SocioNova; household-budgeting and grocery-planning prototype jointly developed with Md. Razu Ahmed'],
+  shared: ['AI Navigator Programme — Autumn Cohort 2026 · Course Partner with Md. Razu Ahmed (Batch/Group AU26SA2)', 'BazarBondhu AI — Team SocioNova · AI Navigator Autumn Cohort 2026 capstone; household-budgeting and grocery-planning prototype jointly developed with Md. Razu Ahmed'],
 
   email: 'ziaulhaque3929@gmail.com',
 

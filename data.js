@@ -679,6 +679,7 @@ window.PORTFOLIO_DATA = {
   ],
 
   training: [
+    {"group":"Professional Training","title":"AI Navigator Programme — Autumn Cohort 2026","provider":"Send a Little Hope","date":"Autumn 2026","duration":"Certificate of Achievement · Batch/Group AU26SA2 · Certificate ID CERT-2026-2018 · AI literacy, responsible AI and AI ethics in higher education","evidenceAsset":"assets/certificates/ai-navigator-2026/ai-navigator-2026-certificate.png","evidenceHref":"gallery.html#ai-navigator-2026-certificate","evidenceLabel":"View certificate · PDF"},
     { group: "Research Methods & Scholarly Practice", title: "Becoming a Peer Reviewer", provider: "Elsevier Researcher Academy", date: "9 October 2026", duration: "3 h 25 min", evidenceAsset: "assets/recognition/elsevier-becoming-peer-reviewer-2026.pdf", evidenceHref: "gallery.html#elsevier-becoming-peer-reviewer-2026", evidenceLabel: "Certificate · PDF" },
     { group: "Research Methods & Scholarly Practice", title: "Certified Peer Reviewer Course", provider: "Elsevier Researcher Academy", date: "9 October 2026", duration: "3 h 15 min", evidenceAsset: "assets/recognition/elsevier-certified-peer-reviewer-2026.pdf", evidenceHref: "gallery.html#elsevier-certified-peer-reviewer-2026", evidenceLabel: "Certificate · PDF" },
     { group: "Research Methods & Scholarly Practice", title: "Research Data Management", provider: "Researcher Academy, Elsevier", date: "13 August 2026", duration: "4 h 55 min", evidenceAsset: "assets/gallery/elsevier-research-data-management-certificate-2026.webp", evidenceHref: "gallery.html#elsevier-research-data-management-2026", evidenceLabel: "Certificate · PDF" },
@@ -878,6 +879,7 @@ window.PORTFOLIO_DATA = {
   ],
 
   gallery: [
+    {"id":"ai-navigator-2026-certificate","title":"AI Navigator — Autumn Cohort 2026 · Certificate of Achievement","category":"Professional Development","evidenceType":"Certificate","date":"Autumn 2026","issuer":"Send a Little Hope","caption":"Successfully completed the AI Navigator Programme, demonstrating core competence in AI literacy, responsible AI use and AI ethics in higher education. Batch/Group ID: AU26SA2; Certificate ID: CERT-2026-2018. Course partner: Muhammad Ziaul Haque; joint Team SocioNova capstone: BazarBondhu AI.","asset":"assets/certificates/ai-navigator-2026/ai-navigator-2026-certificate.png","href":"assets/certificates/ai-navigator-2026/ai-navigator-2026-certificate.pdf","fileType":"PDF","documentPages":1,"related":"recognition.html#recognition-training","verified":true,"sourceFile":"ai-navigator-2026-certificate.pdf"},
     {
       "id": "send-little-hope-course-ambassador",
       "title": "Course Ambassador — Send a Little Hope × AI for All",
