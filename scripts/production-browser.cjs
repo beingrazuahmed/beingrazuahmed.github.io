@@ -7,16 +7,25 @@ const output=path.join(root,'quality-artifacts');fs.mkdirSync(output,{recursive:
 const report={checkedAt:new Date().toISOString(),scope:'Chromium against checked-out static site; third-party requests excluded from browser tests',pages:[],links:[],interactions:[],errors:[],advisories:[]};
 const publicRoutes=[...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1].replace(/&amp;/g,'&')).filter(x=>x.startsWith(canonical)).map(x=>x.slice(canonical.length));
 const routes=[...new Set([...publicRoutes,...fs.readdirSync(root).filter(x=>x.endsWith('.html')&&x!=='index.html'),'bazarbondhu-ai/'])];
-const screens=[{name:'desktop',width:1440,height:900},{name:'mobile',width:390,height:844}];
+const screens=[
+ {name:'desktop',width:1440,height:900,touch:false},
+ {name:'laptop',width:1366,height:768,touch:false},
+ {name:'compact-notebook',width:1280,height:720,touch:false},
+ {name:'tablet-landscape',width:1024,height:768,touch:true},
+ {name:'tablet-portrait',width:768,height:1024,touch:true},
+ {name:'mobile',width:390,height:844,touch:true}
+];
+report.viewports=screens;
 const core=['','publications.html','network.html','experience.html','dashboard-live.html','cv.html','search.html','ask-razu.html','projects.html','bazarbondhu-ai/'];
 const isLocal=u=>u.origin===new URL(base).origin||u.origin===new URL(canonical).origin;
 function fileFor(u){let p=decodeURIComponent(u.pathname).replace(/^\/+/,'');if(!p||p.endsWith('/'))p+='index.html';const f=path.resolve(root,p);return f.startsWith(root+path.sep)?f:null;}
 async function main(){
  const browser=await chromium.launch({headless:true});
  try{
-  const observed=new Map();
+  const observedByViewport=new Map();
   for(const screen of screens){
-   const context=await browser.newContext({viewport:{width:screen.width,height:screen.height},deviceScaleFactor:1,reducedMotion:'reduce'});
+   const observed=new Map();observedByViewport.set(screen.name,observed);
+   const context=await browser.newContext({viewport:{width:screen.width,height:screen.height},deviceScaleFactor:1,hasTouch:screen.touch,isMobile:screen.touch,reducedMotion:'reduce'});
    await context.route('**/*',route=>{try{const u=new URL(route.request().url());if(!isLocal(u)&&/^https?:/.test(u.protocol))return route.abort();}catch{}return route.continue();});
    const page=await context.newPage();
    let faults=[],failed=[];page.on('pageerror',e=>faults.push(e.message));page.on('response',r=>{try{if(isLocal(new URL(r.url()))&&r.status()>=400)failed.push({url:r.url(),status:r.status()});}catch{}});
@@ -27,14 +36,14 @@ async function main(){
      await page.waitForTimeout(220);
      const info=await page.evaluate(()=>({title:document.title,main:!!document.querySelector('main'),body:document.body.innerText.length,viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,ids:[...document.querySelectorAll('[id]')].map(x=>x.id),anchors:[...document.querySelectorAll('a[href]')].map(x=>x.href),images:[...document.images].filter(x=>x.complete&&x.naturalWidth===0&&x.src.startsWith(location.origin)).map(x=>x.src)}));
      const status=response?.status(),duplicateIds=[...new Set(info.ids.filter((id,i)=>info.ids.indexOf(id)!==i))],overflow=Math.max(0,info.scroll-info.viewport);
-     const record={route,viewport:screen.name,status,title:info.title,overflow,duplicateIds,pageErrors:[...faults],failedRequests:[...failed],brokenLoadedImages:info.images};
+     const record={route,viewport:screen.name,width:screen.width,height:screen.height,touch:screen.touch,status,title:info.title,overflow,duplicateIds,pageErrors:[...faults],failedRequests:[...failed],brokenLoadedImages:info.images};
      report.pages.push(record);
      if(route!=='404.html'&&(!(status>=200&&status<400)||!info.title||!info.body))report.errors.push(screen.name+': unusable route '+route);
      if(faults.length)report.errors.push(screen.name+': script exception on '+route+': '+faults.join('; '));
      if(overflow>8)report.advisories.push(screen.name+': horizontal document overflow '+overflow+'px on '+route);
      if(duplicateIds.length)report.advisories.push(screen.name+': duplicate IDs on '+route+': '+duplicateIds.join(', '));
      if(failed.length||info.images.length)report.advisories.push(screen.name+': local resource failures on '+route);
-     if(screen.name==='desktop')observed.set(new URL(page.url()).pathname+new URL(page.url()).search,{ids:new Set(info.ids),anchors:info.anchors});
+     observed.set(new URL(page.url()).pathname+new URL(page.url()).search,{ids:new Set(info.ids),anchors:info.anchors});
      if(core.includes(route)){
       const name=(route||'home').replace(/[^a-z0-9]+/gi,'-');
       await page.screenshot({path:path.join(output,screen.name+'-'+name+'.png'),fullPage:false,timeout:12000});
@@ -47,6 +56,21 @@ async function main(){
    }
    const test=async(name,fn)=>{try{await fn();report.interactions.push({viewport:screen.name,name,passed:true});}catch(e){report.interactions.push({viewport:screen.name,name,passed:false,detail:e.message});report.errors.push(screen.name+': '+name+': '+e.message);}};
    const go=async(route,selector)=>{await page.goto(new URL(route,base).href,{waitUntil:'domcontentloaded'});await page.locator(selector).waitFor({state:'attached',timeout:12000});};
+   await test('Responsive primary navigation',async()=>{
+    await go('','#primaryNav');const menu=page.locator('#menuBtn'),panel=page.locator('#mobilePanel');
+    if(screen.width<=1080){
+     assert(await menu.isVisible(),'Expected compact navigation button');
+     if(screen.touch)await menu.tap();else await menu.click();
+     assert.equal(await menu.getAttribute('aria-expanded'),'true');
+     assert(await panel.isVisible(),'Expected visible navigation panel');
+     const link=panel.locator('a[href="publications.html"]').first();
+     if(screen.touch)await link.tap();else await link.click();
+    }else{
+     const nav=page.locator('#primaryNav');assert(await nav.isVisible(),'Expected full navigation');
+     await nav.locator('a[href="publications.html"]').first().click();
+    }
+    await page.waitForURL('**/publications.html');await page.locator('#primaryNav a[aria-current="page"]').waitFor({state:'attached'});
+   });
    await test('Optimized homepage image delivery',async()=>{await go('','#homeHero');const img=page.locator('img.hero-portrait');assert.match(await img.getAttribute('src'),/razu-portrait-640\.webp$/);await img.evaluate(i=>i.decode());assert(await img.evaluate(i=>i.naturalWidth>0));const manifest=JSON.parse(fs.readFileSync(path.join(root,'assets/optimized/manifest.json'),'utf8'));assert.equal(manifest.length,2);for(const r of manifest){assert(r.optimizedBytes<r.originalBytes);assert.equal(fs.statSync(path.join(root,r.derivative)).size,r.optimizedBytes);assert.equal(fs.statSync(path.join(root,r.original)).size,r.originalBytes);}const fig=page.locator('img[src="assets/optimized/ai-employment-workflow-1000.webp"]');assert.equal(await fig.count(),1);assert.match(await fig.getAttribute('loading'),/lazy/);assert.match(await fig.locator('..').getAttribute('href'),/ai-job-market-field-survey-workflow\.png/);});
    await test('Collaboration default, filter and reset',async()=>{await go('network.html','#ciDetail');assert.match(await page.locator('#ciDetail').innerText(),/Shamim Reza/);await page.locator('#ciCategory').selectOption('accepted');assert.match(await page.locator('#ciMatrix').innerText(),/AI & employment/);await page.locator('#ciReset').click();assert.match(await page.locator('#ciDetail').innerText(),/Shamim Reza/);});
    await test('Direct collaborator selection',async()=>{await go('network.html?person=md-feroz-ali','#ciDetail');assert.match(await page.locator('#ciDetail').innerText(),/Feroz Ali/);});
@@ -60,11 +84,11 @@ async function main(){
    await context.close();
   }
   const missing=new Map();
-  for(const [from,info] of observed)for(const value of info.anchors){try{const u=new URL(value);if(!isLocal(u)||!/^https?:/.test(u.protocol))continue;const f=fileFor(u);let reason='';if(!f||!fs.existsSync(f)||!fs.statSync(f).isFile())reason='missing file';else if(u.hash&&/\.html$/.test(f)){const key=u.pathname+u.search,target=observed.get(key)||(!u.search?observed.get(u.pathname):null);if(target&&!target.ids.has(decodeURIComponent(u.hash.slice(1))))reason='missing rendered anchor';}if(reason){const k=u.pathname+u.search+u.hash+'|'+reason;if(!missing.has(k))missing.set(k,{target:u.pathname+u.search+u.hash,reason,sources:[]});const r=missing.get(k);if(!r.sources.includes(from))r.sources.push(from);}}catch{}}
+  for(const [viewport,observed] of observedByViewport)for(const [from,info] of observed)for(const value of info.anchors){try{const u=new URL(value);if(!isLocal(u)||!/^https?:/.test(u.protocol))continue;const f=fileFor(u);let reason='';if(!f||!fs.existsSync(f)||!fs.statSync(f).isFile())reason='missing file';else if(u.hash&&/\.html$/.test(f)){const key=u.pathname+u.search,target=observed.get(key)||(!u.search?observed.get(u.pathname):null);if(target&&!target.ids.has(decodeURIComponent(u.hash.slice(1))))reason='missing rendered anchor';}if(reason){const k=u.pathname+u.search+u.hash+'|'+reason;if(!missing.has(k))missing.set(k,{target:u.pathname+u.search+u.hash,reason,sources:[],viewports:[]});const r=missing.get(k);if(!r.sources.includes(from))r.sources.push(from);if(!r.viewports.includes(viewport))r.viewports.push(viewport);}}catch{}}
   report.links=[...missing.values()];if(report.links.length)report.advisories.push(report.links.length+' distinct rendered local-link targets require review');
  }finally{await browser.close();fs.writeFileSync(path.join(output,'browser-report.json'),JSON.stringify(report,null,2)+'\n');}
  console.log(JSON.stringify({linkDetails:report.links,advisoryDetails:report.advisories,accessibility:report.pages.filter(p=>p.accessibility?.length).map(p=>({route:p.route,viewport:p.viewport,rules:p.accessibility.map(a=>({id:a.id,nodes:a.nodes.map(n=>n.target)}))}))},null,2));
- console.log(JSON.stringify({routeVisits:report.pages.length,interactions:report.interactions.length,passed:report.interactions.filter(x=>x.passed).length,errors:report.errors,advisories:report.advisories.length,renderedLinkFindings:report.links.length,accessibilityRuleFindings:report.pages.reduce((n,x)=>n+(x.accessibility?.length||0),0)},null,2));
+ console.log(JSON.stringify({byViewport:screens.map(s=>({name:s.name,width:s.width,height:s.height,touch:s.touch,routeVisits:report.pages.filter(p=>p.viewport===s.name).length,overflowFindings:report.pages.filter(p=>p.viewport===s.name&&p.overflow>8).length,accessibilityRuleFindings:report.pages.filter(p=>p.viewport===s.name).reduce((n,p)=>n+(p.accessibility?.length||0),0),interactions:report.interactions.filter(t=>t.viewport===s.name).length,passed:report.interactions.filter(t=>t.viewport===s.name&&t.passed).length})),routeVisits:report.pages.length,interactions:report.interactions.length,passed:report.interactions.filter(x=>x.passed).length,errors:report.errors,advisories:report.advisories.length,renderedLinkFindings:report.links.length,accessibilityRuleFindings:report.pages.reduce((n,x)=>n+(x.accessibility?.length||0),0)},null,2));
  // Require the repaired accessibility and rendered-link baseline to remain clean.
  if(report.errors.length||report.links.length||report.pages.some(p=>p.accessibility?.length))process.exitCode=1;
 }
