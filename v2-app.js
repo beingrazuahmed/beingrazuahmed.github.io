@@ -1070,7 +1070,7 @@
           <div class="research-theme-tags">${(D.research?.applications||[]).map((x,i)=>`<span><b>${String(i+1).padStart(2,'0')}</b>${esc(x)}</span>`).join('')}</div>
         </article>
       </div>
-      <div class="section-action"><a class="section-text-link" href="research.html">Explore research profile ↗</a></div>
+      <div class="section-action"><a class="section-text-link" href="research.html#research-statement">Research statement ↗</a> · <a class="section-text-link" href="research.html#research-methods-explorer">Methods explorer ↗</a> · <a class="section-text-link" href="resources.html#open-science">Open science ↗</a></div>
     </div></section>
 
     <section class="section alt"><div class="container">
@@ -1702,18 +1702,43 @@
       <div class="language-links"><a class="btn primary" href="academic.html">Academic Record</a><a class="btn" href="conferences.html">Conference Record</a><a class="btn" href="publications.html">Research Outputs</a></div>
     </div></section>`;}
 
+  function researchStatementPanel(){
+    const r=D.research?.fullStatement||{};
+    return `<article class="research-statement-panel"><div class="research-statement-main"><span class="section-kicker">Research identity · Md. Razu Ahmed</span><h3>${esc(r.title||'')}</h3>${(r.paragraphs||[]).map(p=>`<p>${esc(p)}</p>`).join('')}<div class="research-hub-actions"><a class="btn primary" href="publications.html?status=published">Published research ↗</a><a class="btn ghost" href="contact.html">Discuss collaboration ↗</a></div></div><aside class="research-statement-aside"><span class="section-kicker">Research questions</span>${(r.questions||[]).map((q,i)=>`<div class="research-question"><span>${String(i+1).padStart(2,'0')}</span><div><h4>${esc(q.title)}</h4><p>${esc(q.detail)}</p></div></div>`).join('')}</aside></article>`;
+  }
+  function methodExplorer(){
+    const records=D.research?.methodExplorer||[],groups=[...new Set(records.map(r=>r.group))];
+    const outputs=D.outputs||[];
+    return `<section class="section alt" id="research-methods-explorer"><div class="container">
+      ${sectionHead('Methods explorer','From methodology to research evidence','Explore methods through the documented research projects. Publication and editorial status are taken from the current portfolio record.')}
+      <div class="research-filter-bar"><label for="methodGroup">Method family</label><select id="methodGroup"><option value="">All methods</option>${groups.map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join('')}</select><label for="methodQuery">Search</label><input id="methodQuery" type="search" placeholder="e.g. MICE, LightGBM, PCA" autocomplete="off"><span id="methodResultsCount" role="status" aria-live="polite">${records.length} methods</span></div>
+      <div class="research-hub-grid" id="methodExplorerGrid">${records.map(r=>{const o=outputs.find(x=>x.id===r.output)||{};return `<article class="research-hub-card" data-method-group="${esc(r.group)}" data-method-search="${esc([r.title,r.detail,r.group,...r.tags,o.title,o.status].join(' ').toLowerCase())}"><div class="research-hub-card-meta"><span>${esc(r.group)}</span><span class="research-hub-status">${esc(o.status||'Documented project')}</span></div><h3>${esc(r.title)}</h3><p>${esc(r.detail)}</p><div class="research-hub-tags">${r.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="research-hub-record"><small>Related research</small><a href="publications.html#output-${esc(r.output)}">${esc(o.title||r.title)}</a></div><a class="section-text-link" href="${esc(r.href)}">Explore research case ↗</a></article>`;}).join('')}</div>
+      <p id="methodEmpty" hidden class="research-hub-note">No matching methods. Try a different keyword or method family.</p>
+    </div></section>`;
+  }
+  function openScienceHub(){
+    const records=D.research?.openResources||[],outputs=D.outputs||[];
+    return `<section class="section open-science-section" id="open-science"><div class="container">
+      ${sectionHead('Open science & reproducibility','Access research. Understand its boundaries.','A directory of public code, data, archived research resources and interactive demonstrations already documented in the portfolio.')}
+      <div class="open-science-summary">${['Code & notebooks','Archived code','Open dataset','Demonstration'].map(k=>`<div><strong>${records.filter(r=>r.kind===k).length}</strong><span>${esc(k)}</span></div>`).join('')}</div>
+      <div class="research-hub-grid open-science-grid">${records.map(r=>{const o=outputs.find(x=>x.id===r.output)||{};return `<article class="research-hub-card"><div class="research-hub-card-meta"><span>${esc(r.kind)}</span><span class="research-hub-status">${esc(o.status||'Prototype')}</span></div><h3>${esc(r.title)}</h3><p>${esc(r.description)}</p><div class="research-hub-record"><small>Scope & access conditions</small><p>${esc(r.scope)}</p></div><div class="research-hub-actions">${r.links.map(l=>/^https:\/\//i.test(l.url)?ext(l.url,l.label+' ↗'):`<a href="${esc(l.url)}">${esc(l.label)} ↗</a>`).join('')}${o.doi?`<a href="${esc(o.doi)}" target="_blank" rel="noopener noreferrer">Citable DOI ↗</a>`:''}</div></article>`;}).join('')}</div>
+      <aside class="research-hub-note"><strong>Research integrity & reuse</strong><p>Consult each repository's license, access terms, documentation and original citation. Public code is not equivalent to full independent reproduction; restricted participant records and confidential editorial materials are not released here. Studies without a documented public resource are not presented as open releases.</p></aside>
+    </div></section>`;
+  }
+
   function research(){return `${pageHero('Research','Rigorous, interpretable and reproducible data-driven research.')}
     <nav class="academic-jump-nav sectional-jump-nav" data-section-jump-nav aria-label="Research page sections"><div class="container academic-jump-nav-inner">
       <a href="#research-statement">Overview</a>
       <a href="#research-philosophy">Philosophy</a>
-      <a href="#research-map">Methods & Applications</a>
+      <a href="#research-map">Methods &amp; Applications</a><a href="#research-methods-explorer">Methods Explorer</a><a href="resources.html#open-science">Open Science</a>
       <a href="#research-dataset">Open Dataset</a>
       <a href="#research-evolution">Evolution</a>
       <a href="#research-directions">Current Directions</a>
     </div></nav>
-    <section class="section" id="research-statement"><div class="container">${sectionHead('Research statement','Methodological foundation')}<article class="card quote-card"><p>${esc(D.research?.statement||'')}</p></article></div></section>
+    <section class="section" id="research-statement"><div class="container">${sectionHead('Research statement','Methodological foundation')}${researchStatementPanel()}</div></section>
     <section class="section alt" id="research-philosophy"><div class="container">${sectionHead('Research philosophy','How I evaluate scientific usefulness')}<div class="grid grid-3">${(D.research?.principles||[]).map(x=>`<article class="card"><h3>${esc(x.title)}</h3><p>${esc(x.detail)}</p></article>`).join('')}</div></div></section>
     <section class="section" id="research-map"><div class="container">${sectionHead('Research map','Methods × applications')}<div class="grid grid-2"><article class="card"><h3>Methods</h3>${tags(D.research?.methods)}</article><article class="card"><h3>Applications</h3>${tags(D.research?.applications)}</article></div></div></section>
+    ${methodExplorer()}
     <section class="section alt research-open-data-section" id="research-dataset"><div class="container">${sectionHead('Published dataset','Open research data','A citable public data release connected to the peer-reviewed Data in Brief article.')}${compactDatasetResearchCard((D.datasets||[])[0])}</div></section>
     <section class="section" id="research-evolution"><div class="container">${sectionHead('Evolution','Research trajectory')}<div class="timeline">${(D.research?.evolution||[]).map(e=>`<div class="timeline-item"><strong>${esc(e.period||e.year||'')}</strong><h3>${esc(e.title||'')}</h3><p>${esc(e.detail||e.description||'')}</p></div>`).join('')}</div></div></section>
     <section class="section" id="research-directions"><div class="container">${sectionHead('Current directions','Ongoing & in preparation')}<div class="grid grid-3">${(D.ongoing||[]).map(x=>`<article class="card"><div class="badge">In preparation</div><h3>${esc(x.title)}</h3><p>${esc(x.objective||x.summary||x.description||'')}</p>${tags(x.methods||x.tags||[])}</article>`).join('')}</div></div></section>`;}
@@ -2923,7 +2948,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
     <nav class="academic-jump-nav sectional-jump-nav" data-section-jump-nav aria-label="Resources page sections"><div class="container academic-jump-nav-inner">
       <a href="#knowledge-library">Blog & Notes</a>
       <a href="#research-learning-paths">Learning Paths</a>
-      <a href="#research-toolkit">Research Toolkit</a>
+      <a href="#open-science">Open Science</a><a href="#research-toolkit">Research Toolkit</a>
       <a href="#resource-latest-notes">Latest Notes</a>
     </div></nav>
     <section class="section knowledge-resource-hub" id="knowledge-library"><div class="container">
@@ -2937,6 +2962,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
       <div class="knowledge-path-section-head"><div><div class="section-kicker">Learn from the research</div><h2>Project-based learning paths</h2><p>Move from documented research cases to original methodology articles and academic notes. Publication and manuscript status are preserved.</p></div><a href="projects.html#project-learning-paths">Explore project cases ↗</a></div>
       ${window.MRA_KNOWLEDGE?window.MRA_KNOWLEDGE.tracks():''}
     </div></section>
+    ${openScienceHub()}
     <section class="section alt" id="research-toolkit"><div class="container">${sectionHead('Research toolkit','Software, writing tools & environments','A structured view of the software, libraries, writing tools and reproducibility environments used across research workflows.')}${researchToolLayout()}${techMarquee()}${computationalEnvironmentPanel()}</div></section>
     <section class="section knowledge-preview-section" id="resource-latest-notes"><div class="container">${sectionHead('Learning resources','Recently added academic notes','Study the key concepts and open the complete explanations.')}${window.MRA_KNOWLEDGE?window.MRA_KNOWLEDGE.preview('note',3):''}<div class="knowledge-section-links"><a href="notes.html">Browse all academic notes ↗</a></div></div></section>`;}
 
@@ -4041,6 +4067,12 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
   }
 
   function initInteractive(){
+    const methodGroup=$('#methodGroup'),methodQuery=$('#methodQuery'),methodGrid=$('#methodExplorerGrid');
+    if(methodGroup&&methodQuery&&methodGrid){
+      const cards=[...methodGrid.querySelectorAll('[data-method-group]')];
+      const filterMethods=()=>{const group=methodGroup.value,q=methodQuery.value.trim().toLowerCase();let count=0;cards.forEach(card=>{const match=(!group||card.dataset.methodGroup===group)&&(!q||q.split(/\s+/).every(word=>card.dataset.methodSearch.includes(word)));card.hidden=!match;if(match)count++;});$('#methodResultsCount').textContent=count+' matching '+(count===1?'method':'methods');$('#methodEmpty').hidden=count!==0;};
+      methodGroup.addEventListener('change',filterMethods);methodQuery.addEventListener('input',filterMethods);
+    }
 
     const activityButtons=document.querySelectorAll('[data-activity-filter]');
     if(activityButtons.length){

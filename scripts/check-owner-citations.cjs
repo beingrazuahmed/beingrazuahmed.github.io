@@ -99,6 +99,11 @@ async function main(){
   assert(roles.some(r=>r.id==='socionova' && /Team Leader/.test(r.role)));
   for(const role of roles){assert(fs.existsSync(role.href.split('#')[0]),'Missing leadership record link: '+role.href);}
   assert(text('v2-app.js').includes('academicIdentityCards()')&&text('v2-app.js').includes('leadershipInnovation(true)'));
+  const researchSource=text('v2-data.js'), appSource=text('v2-app.js');
+  assert(researchSource.includes('methodExplorer:')&&researchSource.includes('openResources:')&&researchSource.includes('fullStatement:'));
+  assert(appSource.includes('id="research-methods-explorer"')&&appSource.includes('id="open-science"'));
+  assert(appSource.includes('methodGroup.addEventListener')&&appSource.includes('methodQuery.addEventListener'));
+  assert(text('search.html').includes('D.research?.methodExplorer')&&text('search.html').includes('D.research?.openResources'));
   const scholarlyCertificates=allGallery.filter(g=>['bspc-reviewing-certificate-2026','data-in-brief-reviewing-certificate-2026','array-reviewing-certificate-2026','eaai-reviewing-certificate-2026'].includes(g.id));
   assert.equal(scholarlyCertificates.length,4,'All four Elsevier reviewing certificates must have gallery records');
   scholarlyCertificates.forEach(g=>{
