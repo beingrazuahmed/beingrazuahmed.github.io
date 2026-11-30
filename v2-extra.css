@@ -1447,3 +1447,17 @@ body[data-page="profile"] [id^="profile-"]{scroll-margin-top:84px}
 
 /* Visibility and accessibility */
 #research-media{scroll-margin-top:120px}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}.skip:focus{top:12px;z-index:9999}.ri-result,.research-hub-card{overflow-wrap:anywhere}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.identity-metric-card,.ri-result,.research-hub-card{transition:none!important}}
+
+/* Phase 11: contrast corrections from the 30 November axe baseline. */
+:root:not([data-mode="dark"]) .editorial-reviewer-profile small,
+:root:not([data-mode="dark"]) .editorial-course-actions a.editorial-course-pdf,
+:root:not([data-mode="dark"]) .research-theme-label>span,
+:root:not([data-mode="dark"]) .network-shared summary span,
+:root:not([data-mode="dark"]) .output-card .publication-code-deposit a{color:#07547d!important}
+:root[data-mode="dark"] .editorial-reviewer-profile small,
+:root[data-mode="dark"] .editorial-course-actions a.editorial-course-pdf,
+:root[data-mode="dark"] .research-theme-label>span,
+:root[data-mode="dark"] .network-shared summary span,
+:root[data-mode="dark"] .output-card .publication-code-deposit a{color:#9bd8ff!important}
+.ckdx-risk-very-high{color:#15232b!important}
+.fastica-table-wrap:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}

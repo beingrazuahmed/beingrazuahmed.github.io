@@ -117,6 +117,8 @@ async function main(){
   assert(intel.rank('LightGBM').some(x=>/dengue/i.test(x.title)));
   assert(intel.rank('AI Navigator',{type:'Certificate'}).some(x=>/AI Navigator/.test(x.title)));
   assert.equal(intel.rank('zzzznonexistentquery').length,0);
+  assert.equal(intel.rank('zzzz-no-such-research-record').length,0);
+  assert(intel.rank('AI Navigator').some(x=>/AI Navigator/i.test(x.title)));
   assert(intel.answer('How many certificates?').answer.includes('25 documented certificates'));
   assert(intel.answer('Show first-author papers').answer.includes('FastICA'));
   assert.equal(intel.citations().length,5);

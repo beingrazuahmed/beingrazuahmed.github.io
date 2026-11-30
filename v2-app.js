@@ -1297,7 +1297,7 @@
         </div>
         <div class="journal-indexing publication-indexing-list">${(p.indexingDiscovery||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
       </div>`:''}
-      <div class="link-row publication-link-row" aria-label="Publication links">${publicationBrandLinks(linkObj)}</div>
+      <div class="link-row publication-link-row" role="group" aria-label="Publication links">${publicationBrandLinks(linkObj)}</div>
       ${id==='dib'?'<p><a class="btn ghost" href="projects.html#dib-food-dataset-project">View dataset research project &amp; seven figures ↗</a></p>':''}
       ${id==='bs-ccfs-heart-disease'?'<p><a class="btn ghost" href="projects.html#heart-bsccfs-project">Explore BS-CCFS research project &amp; figure gallery ↗</a></p>':''}
     </article>`;
@@ -1305,7 +1305,7 @@
   function personCard(x){return `<article class="card person-card">${safeImg(x.portrait,x.name,'avatar')}<h3>${esc(x.name)}</h3><div class="meta">${(x.roles||[]).map(r=>`<span class="badge">${esc(r)}</span>`).join('')}</div><p><strong>${esc(x.affiliation||'')}</strong></p><p>${esc(x.description||'')}</p><div class="link-row">${(x.links||[]).map(l=>ext(l.url,l.label)).join(' · ')}</div></article>`;}
   function academicGradeBadge(grade='A+',compact=false){
     const g=esc(grade||'A+');
-    return `<span class="academic-grade-badge ${compact?'is-compact':''}" aria-label="${g} academic grade">
+    return `<span class="academic-grade-badge ${compact?'is-compact':''}" role="img" aria-label="${g} academic grade">
       <span class="academic-grade-badge-medal" aria-hidden="true">
         <svg viewBox="0 0 64 72" focusable="false">
           <path class="grade-ribbon grade-ribbon-left" d="M19 46 12 69l14-6 6 8 4-23z"/>
@@ -1382,7 +1382,7 @@
       ${f.workflowAsset?`<figure class="field-survey-workflow">
         <div class="workflow-titlebar"><span class="workflow-title-icon">${uiIcon('field')}</span><div><span class="section-kicker">Methodological workflow</span><strong>B.Sc. Statistical Field Survey Workflow</strong></div></div>
         <div class="workflow-frame workflow-frame-light">
-          <img src="${esc(f.workflowAsset)}" alt="Workflow of the statistical field survey on attitudes toward AI and the job market">
+          <img src="${esc(f.workflowAsset)}" alt="Workflow of the statistical field survey on attitudes toward AI and the job market" loading="lazy" decoding="async">
         </div>
         <figcaption><strong>Workflow.</strong> ${esc(f.workflowCaption||'Field-survey methodology workflow.')}</figcaption>
       </figure>`:''}
@@ -2525,7 +2525,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
           <div><span class="section-kicker">Verified visual evidence</span><h2 id="evidenceLightboxTitle">Credential preview</h2><p id="evidenceLightboxMeta"></p></div>
           <button type="button" class="evidence-lightbox-close" data-evidence-close aria-label="Close evidence viewer">×</button>
         </div>
-        <div class="evidence-lightbox-stage"><img id="evidenceLightboxImage" src="" alt=""></div>
+        <div class="evidence-lightbox-stage"><img id="evidenceLightboxImage" alt=""></div>
         <div class="evidence-lightbox-actions"><a id="evidenceLightboxOpen" class="btn primary" href="#" target="_blank" rel="noopener noreferrer">Open original ↗</a><button type="button" class="btn" data-evidence-close>Close</button></div>
       </div>
     </div>`;
@@ -3161,7 +3161,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
       <h4 id="fastica-results-title">Blind source separation performance</h4>
       <p>Mean ± standard deviation across ten repeated runs in the published, fixed three-source mixing experiment.</p></div>
       <a class="fastica-panel-cta" href="https://github.com/beingrazuahmed/fastica-audio-source-separation" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
-      <div class="fastica-table-wrap"><table class="fastica-table">
+      <div class="fastica-table-wrap" tabindex="0" role="region" aria-label="Scrollable FastICA results table"><table class="fastica-table">
         <caption>Published BSS Eval scores in dB</caption>
         <thead><tr><th scope="col">Algorithm</th><th scope="col">SDR (dB)</th><th scope="col">SIR (dB)</th><th scope="col">SAR (dB)</th></tr></thead>
         <tbody><tr class="fastica-primary-method"><th scope="row">FastICA <span>Primary model</span></th><td>53.51 ± 0.07</td><td>53.52 ± 0.07</td><td>79.58 ± 0.00</td></tr>

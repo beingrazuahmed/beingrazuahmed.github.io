@@ -4,7 +4,7 @@
   const arr=x=>Array.isArray(x)?x:[];
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
   const norm=v=>String(v??'').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-  const stop=new Set('a an the is are was were of in on for to from with by and or which what who how many does do did has have had can could show tell me about please my his her your razu ahmed studies study research papers paper used use using'.split(' '));
+  const stop=new Set('a an the is are was were of in on for to from with by and or which what who how many does do did has have had can could show tell me about please my his her your razu ahmed studies study research papers paper used use using such record records'.split(' '));
   const tokens=q=>[...new Set(norm(q).split(/\s+/).filter(t=>t.length>1&&!stop.has(t)))];
   const text=(...v)=>v.flat(Infinity).filter(x=>typeof x==='string'||typeof x==='number').join(' · ');
   const safeHref=v=>/^(?:https:\/\/|[a-z0-9][a-z0-9_./-]*(?:[?#].*)?$)/i.test(String(v||''))&&!String(v).startsWith('//')?String(v):'';
@@ -37,7 +37,7 @@
   function rank(query,{type='',limit=50}={}){
     const q=norm(query),ts=tokens(query),pool=records().filter(r=>!type||r.type===type);
     if(!q)return pool.slice(0,limit).map(r=>({...r,score:0}));
-    return pool.map(r=>{const title=norm(r.title),hay=norm([r.title,r.summary,r.terms,r.type,r.status].join(' '));const words=new Set(hay.split(' '));const tw=new Set(title.split(' '));const matches=ts.filter(t=>words.has(t)|| (t.length>=4&&hay.includes(t)));const phrase=hay.includes(q);const score=(title===q?50:0)+(title.includes(q)?22:0)+(phrase?10:0)+matches.reduce((s,t)=>s+(tw.has(t)?7:3),0);return {...r,score,coverage:ts.length?matches.length/ts.length:0,phrase};}).filter(r=>r.score>0&&(r.phrase||r.coverage>=0.5)).sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title)).slice(0,limit);
+    return pool.map(r=>{const title=norm(r.title),hay=norm([r.title,r.summary,r.terms,r.type,r.status].join(' '));const words=new Set(hay.split(' '));const tw=new Set(title.split(' '));const matches=ts.filter(t=>words.has(t)|| (t.length>=4&&hay.includes(t)));const phrase=hay.includes(q);const score=(title===q?50:0)+(title.includes(q)?22:0)+(phrase?10:0)+matches.reduce((s,t)=>s+(tw.has(t)?7:3),0);return {...r,score,coverage:ts.length?matches.length/ts.length:0,phrase};}).filter(r=>r.score>0&&(r.phrase||r.coverage===1)).sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title)).slice(0,limit);
   }
   const outputs=()=>arr(D().outputs);
   const dataset=x=>x.outputKind==='dataset'||x.type==='Dataset';
