@@ -1,0 +1,21 @@
+{
+  "date": "30 November 2026",
+  "pages": 7,
+  "files": [
+    {
+      "name": "Md_Razu_Ahmed_2026_YTD_Academic_Report.docx",
+      "bytes": 42876,
+      "sha256": "0b90a2f882090e910036e8f9803e3674cab20db7c0ac992061987f059d2314ad"
+    },
+    {
+      "name": "Md_Razu_Ahmed_2026_YTD_Academic_Report.pdf",
+      "bytes": 110244,
+      "sha256": "a0106429c709d64a22d8c0e5da49892387c0d8a22a6b5c661e91b17cb62b2370"
+    },
+    {
+      "name": "report-data.json",
+      "bytes": 20296,
+      "sha256": "2e5b2ee8a896d3d5c882f2251e80f9aba764db05a4b6aed9f7902ca538d21cb4"
+    }
+  ]
+}
