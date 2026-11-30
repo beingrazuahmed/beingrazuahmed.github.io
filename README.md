@@ -49,6 +49,10 @@ The Academic Application Centre lives at `cv.html#academic-application-centre`. 
 
 `scholarly-service-intelligence.js` derives journal and publisher totals from public `service` records and links verified gallery certificates by their exact evidence IDs. Historical totals are parsed from dated Scholarly Service activity titles, not inferred monthly counts. The aggregate CSV excludes manuscript-level information. See `experience.html#scholarly-service-intelligence`.
 
+## Annual academic report
+
+`annual-report-data.js` separates explicit 2026 records from cumulative totals. The web report lives at `dashboard-live.html#annual-academic-report`. The dated document build preserves the 30 November 2026 year-to-date edition; it does not infer December achievements or use subsequent-year totals as 2026 results.
+
 ## Privacy
 
 The public repository intentionally excludes confidential manuscripts, reviewer reports, editorial correspondence, manuscript IDs, phone numbers, private files and collaborator material that could reveal non-public research. In particular, the confidential BDHS cesarean manuscript and related figures are not part of this repository.

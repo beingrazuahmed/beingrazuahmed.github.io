@@ -487,6 +487,12 @@ async function main(){
   assert.equal(siDom.window.document.querySelectorAll('.ssi-journal').length,4);
   assert(/30 completed reviews/.test(siDom.window.document.querySelector('#ssiCount').textContent));
   siDom.window.close();console.log('PASS scholarly service: '+sm.total+' reviews, '+sm.journals.length+' journals, '+sm.snapshots.length+' milestones');
+  const arContext={window:{}};
+  for(const f of ['data.js','extra-data.js','coursework-data.js','v2-data.js','annual-report-data.js'])vm.runInNewContext(text(f),arContext,{filename:f});
+  const ar=arContext.window.MRA_ANNUAL_REPORT.build(),am=Object.fromEntries(ar.metrics),ac=Object.fromEntries(ar.cumulative);
+  assert(ar.dateValid);assert.equal(am['Published journal articles'],3);assert.equal(ac['Published journal articles'],4);assert.equal(am['Conference contributions'],4);assert.equal(am['Presentations delivered'],1);assert.equal(am['Upcoming accepted abstracts'],2);assert.equal(am['Completed review assignments'],55);assert.equal(am['Public dataset releases'],1);assert.equal(am['Accepted / forthcoming articles'],1);
+  assert.equal(ac['Conference contributions'],8);assert.equal(ac['Documented certificates'],25);assert(am['Dated certificate records']<=25);
+  console.log('PASS annual report metrics: '+JSON.stringify(am));
   console.log('PASS collaboration: '+ci.summary.people+' people; '+ci.summary.works+' records; '+ci.summary.coauthors+' named contributors; '+ci.summary.profiles+' full profiles');
   console.log('PASS: '+pages.length+' HTML pages, bold owner names, APA/IEEE citations, DOI + GitHub project icon links and preserved URLs');
 }
