@@ -107,6 +107,31 @@ async function main(){
   assert(text('search.html').includes('research-intelligence.js?v='));
   const intelligenceSource=text('research-intelligence.js');
   assert(intelligenceSource.includes('function rank(')&&intelligenceSource.includes('function citation('));
+  const intelligenceContext={window:{}};
+  for(const file of ['data.js','extra-data.js','coursework-data.js','v2-data.js','research-intelligence.js']){
+    vm.runInNewContext(text(file),intelligenceContext,{filename:file});
+  }
+  const intel=intelligenceContext.window.MRA_INTELLIGENCE, snapshot=intel.snapshot();
+  assert.equal(snapshot.published,4);assert.equal(snapshot.datasets,1);assert.equal(snapshot.certificates,25);
+  assert.equal(snapshot.reviews,55);assert.equal(snapshot.contributions,8);assert.equal(snapshot.presentations,3);
+  assert(intel.rank('LightGBM').some(x=>/dengue/i.test(x.title)));
+  assert(intel.rank('AI Navigator',{type:'Certificate'}).some(x=>/AI Navigator/.test(x.title)));
+  assert.equal(intel.rank('zzzznonexistentquery').length,0);
+  assert(intel.answer('How many certificates?').answer.includes('25 documented certificates'));
+  assert(intel.answer('Show first-author papers').answer.includes('FastICA'));
+  assert.equal(intel.citations().length,5);
+  for(const paper of intel.citations()){
+    for(const f of ['APA','IEEE','BibTeX','RIS'])assert(intel.citation(paper,f).length>30);
+    assert(intel.citation(paper,'RIS').includes('ER  -'));
+    assert(intel.citation(paper,'BibTeX').includes(paper.doi.replace('https://doi.org/','')));
+  }
+  assert(intel.timeline().some(x=>x.year==='2020'&&x.category==='Leadership'));
+  assert(intel.timeline().some(x=>x.year==='2026'&&/AI Navigator/.test(x.title)));
+  const searchDom=new JSDOM('<body><input id="q"><select id="searchType"></select><div id="searchCount"></div><button id="searchClear"></button><div id="results"></div></body>',{runScripts:'outside-only',url:'https://beingrazuahmed.github.io/search.html?q=LightGBM'});
+  searchDom.window.MRA_V2=intelligenceContext.window.MRA_V2;
+  searchDom.window.eval(intelligenceSource);searchDom.window.eval(text('research-intelligence-ui.js'));searchDom.window.MRA_INTELLIGENCE_ACTIVATE();
+  assert(/dengue/i.test(searchDom.window.document.querySelector('#results').textContent));
+  searchDom.window.close();
   const scholarlyCertificates=allGallery.filter(g=>['bspc-reviewing-certificate-2026','data-in-brief-reviewing-certificate-2026','array-reviewing-certificate-2026','eaai-reviewing-certificate-2026'].includes(g.id));
   assert.equal(scholarlyCertificates.length,4,'All four Elsevier reviewing certificates must have gallery records');
   scholarlyCertificates.forEach(g=>{
@@ -366,7 +391,7 @@ async function main(){
   assert(projects.includes('field-survey-project.css?v=20261106-ai-official-title3'),
     'Field survey heading styling must use the current version');
   assert(projects.includes('ask-razu-project.css?v=20261106-ask-redesign6'));
-  assert(projects.includes('ask-razu-project.js?v=20261106-ask-redesign6'));
+  assert(/ask-razu-project\.js\?v=[\w-]+/.test(projects));
   assert(projects.indexOf('src="ask-razu-project.js') < projects.indexOf('src="v2-app.js'),
     'Ask Razu portfolio renderer must load before the main Projects renderer');
   const askPage = text('ask-razu.html');

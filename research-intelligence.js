@@ -10,7 +10,7 @@
   const safeHref=v=>/^(?:https:\/\/|[a-z0-9][a-z0-9_./-]*(?:[?#].*)?$)/i.test(String(v||''))&&!String(v).startsWith('//')?String(v):'';
   const records=()=>{
     const d=D(),out=[],add=(type,title,summary,href,status='',terms='')=>{if(title&&safeHref(href))out.push({type,title:String(title),summary:String(summary||''),href:String(href),status:String(status||''),terms:String(terms||'')});};
-    arr(d.outputs).forEach(x=>add('Research output',x.title,text(x.summary,x.description), 'publications.html#output-'+x.id,x.status,text(x.role,x.venue,x.journal,x.publisher,x.tags,x.highlight,x.doi,arr(x.publicationAuthors||x.authors).map(a=>a.name))));
+    arr(d.outputs).forEach(x=>add('Research output',x.title,text(x.summary,x.description), 'publications.html#output-'+x.id,x.status,text(x.role,x.venue,x.journal,x.publisher,x.tags,x.highlight,x.doi,arr(x.publicationAuthors||x.authors).map(a=>[a.name,a.orcid]))));
     arr(d.research?.methodExplorer).forEach(x=>add('Research method',x.title,x.detail,x.href,arr(d.outputs).find(o=>o.id===x.output)?.status,text(x.group,x.tags)));
     arr(d.research?.openResources).forEach(x=>add('Open science',x.title,text(x.description,x.scope),'resources.html#open-science',x.kind,text(x.links?.map(l=>l.label))));
     add('Research identity','Research statement',text(d.research?.fullStatement?.paragraphs),'research.html#research-statement','',text(d.research?.methods,d.research?.applications));
@@ -42,7 +42,7 @@
     const d=D(),s=snapshot(),n=norm(q),link=(title,href)=>({title,href});
     const result=(answer,sources)=>({answer,sources});
     if(/\b(first author|first authored)\b/.test(n)){const p=outputs().filter(x=>/first author/i.test(x.role||'')&&['published','accepted'].includes(x.bucket)&&!dataset(x));return result(p.length+' published or accepted first-author journal records: '+p.map(x=>x.title+' ('+x.status+')').join('; ')+'.',p.map(x=>link(x.title,'publications.html#output-'+x.id)));}
-    if(/^(metrics|publications|conferences|training)$/.test(n)||/\b(how many|total|number of|count)\b/.test(n)){
+    if(/^(metrics|publications|conferences|training|certificates|peer reviews|reviews|datasets)$/.test(n)||/\b(how many|total|number of|count)\b/.test(n)){
       if(/\b(certificates?|training)\b/.test(n))return result(s.certificates+' documented certificates classified as Certificate in the evidence archive; posters and other evidence are excluded.',[link('Verified credentials','recognition.html#recognition-credentials')]);
       if(/\b(peer review|reviews|reviewing)\b/.test(n))return result(s.reviews+' completed invited reviews across '+s.journals+' journals: '+arr(d.service).map(x=>x.journal+' ('+x.reviews+')').join('; ')+'.',[link('Scholarly service','experience.html#editorial-peer-review')]);
       if(/\b(conferences?|presentations?)\b/.test(n))return result(s.contributions+' conference contributions, including '+s.presentations+' presentations delivered by Md. Razu Ahmed. Upcoming acceptances are not counted.',[link('Conference record','conferences.html')]);
