@@ -23,19 +23,16 @@ async function openPage(browser,route,viewport,mode){
  await page.goto(new URL(route,base).href,{waitUntil:'load',timeout:30000});
  await waitForShell(page);
  if(mode==='full'){
-  await page.evaluate(async()=>{
+  const fullCss=fullFiles.map(file=>fs.readFileSync(path.join(root,file),'utf8'));
+  await page.evaluate(async({fullFiles,fullCss})=>{
    window.mraFullStylesReady=function(){};
    const critical=document.getElementById('mra-critical-css');if(critical)critical.media='not all';
    const links=Array.from(document.querySelectorAll('link[data-mra-mobile-css][data-mra-href]'));
-   if(links.length!==2){const candidates=Array.from(document.querySelectorAll('link')).map(x=>x.outerHTML).filter(x=>x.includes('optimized.css'));throw Error('Expected exactly two mobile full stylesheet references, found '+links.length+' on '+location.href+'; head: '+document.head.innerHTML.slice(0,9000)+'; candidates: '+candidates.join(' || '));}
-   await Promise.all(links.map(link=>new Promise((resolve,reject)=>{
-    if(link.sheet&&link.dataset.loaded==='1'){resolve();return;}
-    link.addEventListener('load',resolve,{once:true});
-    link.addEventListener('error',()=>reject(Error('Full stylesheet failed: '+link.dataset.mraHref)),{once:true});
-    link.media='all';link.href=link.dataset.mraHref;
-   })));
+   if(links.length!==2)throw Error('Expected exactly two mobile full stylesheet references, found '+links.length);
+   links.forEach((link,i)=>{const style=document.createElement('style');style.dataset.mraFullFile=fullFiles[i];style.textContent=fullCss[i];link.replaceWith(style);});
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
    await document.fonts.ready;
-  });
+  },{fullFiles,fullCss});
  }else{
   await page.waitForFunction(()=>!!document.getElementById('mra-critical-css')?.sheet,null,{timeout:12000});
  }
@@ -70,7 +67,7 @@ async function inspect(page,collectRules){
   }
   if(collectRules){
    for(const file of fullFiles){
-    const sheet=[...document.styleSheets].find(x=>{try{return x.href&&new URL(x.href).pathname.endsWith('/'+file);}catch{return false;}});
+    const sheet=[...document.styleSheets].find(x=>x.ownerNode?.dataset?.mraFullFile===file);
     if(!sheet)throw Error('Full production stylesheet not found: '+file);
     walk(sheet.cssRules,[],[],fullFiles.indexOf(file));
    }
@@ -82,7 +79,7 @@ async function inspect(page,collectRules){
    const pseudo=['::before','::after'].map(p=>{const x=getComputedStyle(el,p);return {pseudo:p,content:x.content,display:x.display,position:x.position,opacity:x.opacity,color:x.color,backgroundColor:x.backgroundColor,transform:x.transform};});
    return {selector,missing:false,rect:{x:round(r.x),y:round(r.y),width:round(r.width),height:round(r.height)},values:Object.fromEntries(snapshotProps.map(p=>[p,s[p]])),pseudo};
   });
-  const debug={bodyColor:getComputedStyle(document.body).color,rootMode:document.documentElement.getAttribute('data-mode'),rootTheme:document.documentElement.getAttribute('data-theme'),scrollY:window.scrollY,links:Array.from(document.querySelectorAll('link[data-mra-mobile-css]')).map(l=>({href:l.href,media:l.media,disabled:l.disabled,loaded:l.dataset.loaded,hasSheet:!!l.sheet,sheetMedia:l.sheet?.media?.mediaText}))};
+  const debug={bodyColor:getComputedStyle(document.body).color,rootMode:document.documentElement.getAttribute('data-mode'),rootTheme:document.documentElement.getAttribute('data-theme'),scrollY:window.scrollY,fullStyleNodes:Array.from(document.querySelectorAll('style[data-mra-full-file]')).map(x=>({file:x.dataset.mraFullFile,hasSheet:!!x.sheet,rules:x.sheet?.cssRules?.length}))};
   return {rules,styles,ruleCount:rules.length,debug};
  },{fullFiles,snapshotSelectors,snapshotProps,collectRules});
 }
