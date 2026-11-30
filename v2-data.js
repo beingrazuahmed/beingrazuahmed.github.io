@@ -135,7 +135,7 @@
         { title: 'PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations', venue: 'Data in Brief, 69, Article 113262 (2026)', doi: 'https://doi.org/10.1016/j.dib.2026.113262', scopus: 'https://www.scopus.com/pages/publications/105051233565' }
       ],
       sharedAccepted: [
-        { title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh', venue: 'International Journal of Statistical Sciences, 26(2), forthcoming November 2026', detail: 'Accepted 2 September 2026.' }
+        { title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh', venue: 'International Journal of Statistical Sciences, 26(2), forthcoming November 2026', detail: 'Accepted 2 September 2026; submitted for print and production on 30 November 2026.' }
       ],
       sharedDataset: [
         { title: 'PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations (Version 2)', venue: 'Mendeley Data', doi: 'https://doi.org/10.17632/fn6yhzjz83.2', detail: 'Published 28 August 2026.' }
@@ -330,7 +330,7 @@
         {
           title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh',
           venue: 'International Journal of Statistical Sciences, Volume 26, Issue 2 · forthcoming November 2026',
-          detail: 'Accepted 2 September 2026.'
+          detail: 'Accepted 2 September 2026; submitted for print and production on 30 November 2026.'
         }
       ],
       sharedEditorial: [
@@ -1007,7 +1007,7 @@
         {
           title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh',
           venue: 'International Journal of Statistical Sciences, Volume 26, Issue 2 · forthcoming November 2026',
-          detail: 'Accepted 2 September 2026.'
+          detail: 'Accepted 2 September 2026; submitted for print and production on 30 November 2026.'
         }
       ],
       sharedDataset: [
@@ -1203,7 +1203,7 @@
         {
           title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh',
           venue: 'International Journal of Statistical Sciences, Volume 26, Issue 2 · forthcoming November 2026',
-          detail: 'Accepted 2 September 2026.'
+          detail: 'Accepted 2 September 2026; submitted for print and production on 30 November 2026.'
         }
       ],
       sharedConferences: [
@@ -1484,7 +1484,7 @@
     {
       title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh',
       venue: 'International Journal of Statistical Sciences, Volume 26, Issue 2 (2026)',
-      detail: 'Accepted 2 September 2026; forthcoming.'
+      detail: 'Accepted 2 September 2026; submitted for print and production on 30 November 2026.'
     }
   ],
 
@@ -2724,13 +2724,13 @@
     },
     article: {
       title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh',
-      status: 'Accepted / Forthcoming',
+      status: 'Accepted — In Production',
       acceptedDate: '2 September 2026',
       forthcoming: 'Volume 26, Issue 2 · November 2026',
       journal: 'International Journal of Statistical Sciences',
       abbreviatedJournal: 'Int. j. stat. sci.',
       issn: '1683-5603',
-      citation: 'Ahmed, M. R., Rakib, M. A., Shiddik, A. B., Mauya, J., Hoque, M. A., & Reza, M. S. (2026). Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh. International Journal of Statistical Sciences. Accepted 2 September 2026; forthcoming in Volume 26, Issue 2, November 2026.',
+      citation: 'Ahmed, M. R., Rakib, M. A., Shiddik, A. B., Mauya, J., Hoque, M. A., & Reza, M. S. (2026). Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh. International Journal of Statistical Sciences. Accepted 2 September 2026; in production from 30 November 2026; forthcoming in Volume 26, Issue 2, November 2026.',
       citationIEEE: 'M. R. Ahmed, M. A. Rakib, A. B. Shiddik, J. Mauya, M. A. Hoque, and M. S. Reza, “Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh,” International Journal of Statistical Sciences, vol. 26, no. 2, forthcoming Nov. 2026.',
       publisher: 'Department of Statistics and Data Science, University of Rajshahi, Rajshahi, Bangladesh',
       publicationModel: 'Peer-reviewed · Open access · Published biannually, with special issues when applicable',
@@ -2753,7 +2753,7 @@
         email: 'ijss@ru.ac.bd'
       }
     },
-    progression: ['B.Sc. Statistical Field Survey', '2nd ICRAST 2025 oral presentation', 'Accepted journal article']
+    progression: ['B.Sc. Statistical Field Survey', '2nd ICRAST 2025 oral presentation', 'Accepted journal article', 'Print and production']
   };
 
   const education = [

@@ -209,7 +209,7 @@ window.PORTFOLIO_DATA = {
       visual: "assets/manuscripts/dengue-forecasting/workflow.png"
     },
     {
-      id: "ai-employment", type: "Journal Article", status: "Accepted / Forthcoming", year: 2026, role: "First Author",
+      id: "ai-employment", type: "Journal Article", status: "Accepted — In Production", year: 2026, role: "First Author",
       title: "Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh",
       venue: "International Journal of Statistical Sciences", citation: "Forthcoming in 26(2), November 2026",
       publicationAuthors: [
@@ -234,7 +234,7 @@ window.PORTFOLIO_DATA = {
       ],
       tags: ["AI Perception", "Employment", "PCA", "Correspondence Analysis"],
       summary: "A survey-based study of perceptions of AI and employment implications in Bangladesh using multivariate statistical methods.",
-      highlight: "Accepted 2 September 2026; 370 respondents and a 33-item instrument.",
+      highlight: "Accepted 2 September 2026; submitted for print and production on 30 November 2026; 370 respondents and a 33-item instrument.",
       visual: "assets/publications/ai-employment/methodology.png"
     }
   ],
