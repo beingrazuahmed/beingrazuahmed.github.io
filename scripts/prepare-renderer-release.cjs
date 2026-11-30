@@ -29,7 +29,7 @@ async function main(){
   Object.assign(entry,{sourceBytes:Buffer.byteLength(source),esbuildOnlyBytes:Buffer.byteLength(baseline.code),deepPrune:true,outputBytes:Buffer.byteLength(result.code),sha256:hash(result.code),warnings:result.warnings.map(w=>w.text)});
   assert.equal(entry.warnings.length,0,'Renderer warnings '+page);
   let markup=read(html);
-  const re=new RegExp('(<script src=")'+output.replace(/\./g,'\\.')+'\\?v=[a-f0-9]+(" defer fetchpriority="high"><\\/script>)');
+  const re=new RegExp('(<script src=")'+output.replace(/\./g,'\\.')+'\\?v=[a-f0-9]+(" defer fetchpriority="high"></script>)');
   assert.equal((markup.match(re)||[]).length,1,'Expected exactly one optimized renderer reference in '+html);
   markup=markup.replace(re,'$1'+output+'?v='+entry.sha256.slice(0,12)+'$2');
   write(html,markup);

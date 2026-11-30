@@ -11,6 +11,7 @@ on:
       - 'scripts/production-browser.cjs'
       - 'scripts/production-lighthouse.cjs'
       - 'scripts/check-critical-css.cjs'
+      - 'scripts/prepare-renderer-release.cjs'
       - 'scripts/first-render-fallback.cjs'
       - 'critical-css-manifest.json'
       - '.github/workflows/production-quality.yml'

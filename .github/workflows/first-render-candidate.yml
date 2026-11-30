@@ -90,9 +90,9 @@ jobs:
         run: npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0
       - name: Regenerate exact candidate outputs
         env:
-          PORTFOLIO_RELEASE_CANDIDATE: '1'
+          PORTFOLIO_RENDERER_CANDIDATE: '1'
         run: |
-          node scripts/prepare-optimized-release.cjs
+          node scripts/prepare-renderer-release.cjs
           node scripts/check-optimized-assets.cjs --required
           node scripts/check-critical-css.cjs --required
           node scripts/portfolio.mjs check
