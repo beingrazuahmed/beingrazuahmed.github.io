@@ -939,8 +939,9 @@
       </div>
       <div class="timeline activity-timeline" id="activityTimeline">${updates.map(activityCard).join('')}</div>
       <p class="activity-empty" id="activityEmpty" hidden>No matching milestones. Try another keyword or category.</p>
-      <div class="activity-bottom-link"><a class="section-text-link" href="index.html">← Return to the homepage</a></div>
-    </div></section>`;
+      <div class="activity-bottom-link"><a class="section-text-link" href="#academic-record-timeline">Explore academic record timeline ↓</a></div>
+    </div></section>
+    ${academicRecordTimeline()}`;
   }
 
   function academicIdentityCards(){
@@ -1743,6 +1744,17 @@
     <section class="section" id="research-evolution"><div class="container">${sectionHead('Evolution','Research trajectory')}<div class="timeline">${(D.research?.evolution||[]).map(e=>`<div class="timeline-item"><strong>${esc(e.period||e.year||'')}</strong><h3>${esc(e.title||'')}</h3><p>${esc(e.detail||e.description||'')}</p></div>`).join('')}</div></div></section>
     <section class="section" id="research-directions"><div class="container">${sectionHead('Current directions','Ongoing & in preparation')}<div class="grid grid-3">${(D.ongoing||[]).map(x=>`<article class="card"><div class="badge">In preparation</div><h3>${esc(x.title)}</h3><p>${esc(x.objective||x.summary||x.description||'')}</p>${tags(x.methods||x.tags||[])}</article>`).join('')}</div></div></section>`;}
 
+  function citationExportPanel(){
+    return `<section class="section" id="citation-export"><div class="container">
+      ${sectionHead('Citation export centre','Cite published research and data','Export recorded APA and IEEE citations, or generate BibTeX and RIS from published bibliographic records. Accepted and editorial-stage manuscripts are excluded.')}
+      <div class="ri-controls"><label for="citationRecord" class="ri-grow">Research record<select id="citationRecord"></select></label><label for="citationFormat">Citation format<select id="citationFormat"><option>APA</option><option>IEEE</option><option>BibTeX</option><option>RIS</option></select></label><button class="btn" id="citationCopy" type="button">Copy</button><button class="btn primary" id="citationDownload" type="button">Export file ↓</button></div>
+      <label for="citationPreview" class="section-kicker">Citation preview</label><textarea class="ri-preview" id="citationPreview" readonly aria-label="Citation text"></textarea><p id="citationMessage" class="ri-note" role="status"></p><p class="ri-note">Machine-readable exports use available recorded fields; unassigned bibliographic fields are omitted. Consult the DOI for final publisher metadata.</p>
+    </div></section>`;
+  }
+  function academicRecordTimeline(){
+    return `<section class="section alt" id="academic-record-timeline"><div class="container">${sectionHead('Academic record timeline','Explore the documented trajectory','Browse certificates, research outputs, conferences and leadership records by year and category. Year grouping uses the recorded year or the end year of a date range; this is not a daily chronology.')}
+    <div class="ri-controls"><label for="riYear">Year<select id="riYear"></select></label><label for="riCategory">Category<select id="riCategory"></select></label><span id="riTimelineCount" class="ri-note" role="status" aria-live="polite"></span></div><div id="riTimelineRows"></div></div></section>`;
+  }
   function publications(){
     const all=D.outputs||[];
     const publishedArticles=all.filter(x=>x.bucket==='published'&&!(x.outputKind==='dataset'||x.type==='Dataset'));
@@ -1757,7 +1769,7 @@
           <a href="#published-articles" data-publication-jump="published">Published Articles</a>
           <a href="#published-dataset" data-publication-jump="dataset">Published Dataset</a>
           <a href="#accepted-forthcoming" data-publication-jump="accepted">Accepted / Forthcoming</a>
-          <a href="#editorial-process" data-publication-jump="under-review">Editorial Process</a>
+          <a href="#editorial-process" data-publication-jump="under-review">Editorial Process</a><a href="#citation-export">Citation Export</a>
         </nav>
       </div>
 
@@ -1780,7 +1792,8 @@
         ${sectionHead('Editorial status','Manuscripts in the editorial process','These manuscripts are not published outputs. Current workflow states such as With Editor, Under Review, Under Revision and Awaiting Admin Processing are shown on each record.')}
         <div class="grid grid-2 publication-group-grid">${reviewing.map(outputCard).join('')}</div>
       </section>
-    </div></section>`;
+    </div></section>
+    ${citationExportPanel()}`;
   }
 
   function academic(){
@@ -3095,7 +3108,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
           ${publicationBrandLink({label:'Mendeley Data',url:'https://data.mendeley.com/datasets/fn6yhzjz83/2'})}
           ${publicationBrandLink({label:'PlumX Metrics',url:'https://plu.mx/plum/a/?doi=10.17632/fn6yhzjz83&theme=plum-bigben-theme'})}
           <a class="dashboard-plumx-detail" href="${esc('https://plu.mx/plum/a/?doi=10.17632/fn6yhzjz83&theme=plum-bigben-theme')}" target="_blank" rel="noopener noreferrer" aria-label="Explore the PUST Cafeteria dataset on PlumX Metrics">View PlumX impact record <span aria-hidden="true">↗</span></a>
-        </div></aside></div></section><section class="section alt"><div class="container">${sectionHead('Portfolio analytics','Research distribution')}<div class="grid grid-3"><article class="card"><h3>Publication status</h3><p>${publishedArticles} published articles · ${publishedDatasets} published dataset · ${accepted} accepted/forthcoming · ${editorial} in the editorial process${preparing?` · ${preparing} in preparation`:''}.</p></article><article class="card"><h3>Conference record</h3><p>8 contributions · 3 presentations · 1 JSR Award.</p></article><article class="card"><h3>Scholarly service</h3><p>55 completed invited reviews across five journals.</p></article><article class="card"><h3>Professional development</h3><p>${(D.training||[]).length} training and certification records.</p><a href="recognition.html#recognition-training">Explore training &amp; certifications →</a></article></div></div></section>`;
+        </div></aside></div></section><section class="section alt"><div class="container">${sectionHead('Portfolio analytics','Research distribution')}<div class="grid grid-3"><article class="card"><h3>Publication status</h3><p>${publishedArticles} published articles · ${publishedDatasets} published dataset · ${accepted} accepted/forthcoming · ${editorial} in the editorial process${preparing?` · ${preparing} in preparation`:''}.</p></article><article class="card"><h3>Conference record</h3><p>${(D.conferences||[]).reduce((n,e)=>n+(e.papers||[]).length,0)} contributions · ${(D.conferences||[]).flatMap(e=>e.papers||[]).filter(p=>p.presentedBy==='Md. Razu Ahmed').length} presentations · ${(D.gallery||[]).filter(g=>g.verified&&g.id==='icasds-2025-jsr-award-certificate').length} JSR Award.</p></article><article class="card"><h3>Scholarly service</h3><p>${(D.service||[]).reduce((n,x)=>n+Number(x.reviews||0),0)} completed invited reviews across ${(D.service||[]).length} journals.</p></article><article class="card"><h3>Professional development</h3><p>${(D.training||[]).length} training records · ${(D.gallery||[]).filter(g=>g.verified&&g.evidenceType==='Certificate').length} documented certificates.</p><a href="recognition.html#recognition-training">Explore training &amp; certifications →</a></article></div>${academicIdentityCards()}<div class="section-action"><a class="section-text-link" href="latest-activity.html#academic-record-timeline">Explore academic record timeline ↗</a> · <a class="section-text-link" href="publications.html#citation-export">Citation export centre ↗</a></div></div></section>`;
   }
 
   function askRazu(){if(typeof window.MRA_ASK_APP==='function')return window.MRA_ASK_APP();return `${pageHero('Ask Razu AI','Research Intelligence for My Academic Portfolio')}<section class="section"><div class="container"><article class="card"><h3>Hi, I’m Ask Razu AI.</h3><p>I can help you explore Md. Razu Ahmed’s research, publications, datasets, methodologies, academic background, peer-review service, conference work, collaborations and current research directions. My answers are grounded in the verified information available in this portfolio.</p><div class="search-wrap"><input class="search-input" id="askInput" placeholder="Ask about research, methods, coursework, conferences or collaborators…"></div><div class="pill-row" style="margin-top:14px">${['Research','Publications','Methods','Experience','Collaborators','Metrics','Coursework','Conferences','Training'].map(x=>`<button class="filter askPrompt" data-q="${x}">${x}</button>`).join('')}</div><div id="askAnswer" class="card" style="margin-top:18px"><strong>Try:</strong> “Which studies used SHAP?”, “Show first-author papers”, “What machine-learning coursework did Razu take?”, or “Who collaborated on dengue?”</div></article></div></section>`;}
@@ -4314,6 +4327,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
 
     try{initResearchConstellation();}catch(err){console.error('MRA constellation failed to initialize:',err);}
     try{initInteractive();}catch(err){console.error('MRA interactive controls failed to initialize:',err);}
+    try{window.MRA_INTELLIGENCE_ACTIVATE?.();}catch(err){console.error('Research intelligence controls failed:',err);}
     try{window.MRA_PROJECT_HUB_ACTIVATE?.();}catch(err){console.error('Project directory controls failed to initialize:',err);}
     try{window.MRA_HEART_ACTIVATE?.();}catch(err){console.error('BS-CCFS figure gallery initialization failed:',err);}
   }

@@ -103,7 +103,10 @@ async function main(){
   assert(researchSource.includes('methodExplorer:')&&researchSource.includes('openResources:')&&researchSource.includes('fullStatement:'));
   assert(appSource.includes('id="research-methods-explorer"')&&appSource.includes('id="open-science"'));
   assert(appSource.includes('methodGroup.addEventListener')&&appSource.includes('methodQuery.addEventListener'));
-  assert(text('search.html').includes('D.research?.methodExplorer')&&text('search.html').includes('D.research?.openResources'));
+  assert(text('research-intelligence.js').includes('d.research?.methodExplorer')&&text('research-intelligence.js').includes('d.research?.openResources'));
+  assert(text('search.html').includes('research-intelligence.js?v='));
+  const intelligenceSource=text('research-intelligence.js');
+  assert(intelligenceSource.includes('function rank(')&&intelligenceSource.includes('function citation('));
   const scholarlyCertificates=allGallery.filter(g=>['bspc-reviewing-certificate-2026','data-in-brief-reviewing-certificate-2026','array-reviewing-certificate-2026','eaai-reviewing-certificate-2026'].includes(g.id));
   assert.equal(scholarlyCertificates.length,4,'All four Elsevier reviewing certificates must have gallery records');
   scholarlyCertificates.forEach(g=>{
