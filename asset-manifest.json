@@ -146,6 +146,7 @@
     ]
   },
   "credentialGallery": [
+    "assets/certificates/ai-navigator-2026/ai-navigator-2026-certificate.png",
     "assets/gallery/array-reviewing-certificate-2026.webp",
     "assets/gallery/eaai-reviewing-certificate-2026.webp",
     "assets/gallery/elsevier-research-data-management-certificate-2026.webp",
@@ -164,6 +165,7 @@
     "assets/gallery/data-in-brief-reviewing-certificate-2026.webp"
   ],
   "recognitionDocuments": [
+    "assets/certificates/ai-navigator-2026/ai-navigator-2026-certificate.pdf",
     "assets/recognition/array-reviewing-certificate-2026.pdf",
     "assets/recognition/bspc-reviewing-certificate-2026.pdf",
     "assets/recognition/eaai-reviewing-certificate-2026.pdf",

@@ -943,6 +943,31 @@
     </div></section>`;
   }
 
+  function academicIdentityCards(){
+    const papers=(D.conferences||[]).flatMap(event=>event.papers||[]);
+    const outputs=D.outputs||[];
+    const metrics=[
+      {label:'Published journal articles',value:outputs.filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length,href:'publications.html?status=published',mark:'01'},
+      {label:'Completed peer reviews',value:(D.service||[]).reduce((n,x)=>n+Number(x.reviews||0),0),href:'experience.html#editorial-peer-review',mark:'02'},
+      {label:'Documented certificates',value:(D.gallery||[]).filter(g=>g.verified&&g.evidenceType==='Certificate').length,href:'recognition.html#recognition-credentials',mark:'03'},
+      {label:'Public research datasets',value:(D.datasets||[]).length,href:'publications.html?status=dataset',mark:'04'},
+      {label:'Conference contributions',value:papers.length,href:'conferences.html',mark:'05'},
+      {label:'Conference presentations',value:papers.filter(p=>p.presentedBy==='Md. Razu Ahmed').length,href:'conferences.html',mark:'06'},
+      {label:'Accepted / forthcoming',value:outputs.filter(x=>x.bucket==='accepted').length,href:'publications.html?status=accepted',mark:'07'},
+      {label:'JSR research award',value:(D.gallery||[]).filter(g=>g.verified&&g.id==='icasds-2025-jsr-award-certificate').length,href:'gallery.html#icasds-2025-jsr-award-certificate',mark:'08'}
+    ];
+    return `<div class="identity-metrics-grid">${metrics.map(m=>`<a class="identity-metric-card" href="${esc(m.href)}"><span class="identity-metric-top"><span>${esc(m.mark)} / RECORD</span><span aria-hidden="true">↗</span></span><strong>${esc(m.value)}</strong><span class="identity-metric-label">${esc(m.label)}</span></a>`).join('')}</div>`;
+  }
+  function leadershipInnovation(compact=false){
+    const records=D.leadership||[];
+    if(!records.length)return '';
+    return `<section class="section leadership-innovation-section" id="${compact?'home-leadership':'leadership-innovation'}"><div class="container">
+      ${sectionHead('Leadership & innovation',compact?'Research beyond publications':'Leading, representing and building','A connected record of team leadership, academic representation and collaborative applied innovation.')}
+      <div class="leadership-innovation-grid">${records.slice(0,compact?2:records.length).map((r,i)=>`<article class="leadership-innovation-card"><div class="leadership-card-top"><span class="leadership-index">${String(i+1).padStart(2,'0')}</span><span>${esc(r.period)}</span></div><h3>${esc(r.role)}</h3><p class="leadership-organization">${esc(r.organization)}</p><p>${highlightRazuName(r.description)}</p><div class="leadership-evidence-note">${esc(r.evidenceNote)}</div><div class="leadership-actions"><a class="section-text-link" href="${esc(r.href)}">${esc(r.linkLabel)} ↗</a>${r.secondaryHref?`<a class="section-text-link" href="${esc(r.secondaryHref)}">${esc(r.secondaryLabel)} ↗</a>`:''}</div></article>`).join('')}</div>
+      ${compact?'<div class="leadership-more"><a class="btn ghost" href="profile.html#leadership-innovation">Explore all leadership records →</a></div>':''}
+    </div></section>`;
+  }
+
   function home(){
     const p=D.profile||{};
     const outputs=D.outputs||[];
@@ -971,10 +996,10 @@
               <div class="cta-row hero-actions"><a class="btn primary hero-primary" href="research.html">Explore Research <span aria-hidden="true">↗</span></a><a class="btn" href="cv.html">View CV</a><a class="btn hero-collab" href="contact.html">Collaborate</a></div>
               <div class="hero-secondary-links"><a href="ask-razu.html">Ask Razu AI</a><span>·</span><a href="dashboard-live.html?v=20260923-dashboardlive56">Research Dashboard</a><span>·</span><a href="experience.html#dslr-lab-research-assistant">DSLR Lab</a><span>·</span><a href="experience.html#ircb-research-assistant">Research Experience</a></div>
               <div class="hero-impact" aria-label="Research profile highlights">
-                <div class="impact-chip"><strong>${selected.length}</strong><span>Published / Online</span></div>
+                <div class="impact-chip"><strong>${outputs.filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length}</strong><span>Published / Online</span></div>
                 <div class="impact-chip"><strong>${acceptedOutputs.length}</strong><span>Accepted / Forthcoming</span></div>
                 <div class="impact-chip"><strong>${(D.service||[]).reduce((sum,item)=>sum+Number(item.reviews||0),0)}</strong><span>Peer Reviews</span></div>
-                <div class="impact-chip"><strong>8</strong><span>Conference Contributions</span></div>
+                <div class="impact-chip"><strong>${(D.conferences||[]).reduce((sum,event)=>sum+(event.papers||[]).length,0)}</strong><span>Conference Contributions</span></div>
               </div>
             </div>
             <div class="portrait-stage portrait-stage-editorial" id="heroPortraitStage">
@@ -1001,9 +1026,11 @@
     ${peerReviewMilestoneCard()}
 
     <section class="section home-metrics-section"><div class="container">
-      ${sectionHead('Research profile','At a glance','A compact view of the current academic and scholarly record.')}
-      <div class="grid grid-4 home-metric-grid">${(D.quickProfile||[]).slice(0,8).map(m=>`<article class="card metric metric-card"><strong>${esc(m.value)}</strong><span>${esc(m.label)}</span></article>`).join('')}</div>
+      ${sectionHead('Research identity','Academic identity at a glance','Counts calculated from the current public research, service, conference and certificate records. Select any metric to explore its evidence.')}
+      ${academicIdentityCards()}
     </div></section>
+
+    ${leadershipInnovation(true)}
 
     <section class="section alt selected-works-section home-published-work"><div class="container">
       <div class="selected-works-head">${sectionHead('Published research','Selected Published Works','Peer-reviewed journal articles are shown here separately from accepted and submitted manuscripts.')}<a class="section-text-link" href="publications.html?status=published">View published record ↗</a></div>
@@ -1569,7 +1596,7 @@
     const featured=evidence.find(item=>item.role==='Course Ambassador')||evidence[0];
     const archive=evidence.filter(item=>item!==featured);
     const engagement=D.engagement||[];
-    const roles=engagement.filter(item=>/^(Course Ambassador|Campus Ambassador|Affiliate Partner|Competitor)\b/i.test(item));
+    const roles=engagement.filter(item=>/^(Team Leader|Course Ambassador|Campus Ambassador|Affiliate Partner|Competitor)\b/i.test(item));
     const memberships=engagement.filter(item=>/^Member\b/i.test(item));
     const participation=engagement.filter(item=>!roles.includes(item)&&!memberships.includes(item));
     const entry=(item)=>{
@@ -1600,7 +1627,7 @@
       </div>
     </div></section>
     <nav class="dossier-section-nav" aria-label="Navigate profile"><div class="container dossier-section-nav-inner">
-      <a href="#profile-identity">Research identity</a><a href="#profile-strengths">Working approach</a><a href="#profile-communication">Communication</a><a href="#profile-engagement">Leadership & engagement</a><a href="#profile-interests">Interests</a><a href="recognition.html#recognition-training">Training &amp; certifications</a>
+      <a href="#profile-identity">Research identity</a><a href="#profile-strengths">Working approach</a><a href="#profile-communication">Communication</a><a href="#leadership-innovation">Leadership &amp; innovation</a><a href="#profile-engagement">Engagement</a><a href="#profile-interests">Interests</a><a href="recognition.html#recognition-training">Training &amp; certifications</a>
     </div></nav>
     <section class="section dossier-section dossier-identity" id="profile-identity"><div class="container">
       <header class="dossier-section-heading"><div><span class="dossier-kicker">01 / RESEARCH PROFILE</span><h2>The research behind the profile.</h2></div><p>Statistical methodology, applied machine learning and interpretable evidence.</p></header>
@@ -1633,6 +1660,7 @@
       </div>
       <details class="dossier-language-details"><summary><span>View detailed language proficiency and MOI documents</span><span aria-hidden="true">＋</span></summary><div class="dossier-language-expanded">${languagePanel(true)}</div></details>
     </div></section>
+    ${leadershipInnovation()}
     <section class="section alt dossier-section dossier-engagement" id="profile-engagement"><div class="container">
       <header class="dossier-section-heading"><div><span class="dossier-kicker">04 / PROFESSIONAL & COMMUNITY ENGAGEMENT</span><h2>Beyond the research desk.</h2></div><p>Documented appointments, memberships, academic service and wider participation.</p></header>
       <div class="dossier-engagement-primary">
@@ -2490,7 +2518,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
         <div class="credential-summary-strip" aria-label="Credential summary">
           <div><strong>${credentialCount}</strong><span>Verified credentials</span></div>
           <div><strong>${professionalCredentials}</strong><span>Professional development</span></div>
-          <div><strong>${academicCredentials}</strong><span>Academic / scientific</span></div>
+          <div><strong>${academicCredentials}</strong><span>Academic / scientific</span></div><div><strong>${verifiedCredentials.filter(g=>g.category==='Scholarly Service').length}</strong><span>Scholarly service</span></div>
           <div><strong>${awardCredentials}</strong><span>Award certificates</span></div>
         </div>
         <div class="credential-showcase-grid">
@@ -3499,13 +3527,13 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
         <div class="bazarbondhu-case-heading">
           <span class="section-kicker">Featured applied AI · Public interactive demo</span>
           <h2>BazarBondhu AI <span>— Budget-aware grocery planning for Bangladesh</span></h2>
-          <p>Team SocioNova · Jointly developed by <strong>Md. Razu Ahmed</strong> and <a href="network-ziaul-haque.html"><strong>Muhammad Ziaul Haque</strong></a> · AI Navigator Autumn Cohort 2026 capstone · Working demonstration prototype</p>
+          <p>Team SocioNova · <strong>Md. Razu Ahmed</strong> (Team Leader &amp; Co-developer) · <a href="network-ziaul-haque.html"><strong>Muhammad Ziaul Haque</strong></a> (Co-developer &amp; Course Partner) · AI Navigator Autumn Cohort 2026 capstone · Working demonstration prototype</p>
         </div>
         <article class="bazarbondhu-case">
           <div class="bazarbondhu-case-main">
             <div class="bazarbondhu-case-meta"><span>Household affordability</span><span>Explainable decision support</span><span>Privacy-aware local prototype</span></div>
             <h3>An Explainable, Budget-Constrained Grocery Planning Assistant for Bangladeshi Households</h3>
-            <p>Developed collaboratively by AI Navigator course partners Md. Razu Ahmed and Muhammad Ziaul Haque under Team SocioNova (Autumn Cohort 2026; Batch/Group AU26SA2), BazarBondhu AI demonstrates how a household can explore grocery quantities within a limited budget, compare hypothetical prices, and examine price-increase scenarios through clear, inspectable calculations.</p>
+            <p>Co-developed by AI Navigator course partners Md. Razu Ahmed (Team Leader) and Muhammad Ziaul Haque under Team SocioNova (Autumn Cohort 2026; Batch/Group AU26SA2), BazarBondhu AI demonstrates how a household can explore grocery quantities within a limited budget, compare hypothetical prices, and examine price-increase scenarios through clear, inspectable calculations.</p>
             <div class="bazarbondhu-method-flow" aria-label="BazarBondhu AI workflow">
               <div><small>01 · INPUT</small><strong>Budget, item prices & quantities</strong></div>
               <span aria-hidden="true">→</span>

@@ -766,6 +766,55 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
+  leadership: [
+    {
+      "id": "socionova",
+      "role": "Team Leader & Co-developer",
+      "organization": "Team SocioNova",
+      "period": "2026 · AI Navigator Autumn Cohort",
+      "description": "Led the capstone team and co-developed BazarBondhu AI with friend and course partner Muhammad Ziaul Haque. The explainable prototype supports grocery planning, household budgeting and hypothetical price scenarios.",
+      "href": "projects.html#bazarbondhu-ai",
+      "linkLabel": "Explore joint capstone",
+      "evidenceNote": "Team leadership self-reported; project evidence linked",
+      "icon": "code"
+    },
+    {
+      "id": "ai-navigator-ambassador",
+      "role": "Course Ambassador",
+      "organization": "Send a Little Hope · AI for ALL",
+      "period": "2026 · AI Navigator Autumn Cohort",
+      "description": "Represented the Department of Statistics and Data Science, Pabna University of Science and Technology (PUST), as Course Ambassador; successfully completed the AI Navigator programme.",
+      "href": "gallery.html#send-little-hope-course-ambassador",
+      "linkLabel": "View official announcement",
+      "secondaryHref": "gallery.html#ai-navigator-2026-certificate",
+      "secondaryLabel": "Programme certificate",
+      "evidenceNote": "Official announcement and individual course certificate",
+      "icon": "graduation"
+    },
+    {
+      "id": "stat4change",
+      "role": "CEO & Team Leader",
+      "organization": "Stat4Change · Hult Prize OnCampus",
+      "period": "2024–2025 · PUST",
+      "description": "Led the Stat4Change team and participated as a competitor in the Hult Prize OnCampus programme.",
+      "href": "gallery.html#hult-prize-oncampus-competitor-2025",
+      "linkLabel": "View competitor certificate",
+      "evidenceNote": "Competitor certificate documents participation",
+      "icon": "users"
+    },
+    {
+      "id": "ruac",
+      "role": "Campus Ambassador",
+      "organization": "International Agri-Art Festival · RUAC",
+      "period": "11–17 October 2020",
+      "description": "Represented PUST at the International Agri-Art Festival, receiving a Certificate of Excellence for campus ambassador service.",
+      "href": "gallery.html#ruac-certificate-of-excellence-2020",
+      "linkLabel": "View Certificate of Excellence",
+      "evidenceNote": "Certificate of Excellence",
+      "icon": "award"
+    }
+  ],
+
   engagements: [
     {
       "title": "Send a Little Hope × AI for All",

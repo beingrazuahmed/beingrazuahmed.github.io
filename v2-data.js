@@ -2868,6 +2868,7 @@
   ];
 
   const engagement = [
+    'Team Leader · Team SocioNova · AI Navigator Autumn Cohort 2026',
     'Course Ambassador · Send a Little Hope × AI for All',
     'Affiliate Partner · 10 Minute School · December 2020–Present',
     'Affiliate Partner · Sikho · May 2022–Present',
@@ -2877,7 +2878,7 @@
     'Member · Association of Statistics, PUST',
     'Member · Debating Society of PUST (PUSTDS)',
     'Organizer / participant in departmental cultural and sporting activities',
-    'Competitor · Hult Prize 2024–2025 OnCampus Program · PUST · 27 June 2025',
+    'Competitor · CEO & Team Leader, Stat4Change · Hult Prize 2024–2025 OnCampus Program · PUST · 27 June 2025',
     'Participant · Public Discussion: “Global Nuclear Energy: Facts and Myths” · PUST / Energy of the Future Information Centre / ASE ROSATOM · 31 October 2024',
     'Campus Ambassador · Rajshahi University Agricultural Club (RUAC) at PUST · International Agri-Art Festival 2020 · Certificate of Excellence · 11–17 October 2020',
     'Participant · Bangladesh Scouts · 2nd Upazila Scout Rally 2011 · Baya School and College ground, Paba, Rajshahi · 22–25 January 2011',
@@ -2998,9 +2999,11 @@
       { value: String(acceptedArticles.length), label: 'Accepted / Forthcoming' },
       { value: String((base.manuscripts || []).length), label: 'Editorial Process' },
       { value: String((extra.ongoing || []).length), label: 'In Preparation' },
-      { value: '8', label: 'Conference Contributions' },
+      { value: String((base.conferences||[]).reduce((sum,event)=>sum+(event.papers||[]).length,0)), label: 'Conference Contributions' },
       { value: String((base.service||[]).reduce((sum,item)=>sum+Number(item.reviews||0),0)), label: 'Completed Peer Reviews' },
-      { value: '1', label: 'Public Dataset' }
+      { value: String((base.datasets||[]).length), label: 'Public Dataset' },
+      { value: String((base.gallery||[]).filter(g=>g.verified&&g.evidenceType==='Certificate').length), label: 'Documented Certificates' },
+      { value: String((base.conferences||[]).flatMap(event=>event.papers||[]).filter(p=>p.presentedBy==='Md. Razu Ahmed').length), label: 'Conference Presentations' }
     ],
     compass,
     research: {
@@ -3193,6 +3196,7 @@
     },
     service: base.service || [],
     engagements: base.engagements || [],
+    leadership: base.leadership || [],
     profiles: base.profiles || [],
     gallery: base.gallery || [],
     ongoing: extra.ongoing || [],
