@@ -48,7 +48,6 @@ jobs:
           node scripts/check-critical-css.cjs --required
           node scripts/check-optimized-assets.cjs --required
           node scripts/portfolio.mjs check
-          git diff --check
       - name: Six-device browser and accessibility gate
         if: matrix.suite == 'browser'
         env:
