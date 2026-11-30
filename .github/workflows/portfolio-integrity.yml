@@ -1,0 +1,46 @@
+name: Portfolio integrity and identifier monitoring
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.js'
+      - '**.css'
+      - 'sitemap.xml'
+      - 'assets/**'
+      - 'scripts/portfolio-integrity.cjs'
+      - '.github/workflows/portfolio-integrity.yml'
+  schedule:
+    - cron: '15 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      remote:
+        description: Include advisory external reachability checks
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check portfolio records and static links
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "schedule" || "${{ inputs.remote }}" == "true" ]]; then
+            node scripts/portfolio-integrity.cjs --remote
+          else
+            node scripts/portfolio-integrity.cjs
+          fi
+      - name: Publish audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-integrity-report
+          path: portfolio-integrity-report.json
+          if-no-files-found: warn
