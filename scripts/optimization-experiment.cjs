@@ -31,8 +31,7 @@ async function main(){
   manifest.push({source:'v2-app.js',route:html,output:dest,sourceBytes:Buffer.byteLength(source),outputBytes:Buffer.byteLength(r.code),sha256:hash(r.code),warnings:r.warnings.map(w=>w.text)});
   let pageHtml=read(html);
   for(const [old,newName] of Object.entries({...cssMap,'v2-app.js':dest})){
-   const re=new RegExp('"'+old.split('.').join('\\\\.')+'(?:\\\\?[^\"]*)?"','g');
-   const changed=pageHtml.replace(re,()=> '"'+newName+'?v='+manifest.find(m=>m.output===newName).sha256.slice(0,12)+'"');
+   const changed=pageHtml.replace(/(href|src)="([^"]+)"/g,(attribute,key,value)=>value.split('?')[0]===old?key+'="'+newName+'?v='+manifest.find(m=>m.output===newName).sha256.slice(0,12)+'"':attribute);
    if(changed===pageHtml)throw Error('Missing HTML asset '+html+' '+old);
    pageHtml=changed;
   }
