@@ -1,0 +1,46 @@
+name: Experimental route-bundle performance and browser audit
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: optimization-experiment-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  experiment:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'phase-11-4')
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [browser, lighthouse]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned test and optimization tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3 lighthouse@12.5.1 esbuild@0.25.5
+          npx playwright install --with-deps chromium
+      - name: Generate disposable optimized assets
+        env:
+          PORTFOLIO_OPTIMIZATION_EXPERIMENT: '1'
+        run: |
+          node scripts/optimization-experiment.cjs
+          node scripts/portfolio.mjs check
+      - name: Serve optimized checkout
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/portfolio-server.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+      - name: Run unchanged quality gates
+        run: node scripts/production-${{ matrix.suite }}.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: optimization-${{ matrix.suite }}
+          path: quality-artifacts/
+          if-no-files-found: warn

@@ -56,6 +56,14 @@ async function main(){
    }
    const test=async(name,fn)=>{try{await fn();report.interactions.push({viewport:screen.name,name,passed:true});}catch(e){report.interactions.push({viewport:screen.name,name,passed:false,detail:e.message});report.errors.push(screen.name+': '+name+': '+e.message);}};
    const go=async(route,selector)=>{await page.goto(new URL(route,base).href,{waitUntil:'domcontentloaded'});await page.locator(selector).waitFor({state:'attached',timeout:12000});};
+   await test('Route-specific learning asset delivery',async()=>{
+    await go('','#homeHero');
+    assert.equal(await page.locator('script[src*="knowledge-hub.js"],script[src*="knowledge-project-library.js"],link[href*="knowledge-hub.css"]').count(),0);
+    assert.equal(await page.evaluate(()=>typeof window.MRA_KNOWLEDGE),'undefined');
+    await go('resources.html','#resource-latest-notes');
+    assert.equal(await page.evaluate(()=>typeof window.MRA_KNOWLEDGE?.preview),'function');
+    assert(await page.locator('#resource-latest-notes a[href="notes.html"]').count());
+   });
    await test('Responsive primary navigation',async()=>{
     await go('','#primaryNav');const menu=page.locator('#menuBtn'),panel=page.locator('#mobilePanel');
     if(screen.width<=1080){
@@ -80,6 +88,15 @@ async function main(){
    await test('Citation export',async()=>{await go('publications.html','#citationPreview');await page.locator('#citationRecord').selectOption('dengue-forecast');assert.match(await page.locator('#citationPreview').inputValue(),/10\.1186\/s12889-026-30204-3/);const dl=page.waitForEvent('download');await page.locator('#citationDownload').click();assert((await dl).suggestedFilename().length>0);});
    await test('Global search',async()=>{await go('search.html','#q');await page.locator('#q').fill('AI Navigator');assert.match(await page.locator('#results').innerText(),/AI Navigator/);await page.locator('#q').fill('zzzz-no-such-research-record');assert.match(await page.locator('#results').innerText(),/No matching public record/);});
    await test('Ask Razu retrieval',async()=>{await go('ask-razu.html','#askInput');await page.locator('#askInput').fill('How many peer reviews?');await page.locator('#askForm').evaluate(f=>f.requestSubmit());assert.match(await page.locator('#askAnswer').innerText(),/55 completed invited reviews/);});
+   await test('BazarBondhu sidebar containment',async()=>{
+    await go('bazarbondhu-ai/','#income');
+    const side=page.locator('.sidebar'),foot=side.locator('.side-foot');
+    if(screen.width<=720){assert(!(await foot.isVisible()));return;}
+    await foot.scrollIntoViewIfNeeded();
+    const bounds=await side.evaluate(el=>{const a=el.getBoundingClientRect(),b=el.querySelector('.side-foot').getBoundingClientRect();return {top:a.top,bottom:a.bottom,footTop:b.top,footBottom:b.bottom,overflow:getComputedStyle(el).overflowY};});
+    assert.equal(bounds.overflow,'auto');
+    assert(bounds.footTop>=bounds.top-2&&bounds.footBottom<=bounds.bottom+2,JSON.stringify(bounds));
+   });
    await test('BazarBondhu calculator',async()=>{await go('bazarbondhu-ai/','#income');assert(await page.locator('#budgetKpi').innerText());assert(await page.locator('#basketKpi').innerText());});
    await context.close();
   }
