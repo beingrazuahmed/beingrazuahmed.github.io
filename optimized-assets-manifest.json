@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "tools": {
+    "esbuild": "0.25.5",
+    "terser": "5.39.0"
+  },
+  "sources": {
+    "v2-app.js": "e3f9ff6e8a56916acfbcd00e3c36cacbb367d305b30ba7e04a034d45d52b3c19",
+    "v2.css": "31ffc14f7b2984d34e47ef7f59f1997313587c7721256a44d80c8c24d9277490",
+    "v2-extra.css": "47ee4f832efeb875e6f4586b3597157cc9bf1453c760fc31669b0b3657202018",
+    "scripts/optimization-experiment.cjs": "fd500dea64fac49507dbffdd79cc756dae868c28d747f3e16c3c3728686351de",
+    "scripts/prepare-optimized-release.cjs": "11d38e70b1f12da801ecfa1dda66684d48b74e9a7165dfe880f8a93bc07b557e"
+  },
+  "entries": [
+    {
+      "source": "v2.css",
+      "output": "v2.optimized.css",
+      "sourceBytes": 425186,
+      "outputBytes": 374874,
+      "sha256": "a844edb8fd884b61ecbf566e632b395ba1dd6ca0b91a5efa1e119320341c997b",
+      "warnings": []
+    },
+    {
+      "source": "v2-extra.css",
+      "output": "v2-extra.optimized.css",
+      "sourceBytes": 96564,
+      "outputBytes": 90197,
+      "sha256": "e6d8b45fbfc2eb30d12eae0fa2f4444f9d24fd9224ad0efab4e900afa59df0f9",
+      "warnings": []
+    },
+    {
+      "source": "v2-app.js",
+      "route": "index.html",
+      "output": "v2-app.home.optimized.js",
+      "sourceBytes": 391107,
+      "esbuildOnlyBytes": 350631,
+      "deepPrune": true,
+      "outputBytes": 80429,
+      "sha256": "e3820edddf48090810aae502edd92534a7a6a95e46b6ad1b35b0afac624541e1",
+      "warnings": []
+    },
+    {
+      "source": "v2-app.js",
+      "route": "publications.html",
+      "output": "v2-app.publications.optimized.js",
+      "sourceBytes": 391107,
+      "esbuildOnlyBytes": 350639,
+      "deepPrune": true,
+      "outputBytes": 64158,
+      "sha256": "794fb6d84c58ce27f858a22f6ac6a63dad281677233ee370377bf1c2cd5769c5",
+      "warnings": []
+    },
+    {
+      "source": "v2-app.js",
+      "route": "dashboard-live.html",
+      "output": "v2-app.dashboard.optimized.js",
+      "sourceBytes": 391107,
+      "esbuildOnlyBytes": 350636,
+      "deepPrune": true,
+      "outputBytes": 56482,
+      "sha256": "12f62033b7117eef9c988852a0f3ff7f607e0f18233d0e99763535ac0e7da359",
+      "warnings": []
+    }
+  ]
+}
