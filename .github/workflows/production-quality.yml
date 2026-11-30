@@ -10,6 +10,8 @@ on:
       - 'scripts/portfolio-integrity.cjs'
       - 'scripts/production-browser.cjs'
       - 'scripts/production-lighthouse.cjs'
+      - 'scripts/check-critical-css.cjs'
+      - 'critical-css-manifest.json'
       - '.github/workflows/production-quality.yml'
   schedule:
     - cron: '35 3 * * 1'
@@ -32,6 +34,7 @@ jobs:
         run: |
           node scripts/portfolio.mjs check
           node scripts/check-optimized-assets.cjs
+          node scripts/check-critical-css.cjs
           node scripts/portfolio-integrity.cjs
           git diff --check
       - name: Install test tools
