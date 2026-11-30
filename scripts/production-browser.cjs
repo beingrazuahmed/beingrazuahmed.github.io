@@ -56,6 +56,14 @@ async function main(){
    }
    const test=async(name,fn)=>{try{await fn();report.interactions.push({viewport:screen.name,name,passed:true});}catch(e){report.interactions.push({viewport:screen.name,name,passed:false,detail:e.message});report.errors.push(screen.name+': '+name+': '+e.message);}};
    const go=async(route,selector)=>{await page.goto(new URL(route,base).href,{waitUntil:'domcontentloaded'});await page.locator(selector).waitFor({state:'attached',timeout:12000});};
+   await test('Route-specific learning asset delivery',async()=>{
+    await go('','#homeHero');
+    assert.equal(await page.locator('script[src*="knowledge-hub.js"],script[src*="knowledge-project-library.js"],link[href*="knowledge-hub.css"]').count(),0);
+    assert.equal(await page.evaluate(()=>typeof window.MRA_KNOWLEDGE),'undefined');
+    await go('resources.html','#resource-latest-notes');
+    assert.equal(await page.evaluate(()=>typeof window.MRA_KNOWLEDGE?.preview),'function');
+    assert(await page.locator('#resource-latest-notes a[href="notes.html"]').count());
+   });
    await test('Responsive primary navigation',async()=>{
     await go('','#primaryNav');const menu=page.locator('#menuBtn'),panel=page.locator('#mobilePanel');
     if(screen.width<=1080){
