@@ -51,6 +51,7 @@ jobs:
         run: |
           node "$RUNNER_TEMP/candidate/scripts/production-browser.cjs"
           node "$RUNNER_TEMP/candidate/scripts/first-render-fallback.cjs"
+          node "$RUNNER_TEMP/candidate/scripts/first-render-stability.cjs"
       - name: All 18 Lighthouse profiles
         if: matrix.suite == 'lighthouse'
         env:

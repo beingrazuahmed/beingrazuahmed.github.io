@@ -13,6 +13,7 @@ on:
       - 'scripts/check-critical-css.cjs'
       - 'scripts/prepare-renderer-release.cjs'
       - 'scripts/first-render-fallback.cjs'
+      - 'scripts/first-render-stability.cjs'
       - 'critical-css-manifest.json'
       - '.github/workflows/production-quality.yml'
   schedule:
@@ -51,6 +52,8 @@ jobs:
         run: node scripts/production-browser.cjs
       - name: No-JavaScript first-render fallback
         run: node scripts/first-render-fallback.cjs
+      - name: Preserve first-painted LCP hero through hydration
+        run: node scripts/first-render-stability.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

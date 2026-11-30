@@ -4322,7 +4322,30 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
     const main=$('#page-content');
     if(!main)return;
     const map={home,activity:latestActivity,profile,languages,research,publications,projects,academic,experience,conferences,workshops,recognition,network,'network-profile':networkProfile,resources,blogs:knowledgeView,notes:knowledgeView,reading:knowledgeView,gallery,dashboard,'ask-razu':askRazu,contact,copyright:copyrightPage};
-    main.innerHTML=(map[page]||home)();
+    const markup=(map[page]||home)();
+    if(page==='home'||page==='publications'||page==='dashboard'){
+      const currentHero=main.firstElementChild;
+      const template=document.createElement('template');
+      template.innerHTML=markup.trim();
+      const nextHero=template.content.firstElementChild;
+      if(currentHero?.classList.contains('hero')&&nextHero?.classList.contains('hero')){
+        const currentImpact=currentHero.querySelector('.hero-impact');
+        const nextImpact=nextHero.querySelector('.hero-impact');
+        if(currentImpact&&nextImpact){
+          currentImpact.innerHTML=nextImpact.innerHTML;
+          currentImpact.setAttribute('aria-label',nextImpact.getAttribute('aria-label')||'Research profile highlights');
+          currentImpact.removeAttribute('aria-hidden');
+        }
+        // Keep the first-painted hero and its LCP nodes connected; only replace the page content below it.
+        for(const child of Array.from(main.childNodes)){if(child!==currentHero)child.remove();}
+        nextHero.remove();
+        main.append(template.content);
+      }else{
+        main.innerHTML=markup;
+      }
+    }else{
+      main.innerHTML=markup;
+    }
 
     // Start date/time immediately after the page hero exists. This remains live even if a later UI control fails.
     clock();

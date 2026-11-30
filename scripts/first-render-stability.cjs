@@ -1,0 +1,58 @@
+#!/usr/bin/env node
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
+const root=path.resolve(__dirname,'..'),base=process.env.PORTFOLIO_TEST_ORIGIN||'http://127.0.0.1:8765/';
+const screens=[{name:'desktop',width:1440,height:900,touch:false},{name:'laptop',width:1366,height:768,touch:false},{name:'compact-notebook',width:1280,height:720,touch:false},{name:'tablet-landscape',width:1024,height:768,touch:true},{name:'tablet-portrait',width:768,height:1024,touch:true},{name:'mobile',width:390,height:844,touch:true}];
+const routes=[{path:'',name:'home',image:true},{path:'publications.html',name:'publications'},{path:'dashboard-live.html',name:'dashboard'}];
+async function main(){
+ const browser=await chromium.launch({headless:true}),results=[];
+ try{for(const screen of screens){
+  const context=await browser.newContext({viewport:{width:screen.width,height:screen.height},deviceScaleFactor:screen.touch?2:1,hasTouch:screen.touch,isMobile:screen.touch,reducedMotion:'no-preference'});
+  try{
+   await context.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
+   for(const route of routes){
+    const page=await context.newPage();
+    await page.addInitScript(()=>{
+      window.__mraHeroCapture={hero:null,heading:null,image:null};
+      const capture=()=>{
+        const hero=document.querySelector('#page-content > .hero');
+        const heading=hero?.querySelector('h1');
+        if(hero&&heading&&!window.__mraHeroCapture.heading){
+          window.__mraHeroCapture={hero,heading,image:hero.querySelector('img.hero-portrait')};
+        }else if(hero&&window.__mraHeroCapture.hero===hero&&!window.__mraHeroCapture.image){
+          window.__mraHeroCapture.image=hero.querySelector('img.hero-portrait');
+        }
+      };
+      new MutationObserver(capture).observe(document.documentElement,{childList:true,subtree:true});
+      capture();
+    });
+    const response=await page.goto(new URL(route.path,base).href,{waitUntil:'load',timeout:30000});
+    assert(response&&response.status()>=200&&response.status()<400,screen.name+' '+route.name+' failed to load');
+    await page.waitForFunction(()=>window.__mraHeroCapture?.heading&&document.querySelector('#page-content > .hero h1'),null,{timeout:12000});
+    await page.waitForTimeout(250);
+    const result=await page.evaluate(()=>({
+      captured:!!window.__mraHeroCapture?.heading,
+      sameHero:window.__mraHeroCapture?.hero===document.querySelector('#page-content > .hero'),
+      sameHeading:window.__mraHeroCapture?.heading===document.querySelector('#page-content > .hero h1'),
+      imageCaptured:!!window.__mraHeroCapture?.image,
+      sameImage:window.__mraHeroCapture?.image===document.querySelector('#page-content > .hero img.hero-portrait'),
+      portraitAnimation:document.querySelector('.portrait-float-editorial')?getComputedStyle(document.querySelector('.portrait-float-editorial')).animationName:null,
+      impactReady:document.querySelector('.hero-impact')?(!document.querySelector('.hero-impact').hasAttribute('aria-hidden')&&document.querySelector('.hero-impact').children.length>0):null
+    }));
+    assert(result.captured,screen.name+' '+route.name+' initial hero was not captured');
+    assert(result.sameHero&&result.sameHeading,screen.name+' '+route.name+' replaced the first-painted hero or heading');
+    if(route.image){
+      assert(result.imageCaptured&&result.sameImage,screen.name+' homepage replaced the first-painted portrait');
+      if(screen.width<=1080)assert.equal(result.portraitAnimation,'none',screen.name+' portrait animation must not delay first paint');
+      assert(result.impactReady,screen.name+' homepage impact metrics did not hydrate');
+    }
+    results.push({viewport:screen.name,route:route.name,...result});
+    await page.close();
+   }
+  }finally{await context.close();}
+ }}finally{await browser.close();}
+ fs.mkdirSync(path.join(root,'quality-artifacts'),{recursive:true});
+ fs.writeFileSync(path.join(root,'quality-artifacts','first-render-stability.json'),JSON.stringify({checks:results.length,passed:results.length,results},null,2)+'\n');
+ console.log(JSON.stringify({checks:results.length,passed:results.length,results},null,2));
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});
