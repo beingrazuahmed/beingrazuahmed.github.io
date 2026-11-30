@@ -26,7 +26,7 @@ jobs:
           set -euo pipefail
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "cd9dda960607fc233957f493077ccd3989b32825"
           gh api repos/${{ github.repository }}/actions/runs/46388197316 --jq '.conclusion + " " + .head_sha' | grep -Fx 'success 823567fa582dfbeb9f7ca34b3c572688a1485c44'
-          gh api repos/${{ github.repository }}/actions/artifacts/15362355511 --jq '.digest' | grep -Fx 'sha256:d7e8ed93b55a4ab123c28fe63ec96d77a80f9e764919c173afe9b'
+          gh api repos/${{ github.repository }}/actions/artifacts/15362355511 --jq '.digest' | grep -Fx 'sha256:d7e8ed93b55a4ab123c28fe63ec96d77a64d901bd76a80f9e764919c173afe9b'
       - uses: actions/download-artifact@v4
         with:
           name: critical-css-browser
