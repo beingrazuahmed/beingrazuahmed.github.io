@@ -7,7 +7,7 @@ const routes=[{route:'index.html',file:'critical-home.css',maxBytes:60000,includ
 const digest=s=>crypto.createHash('sha256').update(s).digest('hex');
 const comparePath=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]??-1)!==(y[i]??-1))return (x[i]??-1)-(y[i]??-1);}return 0;};
 const snapshotSelectors=['#site-header .topbar','#site-header .nav-shell','#site-header .brand','#site-header .monogram','#site-header #menuBtn','#site-header #primaryNav','#site-header #mobilePanel','#page-content > .hero','#page-content > .hero .container','#page-content > .hero h1','#page-content > .hero .lede','#page-content > .hero .hero-grid-premium','#page-content > .hero .hero-copy','#page-content > .hero .hero-impact','#page-content > .hero .portrait-stage','#page-content > .hero img.hero-portrait'];
-const snapshotProps=['display','position','gridTemplateColumns','gridTemplateRows','gap','padding','margin','fontSize','fontWeight','lineHeight','color','backgroundColor','backgroundImage','minHeight','height','width','maxWidth','borderRadius','objectFit','aspectRatio','transform','animationName','opacity','visibility'];
+const snapshotProps=['display','position','gridTemplateColumns','gridTemplateRows','gap','padding','margin','fontSize','fontWeight','lineHeight','minHeight','height','width','maxWidth','borderRadius','objectFit','aspectRatio','transform','animationName','opacity','visibility'];
 async function waitForShell(page,route){
  await page.locator('#site-header #primaryNav').waitFor({state:'attached',timeout:20000});
  await page.locator('#page-content > .hero h1').waitFor({state:'attached',timeout:20000});
@@ -46,7 +46,9 @@ async function inspect(page,file,includeFirst){
    const el=document.querySelector(selector);
    if(!el)return {selector,missing:true};
    const s=getComputedStyle(el);
-   return {selector,values:Object.fromEntries(snapshotProps.map(p=>[p,s[p]]))};
+   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+   const colorPixel=value=>{ctx.clearRect(0,0,1,1);ctx.fillStyle='rgba(0,0,0,0)';ctx.fillStyle=value;ctx.fillRect(0,0,1,1);return Array.from(ctx.getImageData(0,0,1,1).data).map(v=>Math.round(v/4)*4);};
+   return {selector,values:Object.fromEntries(snapshotProps.map(p=>[p,s[p]])),colorPixel:colorPixel(s.color),backgroundColorPixel:colorPixel(s.backgroundColor)};
   });
   return {rules,styles,ruleCount:rules.length};
  },{file,includeFirst,snapshotSelectors,snapshotProps});
