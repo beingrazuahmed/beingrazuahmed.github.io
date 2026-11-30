@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: first-render-candidate
+  group: first-render-candidate-v2
   cancel-in-progress: true
 jobs:
   verify:
