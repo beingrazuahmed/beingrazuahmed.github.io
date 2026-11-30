@@ -80,6 +80,15 @@ async function main(){
    await test('Citation export',async()=>{await go('publications.html','#citationPreview');await page.locator('#citationRecord').selectOption('dengue-forecast');assert.match(await page.locator('#citationPreview').inputValue(),/10\.1186\/s12889-026-30204-3/);const dl=page.waitForEvent('download');await page.locator('#citationDownload').click();assert((await dl).suggestedFilename().length>0);});
    await test('Global search',async()=>{await go('search.html','#q');await page.locator('#q').fill('AI Navigator');assert.match(await page.locator('#results').innerText(),/AI Navigator/);await page.locator('#q').fill('zzzz-no-such-research-record');assert.match(await page.locator('#results').innerText(),/No matching public record/);});
    await test('Ask Razu retrieval',async()=>{await go('ask-razu.html','#askInput');await page.locator('#askInput').fill('How many peer reviews?');await page.locator('#askForm').evaluate(f=>f.requestSubmit());assert.match(await page.locator('#askAnswer').innerText(),/55 completed invited reviews/);});
+   await test('BazarBondhu sidebar containment',async()=>{
+    await go('bazarbondhu-ai/','#income');
+    const side=page.locator('.sidebar'),foot=side.locator('.side-foot');
+    if(screen.width<=720){assert(!(await foot.isVisible()));return;}
+    await foot.scrollIntoViewIfNeeded();
+    const bounds=await side.evaluate(el=>{const a=el.getBoundingClientRect(),b=el.querySelector('.side-foot').getBoundingClientRect();return {top:a.top,bottom:a.bottom,footTop:b.top,footBottom:b.bottom,overflow:getComputedStyle(el).overflowY};});
+    assert.equal(bounds.overflow,'auto');
+    assert(bounds.footTop>=bounds.top-2&&bounds.footBottom<=bounds.bottom+2,JSON.stringify(bounds));
+   });
    await test('BazarBondhu calculator',async()=>{await go('bazarbondhu-ai/','#income');assert(await page.locator('#budgetKpi').innerText());assert(await page.locator('#basketKpi').innerText());});
    await context.close();
   }
