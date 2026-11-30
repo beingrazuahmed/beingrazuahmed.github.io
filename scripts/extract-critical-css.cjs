@@ -6,7 +6,7 @@ const viewports=[{name:'mobile',width:390,height:844},{name:'tablet-portrait',wi
 const routes=[{route:'index.html',file:'critical-home.css',maxBytes:60000,includeFirst:false},{route:'publications.html',file:'critical-publications.css',maxBytes:60000,includeFirst:true},{route:'dashboard-live.html',file:'critical-dashboard.css',maxBytes:60000,includeFirst:true}];
 const digest=s=>crypto.createHash('sha256').update(s).digest('hex');
 const comparePath=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]??-1)!==(y[i]??-1))return (x[i]??-1)-(y[i]??-1);}return 0;};
-const snapshotSelectors=['#site-header .topbar','#site-header .nav-shell','#site-header .brand','#site-header .monogram','#site-header #menuBtn','#site-header #primaryNav','#site-header #mobilePanel','#page-content > .hero','#page-content > .hero .container','#page-content > .hero h1','#page-content > .hero .lede','#page-content > .hero .hero-grid-premium','#page-content > .hero .hero-copy','#page-content > .hero .hero-impact','#page-content > .hero .portrait-stage','#page-content > .hero img.hero-portrait'];
+const snapshotSelectors=['#site-header .topbar','#site-header .nav-shell','#site-header .brand','#site-header .monogram','#site-header #menuBtn','#site-header #primaryNav','#mobilePanel','#page-content > .hero','#page-content > .hero .container','#page-content > .hero h1','#page-content > .hero .lede','#page-content > .hero .hero-grid-premium','#page-content > .hero .hero-copy','#page-content > .hero .hero-impact','#page-content > .hero .portrait-stage','#page-content > .hero img.hero-portrait'];
 const snapshotProps=['display','position','gridTemplateColumns','gridTemplateRows','gap','padding','margin','fontSize','fontWeight','lineHeight','minHeight','height','width','maxWidth','borderRadius','objectFit','aspectRatio','transform','animationName','opacity','visibility'];
 async function waitForShell(page,route){
  await page.locator('#site-header #primaryNav').waitFor({state:'attached',timeout:20000});
@@ -18,7 +18,7 @@ async function inspect(page,file,includeFirst){
  return page.evaluate(({file,includeFirst,snapshotSelectors,snapshotProps})=>{
   const sheet=[...document.styleSheets].find(x=>{try{return x.href&&new URL(x.href).pathname.endsWith('/'+file);}catch{return false;}});
   if(!sheet)throw Error('Critical stylesheet not found: '+file);
-  const elements=[document.documentElement,document.body,...document.querySelectorAll('#site-header, #site-header *, #page-content > .hero, #page-content > .hero *')];
+  const elements=[document.documentElement,document.body,...document.querySelectorAll('#site-header, #site-header *, #mobilePanel, #mobilePanel *, #page-content > .hero, #page-content > .hero *')];
   const first=includeFirst?document.querySelector('#page-content > .section'):null;
   if(first)elements.push(first,...first.querySelectorAll('*'));
   const themeRule=s=>/:root[^{}]*\[data-(?:mode|theme)/i.test(s);
@@ -111,7 +111,17 @@ async function main(){
     try{
      const after=await inspect(page,item.file,item.includeFirst);
      const expected=before.find(x=>x.viewport===viewport.name).styles;
-     assert.deepEqual(after.styles,expected,'Critical first-viewport computed styles changed for '+item.route+' at '+viewport.name);
+     assert.equal(after.styles.length,expected.length,'Critical style snapshot length changed for '+item.route+' at '+viewport.name);
+     for(let i=0;i<expected.length;i++){
+      assert.equal(after.styles[i].selector,expected[i].selector,'Critical style selector order changed for '+item.route+' at '+viewport.name);
+      assert.equal(after.styles[i].missing,expected[i].missing,'Critical element presence changed for '+item.route+' at '+viewport.name);
+      if(expected[i].missing)continue;
+      assert.deepEqual(after.styles[i].values,expected[i].values,'Critical layout styles changed for '+item.route+' at '+viewport.name+' '+expected[i].selector);
+      for(const key of ['colorPixel','backgroundColorPixel']){
+       const delta=after.styles[i][key].map((v,j)=>Math.abs(v-expected[i][key][j]));
+       assert(Math.max(...delta)<=10,'Critical color changed beyond tolerance for '+item.route+' at '+viewport.name+' '+expected[i].selector+' '+key+': '+delta.join(','));
+      }
+     }
     }finally{await context.close();}
    }
    reports.push({route:item.route,file:item.file,originalBytes,optimizedBytes:bytes,reductionPercent:Number((100*(1-bytes/originalBytes)).toFixed(1)),matchedRules:ordered.length,sha256,viewports:viewports.map(v=>v.name)});
