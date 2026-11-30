@@ -11,6 +11,9 @@ on:
       - 'published-project-citations.css'
       - 'scripts/check-owner-citations.cjs'
       - 'v2-app.js'
+      - 'v2-app.*.optimized.js'
+      - 'optimized-assets-manifest.json'
+      - 'scripts/check-optimized-assets.cjs'
       - 'dib-project.js'
       - 'data.js'
       - 'v2-data.js'
@@ -55,6 +58,7 @@ jobs:
           node --check v2-app.js
           node --check data.js
           node --check scripts/check-owner-citations.cjs
+          node scripts/check-optimized-assets.cjs
 
-      - name: Test 44 pages and published reference panels
+      - name: Test 45 pages and published reference panels
         run: node scripts/check-owner-citations.cjs

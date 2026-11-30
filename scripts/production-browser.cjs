@@ -85,6 +85,19 @@ async function main(){
    await test('Publisher filter and CSV download',async()=>{await go('experience.html','#ssiPublisher');await page.locator('#ssiPublisher').selectOption('Elsevier');assert.match(await page.locator('#ssiCount').innerText(),/30 completed reviews/);const download=page.waitForEvent('download');await page.locator('#ssiExport').click();assert.match((await download).suggestedFilename(),/\.csv$/);});
    await test('Annual report filter and download manifest',async()=>{await go('dashboard-live.html','#arFilter');await page.locator('#arFilter').selectOption('2');assert.equal(await page.locator('[data-ar-group]:visible').count(),1);await page.locator('#arFiles a').first().waitFor({timeout:12000});assert.equal(await page.locator('#arFiles a').count(),3);});
    await test('Application package manifest and links',async()=>{await go('cv.html','#applicationFiles');await page.locator('#applicationFiles a').first().waitFor({timeout:12000});assert(await page.locator('#applicationFiles a[download]').count()>=15);});
+   await test('Publication GitHub brand icons and repository links',async()=>{
+    await go('publications.html','#citationPreview');
+    for(const repository of ['fastica-audio-source-separation','ckd-risk-factors-stacking-ml']){
+     const link=page.locator('a.publication-brand-link.is-github[href="https://github.com/beingrazuahmed/'+repository+'"]').first();
+     await link.waitFor({state:'visible'});
+     const img=link.locator('img[src="assets/academic/logos/contact/github.svg"]');
+     assert.equal(await img.count(),1);
+     assert.equal(await img.getAttribute('alt'),'');
+     assert.match(await link.getAttribute('aria-label'),/GitHub/);
+     await img.scrollIntoViewIfNeeded();
+     await img.evaluate(async i=>{await i.decode();if(!i.naturalWidth)throw Error('GitHub icon did not load');});
+    }
+   });
    await test('Citation export',async()=>{await go('publications.html','#citationPreview');await page.locator('#citationRecord').selectOption('dengue-forecast');assert.match(await page.locator('#citationPreview').inputValue(),/10\.1186\/s12889-026-30204-3/);const dl=page.waitForEvent('download');await page.locator('#citationDownload').click();assert((await dl).suggestedFilename().length>0);});
    await test('Global search',async()=>{await go('search.html','#q');await page.locator('#q').fill('AI Navigator');assert.match(await page.locator('#results').innerText(),/AI Navigator/);await page.locator('#q').fill('zzzz-no-such-research-record');assert.match(await page.locator('#results').innerText(),/No matching public record/);});
    await test('Ask Razu retrieval',async()=>{await go('ask-razu.html','#askInput');await page.locator('#askInput').fill('How many peer reviews?');await page.locator('#askForm').evaluate(f=>f.requestSubmit());assert.match(await page.locator('#askAnswer').innerText(),/55 completed invited reviews/);});

@@ -16,6 +16,23 @@ function htmlFiles(){
   return pages.sort();
 }
 
+// Validate the actual route renderer, including the content-hashed optimized release.
+const manifest=fs.existsSync('optimized-assets-manifest.json')?JSON.parse(text('optimized-assets-manifest.json')):null;
+function assertVersionedRenderer(file,markup=text(file),required=true){
+  const scripts=[...markup.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1]);
+  const renderers=scripts.filter(src=>/(?:^|\/)v2-app(?:\.[\w-]+\.optimized)?\.js(?:\?|$)/.test(src));
+  if(!required&&!renderers.length)return;
+  assert.equal(renderers.length,1,file+' must load exactly one portfolio renderer');
+  const entry=manifest?.entries.find(e=>e.route===file&&e.source==='v2-app.js');
+  if(entry){
+    assert.equal(renderers[0],entry.output+'?v='+entry.sha256.slice(0,12),file+' must load its current content-hashed optimized renderer');
+    assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(entry.output)).digest('hex'),entry.sha256,file+' optimized renderer hash mismatch');
+    return entry.output;
+  }
+  assert(/^(?:\.\.\/)?v2-app\.js\?v=[\w-]+$/.test(renderers[0]),file+' must load cache-versioned canonical renderer');
+  return renderers[0].split('?')[0];
+}
+
 async function main(){
   const pages=htmlFiles();
   assert.equal(pages.length,45,'Expected all 45 portfolio HTML pages');
@@ -26,9 +43,7 @@ async function main(){
     const tag=`src="${relative}owner-emphasis.js?v=${version}"`;
     assert(markup.includes(tag),`Global name emphasis not linked by ${file}`);
     assert.equal(markup.split('owner-emphasis.js').length-1,1,`Duplicate owner script in ${file}`);
-    if(markup.includes('v2-app.js?v=')){
-      assert(/v2-app\.js\?v=[\w-]+/.test(markup),`Missing cache-versioned app in ${file}`);
-    }
+    assertVersionedRenderer(file,markup,Boolean(manifest?.entries.some(e=>e.route===file)));
   }
 
   const source=text('owner-emphasis.js');
@@ -241,8 +256,9 @@ async function main(){
   }
   assert(app.includes("'github': {src:'assets/academic/logos/contact/github.svg'"),
     'Publication link icons must use the verified GitHub SVG');
-  assert(/v2-app\.js\?v=[\w-]+/.test(text('publications.html')),
-    'Publication page must refresh cached GitHub brand icons');
+  const publicationRenderer=assertVersionedRenderer('publications.html');
+  assert(text(publicationRenderer).includes('assets/academic/logos/contact/github.svg'),
+    'Active publication renderer must retain the verified GitHub brand icon');
   assert(!v2DataSource.includes("{ value: '44', label: 'Completed Peer Reviews' }"),
     'At-a-glance metric must derive from the current editorial records');
   assert(app.includes('18 for Biomedical Signal Processing and Control'),'BSPC assistant text must say 18');
@@ -408,7 +424,7 @@ async function main(){
     'Project submenu navigation must load after the main renderer');
   assert(text('v2-app.js').includes('data-project-jump-nav'),
     'Projects submenu must use its dedicated navigation handler');
-  assert(/v2-app\.js\?v=[\w-]+/.test(text('publications.html')), 'The Publications page must use versioned v2-app.js');
+  assertVersionedRenderer('publications.html');
   assert(projects.includes('project-research-links.css?v=20261105-soft-teal-ctas3'));
   assert(projects.includes('project-research-links.js?v=20261105-pub-doi-light-nav2'));
   for(const file of ['assets/academic/logos/vendor/doi-user.png','assets/academic/logos/contact/github.svg']){
