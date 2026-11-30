@@ -4,7 +4,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict'),esbuild=require('esbuild'),{minify}=require('terser');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),write=(p,s)=>fs.writeFileSync(path.join(root,p),s),hash=s=>crypto.createHash('sha256').update(s).digest('hex'),hashFile=p=>hash(fs.readFileSync(path.join(root,p)));
 const routes=[['index.html','home'],['publications.html','publications'],['dashboard-live.html','dashboard']];
-const mapStart='    const map={home,activity:latestActivity,',renderCall='    main.innerHTML=(map[page]||home)();';
+const mapStart='    const map={home,activity:latestActivity,',renderCall='    const markup=(map[page]||home)();';
 async function main(){
  if(process.env.PORTFOLIO_RENDERER_CANDIDATE!=='1')throw Error('Explicit renderer candidate build required');
  const source=read('v2-app.js'),manifest=JSON.parse(read('optimized-assets-manifest.json'));
@@ -17,7 +17,7 @@ async function main(){
   js=js.replace(pageAnchor,'  const page = '+JSON.stringify(page)+';');
   const start=js.indexOf(mapStart),end=js.indexOf(renderCall,start);
   assert(start>=0&&end>=0,'Renderer map anchors missing for '+page);
-  js=js.slice(0,start)+'    main.innerHTML='+page+'();'+js.slice(end+renderCall.length);
+  js=js.slice(0,start)+'    const markup='+page+'();'+js.slice(end+renderCall.length);
   const baseline=await esbuild.transform(js,{loader:'js',minify:true,treeShaking:true,legalComments:'inline',target:'es2020'});
   const pruned=await minify(js,{ecma:2020,compress:{passes:3,unused:true,dead_code:true,reduce_funcs:true},mangle:false,format:{comments:/^!/}});
   assert(typeof pruned.code==='string'&&pruned.code.length,'Terser returned empty renderer '+page);
