@@ -1,0 +1,38 @@
+name: Optimize portfolio delivery images
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/optimize-web-assets.py'
+      - '.github/workflows/optimize-web-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: optimize-portfolio-images
+  cancel-in-progress: false
+jobs:
+  optimize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Create validated delivery derivatives
+        run: |
+          python -m pip install Pillow==11.3.0
+          python scripts/optimize-web-assets.py
+          node scripts/portfolio.mjs check
+          node scripts/portfolio-integrity.cjs
+          git diff --check
+      - name: Publish optimized assets and exact references
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/optimized/ v2-app.js '*.html'
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish smaller WebP portrait and workflow derivatives"
+          git pull --rebase origin main
+          git push origin HEAD:main
