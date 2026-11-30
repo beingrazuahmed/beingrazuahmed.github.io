@@ -1376,7 +1376,7 @@
     }
   ],
 
-  shared: ['AI Navigator Programme — Autumn Cohort 2026 · Course Partner with Md. Razu Ahmed (Batch/Group AU26SA2)', 'BazarBondhu AI — Team SocioNova · AI Navigator Autumn Cohort 2026 capstone; household-budgeting and grocery-planning prototype jointly developed with Md. Razu Ahmed'],
+  shared: ['AI Navigator Programme — Autumn Cohort 2026 · Course Partner with Md. Razu Ahmed (Batch/Group AU26SA2)', 'BazarBondhu AI — Team SocioNova · AI Navigator Autumn Cohort 2026 capstone; jointly developed with Md. Razu Ahmed (Team Leader)'],
 
   email: 'ziaulhaque3929@gmail.com',
 

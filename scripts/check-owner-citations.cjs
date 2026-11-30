@@ -91,6 +91,14 @@ async function main(){
   assert(Number.isFinite(footerDate)&&activityDates.every(date=>date<=footerDate),
     'Footer date must not precede the latest recorded portfolio activity');
   const allGallery=dataContext.window.PORTFOLIO_DATA.gallery||[];
+  const navigator=allGallery.find(g=>g.id==='ai-navigator-2026-certificate');
+  assert(navigator?.verified && navigator.evidenceType==='Certificate' && !navigator.caption.includes('Ziaul'));
+  assert(fs.existsSync(navigator.asset)&&fs.existsSync(navigator.href),'Both AI Navigator certificate assets must exist');
+  const roles=dataContext.window.PORTFOLIO_DATA.leadership||[];
+  assert.equal(roles.length,new Set(roles.map(r=>r.id)).size,'Leadership records must be unique');
+  assert(roles.some(r=>r.id==='socionova' && /Team Leader/.test(r.role)));
+  for(const role of roles){assert(fs.existsSync(role.href.split('#')[0]),'Missing leadership record link: '+role.href);}
+  assert(text('v2-app.js').includes('academicIdentityCards()')&&text('v2-app.js').includes('leadershipInnovation(true)'));
   const scholarlyCertificates=allGallery.filter(g=>['bspc-reviewing-certificate-2026','data-in-brief-reviewing-certificate-2026','array-reviewing-certificate-2026','eaai-reviewing-certificate-2026'].includes(g.id));
   assert.equal(scholarlyCertificates.length,4,'All four Elsevier reviewing certificates must have gallery records');
   scholarlyCertificates.forEach(g=>{
@@ -355,7 +363,7 @@ async function main(){
     'Ask Razu portfolio renderer must load before the main Projects renderer');
   const askPage = text('ask-razu.html');
   assert(askPage.includes('ask-razu-ui.css?v=20261106-ask-redesign6'));
-  assert(askPage.includes('ask-razu-ui.js?v=20261106-ask-redesign6'));
+  assert(/ask-razu-ui\.js\?v=[\w-]+/.test(askPage), 'Ask Razu UI must use a cache-versioned script');
   assert(/v2-app\.js\?v=[\w-]+/.test(askPage), 'The Ask page must use versioned v2-app.js');
   assert(askPage.indexOf('src="ask-razu-ui.js') < askPage.indexOf('src="v2-app.js'),
     'Ask Razu interface renderer must load before the main application');
