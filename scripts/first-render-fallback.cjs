@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
-const base=process.env.PORTFOLIO_TEST_ORIGIN||'http://127.0.0.1:8765/';
+const root=path.resolve(__dirname,'..'),base=process.env.PORTFOLIO_TEST_ORIGIN||'http://127.0.0.1:8765/';
 const screens=[{name:'desktop',width:1440,height:900,touch:false},{name:'laptop',width:1366,height:768,touch:false},{name:'compact-notebook',width:1280,height:720,touch:false},{name:'tablet-landscape',width:1024,height:768,touch:true},{name:'tablet-portrait',width:768,height:1024,touch:true},{name:'mobile',width:390,height:844,touch:true}];
 const routes=[{path:'',selector:'#homeHero h1',text:'Md. Razu',image:'#homeHero img.hero-portrait'},{path:'publications.html',selector:'#page-content > .hero h1',text:'Publications & Research Outputs'},{path:'dashboard-live.html',selector:'#page-content > .hero h1',text:'Research & Impact Dashboard'}];
 async function main(){
@@ -25,8 +25,8 @@ async function main(){
    }
   }finally{await context.close();}
  }}finally{await browser.close();}
- require('node:fs').mkdirSync('quality-artifacts',{recursive:true});
- fs.writeFileSync('quality-artifacts/first-render-fallback.json',JSON.stringify({javaScriptEnabled:false,results},null,2)+'\n');
+ fs.mkdirSync(path.join(root,'quality-artifacts'),{recursive:true});
+ fs.writeFileSync(path.join(root,'quality-artifacts','first-render-fallback.json'),JSON.stringify({javaScriptEnabled:false,results},null,2)+'\n');
  console.log(JSON.stringify({javaScriptEnabled:false,checks:results.length,passed:results.length,results},null,2));
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

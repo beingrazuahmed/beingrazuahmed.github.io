@@ -35,7 +35,7 @@ jobs:
           git archive HEAD | tar -x -C "$RUNNER_TEMP/candidate"
           ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/candidate/node_modules"
           cd "$RUNNER_TEMP/candidate"
-          PORTFOLIO_RELEASE_CANDIDATE=1 node scripts/prepare-optimized-release.cjs
+          PORTFOLIO_RENDERER_CANDIDATE=1 node scripts/prepare-renderer-release.cjs
           node scripts/check-optimized-assets.cjs --required
           node scripts/check-critical-css.cjs --required
           node scripts/portfolio.mjs check
