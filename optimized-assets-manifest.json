@@ -5,11 +5,12 @@
     "terser": "5.39.0"
   },
   "sources": {
-    "v2-app.js": "e3f9ff6e8a56916acfbcd00e3c36cacbb367d305b30ba7e04a034d45d52b3c19",
+    "v2-app.js": "7bcf86ee3d894322a3c94f367ec2813f8a6d0b28f124b50a91c5fe4bf801f7cc",
     "v2.css": "31ffc14f7b2984d34e47ef7f59f1997313587c7721256a44d80c8c24d9277490",
     "v2-extra.css": "47ee4f832efeb875e6f4586b3597157cc9bf1453c760fc31669b0b3657202018",
     "scripts/optimization-experiment.cjs": "fd500dea64fac49507dbffdd79cc756dae868c28d747f3e16c3c3728686351de",
-    "scripts/prepare-optimized-release.cjs": "11d38e70b1f12da801ecfa1dda66684d48b74e9a7165dfe880f8a93bc07b557e"
+    "scripts/prepare-optimized-release.cjs": "11d38e70b1f12da801ecfa1dda66684d48b74e9a7165dfe880f8a93bc07b557e",
+    "scripts/prepare-renderer-release.cjs": "9b6ca40ca3d657a6af2ff43ebbe908b1266ef25fda4ff950230d47329f73da8f"
   },
   "entries": [
     {
@@ -32,33 +33,33 @@
       "source": "v2-app.js",
       "route": "index.html",
       "output": "v2-app.home.optimized.js",
-      "sourceBytes": 391107,
-      "esbuildOnlyBytes": 350631,
+      "sourceBytes": 391165,
+      "esbuildOnlyBytes": 350639,
       "deepPrune": true,
-      "outputBytes": 80429,
-      "sha256": "e3820edddf48090810aae502edd92534a7a6a95e46b6ad1b35b0afac624541e1",
+      "outputBytes": 80437,
+      "sha256": "480f0b30a4b841e0cd3ad41a02ef09c85ba3400de2002c8870acb9c260269ad6",
       "warnings": []
     },
     {
       "source": "v2-app.js",
       "route": "publications.html",
       "output": "v2-app.publications.optimized.js",
-      "sourceBytes": 391107,
-      "esbuildOnlyBytes": 350639,
+      "sourceBytes": 391165,
+      "esbuildOnlyBytes": 350647,
       "deepPrune": true,
-      "outputBytes": 64158,
-      "sha256": "794fb6d84c58ce27f858a22f6ac6a63dad281677233ee370377bf1c2cd5769c5",
+      "outputBytes": 64166,
+      "sha256": "da067f56bc3e5c96307705b6e7a1d2004190575142e480f71cd98e78ee8079c6",
       "warnings": []
     },
     {
       "source": "v2-app.js",
       "route": "dashboard-live.html",
       "output": "v2-app.dashboard.optimized.js",
-      "sourceBytes": 391107,
-      "esbuildOnlyBytes": 350636,
+      "sourceBytes": 391165,
+      "esbuildOnlyBytes": 350644,
       "deepPrune": true,
-      "outputBytes": 56482,
-      "sha256": "12f62033b7117eef9c988852a0f3ff7f607e0f18233d0e99763535ac0e7da359",
+      "outputBytes": 56490,
+      "sha256": "b3160d87d21255790813492494878a0d7a71ddf7567a155d42e9c01830832f4c",
       "warnings": []
     }
   ]
