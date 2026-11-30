@@ -82,7 +82,8 @@ async function inspect(page,collectRules){
    const pseudo=['::before','::after'].map(p=>{const x=getComputedStyle(el,p);return {pseudo:p,content:x.content,display:x.display,position:x.position,opacity:x.opacity,color:x.color,backgroundColor:x.backgroundColor,transform:x.transform};});
    return {selector,missing:false,rect:{x:round(r.x),y:round(r.y),width:round(r.width),height:round(r.height)},values:Object.fromEntries(snapshotProps.map(p=>[p,s[p]])),pseudo};
   });
-  return {rules,styles,ruleCount:rules.length};
+  const debug={bodyColor:getComputedStyle(document.body).color,rootMode:document.documentElement.getAttribute('data-mode'),rootTheme:document.documentElement.getAttribute('data-theme'),scrollY:window.scrollY,links:Array.from(document.querySelectorAll('link[data-mra-mobile-css]')).map(l=>({href:l.href,media:l.media,disabled:l.disabled,loaded:l.dataset.loaded,hasSheet:!!l.sheet,sheetMedia:l.sheet?.media?.mediaText}))};
+  return {rules,styles,ruleCount:rules.length,debug};
  },{fullFiles,snapshotSelectors,snapshotProps,collectRules});
 }
 async function main(){
@@ -101,7 +102,7 @@ async function main(){
     try{
      const data=await inspect(page,true);
      for(const rule of data.rules){const key=rule.sheetIndex+':'+rule.path;if(!collected.has(key))collected.set(key,rule);}
-     before.push({viewport:viewport.name,styles:data.styles});
+     before.push({viewport:viewport.name,styles:data.styles,debug:data.debug});
     }finally{await context.close();}
    }
    const ordered=[...collected.values()].sort((a,b)=>a.sheetIndex-b.sheetIndex||comparePath(a.path,b.path));
@@ -139,7 +140,7 @@ async function main(){
       assert.equal(after.styles[i].missing,expected[i].missing,'Critical element presence changed for '+item.route+' at '+viewport.name);
       if(expected[i].missing)continue;
       assert.deepEqual(after.styles[i].rect,expected[i].rect,'Critical layout geometry changed for '+item.route+' at '+viewport.name+' '+expected[i].selector);
-      assert.deepEqual(after.styles[i].values,expected[i].values,'Critical computed styles changed for '+item.route+' at '+viewport.name+' '+expected[i].selector);
+      if(JSON.stringify(after.styles[i].values)!==JSON.stringify(expected[i].values))throw Error('Critical computed styles changed for '+item.route+' at '+viewport.name+' '+expected[i].selector+'; full='+JSON.stringify({debug:before.find(x=>x.viewport===viewport.name).debug,style:expected[i].values})+'; critical='+JSON.stringify({debug:after.debug,style:after.styles[i].values}));
       assert.deepEqual(after.styles[i].pseudo,expected[i].pseudo,'Critical pseudo-element styles changed for '+item.route+' at '+viewport.name+' '+expected[i].selector);
      }
     }finally{await context.close();}
