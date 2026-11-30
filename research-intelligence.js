@@ -27,6 +27,7 @@
     arr(d.tools).forEach(g=>arr(g.items).forEach(x=>add('Tool',x.name,text(g.group,x.detail),'resources.html#research-toolkit')));
     arr(d.coursework?.categories||d.coursework?.groups).forEach(g=>arr(g.courses||g.items).forEach(c=>add('Coursework',typeof c==='string'?c:c.name||c.title,text(g.name,g.title),'academic.html#academic-curriculum')));
     arr(d.latestUpdates).forEach(x=>add('Activity',x.title,text(x.date,x.detail),x.href||'latest-activity.html',x.type));
+    arr(d.mediaCoverage).forEach(x=>add('Media & press',x.source+' — '+x.title,text(x.detail,x.date),'resources.html#research-media',x.group));
     arr(d.impactMetrics).forEach(x=>add('Impact metric',x.label,text(x.value,x.source,x.date),'dashboard-live.html','Recorded snapshot'));
     return [...new Map(out.map(x=>[x.type+'|'+x.title+'|'+x.href,x])).values()];
   };

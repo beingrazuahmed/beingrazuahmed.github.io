@@ -1071,7 +1071,7 @@
           <div class="research-theme-tags">${(D.research?.applications||[]).map((x,i)=>`<span><b>${String(i+1).padStart(2,'0')}</b>${esc(x)}</span>`).join('')}</div>
         </article>
       </div>
-      <div class="section-action"><a class="section-text-link" href="research.html#research-statement">Research statement ↗</a> · <a class="section-text-link" href="research.html#research-methods-explorer">Methods explorer ↗</a> · <a class="section-text-link" href="resources.html#open-science">Open science ↗</a></div>
+      <div class="section-action"><a class="section-text-link" href="research.html#research-statement">Research statement ↗</a> · <a class="section-text-link" href="research.html#research-methods-explorer">Methods explorer ↗</a> · <a class="section-text-link" href="resources.html#open-science">Open science ↗</a> · <a class="section-text-link" href="resources.html#research-media">Media &amp; press ↗</a></div>
     </div></section>
 
     <section class="section alt"><div class="container">
@@ -2957,11 +2957,20 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
       </div></section>`;
   }
 
+  function researchMediaCentre(){
+    const rows=D.mediaCoverage||[],groups=[...new Set(rows.map(x=>x.group))];
+    return `<section class="section alt" id="research-media"><div class="container">
+      ${sectionHead('Research visibility','Media & press centre','Documented public appearances of research, separated by source type. Coverage is not a scholarly citation or a separate publication.')}
+      <div class="open-science-summary">${groups.map(g=>`<div><strong>${rows.filter(x=>x.group===g).length}</strong><span>${esc(g)}</span></div>`).join('')}</div>
+      <div class="research-hub-grid">${rows.map(x=>`<article class="research-hub-card"><div class="research-hub-card-meta"><span>${esc(x.source)}</span><span class="research-hub-status">${esc(x.group)}</span></div><h3>${esc(x.title)}</h3>${x.date?`<p>${esc(x.date)}</p>`:''}<p>${esc(x.detail)}</p><div class="research-hub-record"><small>Related published study</small><a href="publications.html#output-dengue-forecast">BMC Public Health · nationwide dengue forecasting</a></div>${ext(x.url,'Open source record ↗')}</article>`).join('')}</div>
+      <aside class="research-hub-note"><strong>Coverage accounting</strong><p>One original science-news report, one syndicated appearance, one automated monitoring record and one publisher-affiliated listing are documented here. These categories must not be added to citation or publication counts.</p><p><a href="projects.html#dng-media-coverage">Original research case and provenance ↗</a> · <a href="contact.html">Academic and media inquiries ↗</a></p></aside>
+    </div></section>`;
+  }
   function resources(){return `${pageHero('Resources','Research toolkit, scholarly articles and freely readable academic notes.')}
     <nav class="academic-jump-nav sectional-jump-nav" data-section-jump-nav aria-label="Resources page sections"><div class="container academic-jump-nav-inner">
       <a href="#knowledge-library">Blog & Notes</a>
       <a href="#research-learning-paths">Learning Paths</a>
-      <a href="#open-science">Open Science</a><a href="#research-toolkit">Research Toolkit</a>
+      <a href="#open-science">Open Science</a><a href="#research-media">Media &amp; Press</a><a href="#research-toolkit">Research Toolkit</a>
       <a href="#resource-latest-notes">Latest Notes</a>
     </div></nav>
     <section class="section knowledge-resource-hub" id="knowledge-library"><div class="container">
@@ -2976,6 +2985,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
       ${window.MRA_KNOWLEDGE?window.MRA_KNOWLEDGE.tracks():''}
     </div></section>
     ${openScienceHub()}
+    ${researchMediaCentre()}
     <section class="section alt" id="research-toolkit"><div class="container">${sectionHead('Research toolkit','Software, writing tools & environments','A structured view of the software, libraries, writing tools and reproducibility environments used across research workflows.')}${researchToolLayout()}${techMarquee()}${computationalEnvironmentPanel()}</div></section>
     <section class="section knowledge-preview-section" id="resource-latest-notes"><div class="container">${sectionHead('Learning resources','Recently added academic notes','Study the key concepts and open the complete explanations.')}${window.MRA_KNOWLEDGE?window.MRA_KNOWLEDGE.preview('note',3):''}<div class="knowledge-section-links"><a href="notes.html">Browse all academic notes ↗</a></div></div></section>`;}
 
