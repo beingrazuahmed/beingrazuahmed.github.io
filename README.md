@@ -45,6 +45,10 @@ The Academic Application Centre lives at `cv.html#academic-application-centre`. 
 
 `collaboration-intelligence.js` derives named authors and affiliations from public research records and keeps incomplete editorial profile references separate from author-list positions. The network hub is `network.html#collaboration-intelligence`. Current profile affiliations and publication-time affiliations are not institutional partnership claims.
 
+## Scholarly service intelligence
+
+`scholarly-service-intelligence.js` derives journal and publisher totals from public `service` records and links verified gallery certificates by their exact evidence IDs. Historical totals are parsed from dated Scholarly Service activity titles, not inferred monthly counts. The aggregate CSV excludes manuscript-level information. See `experience.html#scholarly-service-intelligence`.
+
 ## Privacy
 
 The public repository intentionally excludes confidential manuscripts, reviewer reports, editorial correspondence, manuscript IDs, phone numbers, private files and collaborator material that could reveal non-public research. In particular, the confidential BDHS cesarean manuscript and related figures are not part of this repository.

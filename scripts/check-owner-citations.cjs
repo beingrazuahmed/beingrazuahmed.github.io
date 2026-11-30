@@ -472,6 +472,21 @@ async function main(){
   defaultCiDom.window.MRA_V2=ciContext.window.MRA_V2;defaultCiDom.window.eval(text('collaboration-intelligence.js'));defaultCiDom.window.document.dispatchEvent(new defaultCiDom.window.Event('DOMContentLoaded'));
   assert(/Shamim Reza/.test(defaultCiDom.window.document.querySelector('#ciDetail').textContent));
   defaultCiDom.window.close();
+  const siContext={window:{}};
+  for(const file of ['data.js','extra-data.js','coursework-data.js','v2-data.js','scholarly-service-intelligence.js','research-intelligence.js'])vm.runInNewContext(text(file),siContext,{filename:file});
+  const si=siContext.window.MRA_SCHOLARLY_SERVICE,sm=si.build();
+  assert.equal(sm.total,55);assert.equal(sm.journals.length,5);assert.equal(sm.publishers.length,2);assert.equal(sm.certifiedCount,4);assert.equal(sm.certifiedReviews,30);
+  assert.equal(sm.publishers.find(x=>x.name==='Elsevier').reviews,30);
+  assert.deepEqual(Array.from(sm.snapshots,x=>x.count),[50,53,55]);assert.equal(sm.appointments[0].id,'plos-one');
+  assert.equal(si.csv(sm).trim().split('\r\n').length,6);
+  assert(siContext.window.MRA_INTELLIGENCE.rank('Scholarly Service Intelligence').some(x=>x.href==='experience.html#scholarly-service-intelligence'));
+  const siDom=new JSDOM('<body data-page="experience"><main id="page-content"><section id="editorial-peer-review"><div class="container"><div class="editorial-journal-grid"></div></div></section></main></body>',{runScripts:'outside-only',url:'https://beingrazuahmed.github.io/experience.html'});
+  siDom.window.MRA_V2=siContext.window.MRA_V2;siDom.window.eval(text('scholarly-service-intelligence.js'));siDom.window.document.dispatchEvent(new siDom.window.Event('DOMContentLoaded'));
+  assert.equal(siDom.window.document.querySelectorAll('.ssi-journal').length,5);
+  const publisherSelect=siDom.window.document.querySelector('#ssiPublisher');publisherSelect.value='Elsevier';publisherSelect.dispatchEvent(new siDom.window.Event('change'));
+  assert.equal(siDom.window.document.querySelectorAll('.ssi-journal').length,4);
+  assert(/30 completed reviews/.test(siDom.window.document.querySelector('#ssiCount').textContent));
+  siDom.window.close();console.log('PASS scholarly service: '+sm.total+' reviews, '+sm.journals.length+' journals, '+sm.snapshots.length+' milestones');
   console.log('PASS collaboration: '+ci.summary.people+' people; '+ci.summary.works+' records; '+ci.summary.coauthors+' named contributors; '+ci.summary.profiles+' full profiles');
   console.log('PASS: '+pages.length+' HTML pages, bold owner names, APA/IEEE citations, DOI + GitHub project icon links and preserved URLs');
 }

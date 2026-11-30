@@ -17,6 +17,9 @@ on:
       - 'collaboration-intelligence.js'
       - 'collaboration-intelligence.css'
       - 'research-intelligence.js'
+      - 'scholarly-service-intelligence.js'
+      - 'scholarly-service-intelligence.css'
+      - 'extra-data.js'
       - '*.html'
       - 'bazarbondhu-ai/index.html'
   workflow_dispatch:

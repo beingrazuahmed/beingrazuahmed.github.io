@@ -22,6 +22,7 @@
     arr(d.training).forEach(x=>add('Training',x.title,text(x.provider,x.detail,x.date,x.duration),x.evidenceHref||'recognition.html#recognition-training'));
     arr(d.leadership).forEach(x=>add('Leadership',x.role+' — '+x.organization,text(x.description,x.period),x.href,'',x.evidenceNote));
     arr(d.awards).forEach(x=>add('Award',x.title||x.name,text(x.issuer,x.description,x.detail),x.evidenceHref||'recognition.html'));
+    const si=window.MRA_SCHOLARLY_SERVICE?.build(d);if(si)add('Scholarly service','Scholarly Service Intelligence',si.total+' completed reviews across '+si.journals.length+' journals; '+si.publishers.length+' publishers; '+si.certifiedCount+' journal reviewing certificates.','experience.html#scholarly-service-intelligence','Peer-review analytics','Review milestones, publisher distribution, journal summary CSV');
     arr(d.service).forEach(x=>add('Scholarly service',x.journal,text(x.reviews+' completed reviews',x.publisher),'experience.html#reviewer-'+x.id,'Peer review'));
     arr(d.experience).forEach(x=>add('Experience',x.title||x.role||arr(x.appointments)[0]?.title,text(x.period,x.organization,x.description,arr(x.appointments).map(a=>a.title)),'experience.html#'+x.id));
     arr(d.tools).forEach(g=>arr(g.items).forEach(x=>add('Tool',x.name,text(g.group,x.detail),'resources.html#research-toolkit')));
@@ -43,6 +44,7 @@
   function answer(q){
     const d=D(),s=snapshot(),n=norm(q),link=(title,href)=>({title,href});
     const result=(answer,sources)=>({answer,sources});
+    if(/\b(scholarly service intelligence|peer review analytics|publisher distribution|review milestones|reviewing certificates)\b/.test(n)&&window.MRA_SCHOLARLY_SERVICE){const m=window.MRA_SCHOLARLY_SERVICE.build(d);return result(m.total+' completed invited reviews across '+m.journals.length+' journals. '+m.publishers.map(p=>p.name+': '+p.reviews+' reviews').join('; ')+'. '+m.certifiedCount+' journal reviewing certificates are linked. Counts represent review assignments, not necessarily unique manuscripts.',[link('Scholarly Service Intelligence','experience.html#scholarly-service-intelligence')]);}
     if(/\b(collaboration network|collaboration matrix|co authorship|collaboration intelligence|collaborators)\b/.test(n)&&window.MRA_COLLABORATION){const c=window.MRA_COLLABORATION.build(d);return result(c.summary.people+' documented people across '+c.summary.works+' linked records. Published articles, accepted work, data, conferences, editorial records and innovation are distinguished.',[link('Collaboration Intelligence Hub','network.html#collaboration-intelligence')]);}
     if(/\b(first author|first authored)\b/.test(n)){const p=outputs().filter(x=>/first author/i.test(x.role||'')&&['published','accepted'].includes(x.bucket)&&!dataset(x));return result(p.length+' published or accepted first-author journal records: '+p.map(x=>x.title+' ('+x.status+')').join('; ')+'.',p.map(x=>link(x.title,'publications.html#output-'+x.id)));}
     if(/^(metrics|publications|conferences|training|certificates|peer reviews|reviews|datasets)$/.test(n)||/\b(how many|total|number of|count)\b/.test(n)){
