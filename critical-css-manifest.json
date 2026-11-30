@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "sourceCommit": "cd9dda960607fc233957f493077ccd3989b32825",
+  "testedCommit": "823567fa582dfbeb9f7ca34b3c572688a1485c44",
+  "auditRun": 46388197316,
+  "artifactId": 15362355511,
+  "breakpoint": 1080,
+  "fullStyles": [
+    {
+      "file": "v2.optimized.css",
+      "sha256": "a844edb8fd884b61ecbf566e632b395ba1dd6ca0b91a5efa1e119320341c997b"
+    },
+    {
+      "file": "v2-extra.optimized.css",
+      "sha256": "e6d8b45fbfc2eb30d12eae0fa2f4444f9d24fd9224ad0efab4e900afa59df0f9"
+    }
+  ],
+  "entries": [
+    {
+      "route": "index.html",
+      "file": "critical-home.css",
+      "bytes": 128621,
+      "sha256": "50dbffda33afe4e6191d72b457430250a06ec228ca1fe06c033344114d2f1a57"
+    },
+    {
+      "route": "publications.html",
+      "file": "critical-publications.css",
+      "bytes": 96804,
+      "sha256": "55c3acf202ea51a1f489c9554620e8574b2cbf9783e62a98d625345fbded4cf8"
+    },
+    {
+      "route": "dashboard-live.html",
+      "file": "critical-dashboard.css",
+      "bytes": 77135,
+      "sha256": "87ef9258658720831e5af6a20ca1985196797667f329740fcb92e48642dbf06c"
+    }
+  ]
+}

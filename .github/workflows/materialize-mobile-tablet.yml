@@ -1,0 +1,68 @@
+name: Materialize validated mobile and tablet release
+on:
+  push:
+    branches: [phase-11-12-mobile-tablet-release]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: materialize-mobile-tablet-release
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    if: github.ref == 'refs/heads/phase-11-12-mobile-tablet-release'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm tested source and successful original audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "cd9dda960607fc233957f493077ccd3989b32825"
+          gh api repos/${{ github.repository }}/actions/runs/46388197316 --jq '.conclusion + " " + .head_sha' | grep -Fx 'success 823567fa582dfbeb9f7ca34b3c572688a1485c44'
+          gh api repos/${{ github.repository }}/actions/artifacts/15362355511 --jq '.digest' | grep -Fx 'sha256:d7e8ed93b55a4ab123c28fe63ec96d77a64d901bd76a80f9e764919c173afe9b'
+      - uses: actions/download-artifact@v4
+        with:
+          name: critical-css-browser
+          run-id: 46388197316
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/verified-artifact
+      - name: Materialize only the six tested files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t matches < <(find "$RUNNER_TEMP/verified-artifact" -type f -name critical-home.css)
+          test "${#matches[@]}" -eq 1
+          candidate="$(dirname "${matches[0]}")"
+          for f in index.html publications.html dashboard-live.html critical-home.css critical-publications.css critical-dashboard.css; do
+            test -f "$candidate/$f"
+            cp "$candidate/$f" "$f"
+          done
+          node scripts/check-critical-css.cjs --required
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/portfolio.mjs check
+          git diff --check
+      - name: Validate author emphasis and citations against exact candidate
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts jsdom@26.1.0
+          node scripts/check-owner-citations.cjs
+      - name: Commit validated artifact to release branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/phase-11-12-mobile-tablet-release | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "cd9dda960607fc233957f493077ccd3989b32825"
+          git add index.html publications.html dashboard-live.html critical-home.css critical-publications.css critical-dashboard.css
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git commit -m "Materialize exact tested mobile and tablet CSS release"
+            git push origin HEAD:refs/heads/phase-11-12-mobile-tablet-release
+          fi
