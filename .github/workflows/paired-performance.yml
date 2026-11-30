@@ -1,0 +1,52 @@
+name: Paired mobile and tablet performance experiment
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: paired-performance-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  paired:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [mobile, tablet-portrait, tablet-landscape]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned benchmark tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 lighthouse@12.5.1 esbuild@0.25.5
+          npx playwright install --with-deps chromium
+      - name: Create source and candidate checkouts
+        run: |
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/candidate"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/source"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/candidate"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/candidate/node_modules"
+          PORTFOLIO_OPTIMIZATION_EXPERIMENT=1 node "$RUNNER_TEMP/candidate/scripts/optimization-experiment.cjs"
+      - name: Serve both local builds
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/source" > /tmp/source.log 2>&1 &
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$RUNNER_TEMP/candidate" > /tmp/candidate.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+      - name: Paired repeated benchmarks
+        env:
+          PORTFOLIO_BASELINE_ORIGIN: http://127.0.0.1:8765/
+          PORTFOLIO_CANDIDATE_ORIGIN: http://127.0.0.1:8766/
+          PORTFOLIO_PROFILE: ${{ matrix.profile }}
+        run: node scripts/paired-performance.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paired-performance-${{ matrix.profile }}
+          path: |
+            paired-quality-artifacts/
+            ${{ runner.temp }}/candidate/quality-artifacts/optimization-manifest.json
+          if-no-files-found: warn
