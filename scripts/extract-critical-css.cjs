@@ -43,6 +43,7 @@ async function openPage(browser,route,viewport,mode){
 }
 async function inspect(page,collectRules){
  return page.evaluate(({fullFiles,snapshotSelectors,snapshotProps,collectRules})=>{
+  const round=n=>Math.round(n*2)/2;
   const elements=[document.documentElement,document.body,...document.querySelectorAll('#site-header, #site-header *, #mobilePanel, #mobilePanel *, #page-content > .hero, #page-content > .hero *')];
   const unique=[...new Set(elements)];
   const themeRule=s=>/:root[^{}]*\[data-(?:mode|theme)/i.test(s);
