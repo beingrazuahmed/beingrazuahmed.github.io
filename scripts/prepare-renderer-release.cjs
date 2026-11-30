@@ -15,16 +15,18 @@ async function main(){
   const pageAnchor="  const page = document.body.dataset.page || 'home';";
   assert.equal(js.split(pageAnchor).length-1,1,'Page specialization anchor must be unique');
   js=js.replace(pageAnchor,'  const page = '+JSON.stringify(page)+';');
-  const start=js.indexOf(mapStart),end=js.indexOf(renderCall,start);
-  assert(start>=0&&end>=0,'Renderer map anchors missing for '+page);
-  // Specialize every route-render call while preserving the CSS-ready scheduling branches.
-  assert(js.split(renderCall).length>1,'No route render call found for '+page);
+  const start=js.indexOf(mapStart),end=js.indexOf('};',start);
+  assert(start>=0&&end>=0,'Renderer map declaration missing for '+page);
+  js=js.slice(0,start)+js.slice(end+2);
+  assert(js.split(renderCall).length>1,'No route render calls found for '+page);
   js=js.split(renderCall).join('    const markup='+page+'();');
+  assert(!js.includes('map[page]'),'Dynamic route map survived specialization for '+page);
   const baseline=await esbuild.transform(js,{loader:'js',minify:true,treeShaking:true,legalComments:'inline',target:'es2020'});
-  const pruned=await minify(js,{ecma:2020,compress:{passes:3,unused:true,dead_code:true,reduce_funcs:true},mangle:false,format:{comments:/^!/}});
+  const pruned=await minify(js,{ecma:2020,compress:{passes:3,unused:true,dead_code:true,reduce_funcs:true,toplevel:true},mangle:false,format:{comments:/^!/}});
   assert(typeof pruned.code==='string'&&pruned.code.length,'Terser returned empty renderer '+page);
   const result=await esbuild.transform(pruned.code,{loader:'js',minify:true,treeShaking:true,legalComments:'inline',target:'es2020'});
   assert(Buffer.byteLength(result.code)<Buffer.byteLength(baseline.code),'Deep pruning failed to reduce '+page);
+  assert(Buffer.byteLength(result.code)<140000,'Specialized renderer exceeds 140 KB for '+page+': '+Buffer.byteLength(result.code));
   const output='v2-app.'+page+'.optimized.js';write(output,result.code);
   const entry=manifest.entries.find(e=>e.route===html&&e.output===output);
   assert(entry,'Missing manifest entry '+output);

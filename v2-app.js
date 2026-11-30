@@ -4322,6 +4322,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
     const main=$('#page-content');
     if(!main)return;
     const map={home,activity:latestActivity,profile,languages,research,publications,projects,academic,experience,conferences,workshops,recognition,network,'network-profile':networkProfile,resources,blogs:knowledgeView,notes:knowledgeView,reading:knowledgeView,gallery,dashboard,'ask-razu':askRazu,contact,copyright:copyrightPage};
+    const announcePageRendered=()=>{window.__MRA_PAGE_RENDERED__=page;document.dispatchEvent(new CustomEvent('mra:page-rendered',{detail:{page}}));};
     const initializePageFeatures=()=>{
       try{settings();}catch(err){console.error('MRA appearance controls failed to initialize:',err);document.documentElement.dataset.theme=document.documentElement.dataset.theme||'scientific';document.documentElement.dataset.mode=document.documentElement.dataset.mode||'light';document.documentElement.dataset.motion=document.documentElement.dataset.motion||'balanced';}
       try{initResearchConstellation();}catch(err){console.error('MRA constellation failed to initialize:',err);}
@@ -4333,6 +4334,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
     const whenFullStylesReady=callback=>{
       let completed=false,timer=0;
       const run=()=>{if(completed)return;completed=true;if(timer)clearTimeout(timer);requestAnimationFrame(callback);};
+      if(window.__MRA_CRITICAL_EXTRACTION__)return;
       if(window.__MRA_FULL_STYLES_READY__){run();return;}
       document.addEventListener('mra:fullstylesready',run,{once:true});
       timer=setTimeout(run,5000);
@@ -4349,7 +4351,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
           for(const child of Array.from(main.childNodes)){if(child!==currentHero)child.remove();}
           nextHero.remove();main.append(template.content);
         }else{main.innerHTML=markup;}
-        clock();initializePageFeatures();
+        clock();initializePageFeatures();announcePageRendered();
       };
       whenFullStylesReady(renderHomeBelowFold);
       return;
@@ -4366,14 +4368,14 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
           for(const child of Array.from(main.childNodes)){if(child!==currentHero&&(!preserveIntro||child!==currentIntro))child.remove();}
           nextHero.remove();if(preserveIntro)nextIntro.remove();main.append(template.content);
         }else{main.innerHTML=markup;}
-        clock();initializePageFeatures();
+        clock();initializePageFeatures();announcePageRendered();
       };
       whenFullStylesReady(renderPageBelowFold);
       return;
     }
     const markup=(map[page]||home)();
     main.innerHTML=markup;
-    clock();initializePageFeatures();
+    clock();initializePageFeatures();announcePageRendered();
   }
   render();
 })();

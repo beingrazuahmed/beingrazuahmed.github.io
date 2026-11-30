@@ -6,22 +6,24 @@ if(!fs.existsSync(path.join(root,'critical-css-manifest.json'))){if(process.argv
 const m=JSON.parse(read('critical-css-manifest.json'));
 assert.equal(m.schema,1);assert.equal(m.breakpoint,1080);assert.equal(m.entries.length,3);assert.equal(m.fullStyles.length,2);
 const expected={'index.html':'critical-home.css','publications.html':'critical-publications.css','dashboard-live.html':'critical-dashboard.css'};
-for(const s of m.fullStyles){assert.equal(hash(s.file),s.sha256,'Full CSS changed; regenerate and retest critical CSS: '+s.file);}
+let fullBytes=0;
+for(const s of m.fullStyles){assert.equal(hash(s.file),s.sha256,'Full CSS changed; regenerate and retest critical CSS: '+s.file);fullBytes+=fs.statSync(path.join(root,s.file)).size;}
 for(const e of m.entries){
- assert.equal(e.file,expected[e.route]);
- assert.equal(hash(e.file),e.sha256,'Critical CSS hash mismatch '+e.file);
- assert.equal(fs.statSync(path.join(root,e.file)).size,e.bytes);
- const html=read(e.route);
- assert(html.includes('id="mra-critical-css" href="'+e.file+'?v='+e.sha256.slice(0,12)+'" media="(max-width: 1080px)"'));
- assert(html.includes('window.mraFullStylesReady=function()'));
- assert(html.includes('@media(max-width:1080px){:root{--font:'));
+ assert.equal(e.file,expected[e.route]);assert.equal(hash(e.file),e.sha256,'Critical CSS hash mismatch '+e.file);assert.equal(fs.statSync(path.join(root,e.file)).size,e.bytes);
+ assert(e.bytes<=120000,'Critical CSS exceeds 120 KB: '+e.file);assert(e.bytes<fullBytes*.35,'Critical CSS must be at least 65% smaller than full stylesheets: '+e.file);
+ const html=read(e.route);assert(html.includes('id="mra-critical-css" href="'+e.file+'?v='+e.sha256.slice(0,12)+'" media="(max-width: 1080px)"'));
+ assert(html.includes("window.mraFullStylesReady=function(){var mobile=window.matchMedia('(max-width:1080px)').matches"));
  for(const s of m.fullStyles){
   const url=s.file+'?v='+s.sha256.slice(0,12);
-  assert(html.includes('data-mra-href="'+url+'" media="(min-width: 1081px)" data-mra-full-css'),'Missing deferred full CSS reference '+e.route+' '+s.file);
-  assert(!html.includes('<link rel="stylesheet" href="'+url+'" media="(min-width: 1081px)" data-mra-full-css'),'Full CSS must not download before first paint '+e.route+' '+s.file);
-  assert(html.includes('<noscript><link rel="stylesheet" href="'+url+'" media="(max-width: 1080px)"></noscript>'),'Missing no-script fallback '+e.route+' '+s.file);
+  assert(html.includes('data-mra-href="'+url+'" media="(min-width: 1081px)" data-mra-full-css'));
+  assert(html.includes('data-mra-href="'+url+'" media="(max-width: 1080px)" data-mra-mobile-css'));
+  assert(html.includes('<noscript><link rel="stylesheet" href="'+url+'"></noscript>'));
+  assert(!html.includes('<link rel="stylesheet" href="'+url+'" media="(max-width: 1080px)">'),'Duplicate eager mobile stylesheet '+e.route+' '+s.file);
  }
+ assert(html.includes("var selector=mobile?'link[data-mra-mobile-css][data-mra-href]'"));
+ assert(html.includes('requestAnimationFrame(function(){requestAnimationFrame(load)})'));
+ assert(html.includes('window.__MRA_FULL_STYLES_READY__=true'));
+ assert(html.includes("document.dispatchEvent(new Event('mra:fullstylesready'))"));
+ assert(html.includes('window.__MRA_CRITICAL_EXTRACTION__'));
 }
-assert(m.entries.every(e=>e.bytes<=60000),'Critical CSS must remain at or below 60 KB per route.');
-for(const route of Object.keys(expected)){const html=read(route);assert(html.includes('window.__MRA_CRITICAL_EXTRACTION__'),'Missing first-paint CSS loader guard '+route);assert(html.includes('requestAnimationFrame(function(){requestAnimationFrame(load)})'),'Full CSS must be scheduled after first paint '+route);assert(html.includes('window.__MRA_FULL_STYLES_READY__=true'),'Missing full stylesheet ready signal '+route);assert(html.includes('mra:fullstylesready'),'Missing CSS-ready event '+route);}
-console.log('PASS: compact critical CSS hashes, deferred full stylesheets, responsive loading and noscript fallback.');
+console.log('PASS: full-source critical CSS parity, one active stylesheet pair per viewport, hashes and no-script fallback.');

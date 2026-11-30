@@ -13,5 +13,7 @@ else panel.innerHTML='<p class="ar-note">The active portfolio snapshot is outsid
 fetch(root+'manifest.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}).then(m=>{$('arAvailability').textContent='Dated edition: '+m.date+' · '+m.pages+' PDF pages';for(const f of m.files){if(!/\.(pdf|docx|json)$/.test(f.name))continue;const a=document.createElement('a');a.className='btn';a.href=root+f.name;a.download=f.name;a.textContent=f.name.endsWith('.pdf')?'Download PDF ↓':f.name.endsWith('.docx')?'Editable Word ↓':'Report data (JSON) ↓';$('arFiles').append(a);}}).catch(()=>{$('arAvailability').textContent='Downloadable edition not yet available on this deployment. The online report remains accessible.';});
 if(location.hash==='#annual-academic-report')requestAnimationFrame(()=>s.scrollIntoView());
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+const page=document.body.dataset.page;
+if(window.__MRA_PAGE_RENDERED__===page)init();
+else document.addEventListener('mra:page-rendered',event=>{if(event.detail?.page===page)init();});
 })();
