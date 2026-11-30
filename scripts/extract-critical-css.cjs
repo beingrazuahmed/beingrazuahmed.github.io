@@ -11,7 +11,6 @@ const snapshotProps=['display','position','gridTemplateColumns','gridTemplateRow
 async function waitForShell(page,route){
  await page.locator('#site-header #primaryNav').waitFor({state:'attached',timeout:20000});
  await page.locator('#page-content > .hero h1').waitFor({state:'attached',timeout:20000});
- if(route==='index.html')await page.waitForFunction(()=>document.querySelector('#homeHero .hero-impact')?.children.length>0,null,{timeout:10000});
  await page.waitForTimeout(80);
 }
 async function inspect(page,file,includeFirst){

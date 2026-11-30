@@ -4322,80 +4322,58 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
     const main=$('#page-content');
     if(!main)return;
     const map={home,activity:latestActivity,profile,languages,research,publications,projects,academic,experience,conferences,workshops,recognition,network,'network-profile':networkProfile,resources,blogs:knowledgeView,notes:knowledgeView,reading:knowledgeView,gallery,dashboard,'ask-razu':askRazu,contact,copyright:copyrightPage};
-
     const initializePageFeatures=()=>{
-      try{settings();}catch(err){
-        console.error('MRA appearance controls failed to initialize:',err);
-        document.documentElement.dataset.theme=document.documentElement.dataset.theme||'scientific';
-        document.documentElement.dataset.mode=document.documentElement.dataset.mode||'light';
-        document.documentElement.dataset.motion=document.documentElement.dataset.motion||'balanced';
-      }
+      try{settings();}catch(err){console.error('MRA appearance controls failed to initialize:',err);document.documentElement.dataset.theme=document.documentElement.dataset.theme||'scientific';document.documentElement.dataset.mode=document.documentElement.dataset.mode||'light';document.documentElement.dataset.motion=document.documentElement.dataset.motion||'balanced';}
       try{initResearchConstellation();}catch(err){console.error('MRA constellation failed to initialize:',err);}
       try{initInteractive();}catch(err){console.error('MRA interactive controls failed to initialize:',err);}
       try{window.MRA_INTELLIGENCE_ACTIVATE?.();}catch(err){console.error('Research intelligence controls failed:',err);}
       try{window.MRA_PROJECT_HUB_ACTIVATE?.();}catch(err){console.error('Project directory controls failed to initialize:',err);}
       try{window.MRA_HEART_ACTIVATE?.();}catch(err){console.error('BS-CCFS figure gallery initialization failed:',err);}
     };
-
-    // The static homepage hero is the first-paint experience. Build the data-heavy
-    // below-the-fold portfolio only after two paint opportunities so it cannot
-    // compete with the hero for the first mobile rendering frame.
+    const whenFullStylesReady=callback=>{
+      let completed=false,timer=0;
+      const run=()=>{if(completed)return;completed=true;if(timer)clearTimeout(timer);requestAnimationFrame(callback);};
+      if(window.__MRA_FULL_STYLES_READY__){run();return;}
+      document.addEventListener('mra:fullstylesready',run,{once:true});
+      timer=setTimeout(run,5000);
+    };
     if(page==='home'&&main.querySelector('#homeHero')){
-      let completed=false,fallbackTimer=0;
+      let completed=false;
       const renderHomeBelowFold=()=>{
-        if(completed)return;
-        completed=true;
-        if(fallbackTimer)clearTimeout(fallbackTimer);
-        const markup=home();
-        const template=document.createElement('template');
-        template.innerHTML=markup.trim();
-        const currentHero=main.querySelector('#homeHero');
-        const nextHero=template.content.firstElementChild;
+        if(completed)return;completed=true;
+        const markup=home(),template=document.createElement('template');template.innerHTML=markup.trim();
+        const currentHero=main.querySelector('#homeHero'),nextHero=template.content.firstElementChild;
         if(currentHero&&nextHero?.classList.contains('hero')){
-          const currentImpact=currentHero.querySelector('.hero-impact');
-          const nextImpact=nextHero.querySelector('.hero-impact');
-          if(currentImpact&&nextImpact){
-            currentImpact.innerHTML=nextImpact.innerHTML;
-            currentImpact.setAttribute('aria-label',nextImpact.getAttribute('aria-label')||'Research profile highlights');
-            currentImpact.removeAttribute('aria-hidden');
-          }
-          // Keep every first-painted hero/LCP node connected; append only the
-          // non-critical page sections after the initial visual frame.
+          const currentImpact=currentHero.querySelector('.hero-impact'),nextImpact=nextHero.querySelector('.hero-impact');
+          if(currentImpact&&nextImpact){currentImpact.innerHTML=nextImpact.innerHTML;currentImpact.setAttribute('aria-label',nextImpact.getAttribute('aria-label')||'Research profile highlights');currentImpact.removeAttribute('aria-hidden');}
           for(const child of Array.from(main.childNodes)){if(child!==currentHero)child.remove();}
-          nextHero.remove();
-          main.append(template.content);
-        }else{
-          main.innerHTML=markup;
-        }
-        clock();
-        initializePageFeatures();
+          nextHero.remove();main.append(template.content);
+        }else{main.innerHTML=markup;}
+        clock();initializePageFeatures();
       };
-      fallbackTimer=setTimeout(renderHomeBelowFold,1200);
-      requestAnimationFrame(()=>requestAnimationFrame(renderHomeBelowFold));
+      whenFullStylesReady(renderHomeBelowFold);
       return;
     }
-
-    const markup=(map[page]||home)();
-    if(page==='publications'||page==='dashboard'){
-      const currentHero=main.firstElementChild;
-      const template=document.createElement('template');
-      template.innerHTML=markup.trim();
-      const nextHero=template.content.firstElementChild;
-      if(currentHero?.classList.contains('hero')&&nextHero?.classList.contains('hero')){
-        // Keep the first-painted hero and its LCP nodes connected; only replace the page content below it.
-        for(const child of Array.from(main.childNodes)){if(child!==currentHero)child.remove();}
-        nextHero.remove();
-        main.append(template.content);
-      }else{
-        main.innerHTML=markup;
-      }
-    }else{
-      main.innerHTML=markup;
+    if((page==='publications'||page==='dashboard')&&main.firstElementChild?.classList.contains('hero')){
+      let completed=false;
+      const renderPageBelowFold=()=>{
+        if(completed)return;completed=true;
+        const markup=(map[page]||home)(),template=document.createElement('template');template.innerHTML=markup.trim();
+        const currentHero=main.firstElementChild,nextHero=template.content.firstElementChild;
+        const currentIntro=currentHero?.nextElementSibling,nextIntro=nextHero?.nextElementSibling;
+        const preserveIntro=!!(currentIntro?.classList.contains('section')&&nextIntro?.classList.contains('section')&&currentIntro.textContent.trim()===nextIntro.textContent.trim());
+        if(currentHero?.classList.contains('hero')&&nextHero?.classList.contains('hero')){
+          for(const child of Array.from(main.childNodes)){if(child!==currentHero&&(!preserveIntro||child!==currentIntro))child.remove();}
+          nextHero.remove();if(preserveIntro)nextIntro.remove();main.append(template.content);
+        }else{main.innerHTML=markup;}
+        clock();initializePageFeatures();
+      };
+      whenFullStylesReady(renderPageBelowFold);
+      return;
     }
-
-    // Start date/time immediately after the page hero exists.
-    clock();
-    initializePageFeatures();
+    const markup=(map[page]||home)();
+    main.innerHTML=markup;
+    clock();initializePageFeatures();
   }
   render();
 })();

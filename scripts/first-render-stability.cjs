@@ -31,6 +31,7 @@ async function main(){
     });
     const response=await page.goto(new URL(route.path,base).href,{waitUntil:'load',timeout:30000});
     assert(response&&response.status()>=200&&response.status()<400,screen.name+' '+route.name+' failed to load');
+    await page.waitForFunction(()=>window.__MRA_FULL_STYLES_READY__===true,null,{timeout:20000});
     await page.waitForFunction(()=>window.__mraHeroCapture?.hero&&window.__mraHeroCapture?.heading,null,{timeout:20000});
     if(route.image)await page.waitForFunction(()=>{const el=document.querySelector('#homeHero .hero-impact');return !!el&&!el.hasAttribute('aria-hidden')&&el.children.length>0;},null,{timeout:15000});
     await page.waitForTimeout(150);

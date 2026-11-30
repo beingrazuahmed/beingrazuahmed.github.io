@@ -23,5 +23,5 @@ for(const e of m.entries){
  }
 }
 assert(m.entries.every(e=>e.bytes<=60000),'Critical CSS must remain at or below 60 KB per route.');
-for(const route of Object.keys(expected)){const html=read(route);assert(html.includes('window.__MRA_CRITICAL_EXTRACTION__'),'Missing first-paint CSS loader guard '+route);assert(html.includes('requestAnimationFrame(function(){requestAnimationFrame(load)})'),'Full CSS must be scheduled after first paint '+route);}
+for(const route of Object.keys(expected)){const html=read(route);assert(html.includes('window.__MRA_CRITICAL_EXTRACTION__'),'Missing first-paint CSS loader guard '+route);assert(html.includes('requestAnimationFrame(function(){requestAnimationFrame(load)})'),'Full CSS must be scheduled after first paint '+route);assert(html.includes('window.__MRA_FULL_STYLES_READY__=true'),'Missing full stylesheet ready signal '+route);assert(html.includes('mra:fullstylesready'),'Missing CSS-ready event '+route);}
 console.log('PASS: compact critical CSS hashes, deferred full stylesheets, responsive loading and noscript fallback.');
