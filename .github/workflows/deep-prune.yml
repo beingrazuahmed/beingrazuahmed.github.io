@@ -1,0 +1,62 @@
+name: Deep renderer pruning comparison
+on:
+  push:
+    branches: [phase-11-8-deep-bundle]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deep-prune-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [browser, mobile, tablet-portrait, tablet-landscape]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3 lighthouse@12.5.1 esbuild@0.25.5 terser@5.39.0
+          npx playwright install --with-deps chromium
+      - name: Generate candidate and comparison builds
+        run: |
+          mkdir -p "$RUNNER_TEMP/esbuild-only" "$RUNNER_TEMP/deep"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/esbuild-only"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/deep"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/esbuild-only/node_modules"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/deep/node_modules"
+          PORTFOLIO_OPTIMIZATION_EXPERIMENT=1 node "$RUNNER_TEMP/esbuild-only/scripts/optimization-experiment.cjs"
+          PORTFOLIO_OPTIMIZATION_EXPERIMENT=1 PORTFOLIO_DEEP_PRUNE=1 node "$RUNNER_TEMP/deep/scripts/optimization-experiment.cjs"
+          node "$RUNNER_TEMP/deep/scripts/portfolio.mjs" check
+      - name: Serve comparison and candidate
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/esbuild-only" > /tmp/esbuild.log 2>&1 &
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$RUNNER_TEMP/deep" > /tmp/deep.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+      - name: Six-device candidate browser audit
+        if: matrix.suite == 'browser'
+        run: PORTFOLIO_TEST_ORIGIN=http://127.0.0.1:8766/ node "$RUNNER_TEMP/deep/scripts/production-browser.cjs"
+      - name: Paired candidate versus esbuild-only
+        if: matrix.suite != 'browser'
+        env:
+          PORTFOLIO_BASELINE_ORIGIN: http://127.0.0.1:8765/
+          PORTFOLIO_CANDIDATE_ORIGIN: http://127.0.0.1:8766/
+          PORTFOLIO_PROFILE: ${{ matrix.suite }}
+        run: node scripts/paired-performance.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deep-prune-${{ matrix.suite }}
+          path: |
+            paired-quality-artifacts/
+            ${{ runner.temp }}/esbuild-only/quality-artifacts/
+            ${{ runner.temp }}/deep/quality-artifacts/
+          if-no-files-found: warn

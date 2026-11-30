@@ -27,9 +27,20 @@ async function main(){
   const a=js.indexOf(mapStart),b=js.indexOf('    main.innerHTML=(map[page]||home)();',a);
   if(a<0||b<0)throw Error('Renderer map anchors missing after specialization');
   js=js.slice(0,a)+'    main.innerHTML='+page+'();'+js.slice(b+'    main.innerHTML=(map[page]||home)();'.length);
-  const r=await esbuild.transform(js,{loader:'js',minify:true,treeShaking:true,legalComments:'inline',target:'es2020'});
+  const baseline=await esbuild.transform(js,{loader:'js',minify:true,treeShaking:true,legalComments:'inline',target:'es2020'});
+  let r=baseline;
+  const deep=process.env.PORTFOLIO_DEEP_PRUNE==='1';
+  if(deep){
+   // esbuild tree shaking alone retains many functions in the renderer's IIFE.
+   // Compress unused local declarations before final minification; avoid unsafe options.
+   const {minify}=require('terser');
+   const pruned=await minify(js,{ecma:2020,compress:{passes:3,unused:true,dead_code:true,reduce_funcs:true},mangle:false,format:{comments:/^!/}});
+   if(typeof pruned.code!=='string'||!pruned.code.length)throw Error('Empty pruned renderer '+page);
+   r=await esbuild.transform(pruned.code,{loader:'js',minify:true,treeShaking:true,legalComments:'inline',target:'es2020'});
+   if(Buffer.byteLength(r.code)>=Buffer.byteLength(baseline.code))throw Error('Deep pruning did not reduce '+page+' renderer');
+  }
   const dest='v2-app.'+page+'.experiment.js';write(dest,r.code);
-  manifest.push({source:'v2-app.js',route:html,output:dest,sourceBytes:Buffer.byteLength(source),outputBytes:Buffer.byteLength(r.code),sha256:hash(r.code),warnings:r.warnings.map(w=>w.text)});
+  manifest.push({source:'v2-app.js',route:html,output:dest,sourceBytes:Buffer.byteLength(source),esbuildOnlyBytes:Buffer.byteLength(baseline.code),deepPrune:deep,outputBytes:Buffer.byteLength(r.code),sha256:hash(r.code),warnings:r.warnings.map(w=>w.text)});
   let pageHtml=read(html);
   for(const [old,newName] of Object.entries({...cssMap,'v2-app.js':dest})){
    const changed=pageHtml.replace(/(href|src)="([^"]+)"/g,(attribute,key,value)=>value.split('?')[0]===old?key+'="'+newName+'?v='+manifest.find(m=>m.output===newName).sha256.slice(0,12)+'"':attribute);
