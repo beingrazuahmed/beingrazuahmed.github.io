@@ -90,6 +90,10 @@ After publishing, confirm the Pages workflow's head SHA matches the new commit
 and its conclusion is `success`. Then verify the live affected page. A successful
 commit alone is not a successful deployment.
 
+## Production quality checks
+
+Inspect the production-quality workflow artifacts for the exact revision being reviewed. The browser report includes page errors, responsive overflow, missing rendered targets, accessibility findings and functional smoke tests. Screenshots cover selected pages at 390 and 1440 CSS-pixel widths. Lighthouse reports are laboratory measurements; compare equivalent environments and do not treat scores as field Core Web Vitals or certification of WCAG compliance. The browser job intentionally blocks third-party requests, so it does not test third-party widgets or cross-origin reliability. The separate external reachability audit is advisory.
+
 ## Relevant official documentation
 
 - [Project instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)

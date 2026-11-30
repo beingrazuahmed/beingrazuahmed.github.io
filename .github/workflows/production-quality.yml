@@ -1,0 +1,75 @@
+name: Production quality browser and performance audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.js'
+      - '**.css'
+      - 'scripts/production-browser.cjs'
+      - 'scripts/production-lighthouse.cjs'
+      - '.github/workflows/production-quality.yml'
+  schedule:
+    - cron: '35 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: production-quality
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Source validation
+        run: |
+          node scripts/portfolio.mjs check
+          node scripts/portfolio-integrity.cjs
+          git diff --check
+      - name: Install test tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - name: Serve checked-out site
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/portfolio-server.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+      - name: Browser, accessibility and interactive checks
+        run: node scripts/production-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-browser-quality
+          path: |
+            quality-artifacts/
+            portfolio-integrity-report.json
+          if-no-files-found: warn
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install benchmark tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 lighthouse@12.5.1
+          npx playwright install --with-deps chromium
+      - name: Serve checked-out site
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/portfolio-server.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+      - name: Lighthouse lab benchmark
+        run: node scripts/production-lighthouse.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-lighthouse-baseline
+          path: quality-artifacts/
+          if-no-files-found: warn

@@ -53,6 +53,10 @@ The Academic Application Centre lives at `cv.html#academic-application-centre`. 
 
 `annual-report-data.js` separates explicit 2026 records from cumulative totals. The web report lives at `dashboard-live.html#annual-academic-report`. The dated document build preserves the 30 November 2026 year-to-date edition; it does not infer December achievements or use subsequent-year totals as 2026 results.
 
+## Production quality engineering
+
+The read-only `Production quality browser and performance audit` runs on relevant main-branch pushes and each Monday at 03:35 UTC. It tests the checked-out site using Chromium at desktop and mobile viewport widths, checks rendered local links, captures selected screenshots, runs axe-core WCAG A/AA rule scans, and exercises key application interactions. The Lighthouse job records mobile and desktop laboratory results on the home, publications and dashboard routes. Reports and screenshots are workflow artifacts, not public analytics or real-user metrics. Script exceptions and failed core interactions fail the browser audit; link findings, overflow and automated accessibility findings are advisory until individually reviewed. The separate identifier-monitoring workflow also probes scholarly profiles and journal links on its remote runs. HTTP reachability does not establish indexing, affiliation or authorship.
+
 ## Privacy
 
 The public repository intentionally excludes confidential manuscripts, reviewer reports, editorial correspondence, manuscript IDs, phone numbers, private files and collaborator material that could reveal non-public research. In particular, the confidential BDHS cesarean manuscript and related figures are not part of this repository.

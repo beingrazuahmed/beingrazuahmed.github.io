@@ -10,6 +10,7 @@ on:
       - 'assets/**'
       - 'scripts/portfolio-integrity.cjs'
       - '.github/workflows/portfolio-integrity.yml'
+      - 'documents/**'
   schedule:
     - cron: '15 3 * * 1'
   workflow_dispatch:
