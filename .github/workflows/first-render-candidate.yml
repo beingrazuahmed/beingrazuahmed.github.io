@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -59,19 +61,19 @@ jobs:
         env:
           PORTFOLIO_BASELINE_ORIGIN: http://127.0.0.1:8765/
           PORTFOLIO_CANDIDATE_ORIGIN: http://127.0.0.1:8766/
-          PORTFOLIO_PROFILE: \${{ matrix.suite }}
+          PORTFOLIO_PROFILE: ${{ matrix.suite }}
         run: node "$RUNNER_TEMP/candidate/scripts/paired-performance.cjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: first-render-\${{ matrix.suite }}
+          name: first-render-${{ matrix.suite }}
           path: |
-            \${{ runner.temp }}/candidate/quality-artifacts/
-            \${{ runner.temp }}/candidate/paired-quality-artifacts/
-            \${{ runner.temp }}/candidate/optimized-assets-manifest.json
-            \${{ runner.temp }}/candidate/v2.optimized.css
-            \${{ runner.temp }}/candidate/v2-extra.optimized.css
-            \${{ runner.temp }}/candidate/v2-app.*.optimized.js
+            ${{ runner.temp }}/candidate/quality-artifacts/
+            ${{ runner.temp }}/candidate/paired-quality-artifacts/
+            ${{ runner.temp }}/candidate/optimized-assets-manifest.json
+            ${{ runner.temp }}/candidate/v2.optimized.css
+            ${{ runner.temp }}/candidate/v2-extra.optimized.css
+            ${{ runner.temp }}/candidate/v2-app.*.optimized.js
           if-no-files-found: warn
   stage:
     needs: verify
