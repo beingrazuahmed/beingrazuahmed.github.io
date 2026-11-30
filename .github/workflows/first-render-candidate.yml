@@ -77,6 +77,10 @@ jobs:
             ${{ runner.temp }}/candidate/quality-artifacts/
             ${{ runner.temp }}/candidate/paired-quality-artifacts/
             ${{ runner.temp }}/candidate/optimized-assets-manifest.json
+            ${{ runner.temp }}/candidate/critical-css-manifest.json
+            ${{ runner.temp }}/candidate/critical-home.css
+            ${{ runner.temp }}/candidate/critical-publications.css
+            ${{ runner.temp }}/candidate/critical-dashboard.css
             ${{ runner.temp }}/candidate/v2.optimized.css
             ${{ runner.temp }}/candidate/v2-extra.optimized.css
             ${{ runner.temp }}/candidate/v2-app.*.optimized.js

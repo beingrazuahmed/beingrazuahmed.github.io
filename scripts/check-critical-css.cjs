@@ -18,7 +18,7 @@ for(const e of m.entries){
  for(const s of m.fullStyles){
   const url=s.file+'?v='+s.sha256.slice(0,12);
   assert(html.includes('data-mra-href="'+url+'" media="(min-width: 1081px)" data-mra-full-css'),'Missing deferred full CSS reference '+e.route+' '+s.file);
-  assert(!html.includes('href="'+url+'" media="(min-width: 1081px)" data-mra-full-css'),'Full CSS must not download before first paint '+e.route+' '+s.file);
+  assert(!html.includes('<link rel="stylesheet" href="'+url+'" media="(min-width: 1081px)" data-mra-full-css'),'Full CSS must not download before first paint '+e.route+' '+s.file);
   assert(html.includes('<noscript><link rel="stylesheet" href="'+url+'" media="(max-width: 1080px)"></noscript>'),'Missing no-script fallback '+e.route+' '+s.file);
  }
 }
