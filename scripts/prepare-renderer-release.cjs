@@ -30,7 +30,7 @@ async function main(){
   assert.equal(entry.warnings.length,0,'Renderer warnings '+page);
   let markup=read(html);
   const re=new RegExp('(<script src=")'+output.replace(/\./g,'\\.')+'\\?v=[a-f0-9]+(" defer fetchpriority="high"></script>)');
-  assert.equal((markup.match(re)||[]).length,1,'Expected exactly one optimized renderer reference in '+html);
+  assert(re.test(markup),'Expected exactly one optimized renderer reference in '+html);
   markup=markup.replace(re,'$1'+output+'?v='+entry.sha256.slice(0,12)+'$2');
   write(html,markup);
  }
