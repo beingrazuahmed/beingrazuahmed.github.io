@@ -17,8 +17,11 @@ for(const e of m.entries){
  assert(html.includes('@media(max-width:1080px){:root{--font:'));
  for(const s of m.fullStyles){
   const url=s.file+'?v='+s.sha256.slice(0,12);
-  assert(html.includes('href="'+url+'" media="(min-width: 1081px)" data-mra-full-css'),'Missing full CSS loading '+e.route+' '+s.file);
+  assert(html.includes('data-mra-href="'+url+'" media="(min-width: 1081px)" data-mra-full-css'),'Missing deferred full CSS reference '+e.route+' '+s.file);
+  assert(!html.includes('href="'+url+'" media="(min-width: 1081px)" data-mra-full-css'),'Full CSS must not download before first paint '+e.route+' '+s.file);
   assert(html.includes('<noscript><link rel="stylesheet" href="'+url+'" media="(max-width: 1080px)"></noscript>'),'Missing no-script fallback '+e.route+' '+s.file);
  }
 }
-console.log('PASS: exact critical CSS hashes, full stylesheet freshness, responsive loading and noscript fallback.');
+assert(m.entries.every(e=>e.bytes<=60000),'Critical CSS must remain at or below 60 KB per route.');
+for(const route of Object.keys(expected)){const html=read(route);assert(html.includes('window.__MRA_CRITICAL_EXTRACTION__'),'Missing first-paint CSS loader guard '+route);assert(html.includes('requestAnimationFrame(function(){requestAnimationFrame(load)})'),'Full CSS must be scheduled after first paint '+route);}
+console.log('PASS: compact critical CSS hashes, deferred full stylesheets, responsive loading and noscript fallback.');

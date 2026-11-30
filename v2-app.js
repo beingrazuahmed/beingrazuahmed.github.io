@@ -4341,7 +4341,6 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
     // below-the-fold portfolio only after two paint opportunities so it cannot
     // compete with the hero for the first mobile rendering frame.
     if(page==='home'&&main.querySelector('#homeHero')){
-      clock();
       let completed=false,fallbackTimer=0;
       const renderHomeBelowFold=()=>{
         if(completed)return;
@@ -4368,6 +4367,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
         }else{
           main.innerHTML=markup;
         }
+        clock();
         initializePageFeatures();
       };
       fallbackTimer=setTimeout(renderHomeBelowFold,1200);

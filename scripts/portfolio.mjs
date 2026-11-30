@@ -75,7 +75,7 @@ function check() {
     for (const match of staticHtml.matchAll(/<(link|img)\b([^>]*)>/gi)) {
       const attrs = attributes(match[2]);
       if (match[1].toLowerCase() === 'img') verifyFile(attrs.src, page);
-      else if ((attrs.rel || '').split(/\s+/).includes('stylesheet')) verifyFile(attrs.href, page);
+      else if ((attrs.rel || '').split(/\s+/).includes('stylesheet')) verifyFile(attrs.href || attrs['data-mra-href'], page);
     }
     if (orderedScripts.includes('v2-app.js')) {
       const required = [...dataFiles, 'v2-app.js'];

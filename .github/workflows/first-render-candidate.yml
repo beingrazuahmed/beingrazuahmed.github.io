@@ -37,13 +37,18 @@ jobs:
           cd "$RUNNER_TEMP/candidate"
           PORTFOLIO_RENDERER_CANDIDATE=1 node scripts/prepare-renderer-release.cjs
           node scripts/check-optimized-assets.cjs --required
-          node scripts/check-critical-css.cjs --required
           node scripts/portfolio.mjs check
           cd "$GITHUB_WORKSPACE"
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/source" > /tmp/source.log 2>&1 &
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
           python3 -m http.server 8766 --bind 127.0.0.1 --directory "$RUNNER_TEMP/candidate" > /tmp/candidate.log 2>&1 &
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+          PORTFOLIO_TEST_ORIGIN=http://127.0.0.1:8766/ node "$RUNNER_TEMP/candidate/scripts/extract-critical-css.cjs"
+          cd "$RUNNER_TEMP/candidate"
+          node scripts/check-critical-css.cjs --required
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/portfolio.mjs check
+          git diff --check
       - name: Six-device browser and accessibility gate
         if: matrix.suite == 'browser'
         env:
@@ -87,14 +92,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install build tools
-        run: npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0
+      - name: Install build and browser tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 playwright@1.51.1
+          npx playwright install --with-deps chromium
       - name: Regenerate exact candidate outputs
         env:
           PORTFOLIO_RENDERER_CANDIDATE: '1'
         run: |
           node scripts/prepare-renderer-release.cjs
           node scripts/check-optimized-assets.cjs --required
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE" > /tmp/candidate.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+          PORTFOLIO_TEST_ORIGIN=http://127.0.0.1:8766/ node scripts/extract-critical-css.cjs
           node scripts/check-critical-css.cjs --required
           node scripts/portfolio.mjs check
           git diff --check
@@ -102,7 +112,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add index.html publications.html dashboard-live.html optimized-assets-manifest.json v2.optimized.css v2-extra.optimized.css v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js
+          git add index.html publications.html dashboard-live.html critical-home.css critical-publications.css critical-dashboard.css critical-css-manifest.json optimized-assets-manifest.json v2.optimized.css v2-extra.optimized.css v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js
           git diff --cached --check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
