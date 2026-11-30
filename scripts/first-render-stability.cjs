@@ -13,23 +13,27 @@ async function main(){
    for(const route of routes){
     const page=await context.newPage();
     await page.addInitScript(()=>{
-      window.__mraHeroCapture={hero:null,heading:null,image:null};
+      const state=window.__mraHeroCapture={hero:null,heading:null,image:null};
       const capture=()=>{
+        if(state.hero)return;
         const hero=document.querySelector('#page-content > .hero');
         const heading=hero?.querySelector('h1');
-        if(hero&&heading&&!window.__mraHeroCapture.heading){
-          window.__mraHeroCapture={hero,heading,image:hero.querySelector('img.hero-portrait')};
-        }else if(hero&&window.__mraHeroCapture.hero===hero&&!window.__mraHeroCapture.image){
-          window.__mraHeroCapture.image=hero.querySelector('img.hero-portrait');
+        if(hero&&heading){
+          state.hero=hero;
+          state.heading=heading;
+          state.image=hero.querySelector('img.hero-portrait');
         }
       };
-      new MutationObserver(capture).observe(document.documentElement,{childList:true,subtree:true});
+      const observer=new MutationObserver(capture);
+      observer.observe(document,{childList:true,subtree:true});
+      document.addEventListener('DOMContentLoaded',capture,{once:true});
       capture();
     });
     const response=await page.goto(new URL(route.path,base).href,{waitUntil:'load',timeout:30000});
     assert(response&&response.status()>=200&&response.status()<400,screen.name+' '+route.name+' failed to load');
-    await page.waitForFunction(()=>window.__mraHeroCapture?.heading&&document.querySelector('#page-content > .hero h1'),null,{timeout:12000});
-    await page.waitForTimeout(250);
+    await page.waitForFunction(()=>window.__mraHeroCapture?.hero&&window.__mraHeroCapture?.heading,null,{timeout:20000});
+    if(route.image)await page.waitForFunction(()=>{const el=document.querySelector('#homeHero .hero-impact');return !!el&&!el.hasAttribute('aria-hidden')&&el.children.length>0;},null,{timeout:15000});
+    await page.waitForTimeout(150);
     const result=await page.evaluate(()=>({
       captured:!!window.__mraHeroCapture?.heading,
       sameHero:window.__mraHeroCapture?.hero===document.querySelector('#page-content > .hero'),

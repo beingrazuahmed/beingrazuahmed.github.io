@@ -17,7 +17,8 @@ async function main(){
   js=js.replace(pageAnchor,'  const page = '+JSON.stringify(page)+';');
   const start=js.indexOf(mapStart),end=js.indexOf(renderCall,start);
   assert(start>=0&&end>=0,'Renderer map anchors missing for '+page);
-  js=js.slice(0,start)+'    const markup='+page+'();'+js.slice(end+renderCall.length);
+  // Keep the first-render scheduling branch intact; specialize only the fallback renderer call.
+  js=js.slice(0,end)+'    const markup='+page+'();'+js.slice(end+renderCall.length);
   const baseline=await esbuild.transform(js,{loader:'js',minify:true,treeShaking:true,legalComments:'inline',target:'es2020'});
   const pruned=await minify(js,{ecma:2020,compress:{passes:3,unused:true,dead_code:true,reduce_funcs:true},mangle:false,format:{comments:/^!/}});
   assert(typeof pruned.code==='string'&&pruned.code.length,'Terser returned empty renderer '+page);
