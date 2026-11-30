@@ -1,0 +1,16 @@
+#!/usr/bin/env node
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),hash=p=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex');
+const file=path.join(root,'optimized-assets-manifest.json');
+if(!fs.existsSync(file)){if(process.argv.includes('--required'))throw Error('Optimized asset manifest missing');console.log('No optimized release manifest; canonical sources remain active.');process.exit(0);}
+const m=JSON.parse(read('optimized-assets-manifest.json'));
+assert.equal(m.schema,1);assert.equal(m.entries.length,5);
+for(const [p,h] of Object.entries(m.sources))assert.equal(hash(p),h,'Stale canonical source: '+p+'; regenerate optimized release');
+for(const e of m.entries){assert.equal(hash(e.output),e.sha256,'Stale generated output '+e.output);assert.equal(fs.statSync(path.join(root,e.output)).size,e.outputBytes);assert(e.outputBytes<e.sourceBytes);assert.equal(e.warnings.length,0);}
+for(const [p,route] of [['index.html','home'],['publications.html','publications'],['dashboard-live.html','dashboard']]){
+ const s=read(p);for(const e of m.entries.filter(e=>!e.route||e.route===p))assert(s.includes(e.output+'?v='+e.sha256.slice(0,12)),p+' missing generated asset '+e.output);
+ assert(!/src="v2-app\.js\?/.test(s),p+' also loads original renderer');
+ assert(s.includes('v2-app.'+route+'.optimized.js'));
+}
+console.log('PASS: optimized asset hashes, source freshness, sizes and benchmark HTML references.');

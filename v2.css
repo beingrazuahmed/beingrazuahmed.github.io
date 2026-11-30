@@ -10929,7 +10929,7 @@ body[data-person="ashad-alam"] .network-profile-statbar { grid-template-columns:
 .gallery-evidence-card .gallery-evidence-media:hover img,
 .gallery-evidence-card .gallery-evidence-media:focus-visible img{transform:scale(1.008)!important}
 #ruac-agri-art-ambassador-evidence .gallery-evidence-media img{object-position:center 12%!important}
-#10-minute-school-affiliate-evidence .gallery-evidence-media img{object-position:center!important}
+[id="10-minute-school-affiliate-evidence"] .gallery-evidence-media img{object-position:center!important}
 .profile-evidence-card img{object-fit:contain!important;object-position:center!important;padding:4px!important;background:#fff!important}
 .gallery-evidence-card[data-gallery-category="Award"] .verified-corner-ribbon>span,
 .recognition-certificate-card[data-gallery-category="Award"] .verified-corner-ribbon>span{background:linear-gradient(135deg,#d79b18,#ad6e00)!important;color:#fff!important}
