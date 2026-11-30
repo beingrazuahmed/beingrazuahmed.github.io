@@ -31,6 +31,7 @@ jobs:
       - name: Source validation
         run: |
           node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs
           node scripts/portfolio-integrity.cjs
           git diff --check
       - name: Install test tools

@@ -1,0 +1,92 @@
+name: Optimized production release candidate
+on:
+  push:
+    branches: [phase-11-9-release-candidate]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: optimized-release-candidate
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned build and validation tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3 lighthouse@12.5.1 esbuild@0.25.5 terser@5.39.0
+          npx playwright install --with-deps chromium
+      - name: Generate production candidate
+        env:
+          PORTFOLIO_RELEASE_CANDIDATE: '1'
+        run: |
+          node scripts/prepare-optimized-release.cjs
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/portfolio.mjs check
+          git diff --check
+      - name: Package exact generated candidate
+        run: |
+          git diff --name-only -z > "$RUNNER_TEMP/candidate-paths"
+          printf '%s\0' optimized-assets-manifest.json v2.optimized.css v2-extra.optimized.css v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js >> "$RUNNER_TEMP/candidate-paths"
+          tar -czf "$RUNNER_TEMP/release-candidate.tgz" --null -T "$RUNNER_TEMP/candidate-paths"
+      - name: Serve candidate
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/portfolio-server.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+      - name: Six-device browser and accessibility gate
+        run: node scripts/production-browser.cjs
+      - name: All 18 Lighthouse benchmarks and existing regression gate
+        if: always() && !cancelled()
+        run: node scripts/production-lighthouse.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-candidate-audit
+          path: quality-artifacts/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-release-candidate
+          path: ${{ runner.temp }}/release-candidate.tgz
+          if-no-files-found: warn
+  stage:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/phase-11-9-release-candidate'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: exact-release-candidate
+          path: ${{ runner.temp }}/candidate-package
+      - name: Materialize tested candidate on its branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/phase-11-9-release-candidate | cut -f1)" = "$GITHUB_SHA"
+          tar -xzf "$RUNNER_TEMP/candidate-package/release-candidate.tgz"
+          node scripts/check-optimized-assets.cjs --required
+          git add -A
+          git diff --cached --check
+          while IFS= read -r -d '' f; do
+            case "$f" in
+              *.html|optimized-assets-manifest.json|v2.optimized.css|v2-extra.optimized.css|v2-app.home.optimized.js|v2-app.publications.optimized.js|v2-app.dashboard.optimized.js) ;;
+              *) echo "Unexpected generated path: $f"; exit 1;;
+            esac
+          done < <(git diff --cached --name-only -z)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git commit -m "Materialize validated optimized release assets"
+            git push origin HEAD:refs/heads/phase-11-9-release-candidate
+          fi
