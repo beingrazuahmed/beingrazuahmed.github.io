@@ -41,6 +41,10 @@ Verified original visual assets should be stored under `assets/` following `asse
 
 The Academic Application Centre lives at `cv.html#academic-application-centre`. `scripts/application-data.cjs` derives document content from public records; `scripts/build-application-package.py` generates editable DOCX, text-extractable PDFs, a ZIP and a SHA-256 manifest. The dated package preserves earlier editions. Run the `Build academic application package` workflow to regenerate; verify its document checks and deployed manifest before advertising downloads.
 
+## Research collaboration intelligence
+
+`collaboration-intelligence.js` derives named authors and affiliations from public research records and keeps incomplete editorial profile references separate from author-list positions. The network hub is `network.html#collaboration-intelligence`. Current profile affiliations and publication-time affiliations are not institutional partnership claims.
+
 ## Privacy
 
 The public repository intentionally excludes confidential manuscripts, reviewer reports, editorial correspondence, manuscript IDs, phone numbers, private files and collaborator material that could reveal non-public research. In particular, the confidential BDHS cesarean manuscript and related figures are not part of this repository.

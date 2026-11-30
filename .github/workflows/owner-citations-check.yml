@@ -13,6 +13,10 @@ on:
       - 'v2-app.js'
       - 'dib-project.js'
       - 'data.js'
+      - 'v2-data.js'
+      - 'collaboration-intelligence.js'
+      - 'collaboration-intelligence.css'
+      - 'research-intelligence.js'
       - '*.html'
       - 'bazarbondhu-ai/index.html'
   workflow_dispatch:

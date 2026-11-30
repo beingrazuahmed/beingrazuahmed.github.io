@@ -27,6 +27,7 @@
     arr(d.tools).forEach(g=>arr(g.items).forEach(x=>add('Tool',x.name,text(g.group,x.detail),'resources.html#research-toolkit')));
     arr(d.coursework?.categories||d.coursework?.groups).forEach(g=>arr(g.courses||g.items).forEach(c=>add('Coursework',typeof c==='string'?c:c.name||c.title,text(g.name,g.title),'academic.html#academic-curriculum')));
     arr(d.latestUpdates).forEach(x=>add('Activity',x.title,text(x.date,x.detail),x.href||'latest-activity.html',x.type));
+    const collaboration=window.MRA_COLLABORATION?.build(d);if(collaboration)collaboration.people.forEach(p=>add('Collaboration',p.name,text(p.group,p.affiliation,p.works.map(id=>collaboration.works.find(w=>w.id===id)?.title)),'network.html?person='+encodeURIComponent(p.id)+'#collaboration-intelligence','Documented connection',text(p.roles,p.publicationAffiliations,p.orcid)));
     arr(d.mediaCoverage).forEach(x=>add('Media & press',x.source+' — '+x.title,text(x.detail,x.date),'resources.html#research-media',x.group));
     arr(d.impactMetrics).forEach(x=>add('Impact metric',x.label,text(x.value,x.source,x.date),'dashboard-live.html','Recorded snapshot'));
     return [...new Map(out.map(x=>[x.type+'|'+x.title+'|'+x.href,x])).values()];
@@ -42,6 +43,7 @@
   function answer(q){
     const d=D(),s=snapshot(),n=norm(q),link=(title,href)=>({title,href});
     const result=(answer,sources)=>({answer,sources});
+    if(/\b(collaboration network|collaboration matrix|co authorship|collaboration intelligence|collaborators)\b/.test(n)&&window.MRA_COLLABORATION){const c=window.MRA_COLLABORATION.build(d);return result(c.summary.people+' documented people across '+c.summary.works+' linked records. Published articles, accepted work, data, conferences, editorial records and innovation are distinguished.',[link('Collaboration Intelligence Hub','network.html#collaboration-intelligence')]);}
     if(/\b(first author|first authored)\b/.test(n)){const p=outputs().filter(x=>/first author/i.test(x.role||'')&&['published','accepted'].includes(x.bucket)&&!dataset(x));return result(p.length+' published or accepted first-author journal records: '+p.map(x=>x.title+' ('+x.status+')').join('; ')+'.',p.map(x=>link(x.title,'publications.html#output-'+x.id)));}
     if(/^(metrics|publications|conferences|training|certificates|peer reviews|reviews|datasets)$/.test(n)||/\b(how many|total|number of|count)\b/.test(n)){
       if(/\b(certificates?|training)\b/.test(n))return result(s.certificates+' documented certificates classified as Certificate in the evidence archive; posters and other evidence are excluded.',[link('Verified credentials','recognition.html#recognition-credentials')]);
