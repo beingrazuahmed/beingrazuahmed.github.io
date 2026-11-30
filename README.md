@@ -30,6 +30,13 @@ The structured site covers published/online articles, accepted work, public-safe
 
 Verified original visual assets should be stored under `assets/` following `asset-manifest.json`. The website intentionally uses graceful placeholders if a referenced binary has not yet been uploaded. Do not substitute generic or inferred images for research evidence.
 
+## Academic visibility and integrity
+
+- `sitemap.xml` lists public canonical routes and reading-library entries.
+- Homepage and publications include static identity and scholarly JSON-LD. Metadata does not guarantee search ranking or scholarly-index inclusion.
+- `resources.html#research-media` separates original news, syndication, monitoring and publisher discovery.
+- `node scripts/portfolio-integrity.cjs` validates DOI formats, ORCID checksums, duplicate records, certificate evidence, static links, sitemap targets and metadata consistency. Use `--remote` for advisory external reachability checks; blocked responses require review. The GitHub workflow runs on relevant pushes and every Monday at 03:15 UTC, with a downloadable audit artifact.
+
 ## Privacy
 
 The public repository intentionally excludes confidential manuscripts, reviewer reports, editorial correspondence, manuscript IDs, phone numbers, private files and collaborator material that could reveal non-public research. In particular, the confidential BDHS cesarean manuscript and related figures are not part of this repository.
