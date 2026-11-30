@@ -1,0 +1,16 @@
+[
+  {
+    "original": "assets/profile/razu-portrait.jpg",
+    "derivative": "assets/optimized/razu-portrait-640.webp",
+    "originalBytes": 382002,
+    "optimizedBytes": 20156,
+    "sha256": "964859ec7cb4fe51d159f9a9cdfc548400a291cb62d3920f70189f7a8b02666a"
+  },
+  {
+    "original": "assets/academic/field-survey/ai-job-market-field-survey-workflow.png",
+    "derivative": "assets/optimized/ai-employment-workflow-1000.webp",
+    "originalBytes": 1426842,
+    "optimizedBytes": 27490,
+    "sha256": "501d5d7f38197c3a15edfd58557fcba4af40493854ded5f408d21dc5e2f36cbe"
+  }
+]
