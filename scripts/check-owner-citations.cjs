@@ -465,7 +465,13 @@ async function main(){
   const ciSelect=ciDom.window.document.querySelector('#ciCategory');ciSelect.value='accepted';ciSelect.dispatchEvent(new ciDom.window.Event('change'));
   assert(/AI & employment/.test(ciDom.window.document.querySelector('#ciMatrix').textContent));
   assert(!/Dengue forecasting/.test(ciDom.window.document.querySelector('#ciMatrix').textContent));
+  ciDom.window.document.querySelector('#ciReset').click();
+  assert(/Shamim Reza/.test(ciDom.window.document.querySelector('#ciDetail').textContent));
   ciDom.window.close();
+  const defaultCiDom=new JSDOM('<body data-page="network"><main id="page-content"><section class="network-section"></section></main></body>',{runScripts:'outside-only',url:'https://beingrazuahmed.github.io/network.html'});
+  defaultCiDom.window.MRA_V2=ciContext.window.MRA_V2;defaultCiDom.window.eval(text('collaboration-intelligence.js'));defaultCiDom.window.document.dispatchEvent(new defaultCiDom.window.Event('DOMContentLoaded'));
+  assert(/Shamim Reza/.test(defaultCiDom.window.document.querySelector('#ciDetail').textContent));
+  defaultCiDom.window.close();
   console.log('PASS collaboration: '+ci.summary.people+' people; '+ci.summary.works+' records; '+ci.summary.coauthors+' named contributors; '+ci.summary.profiles+' full profiles');
   console.log('PASS: '+pages.length+' HTML pages, bold owner names, APA/IEEE citations, DOI + GitHub project icon links and preserved URLs');
 }
