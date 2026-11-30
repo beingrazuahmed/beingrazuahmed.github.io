@@ -460,6 +460,8 @@ async function main(){
   const ciDom=new JSDOM('<body data-page="network"><main id="page-content"><section class="network-section"></section></main></body>',{runScripts:'outside-only',url:'https://beingrazuahmed.github.io/network.html?person=md-feroz-ali'});
   ciDom.window.MRA_V2=ciContext.window.MRA_V2;ciDom.window.eval(text('collaboration-intelligence.js'));ciDom.window.document.dispatchEvent(new ciDom.window.Event('DOMContentLoaded'));
   assert(/Feroz Ali/.test(ciDom.window.document.querySelector('#ciDetail').textContent));
+  assert.equal(ciDom.window.document.querySelectorAll('#ciMap g[data-ci-person]').length,ci.summary.people);
+  const ciNode=ciDom.window.document.querySelector('#ciMap g[data-ci-person="protiva-rani-kundu"]');assert(ciNode);ciNode.dispatchEvent(new ciDom.window.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));assert(/Protiva Rani Kundu/.test(ciDom.window.document.querySelector('#ciDetail').textContent));
   const ciSelect=ciDom.window.document.querySelector('#ciCategory');ciSelect.value='accepted';ciSelect.dispatchEvent(new ciDom.window.Event('change'));
   assert(/AI & employment/.test(ciDom.window.document.querySelector('#ciMatrix').textContent));
   assert(!/Dengue forecasting/.test(ciDom.window.document.querySelector('#ciMatrix').textContent));
