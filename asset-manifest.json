@@ -218,5 +218,10 @@
     "assets/academic/conferences/icps-2026/logos/icps-2026-official-logo.webp",
     "assets/academic/conferences/icps-2026/logos/sust-official-logo.webp",
     "assets/academic/conferences/icps-2026/media/icps-2026-official-flyer.jpg"
-  ]
+  ],
+  "applicationPackage": {
+    "directory": "documents/application-2026-11-30/",
+    "manifest": "documents/application-2026-11-30/manifest.json",
+    "scope": "Dated public application documents generated from portfolio data; old CV files preserved."
+  }
 }

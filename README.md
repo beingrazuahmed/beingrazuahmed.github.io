@@ -37,6 +37,10 @@ Verified original visual assets should be stored under `assets/` following `asse
 - `resources.html#research-media` separates original news, syndication, monitoring and publisher discovery.
 - `node scripts/portfolio-integrity.cjs` validates DOI formats, ORCID checksums, duplicate records, certificate evidence, static links, sitemap targets and metadata consistency. Use `--remote` for advisory external reachability checks; blocked responses require review. The GitHub workflow runs on relevant pushes and every Monday at 03:15 UTC, with a downloadable audit artifact.
 
+## Academic application package
+
+The Academic Application Centre lives at `cv.html#academic-application-centre`. `scripts/application-data.cjs` derives document content from public records; `scripts/build-application-package.py` generates editable DOCX, text-extractable PDFs, a ZIP and a SHA-256 manifest. The dated package preserves earlier editions. Run the `Build academic application package` workflow to regenerate; verify its document checks and deployed manifest before advertising downloads.
+
 ## Privacy
 
 The public repository intentionally excludes confidential manuscripts, reviewer reports, editorial correspondence, manuscript IDs, phone numbers, private files and collaborator material that could reveal non-public research. In particular, the confidential BDHS cesarean manuscript and related figures are not part of this repository.

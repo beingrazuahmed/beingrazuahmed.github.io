@@ -1,0 +1,54 @@
+name: Build academic application package
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/application-data.cjs'
+      - 'scripts/build-application-package.py'
+      - '.github/workflows/application-package.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: academic-application-package
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install document tools
+        run: |
+          python -m pip install python-docx pypdf
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libreoffice-writer fonts-liberation poppler-utils
+      - name: Build and validate documents
+        run: |
+          node --check scripts/application-data.cjs
+          python scripts/build-application-package.py
+          mkdir -p application-previews
+          for p in documents/application-2026-11-30/*.pdf; do
+            pdftoppm -f 1 -l 1 -scale-to 1000 -png "$p" "application-previews/$(basename "$p" .pdf)"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: academic-application-package
+          path: |
+            documents/application-2026-11-30/
+            application-previews/
+      - name: Publish generated documents only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add documents/application-2026-11-30/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish dated academic application documents"
+          git pull --rebase origin main
+          git push origin HEAD:main
