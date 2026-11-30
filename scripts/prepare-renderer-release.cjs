@@ -18,8 +18,9 @@ async function main(){
   const start=js.indexOf(mapStart),end=js.indexOf('};',start);
   assert(start>=0&&end>=0,'Renderer map declaration missing for '+page);
   js=js.slice(0,start)+js.slice(end+2);
-  assert(js.split(renderCall).length>1,'No route render calls found for '+page);
-  js=js.split(renderCall).join('    const markup='+page+'();');
+  const mapExpression='(map[page]||home)()';
+  assert(js.split(mapExpression).length>1,'No route render calls found for '+page);
+  js=js.replaceAll(mapExpression,page+'()');
   assert(!js.includes('map[page]'),'Dynamic route map survived specialization for '+page);
   const baseline=await esbuild.transform(js,{loader:'js',minify:true,treeShaking:true,legalComments:'inline',target:'es2020'});
   const pruned=await minify(js,{ecma:2020,compress:{passes:3,unused:true,dead_code:true,reduce_funcs:true,toplevel:true},mangle:false,format:{comments:/^!/}});
