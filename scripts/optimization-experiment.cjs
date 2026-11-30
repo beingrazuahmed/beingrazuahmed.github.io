@@ -18,6 +18,7 @@ async function main(){
  const cssMap={};
  for(const file of ['v2.css','v2-extra.css']){
   const s=read(file),r=await esbuild.transform(s,{loader:'css',minify:true,legalComments:'inline',target:['chrome110','firefox115','safari16.4']});
+  if(r.warnings.length)throw Error(file+': '+r.warnings.map(w=>w.text).join('; '));
   const dest=file.replace('.css','.experiment.css');write(dest,r.code);cssMap[file]=dest;
   manifest.push({source:file,output:dest,sourceBytes:Buffer.byteLength(s),outputBytes:Buffer.byteLength(r.code),sha256:hash(r.code),warnings:r.warnings.map(w=>w.text)});
  }

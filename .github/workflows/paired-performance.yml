@@ -1,5 +1,7 @@
 name: Paired mobile and tablet performance experiment
 on:
+  push:
+    branches: [phase-11-6-paired-performance]
   workflow_dispatch:
 permissions:
   contents: read
