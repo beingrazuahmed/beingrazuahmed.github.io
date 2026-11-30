@@ -6,6 +6,8 @@ on:
       - '**.html'
       - '**.js'
       - '**.css'
+      - 'scripts/portfolio.mjs'
+      - 'scripts/portfolio-integrity.cjs'
       - 'scripts/production-browser.cjs'
       - 'scripts/production-lighthouse.cjs'
       - '.github/workflows/production-quality.yml'

@@ -70,7 +70,9 @@ function check() {
         catch (error) { errors.push(`${page}: invalid JSON-LD: ${error.message}`); }
       }
     }
-    for (const match of html.matchAll(/<(link|img)\b([^>]*)>/gi)) {
+    // Script bodies may contain template-generated image markup. The browser audit checks their rendered targets.
+    const staticHtml = html.replace(/<script\b([^>]*)>[\s\S]*?<\/script\s*>/gi, '<script$1></script>');
+    for (const match of staticHtml.matchAll(/<(link|img)\b([^>]*)>/gi)) {
       const attrs = attributes(match[2]);
       if (match[1].toLowerCase() === 'img') verifyFile(attrs.src, page);
       else if ((attrs.rel || '').split(/\s+/).includes('stylesheet')) verifyFile(attrs.href, page);

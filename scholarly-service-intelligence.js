@@ -2,7 +2,7 @@
 'use strict';
 const arr=x=>Array.isArray(x)?x:[],esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=(a,b)=>b?100*a/b:0,origin='https://beingrazuahmed.github.io/';
-const safe=x=>/^(?:https:\/\/|[a-z0-9][a-z0-9_./-]*(?:[?#].*)?$)/i.test(String(x||''))&&!String(x).startsWith('//')?String(x):'';
+const safe=x=>/^(?:https:\/\/|#[a-z0-9_-]+$|[a-z0-9][a-z0-9_./-]*(?:[?#].*)?$)/i.test(String(x||''))&&!String(x).startsWith('//')?String(x):'';
 function build(D=window.MRA_V2||{}){
  const gallery=arr(D.gallery),journals=arr(D.service).map(x=>{
   const certificate=gallery.find(g=>g.verified&&g.evidenceType==='Certificate'&&g.category==='Scholarly Service'&&x.evidenceHref==='gallery.html#'+g.id);
