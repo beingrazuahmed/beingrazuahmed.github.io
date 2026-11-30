@@ -78,6 +78,13 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .evidence-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.evidence-source-tag{display:block;font-size:9px;color:#327d61;margin-top:3px;font-weight:600}
 @media(max-width:560px){.evidence-form{grid-template-columns:1fr}.evidence-form .full{grid-column:1}}
 
+/* Phase 11.5: keep all sidebar content inside its own dark scroll surface. */
+@media(min-width:721px){
+ .sidebar{overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#73b39a var(--deep)}
+ .sidebar>*{flex-shrink:0}
+ .sidebar .side-fill{flex:1 0 24px}
+ .sidebar .side-foot{background:var(--deep)}
+}
 /* Phase 11.2: AA contrast for secondary copy on light panels and footer. */
 .meter-legend,.cat-row,footer,.hero-card-caption,.hero-ring-inner span,.hero-card-bottom,.planner-strip .strip-secondary,th,td small,.range-label,.plan-row,.scenario-intro p,.range-ends,.compact .kpi span,.chat-heading small,.chat-private,.chat-disclaimer,.prompt span,.ethic p,.sources p,.table-category,.alt-option p,.evidence-feedback,.evidence-entry{color:#526763}
 .hero-card-badge{color:#176044}.cut,.mini-notice{color:#784a24}
