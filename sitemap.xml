@@ -1,49 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://beingrazuahmed.github.io/</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/latest-activity.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/profile.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/research.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/publications.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/projects.html</loc></url>
   <url><loc>https://beingrazuahmed.github.io/academic.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/experience.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/conferences.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/workshops.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/recognition.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/network.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/network-shamim-reza.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/network-sabba-ruhi.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/network-aminul-hoque.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/network-menhazul-abedin.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/network-feroz-ali.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/resources.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/ask-razu.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/ats-resume.html</loc></url>
   <url><loc>https://beingrazuahmed.github.io/blogs.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/conferences.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/contact.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/copyright.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/cv.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/dashboard-live.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/experience.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/gallery.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/languages.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/latest-activity.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/network-abdur-rakib.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/network-abu-bakar-shiddik.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/network-aminul-hoque.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/network-ashad-alam.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/network-farzana-mehedi-moly.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/network-feroz-ali.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/network-jannatul-mauya.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/network-marufa-yeasmin.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/network-menhazul-abedin.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/network-mimosa-saha.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/network-obaidul-islam.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/network-protiva-rani-kundu.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/network-ruhul-amin.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/network-sabba-ruhi.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/network-shamim-reza.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/network-ziaul-haque.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/network.html</loc></url>
   <url><loc>https://beingrazuahmed.github.io/notes.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/privacy.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/profile.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/projects.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/publications.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/recognition.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/research.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/resources.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/workshops.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/bazarbondhu-ai/</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=blog&amp;slug=dengue-forecasting-district-national-evaluation</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=blog&amp;slug=research-coverage-versus-academic-citations</loc></url>
   <url><loc>https://beingrazuahmed.github.io/reading.html?type=blog&amp;slug=leakage-aware-machine-learning-validation</loc></url>
   <url><loc>https://beingrazuahmed.github.io/reading.html?type=blog&amp;slug=reading-shap-responsibly</loc></url>
   <url><loc>https://beingrazuahmed.github.io/reading.html?type=blog&amp;slug=survey-weights-in-health-research</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=note&amp;slug=temporal-validation-one-week-forecasting</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=note&amp;slug=forecast-metrics-wmape-r2-uncertainty</loc></url>
   <url><loc>https://beingrazuahmed.github.io/reading.html?type=note&amp;slug=linear-regression-diagnostics</loc></url>
   <url><loc>https://beingrazuahmed.github.io/reading.html?type=note&amp;slug=stratified-sampling-allocation</loc></url>
   <url><loc>https://beingrazuahmed.github.io/reading.html?type=note&amp;slug=design-of-experiments-crd-rbd-lsd</loc></url>
   <url><loc>https://beingrazuahmed.github.io/reading.html?type=note&amp;slug=shap-interpretation-checklist</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/gallery.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/dashboard.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/ask-razu.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/search.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/cv.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/contact.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/privacy.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/copyright.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/network-ashad-alam.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/network-ruhul-amin.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/network-jannatul-mauya.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/network-abdur-rakib.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/network-protiva-rani-kundu.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/network-mimosa-saha.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/network-farzana-mehedi-moly.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/network-obaidul-islam.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/network-ziaul-haque.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/network-abu-bakar-shiddik.html</loc></url>
-  <url><loc>https://beingrazuahmed.github.io/network-marufa-yeasmin.html</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=blog&amp;slug=ckd-stacking-ml-statistical-inference</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=blog&amp;slug=hcv-missing-data-reconstruction-prediction</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=blog&amp;slug=fastica-statistical-audio-source-separation</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=blog&amp;slug=retinopathy-feature-fusion-clinical-ai</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=blog&amp;slug=bootstrap-stability-causal-consensus-heart</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=blog&amp;slug=building-bangladeshi-food-detection-dataset</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=blog&amp;slug=ai-employment-field-survey-research</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=blog&amp;slug=bazarbondhu-budget-aware-ai-planning</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=blog&amp;slug=grounded-portfolio-assistant-design</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=note&amp;slug=stacking-out-of-fold-predictions</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=note&amp;slug=bootstrap-intervals-clinical-prediction</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=note&amp;slug=mice-median-imputation-principles</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=note&amp;slug=fastica-centering-whitening-independence</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=note&amp;slug=bounding-box-polygon-yolo-annotations</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=note&amp;slug=multiclass-retina-metrics</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=note&amp;slug=pc-fci-notears-causal-discovery</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=note&amp;slug=questionnaire-sampling-response-bias</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=note&amp;slug=budget-constrained-recommendation-model</loc></url>
+  <url><loc>https://beingrazuahmed.github.io/reading.html?type=note&amp;slug=evidence-grounding-retrieval-checklist</loc></url>
 </urlset>
