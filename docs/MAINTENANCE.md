@@ -98,3 +98,7 @@ Inspect the production-quality workflow artifacts for the exact revision being r
 
 - [Project instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 - [Work execution, connected apps, and permissions](https://learn.chatgpt.com/docs/enterprise/chatgpt-work-overview)
+
+## Phase 11.1 performance and accessibility follow-up
+
+The 30 November 2026 lab audit found remaining contrast defects in the BazarBondhu AI overview and substantial unused CSS/JS in the three benchmark routes. The follow-up darkens the affected text, loads below-fold feature styles without blocking initial rendering (with a noscript fallback), lowers the priority of noncritical feature scripts and analytics, removes the duplicate homepage clock, and provides a dashboard fallback. Core styles and data scripts keep their order. All academic records and original evidence are preserved. Lighthouse now reports change relative to both Phase 10 and a conservative Phase 11 reference (the lower score of the two successful audits on 30 November); a drop of more than five points from either reference fails the regression check. The 90-point target is reported separately, not treated as achieved. Browser CI now fails on accessibility rule or rendered-link findings as well as functional errors. These are laboratory checks; a successful workflow does not establish real-user Core Web Vitals or full accessibility compliance.

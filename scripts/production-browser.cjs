@@ -65,6 +65,7 @@ async function main(){
  }finally{await browser.close();fs.writeFileSync(path.join(output,'browser-report.json'),JSON.stringify(report,null,2)+'\n');}
  console.log(JSON.stringify({linkDetails:report.links,advisoryDetails:report.advisories,accessibility:report.pages.filter(p=>p.accessibility?.length).map(p=>({route:p.route,viewport:p.viewport,rules:p.accessibility.map(a=>({id:a.id,nodes:a.nodes.map(n=>n.target)}))}))},null,2));
  console.log(JSON.stringify({routeVisits:report.pages.length,interactions:report.interactions.length,passed:report.interactions.filter(x=>x.passed).length,errors:report.errors,advisories:report.advisories.length,renderedLinkFindings:report.links.length,accessibilityRuleFindings:report.pages.reduce((n,x)=>n+(x.accessibility?.length||0),0)},null,2));
- if(report.errors.length)process.exitCode=1;
+ // Require the repaired accessibility and rendered-link baseline to remain clean.
+ if(report.errors.length||report.links.length||report.pages.some(p=>p.accessibility?.length))process.exitCode=1;
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});
