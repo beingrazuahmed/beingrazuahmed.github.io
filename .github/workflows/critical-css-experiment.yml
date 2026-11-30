@@ -1,0 +1,66 @@
+name: Mobile and tablet critical CSS comparison
+on:
+  push:
+    branches: [phase-11-11-mobile-tablet]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mobile-tablet-critical-css
+  cancel-in-progress: false
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [browser, lighthouse, mobile, tablet-portrait, tablet-landscape]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3 lighthouse@12.5.1 postcss@8.5.3
+          npx playwright install --with-deps chromium
+      - name: Prepare exact source and candidate
+        run: |
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/candidate"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/source"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/candidate"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/candidate/node_modules"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/source" > /tmp/source.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          PORTFOLIO_BASELINE_ORIGIN=http://127.0.0.1:8765/ PORTFOLIO_CRITICAL_CSS_EXPERIMENT=1 node "$RUNNER_TEMP/candidate/scripts/critical-css-experiment.cjs"
+          node "$RUNNER_TEMP/candidate/scripts/check-optimized-assets.cjs" --required
+          node "$RUNNER_TEMP/candidate/scripts/portfolio.mjs" check
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$RUNNER_TEMP/candidate" > /tmp/candidate.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+      - name: Six-device browser and accessibility audit
+        if: matrix.suite == 'browser'
+        run: PORTFOLIO_TEST_ORIGIN=http://127.0.0.1:8766/ node "$RUNNER_TEMP/candidate/scripts/production-browser.cjs"
+      - name: All 18 existing performance gates
+        if: matrix.suite == 'lighthouse'
+        run: PORTFOLIO_TEST_ORIGIN=http://127.0.0.1:8766/ node scripts/production-lighthouse.cjs
+      - name: Paired repeated target device benchmarks
+        if: matrix.suite != 'browser' && matrix.suite != 'lighthouse'
+        env:
+          PORTFOLIO_BASELINE_ORIGIN: http://127.0.0.1:8765/
+          PORTFOLIO_CANDIDATE_ORIGIN: http://127.0.0.1:8766/
+          PORTFOLIO_PROFILE: ${{ matrix.suite }}
+        run: node scripts/paired-performance.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: critical-css-${{ matrix.suite }}
+          path: |
+            quality-artifacts/
+            paired-quality-artifacts/
+            ${{ runner.temp }}/candidate/quality-artifacts/
+            ${{ runner.temp }}/candidate/critical-*.css
+            ${{ runner.temp }}/candidate/index.html
+            ${{ runner.temp }}/candidate/publications.html
+            ${{ runner.temp }}/candidate/dashboard-live.html
+          if-no-files-found: warn
