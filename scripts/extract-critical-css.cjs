@@ -27,7 +27,7 @@ async function openPage(browser,route,viewport,mode){
    window.mraFullStylesReady=function(){};
    const critical=document.getElementById('mra-critical-css');if(critical)critical.media='not all';
    const links=Array.from(document.querySelectorAll('link[data-mra-mobile-css][data-mra-href]'));
-   if(links.length!==2){const candidates=Array.from(document.querySelectorAll('link')).map(x=>x.outerHTML).filter(x=>/v2(?:-extra)?\\.optimized\\.css/.test(x));throw Error('Expected exactly two mobile full stylesheet references, found '+links.length+' on '+location.href+'; candidates: '+candidates.join(' || '));}
+   if(links.length!==2){const candidates=Array.from(document.querySelectorAll('link')).map(x=>x.outerHTML).filter(x=>x.includes('optimized.css'));throw Error('Expected exactly two mobile full stylesheet references, found '+links.length+' on '+location.href+'; head: '+document.head.innerHTML.slice(0,9000)+'; candidates: '+candidates.join(' || '));}
    await Promise.all(links.map(link=>new Promise((resolve,reject)=>{
     if(link.sheet&&link.dataset.loaded==='1'){resolve();return;}
     link.addEventListener('load',resolve,{once:true});
