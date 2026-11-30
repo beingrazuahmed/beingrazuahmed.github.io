@@ -1,0 +1,109 @@
+name: Phase 11.13 first-render optimization candidate
+on:
+  push:
+    branches: [phase-11-13-first-render]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: first-render-candidate
+  cancel-in-progress: false
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [browser, lighthouse, mobile, tablet-portrait, tablet-landscape]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned build and audit tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3 lighthouse@12.5.1 esbuild@0.25.5 terser@5.39.0
+          npx playwright install --with-deps chromium
+      - name: Prepare exact baseline and optimized candidate
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/candidate"
+          git archive 95f276d2850e4d21978cac0577bcf0b7af9f65cb | tar -x -C "$RUNNER_TEMP/source"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/candidate"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/candidate/node_modules"
+          cd "$RUNNER_TEMP/candidate"
+          PORTFOLIO_RELEASE_CANDIDATE=1 node scripts/prepare-optimized-release.cjs
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node scripts/portfolio.mjs check
+          cd "$GITHUB_WORKSPACE"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/source" > /tmp/source.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$RUNNER_TEMP/candidate" > /tmp/candidate.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+      - name: Six-device browser and accessibility gate
+        if: matrix.suite == 'browser'
+        env:
+          PORTFOLIO_TEST_ORIGIN: http://127.0.0.1:8766/
+        run: |
+          node "$RUNNER_TEMP/candidate/scripts/production-browser.cjs"
+          node "$RUNNER_TEMP/candidate/scripts/first-render-fallback.cjs"
+      - name: All 18 Lighthouse profiles
+        if: matrix.suite == 'lighthouse'
+        env:
+          PORTFOLIO_TEST_ORIGIN: http://127.0.0.1:8766/
+        run: node "$RUNNER_TEMP/candidate/scripts/production-lighthouse.cjs"
+      - name: Paired repeated baseline comparison
+        if: matrix.suite != 'browser' && matrix.suite != 'lighthouse'
+        env:
+          PORTFOLIO_BASELINE_ORIGIN: http://127.0.0.1:8765/
+          PORTFOLIO_CANDIDATE_ORIGIN: http://127.0.0.1:8766/
+          PORTFOLIO_PROFILE: \${{ matrix.suite }}
+        run: node "$RUNNER_TEMP/candidate/scripts/paired-performance.cjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-render-\${{ matrix.suite }}
+          path: |
+            \${{ runner.temp }}/candidate/quality-artifacts/
+            \${{ runner.temp }}/candidate/paired-quality-artifacts/
+            \${{ runner.temp }}/candidate/optimized-assets-manifest.json
+            \${{ runner.temp }}/candidate/v2.optimized.css
+            \${{ runner.temp }}/candidate/v2-extra.optimized.css
+            \${{ runner.temp }}/candidate/v2-app.*.optimized.js
+          if-no-files-found: warn
+  stage:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/phase-11-13-first-render' && !contains(github.event.head_commit.message, '[skip ci]')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install build tools
+        run: npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0
+      - name: Regenerate exact candidate outputs
+        env:
+          PORTFOLIO_RELEASE_CANDIDATE: '1'
+        run: |
+          node scripts/prepare-optimized-release.cjs
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node scripts/portfolio.mjs check
+          git diff --check
+      - name: Commit verified generated outputs to candidate branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add index.html publications.html dashboard-live.html optimized-assets-manifest.json v2.optimized.css v2-extra.optimized.css v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git commit -m "Materialize verified first-render bundles [skip ci]"
+            git push origin HEAD:refs/heads/phase-11-13-first-render
+          fi

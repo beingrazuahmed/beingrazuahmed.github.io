@@ -337,7 +337,7 @@
 
   function clock(){
     const els=[...document.querySelectorAll('[data-clock]')]; if(!els.length) return;
-    const tick=()=>{const now=new Date(); const t=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now); const d=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',weekday:'short',day:'2-digit',month:'short',year:'numeric'}).format(now); els.forEach(el=>{el.textContent=`${d} · ${t} · Dhaka`;});}; tick(); setInterval(tick,1000);
+    const timeFormat=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit',hour12:true}); const dateFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',weekday:'short',day:'2-digit',month:'short',year:'numeric'}); const tick=()=>{const now=new Date(),value=`${dateFormat.format(now)} · ${timeFormat.format(now)} · Dhaka`; els.forEach(el=>{if(el.textContent!==value)el.textContent=value;});}; tick(); setInterval(tick,60000);
   }
 
   const tags = arr => `<div class="pill-row">${(Array.isArray(arr)?arr:arr?[arr]:[]).map(x=>`<span class="tag">${esc(typeof x==='string'?x:(x.label||x.name||x.title||''))}</span>`).join('')}</div>`;

@@ -11,6 +11,7 @@ on:
       - 'scripts/production-browser.cjs'
       - 'scripts/production-lighthouse.cjs'
       - 'scripts/check-critical-css.cjs'
+      - 'scripts/first-render-fallback.cjs'
       - 'critical-css-manifest.json'
       - '.github/workflows/production-quality.yml'
   schedule:
@@ -47,6 +48,8 @@ jobs:
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
       - name: Browser, accessibility and interactive checks
         run: node scripts/production-browser.cjs
+      - name: No-JavaScript first-render fallback
+        run: node scripts/first-render-fallback.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
