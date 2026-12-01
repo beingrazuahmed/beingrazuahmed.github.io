@@ -171,7 +171,7 @@ window.PORTFOLIO_DATA = {
       citationIEEE: "M. Z. Haque, M. R. Ahmed, M. Saha, M. F. Ali, D. Biswas, M. S. Alam, S. M. Shakil, and O. Obaidi, “Nationwide evaluation of district-informed bottom-up and direct national approaches for one-week-ahead forecasting of dengue hospital admissions in Bangladesh,” BMC Public Health, 2026, doi: 10.1186/s12889-026-30204-3.",
       doi: "https://doi.org/10.1186/s12889-026-30204-3",
       journalUrl: "https://doi.org/10.1186/s12889-026-30204-3",
-      acceptedDate: "28 October 2026",
+      acceptedDate: "28 October 2026", publishedDate: "9 November 2026",
       codeRepository: { label: "Zenodo analysis code", url: "https://doi.org/10.5281/zenodo.23928401", doi: "10.5281/zenodo.23928401", version: "1.0.0", published: "4 November 2026" },
       authors: [
         { name: "Muhammad Ziaul Haque", affiliation: 1, orcid: "https://orcid.org/0009-0005-2588-1777" },
@@ -210,6 +210,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "ai-employment", type: "Journal Article", status: "Accepted — In Production", year: 2026, role: "First Author",
+      acceptedDate: "2 September 2026", productionDate: "30 November 2026",
       title: "Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh",
       venue: "International Journal of Statistical Sciences", citation: "Forthcoming in 26(2), November 2026",
       publicationAuthors: [
@@ -287,7 +288,7 @@ window.PORTFOLIO_DATA = {
     {
       id: "bs-ccfs-heart-disease", type: "Journal Manuscript", status: "Editor Invited", year: 2026, role: "Second Author",
       title: "BS-CCFS: Bootstrap-Stable Consensus Feature Selection Across Multiple Causal Discovery Algorithms for Interpretable Heart Disease Prediction",
-      venue: "PLOS ONE", publisher: "Public Library of Science (PLOS)", submittedDate: "2 November 2026",
+      venue: "PLOS ONE", publisher: "Public Library of Science (PLOS)", submittedDate: "2 November 2026", statusUpdated: "7 November 2026",
       authors: [
         { name: "Jannatul Mauya", affiliation: 1 },
         { name: "Md. Razu Ahmed", affiliation: 2 },

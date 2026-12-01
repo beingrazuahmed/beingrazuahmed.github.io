@@ -22,9 +22,10 @@ function audit(D,extra){
  const gallery=new Map(arr(D.gallery).map(g=>[g.id,g]));
  const evidence=(href,ref,asset)=>{if(!href)return;const match=String(href).match(/^gallery\.html#([^?#]+)$/);if(!match)return;const g=gallery.get(match[1]);record('evidence-target',!!g,ref,'error');if(!g)return;record('evidence-verified-flag',g.verified===true,ref);if(asset){const clean=x=>String(x||'').split(/[?#]/)[0];record('evidence-asset-agreement',[g.asset,g.href].some(x=>clean(x)===clean(asset)),ref);}};
  for(const x of arr(D.outputs)){
-  const fields=['submittedDate','acceptedDate','publishedDate','statusUpdated'];const present=fields.filter(f=>!!x[f]);coverage.outputDates[x.id]={bucket:x.bucket,explicitFields:present};
+  const fields=['submittedDate','acceptedDate','publishedDate','statusUpdated','productionDate'];const present=fields.filter(f=>!!x[f]);coverage.outputDates[x.id]={bucket:x.bucket,explicitFields:present};
   const t=Object.fromEntries(fields.map(f=>[f,date(x[f],x.id,f)]));
   before(t.submittedDate,t.acceptedDate,x.id+' submission / acceptance');before(t.acceptedDate,t.publishedDate,x.id+' acceptance / publication');before(t.submittedDate,t.publishedDate,x.id+' submission / publication');before(t.submittedDate,t.statusUpdated,x.id+' submission / status update');
+  before(t.acceptedDate,t.productionDate,x.id+' acceptance / production');before(t.submittedDate,t.productionDate,x.id+' submission / production');
   for(const f of fields)before(t[f],snapshot,x.id+' '+f+' / snapshot');
   if(t.publishedDate!==null&&x.year)record('published-year',new Date(t.publishedDate).getUTCFullYear()===Number(x.year),x.id);
   if(x.bucket==='accepted')record('accepted-not-published',!x.publishedDate,x.id);

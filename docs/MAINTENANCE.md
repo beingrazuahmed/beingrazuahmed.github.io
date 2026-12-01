@@ -366,3 +366,16 @@ From 20b97c19226480827e23aa712dfe685b9c62546c, introduce a read-only inventory a
 ### Phase 13.4 — verified metadata coverage inventory release
 
 Run 46640243593 passed at d8ce8b31ea30615e383f44a8b399ee0f3b32b920: 510 consistency checks and 145 provenance checks, zero errors/review findings, deterministic coverage inventory across 13 outputs with three structured dates, two unambiguous local narrative candidates (ai-employment acceptance 2 September 2026 and production 30 November 2026), zero conflicts. Phase 13.3 production Pages 46640119460 and academic audit 46640120677 passed at 20b97c19226480827e23aa712dfe685b9c62546c. Promote audit tooling and documentation only. Phase 13.5 will enrich a small set of structured lifecycle fields from existing record-specific public narrative references, retaining explicit source paths and differentiating production from publication. No external verification inferred; avoid adding missing submission dates or changing publication status. Use the established candidate-only regeneration and quality workflow.
+
+### Phase 13.5 — conservative structured lifecycle enrichment
+
+From 248a9c57ba68dd539067c16167cdc91b989d9566, add four structured fields to the existing canonical records, retaining their status, titles, authors, DOI, and all narrative text unchanged. Local source review:
+
+| Record | Field | Date | Existing local evidence |
+|---|---|---|---|
+| ai-employment | acceptedDate | 2 September 2026 | data.js output highlight; matching v2-data.js sharedAccepted detail |
+| ai-employment | productionDate | 30 November 2026 | same highlight; extra-data.js linked update "AI-employment article enters print and production — IJSS" explicitly states this is production, not publication |
+| dengue-forecast | publishedDate | 9 November 2026 | extra-data.js linked 9 Nov publication update; v2-data.js publicationLinks Springer Nature identifier explicitly states date |
+| bs-ccfs-heart-disease | statusUpdated | 7 November 2026 | extra-data.js linked "Editor Invited" update explicitly says as of 7 November 2026 |
+
+These are local metadata enrichments, not newly verified external claims. No additional submission/publication dates inferred; accepted AI article stays accepted, PLOS manuscript stays Editor Invited. Extend provenance checking to productionDate and submission/acceptance-to-production ordering. Use content-update automation to regenerate dependent assets, audit exact candidate revision, inspect generated changes before promotion. Run the existing independent academic negative fixtures and applicable paired performance checks before promotion if delivered benchmark assets differ. Final acceptance depends on candidate verification and production checks; no automatic main push.
