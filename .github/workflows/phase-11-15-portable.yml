@@ -15,7 +15,7 @@ jobs:
       matrix:
         suite: [browser, lighthouse, mobile, tablet-portrait, tablet-landscape]
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
         with:
@@ -83,6 +83,7 @@ jobs:
           PORTFOLIO_BASELINE_ORIGIN: http://127.0.0.1:8765/
           PORTFOLIO_CANDIDATE_ORIGIN: http://127.0.0.1:8766/
           PORTFOLIO_PROFILE: ${{ matrix.suite }}
+          PORTFOLIO_BASELINE_COMMIT: 866803b6b74bd0f7cd7cbd8e399b7b582f9e9012
         run: node "$RUNNER_TEMP/candidate/scripts/paired-performance.cjs"
       - uses: actions/upload-artifact@v4
         if: always()
