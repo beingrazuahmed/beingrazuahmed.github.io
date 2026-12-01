@@ -4318,7 +4318,6 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
   function knowledgeView(){return window.MRA_KNOWLEDGE?window.MRA_KNOWLEDGE.render(page):'<section class="section"><div class="container"><h1>Library unavailable</h1><p>Please refresh to load the learning resources.</p></div></section>';}
   function render(){
     header();
-    footer();
     const main=$('#page-content');
     if(!main)return;
     const map={home,activity:latestActivity,profile,languages,research,publications,projects,academic,experience,conferences,workshops,recognition,network,'network-profile':networkProfile,resources,blogs:knowledgeView,notes:knowledgeView,reading:knowledgeView,gallery,dashboard,'ask-razu':askRazu,contact,copyright:copyrightPage};
@@ -4351,7 +4350,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
           for(const child of Array.from(main.childNodes)){if(child!==currentHero)child.remove();}
           nextHero.remove();main.append(template.content);
         }else{main.innerHTML=markup;}
-        clock();initializePageFeatures();announcePageRendered();
+        footer();clock();initializePageFeatures();announcePageRendered();
       };
       whenFullStylesReady(renderHomeBelowFold);
       return;
@@ -4368,14 +4367,14 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
           for(const child of Array.from(main.childNodes)){if(child!==currentHero&&(!preserveIntro||child!==currentIntro))child.remove();}
           nextHero.remove();if(preserveIntro)nextIntro.remove();main.append(template.content);
         }else{main.innerHTML=markup;}
-        clock();initializePageFeatures();announcePageRendered();
+        footer();clock();initializePageFeatures();announcePageRendered();
       };
       whenFullStylesReady(renderPageBelowFold);
       return;
     }
     const markup=(map[page]||home)();
     main.innerHTML=markup;
-    clock();initializePageFeatures();announcePageRendered();
+    footer();clock();initializePageFeatures();announcePageRendered();
   }
   render();
 })();

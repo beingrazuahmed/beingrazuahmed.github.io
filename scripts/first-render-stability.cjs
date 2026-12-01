@@ -13,8 +13,10 @@ async function main(){
    for(const route of routes){
     const page=await context.newPage();
     await page.addInitScript(()=>{
-      const state=window.__mraHeroCapture={hero:null,heading:null,image:null};
+      const state=window.__mraHeroCapture={hero:null,heading:null,image:null,earlyFooter:false};
       const capture=()=>{
+        const footer=document.querySelector('#site-footer .footer');const main=document.querySelector('#page-content');
+        if(footer&&main&&!main.querySelector(':scope > section:not(.hero)'))state.earlyFooter=true;
         if(state.hero)return;
         const hero=document.querySelector('#page-content > .hero');
         const heading=hero?.querySelector('h1');
@@ -37,6 +39,8 @@ async function main(){
     await page.waitForTimeout(150);
     const result=await page.evaluate(()=>({
       captured:!!window.__mraHeroCapture?.heading,
+      earlyFooter:!!window.__mraHeroCapture?.earlyFooter,
+      footerReady:!!document.querySelector('#site-footer .footer'),
       sameHero:window.__mraHeroCapture?.hero===document.querySelector('#page-content > .hero'),
       sameHeading:window.__mraHeroCapture?.heading===document.querySelector('#page-content > .hero h1'),
       imageCaptured:!!window.__mraHeroCapture?.image,
@@ -45,6 +49,7 @@ async function main(){
       impactReady:document.querySelector('.hero-impact')?(!document.querySelector('.hero-impact').hasAttribute('aria-hidden')&&document.querySelector('.hero-impact').children.length>0):null
     }));
     assert(result.captured,screen.name+' '+route.name+' initial hero was not captured');
+    assert(!result.earlyFooter&&result.footerReady,screen.name+' '+route.name+' footer appeared before real page content or failed to render');
     assert(result.sameHero&&result.sameHeading,screen.name+' '+route.name+' replaced the first-painted hero or heading');
     if(route.image){
       assert(result.imageCaptured&&result.sameImage,screen.name+' homepage replaced the first-painted portrait');
