@@ -1,0 +1,100 @@
+name: Phase 11.19 compressed Lighthouse reference
+on:
+  push:
+    branches: [phase-11-19-compressed-reference]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase-11-19-compressed-reference
+  cancel-in-progress: true
+jobs:
+  release-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PHASE19_RELEASE: 605d85ef6b3ce19e3cee90758bd9e76e49d33dc1
+      PORTFOLIO_TEST_ORIGIN: http://127.0.0.1:8765/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate exact production release
+        run: |
+          git merge-base --is-ancestor "$PHASE19_RELEASE" HEAD
+          git diff --exit-code "$PHASE19_RELEASE" HEAD -- '*.html' '*.js' '*.css' optimized-assets-manifest.json critical-css-manifest.json
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node scripts/portfolio-integrity.cjs
+          git diff --check
+      - name: Install pinned browser tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - name: Existing production browser and fallback gates
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/phase19-browser.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          node scripts/verify-portable-font-delivery.cjs
+          node scripts/production-browser.cjs
+          node scripts/first-render-fallback.cjs
+          node scripts/first-render-stability.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-11-19-release-browser
+          path: |
+            quality-artifacts/
+            portfolio-integrity-report.json
+          if-no-files-found: warn
+  compressed-reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PHASE19_RELEASE: 605d85ef6b3ce19e3cee90758bd9e76e49d33dc1
+      PORTFOLIO_TEST_ORIGIN: http://127.0.0.1:8766/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify unchanged website and diagnostic syntax
+        run: |
+          git merge-base --is-ancestor "$PHASE19_RELEASE" HEAD
+          git diff --exit-code "$PHASE19_RELEASE" HEAD -- '*.html' '*.js' '*.css' optimized-assets-manifest.json critical-css-manifest.json
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node --check scripts/benchmark-gzip-server.cjs
+          node --check scripts/phase-11-19-delivery.cjs
+          node --check scripts/phase-11-19-reference.cjs
+      - name: Install pinned Lighthouse and browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 lighthouse@12.5.1
+          npx playwright install --with-deps chromium
+      - name: Confirm live and local gzip delivery
+        run: |
+          node scripts/benchmark-gzip-server.cjs > /tmp/phase19-gzip.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS --compressed http://127.0.0.1:8766/ >/dev/null
+          node scripts/phase-11-19-delivery.cjs
+      - name: Three complete compressed-delivery Lighthouse audits
+        run: |
+          set -euo pipefail
+          for rep in 1 2 3; do
+            node scripts/production-lighthouse.cjs
+            mv quality-artifacts "phase-11-19-artifacts/gzip-rep-$rep"
+          done
+          node scripts/phase-11-19-reference.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-11-19-compressed-reference
+          path: |
+            phase-11-19-artifacts/
+            quality-artifacts/
+          if-no-files-found: warn

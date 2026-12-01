@@ -16,6 +16,7 @@ on:
       - 'scripts/first-render-fallback.cjs'
       - 'scripts/first-render-stability.cjs'
       - 'critical-css-manifest.json'
+      - 'optimized-assets-manifest.json'
       - '.github/workflows/production-quality.yml'
   schedule:
     - cron: '35 3 * * 1'
