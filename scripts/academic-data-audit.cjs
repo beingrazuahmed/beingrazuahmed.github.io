@@ -11,12 +11,29 @@ const context=vm.createContext({window:{}},{codeGeneration:{strings:false,wasm:f
 for(const f of ['data.js','extra-data.js','coursework-data.js','v2-data.js','research-intelligence.js','collaboration-intelligence.js','scholarly-service-intelligence.js','annual-report-data.js'])new vm.Script(read(f),{filename:f}).runInContext(context,{timeout:5000});
 const W=context.window;
 function audit(D,base,models){
- const findings=[],checks={};const record=(code,ok,detail,level='error')=>{checks[code]=(checks[code]||0)+1;if(!ok)findings.push({code,level,detail});};
+ const findings=[],checks={},relatedResearchObjects=[];const record=(code,ok,detail,level='error')=>{checks[code]=(checks[code]||0)+1;if(!ok)findings.push({code,level,detail});};
  const unique=(rows,key,code,level='error')=>{const seen=new Set();for(const x of rows){const k=key(x);record(code,!!k&&!seen.has(k),String(x.id||k||'missing identifier'),level);if(k)seen.add(k);}};
  const outputs=arr(D.outputs),pub=outputs.filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset'),datasets=outputs.filter(x=>x.bucket==='published'&&(x.outputKind==='dataset'||x.type==='Dataset')),accepted=outputs.filter(x=>x.bucket==='accepted'),editorial=outputs.filter(x=>x.bucket==='under-review');
  const people=arr(D.people),service=arr(D.service),gallery=arr(D.gallery),confs=arr(D.conferences),papers=confs.flatMap(x=>arr(x.papers)),certs=gallery.filter(x=>x.verified&&x.evidenceType==='Certificate'),reviews=service.reduce((n,x)=>n+Number(x.reviews),0),presentations=papers.filter(x=>x.presentedBy==='Md. Razu Ahmed').length;
  const counts={published:pub.length,datasets:datasets.length,accepted:accepted.length,editorial:editorial.length,reviews,journals:service.length,certificates:certs.length,contributions:papers.length,presentations};
- unique(outputs,x=>x.id,'output-id');unique(outputs,x=>norm(x.title),'duplicate-output-title','review');
+ unique(outputs,x=>x.id,'output-id');
+ // A documented article/dataset pair is not a duplicate publication. Match IDs,
+ // types, published status, distinct DOIs and the ordered contributor list.
+ const expectedPair=[
+  {id:'dib',kind:'article',doi:'10.1016/j.dib.2026.113262'},
+  {id:'pust-cafeteria-dataset',kind:'dataset',doi:'10.17632/fn6yhzjz83.2'}
+ ];
+ const kind=x=>x.outputKind==='dataset'||x.type==='Dataset'?'dataset':'article';
+ const contributorNames=x=>arr(x.publicationAuthors||x.authors).map(a=>norm(typeof a==='string'?a:a?.name)).filter(Boolean);
+ const titles=new Map();
+ for(const x of outputs){const k=norm(x.title);record('output-title-present',!!k,x.id);if(!titles.has(k))titles.set(k,[]);titles.get(k).push(x);}
+ for(const [title,group] of titles){
+  if(!title||group.length<2)continue;
+  const pair=expectedPair.map(e=>group.find(x=>x.id===e.id&&x.bucket==='published'&&kind(x)===e.kind&&doi(x.doi)===e.doi));
+  const approved=group.length===2&&pair.every(Boolean)&&doi(pair[0].doi)!==doi(pair[1].doi)&&contributorNames(pair[0]).length>0&&JSON.stringify(contributorNames(pair[0]))===JSON.stringify(contributorNames(pair[1]));
+  record('duplicate-output-title',approved,group.map(x=>x.id).join(' / '),'review');
+  if(approved)relatedResearchObjects.push({relationship:'companion article and dataset',records:expectedPair,verification:'documented local record relationship; external metadata not independently verified'});
+ }
  unique([...pub,...datasets],x=>doi(x.doi),'published-doi');
  unique(people,x=>x.id,'profile-id');unique(people,x=>norm(x.name),'profile-name');unique(people.filter(x=>x.profilePage),x=>x.profilePage,'profile-route');
  unique(service,x=>x.id,'journal-id');unique(service,x=>norm(x.journal),'journal-name');unique(gallery,x=>x.id,'evidence-id');unique(confs,x=>x.id,'conference-id');
@@ -57,7 +74,7 @@ function audit(D,base,models){
  const evidencePaths=new Map();for(const x of certs){for(const f of new Set([x.asset,x.href].filter(Boolean))){if(!evidencePaths.has(f))evidencePaths.set(f,new Set());evidencePaths.get(f).add(x.id);}}
  for(const [f,ids] of evidencePaths)record('shared-certificate-file',ids.size===1,[...ids].join(', '),'review');
  const dated=arr(D.impactMetrics);for(const x of dated){record('impact-provenance',!!x.source&&!!x.date&&Number.isFinite(Number(x.value)),String(x.label),'review');}
- return {counts,checks,checksExecuted:Object.values(checks).reduce((n,x)=>n+x,0),findings,errors:findings.filter(x=>x.level==='error').length,reviewItems:findings.filter(x=>x.level==='review').length};
+ return {counts,checks,relatedResearchObjects,checksExecuted:Object.values(checks).reduce((n,x)=>n+x,0),findings,errors:findings.filter(x=>x.level==='error').length,reviewItems:findings.filter(x=>x.level==='review').length};
 }
 const D=W.MRA_V2,base=W.PORTFOLIO_DATA,models={snapshot:W.MRA_INTELLIGENCE.snapshot(),citationCount:W.MRA_INTELLIGENCE.citations().length,annual:W.MRA_ANNUAL_REPORT.build(),service:W.MRA_SCHOLARLY_SERVICE.build(),collaboration:W.MRA_COLLABORATION.build()};
 const result=audit(D,base,models);
@@ -66,7 +83,15 @@ if(process.argv.includes('--self-test')){
  const drift=clone(base);drift.metrics.find(x=>x.label==='Completed Peer Reviews').value+=1;assert(audit(D,drift,models).findings.some(x=>x.code==='base-metric'));
  const invalid=clone(D);invalid.service[0].reviews=-1;assert(audit(invalid,base,models).findings.some(x=>x.code==='review-count'));
  const mismatch=clone(D);mismatch.quickProfile.find(x=>x.label==='Published / Online Articles').value='9999';assert(audit(mismatch,base,models).findings.some(x=>x.code==='quick-profile-metric'));
- console.log('PASS: isolated duplicate, metric drift, invalid review count and quick-profile mismatch detected');
+ const fixture=clone(D);const article=fixture.outputs.find(x=>x.id==='dib'),dataset=fixture.outputs.find(x=>x.id==='pust-cafeteria-dataset');assert(article&&dataset,'Expected existing related research objects');
+ // The genuine pair is recognized; an additional same-title article, wrong DOI
+ // or changed author ordering must never be accepted by the exception.
+ assert.equal(result.relatedResearchObjects.length,1);
+ assert(!result.findings.some(x=>x.code==='duplicate-output-title'));
+ const extra=clone(article);extra.id='isolated-third-record';extra.doi='https://doi.org/10.9999/isolated-fixture';fixture.outputs.push(extra);assert(audit(fixture,base,models).findings.some(x=>x.code==='duplicate-output-title'));
+ fixture.outputs.pop();dataset.doi=article.doi;const wrong=audit(fixture,base,models);assert(wrong.findings.some(x=>x.code==='duplicate-output-title'));assert(wrong.findings.some(x=>x.code==='published-doi'));
+ dataset.doi='https://doi.org/10.17632/fn6yhzjz83.2';dataset.publicationAuthors.reverse();assert(audit(fixture,base,models).findings.some(x=>x.code==='duplicate-output-title'));
+ console.log('PASS: isolated duplicate, metric drift, invalid review count, quick-profile mismatch and three related-object negative fixtures detected');
 }
 const report={revision:process.env.AUDIT_REVISION||null,checkedAt:new Date().toISOString(),scope:'Internal consistency of public records only; not independent verification of external academic claims',...result};
 const dir=path.join(root,'quality-artifacts');fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'academic-data-audit.json'),JSON.stringify(report,null,2)+'\n');

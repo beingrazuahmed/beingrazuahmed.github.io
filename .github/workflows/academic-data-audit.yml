@@ -1,7 +1,21 @@
 name: Academic data consistency audit
 on:
   push:
-    branches: [phase-13-1-academic-data-audit]
+    branches: [phase-13-1-academic-data-audit, phase-13-2-research-object-identity, main]
+    paths:
+      - 'data.js'
+      - 'extra-data.js'
+      - 'coursework-data.js'
+      - 'v2-data.js'
+      - 'research-intelligence.js'
+      - 'collaboration-intelligence.js'
+      - 'scholarly-service-intelligence.js'
+      - 'annual-report-data.js'
+      - 'optimized-assets-manifest.json'
+      - 'scripts/academic-data-audit.cjs'
+      - '.github/workflows/academic-data-audit.yml'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
