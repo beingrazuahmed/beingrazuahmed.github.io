@@ -1,7 +1,7 @@
 name: Academic data consistency audit
 on:
   push:
-    branches: [phase-13-1-academic-data-audit, phase-13-2-research-object-identity, phase-13-3-lifecycle-provenance, phase-13-4-metadata-coverage, main]
+    branches: [phase-13-1-academic-data-audit, phase-13-2-research-object-identity, phase-13-3-lifecycle-provenance, phase-13-4-metadata-coverage, phase-13-6-consolidated-academic-report, main]
     paths:
       - 'data.js'
       - 'extra-data.js'
@@ -15,6 +15,7 @@ on:
       - 'scripts/academic-data-audit.cjs'
       - 'scripts/academic-provenance-audit.cjs'
       - 'scripts/academic-metadata-coverage.cjs'
+      - 'scripts/academic-integrity-summary.cjs'
       - '.github/workflows/academic-data-audit.yml'
   pull_request:
     branches: [main]
@@ -43,6 +44,10 @@ jobs:
           node scripts/academic-data-audit.cjs --self-test
           node scripts/academic-provenance-audit.cjs --self-test
           node scripts/academic-metadata-coverage.cjs --self-test
+      - name: Consolidate exact-revision academic integrity report
+        run: |
+          node scripts/academic-integrity-summary.cjs --self-test
+          cat quality-artifacts/academic-integrity-summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: Confirm no tracked source changes
         if: always()
         run: git diff --exit-code
@@ -54,5 +59,7 @@ jobs:
             quality-artifacts/academic-data-audit.json
             quality-artifacts/academic-provenance-audit.json
             quality-artifacts/academic-metadata-coverage.json
+            quality-artifacts/academic-integrity-summary.json
+            quality-artifacts/academic-integrity-summary.md
             portfolio-integrity-report.json
           if-no-files-found: warn

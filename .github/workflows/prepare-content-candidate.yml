@@ -180,9 +180,12 @@ jobs:
           node scripts/verify-portable-font-delivery.cjs
           node scripts/verify-benchmark-css.cjs
           node scripts/check-owner-citations.cjs
+          export AUDIT_REVISION="$CANDIDATE_REVISION"
           node scripts/academic-data-audit.cjs
           node scripts/academic-provenance-audit.cjs
           node scripts/academic-metadata-coverage.cjs
+          node scripts/academic-integrity-summary.cjs
+          cat quality-artifacts/academic-integrity-summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: All 18 historical Lighthouse quality profiles
         if: matrix.suite == 'lighthouse'
         run: node scripts/production-lighthouse.cjs
