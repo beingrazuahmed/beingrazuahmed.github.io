@@ -16,6 +16,8 @@ jobs:
       PHASE16_RELEASE: 64c9309e47b183553f1eff224003cd17fe48c4c0
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -25,6 +27,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Verify unchanged release source
         run: |
+          git cat-file -e "$PHASE16_RELEASE^{commit}"
+          git merge-base --is-ancestor "$PHASE16_RELEASE" HEAD
           git diff --exit-code "$PHASE16_RELEASE" HEAD -- index.html publications.html dashboard-live.html v2-app.js v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js v2-home-data.optimized.js v2.benchmark.optimized.css v2-extra.benchmark.optimized.css optimized-assets-manifest.json critical-css-manifest.json
           node scripts/check-optimized-assets.cjs --required
           node scripts/check-critical-css.cjs --required
