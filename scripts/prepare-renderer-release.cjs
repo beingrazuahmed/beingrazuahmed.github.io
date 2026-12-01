@@ -98,19 +98,7 @@ async function main(){
   for(const [html] of routes){
    let markup=read(html);
    const reference=new RegExp('(?:'+canonical.replace(/\./g,'\\.')+'|'+output.replace(/\./g,'\\.')+')\\?v=[a-f0-9]{12}','g');
-   const found=markup.match(reference)||[];
-   const exclusive=html==='publications.html';
-   assert.equal(found.length,exclusive?3:4,'Unexpected stylesheet reference count: '+html+' '+canonical);
-   if(exclusive){
-    const links=[...markup.matchAll(/<link\b[^>]*\bdata-mra-href="([^"]+)"[^>]*>/g)].filter(m=>found.includes(m[1]));
-    assert.equal(links.length,2,'Expected two viewport-selective links: '+html+' '+canonical);
-    for(const marker of ['data-mra-full-css','data-mra-mobile-css']){
-     const selected=links.filter(m=>m[0].includes(marker));
-     assert.equal(selected.length,1,'Missing or duplicate '+marker+' '+canonical);
-     assert(!/\s+href\s*=/.test(selected[0][0]),'Inactive stylesheet must not have an eager href: '+canonical);
-    }
-    assert.equal(found.filter(v=>markup.includes('<noscript><link rel="stylesheet" href="'+v+'"></noscript>')).length,3,'Missing no-script full stylesheet: '+canonical);
-   }
+   const found=markup.match(reference)||[];assert.equal(found.length,4,'Expected desktop href/data-href, portable data-href and noscript reference: '+html+' '+canonical);
    write(html,markup.replace(reference,()=>url));
   }
  }

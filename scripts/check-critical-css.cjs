@@ -27,13 +27,6 @@ for(const e of m.entries){
   assert(html.includes('data-mra-href="'+url+'" media="(min-width: 1081px)" data-mra-full-css'));
   assert(html.includes('data-mra-href="'+url+'" media="(max-width: 1080px)" data-mra-mobile-css'));
   assert(html.includes('<noscript><link rel="stylesheet" href="'+url+'"></noscript>'));
-  if(e.route==='publications.html'){
-   for(const marker of ['data-mra-full-css','data-mra-mobile-css']){
-    const matching=[...html.matchAll(/<link\b[^>]*>/g)].filter(m=>m[0].includes('data-mra-href="'+url+'"')&&m[0].includes(marker));
-    assert.equal(matching.length,1,'Expected one '+marker+' link: '+url);
-    assert(!/\s+href\s*=/.test(matching[0][0]),'Unexpected eager href on Publications: '+url);
-   }
-  }
   assert(!html.includes('<link rel="stylesheet" href="'+url+'" media="(max-width: 1080px)">'),'Duplicate eager mobile stylesheet '+e.route+' '+s.file);
  }
  assert(html.includes("var selector=mobile?'link[data-mra-mobile-css][data-mra-href]'"));
