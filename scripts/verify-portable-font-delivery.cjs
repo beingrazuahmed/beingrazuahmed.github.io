@@ -22,11 +22,14 @@ if(!base||new URL(base).hostname!=='127.0.0.1')throw Error('Local candidate orig
    await page.waitForTimeout(300);
    assert.equal(requests,0,route+' requested desktop font on tablet');
    await page.setViewportSize({width:1366,height:768});
-   await page.waitForFunction(()=>[...document.querySelectorAll('link[rel=stylesheet]')].some(l=>l.href.includes('fonts.googleapis.com')&&l.media==='(min-width: 1081px)'),null,{timeout:10000});
+   await page.waitForFunction(()=>{const l=document.getElementById('mra-desktop-font-sheet');return !!l?.sheet&&l.media==='(min-width: 1081px)'},null,{timeout:10000});
+   assert.equal(await page.locator('link#mra-desktop-font-sheet').count(),1,route+' duplicate desktop stylesheet nodes');
    assert.equal(requests,1,route+' desktop font request count');
    await page.setViewportSize({width:390,height:844});
    await page.setViewportSize({width:1366,height:768});
+   await page.waitForFunction(()=>!!document.getElementById('mra-desktop-font-sheet')?.sheet,null,{timeout:10000});
    await page.waitForTimeout(300);
+   assert.equal(await page.locator('link#mra-desktop-font-sheet').count(),1,route+' duplicate desktop stylesheet nodes after resize');
    assert.equal(requests,1,route+' repeated font request on resize');
    await context.close();
    console.log('PASS: desktop-only font request and responsive activation: '+route);
