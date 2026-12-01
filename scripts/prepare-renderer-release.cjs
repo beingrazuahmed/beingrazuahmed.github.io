@@ -8,6 +8,21 @@ const mapStart='    const map={home,activity:latestActivity,',renderCall='    co
 async function main(){
  if(process.env.PORTFOLIO_RENDERER_CANDIDATE!=='1')throw Error('Explicit renderer candidate build required');
  const source=read('v2-app.js'),manifest=JSON.parse(read('optimized-assets-manifest.json'));
+ // Materialize real metric chips before first paint, using the same source and formulas as home().
+ const vm=require('node:vm'),context=vm.createContext({window:{}},{codeGeneration:{strings:false,wasm:false}});
+ for(const file of ['data.js','extra-data.js','coursework-data.js','v2-data.js'])new vm.Script(read(file),{filename:file}).runInContext(context,{timeout:2000});
+ const D=context.window.MRA_V2,outputs=D.outputs||[];
+ const chips=[[outputs.filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length,'Published / Online'],[outputs.filter(x=>x.bucket==='accepted').length,'Accepted / Forthcoming'],[(D.service||[]).reduce((sum,item)=>sum+Number(item.reviews||0),0),'Peer Reviews'],[(D.conferences||[]).reduce((sum,event)=>sum+(event.papers||[]).length,0),'Conference Contributions']];
+ const homeMarkup=read('index.html');
+ // Match the complete existing metric container, including any previously generated chips.
+ const impactStart=homeMarkup.indexOf('<div class="hero-impact" '),impactEnd=homeMarkup.indexOf('</div>\n<div class="portrait-stage',impactStart);
+ assert(impactStart>=0&&impactEnd>impactStart,'Static homepage metric anchor missing');
+ const region=homeMarkup.slice(impactStart,impactEnd);
+ const closing=region.lastIndexOf('</div>');
+ assert(closing>=0,'Metric container missing closing tag');
+ const metricHtml='<div class="hero-impact" aria-label="Research profile highlights">'+chips.map(([n,label])=>'<div class="impact-chip"><strong>'+n+'</strong><span>'+label+'</span></div>').join('')+'</div>\n';
+ write('index.html',homeMarkup.slice(0,impactStart)+metricHtml+homeMarkup.slice(impactEnd));
+
  assert.equal(manifest.schema,1);assert.equal(manifest.entries.length,5);
  for(const file of ['v2.optimized.css','v2-extra.optimized.css'])assert(fs.existsSync(path.join(root,file)),'Validated CSS missing: '+file);
  for(const [html,page] of routes){

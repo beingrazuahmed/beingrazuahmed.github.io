@@ -4347,7 +4347,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
         const currentHero=main.querySelector('#homeHero'),nextHero=template.content.firstElementChild;
         if(currentHero&&nextHero?.classList.contains('hero')){
           const currentImpact=currentHero.querySelector('.hero-impact'),nextImpact=nextHero.querySelector('.hero-impact');
-          if(currentImpact&&nextImpact){currentImpact.innerHTML=nextImpact.innerHTML;currentImpact.setAttribute('aria-label',nextImpact.getAttribute('aria-label')||'Research profile highlights');currentImpact.removeAttribute('aria-hidden');}
+          if(currentImpact&&nextImpact){if(currentImpact.textContent.replace(/\s+/g,'')!==nextImpact.textContent.replace(/\s+/g,''))currentImpact.innerHTML=nextImpact.innerHTML;currentImpact.setAttribute('aria-label',nextImpact.getAttribute('aria-label')||'Research profile highlights');currentImpact.removeAttribute('aria-hidden');}
           for(const child of Array.from(main.childNodes)){if(child!==currentHero)child.remove();}
           nextHero.remove();main.append(template.content);
         }else{main.innerHTML=markup;}
