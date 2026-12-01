@@ -1,0 +1,48 @@
+name: Phase 16 performance and rendering baseline
+on:
+  push:
+    branches: [phase-16-1-performance-baseline]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      AUDIT_REVISION: ${{ github.sha }}
+      PERFORMANCE_BASELINE: 9df9c46550c78b7c187b91fbc73fb6784629a28b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify unchanged academic and runtime source
+        run: |
+          git merge-base --is-ancestor "$PERFORMANCE_BASELINE" HEAD
+          git diff --exit-code "$PERFORMANCE_BASELINE" HEAD -- '*.html' '*.js' '*.css' '*.json'
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node --check scripts/phase16-performance-baseline.cjs
+          git diff --check
+      - name: Install pinned Chromium
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Serve exact production source locally
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/phase16-server.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+      - name: Capture cold-context rendering baseline
+        run: node scripts/phase16-performance-baseline.cjs
+      - name: Ensure tracked source is unchanged
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase16-performance-baseline
+          path: quality-artifacts/
