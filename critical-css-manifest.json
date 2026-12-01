@@ -33,9 +33,9 @@
     {
       "route": "publications.html",
       "file": "critical-publications.css",
-      "bytes": 30094,
-      "sha256": "fc1c3d82b36c7c22c01a730194d5919731afbec76d571370f550026a400f1315",
-      "matchedRules": 204,
+      "bytes": 64408,
+      "sha256": "97b8b1b64b334aef516892d02c963a0e6dba7b52aab8772bc0df643baea7f5b8",
+      "matchedRules": 456,
       "sourceBytes": 465071,
       "viewports": [
         "mobile",
