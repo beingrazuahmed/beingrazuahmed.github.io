@@ -36,7 +36,7 @@ window.MRA_RESEARCH_EVIDENCE={model,filter};
 if(typeof document==='undefined')return;
 const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n;};
 const link=(href,txt)=>{const a=el('a',txt);a.href=href;return a;};
-const safeHref=value=>{try{const u=new URL(value,location.href);return u.protocol==='https:'||u.origin===location.origin?u.href:null;}catch{return null;}};
+const safeHref=value=>{try{const u=new URL(value,location.href);return u.protocol==='https:'||(u.protocol==='http:'&&u.origin===location.origin)?u.href:null;}catch{return null;}};
 function add(parent,...nodes){parent.append(...nodes);return parent;}
 async function mount(){
  const anchor=document.getElementById('research-methods-explorer');if(!anchor||document.getElementById('research-evidence-explorer'))return;
@@ -51,7 +51,7 @@ async function mount(){
   const response=await fetch('research-taxonomy.json',{cache:'no-cache'});if(!response.ok)throw Error('Taxonomy unavailable');
   const records=model(window.MRA_V2,await response.json()),resources=new Map(arr(window.MRA_V2.research?.openResources).map(r=>[r.id,r]));
   const totals=el('div',null,'evidence-totals');
-  for(const [k,label] of Object.entries(labels))add(totals,add(el('div'),el('strong',String(records.filter(r=>r.category===k).length)),el('span',label+(k==='publishedDataset'?'s':'s'))));
+  for(const [k,label] of Object.entries(labels))add(totals,add(el('div'),el('strong',String(records.filter(r=>r.category===k).length)),el('span',label+'s')));
   const form=el('div',null,'evidence-filters');
   const select=(name,title,options)=>{const l=el('label',title),s=el('select');s.id='evidence-'+name;l.htmlFor=s.id;const all=el('option','All '+title.toLowerCase());all.value='';s.append(all);for(const [value,text] of options){const o=el('option',text);o.value=value;s.append(o);}l.append(s);form.append(l);return s;};
   const opts=xs=>[...new Map(xs.map(x=>[x.id,x.label]))].sort((a,b)=>a[1].localeCompare(b[1]));
@@ -68,7 +68,7 @@ async function mount(){
     const h=el('h3');h.append(link(r.href,r.title));card.append(h,el('p',r.status,'evidence-lifecycle'));
     const tags=el('div',null,'evidence-methods');for(const m of r.methods)tags.append(el('span',m.label+(m.role==='data-method'?' · Data method':' · Investigated method')));card.append(tags);
     resourceLinks(card,r.directResourceIds,false);resourceLinks(card,r.relatedResources.map(x=>x.resourceId),true);
-    card.append(link(r.href,'View research record'));grid.append(card);
+    const detail=link(r.href,'View research record');detail.setAttribute('aria-label','View '+labels[r.category].toLowerCase()+': '+r.title);card.append(detail);grid.append(card);
    }
    if(!matches.length)grid.append(el('p','No matching research outputs. Try clearing a filter.','evidence-empty'));
   }

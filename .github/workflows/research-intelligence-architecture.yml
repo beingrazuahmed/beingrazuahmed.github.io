@@ -1,14 +1,14 @@
 name: Research intelligence architecture audit
 on:
   push:
-    branches: [phase-14-1-research-intelligence-architecture, phase-14-2-research-taxonomy, phase-14-3-research-evidence-map, phase-14-4-public-evidence-contract, phase-14-5-research-evidence-explorer]
+    branches: [phase-14-1-research-intelligence-architecture, phase-14-2-research-taxonomy, phase-14-3-research-evidence-map, phase-14-4-public-evidence-contract, phase-14-5-research-evidence-explorer, phase-14-6-research-evidence-acceptance]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       AUDIT_REVISION: ${{ github.sha }}
     steps:
@@ -37,7 +37,7 @@ jobs:
         run: node scripts/research-evidence-explorer-audit.cjs
       - name: Install browser tools
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3
           npx playwright install --with-deps chromium
       - name: Serve checked-out site
         run: |
@@ -45,6 +45,18 @@ jobs:
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
       - name: Verify explorer interaction and responsive candidate
         run: node scripts/research-evidence-browser.cjs
+      - name: Serve exact Phase 14.4 comparison baseline
+        env:
+          EVIDENCE_BASELINE: 9341caccb29ea2767c5bc8990bd34095986d19c2
+        run: |
+          git fetch --depth=1 origin "$EVIDENCE_BASELINE"
+          git worktree add --detach /tmp/research-evidence-baseline "$EVIDENCE_BASELINE"
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory /tmp/research-evidence-baseline > /tmp/evidence-baseline.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+      - name: Accept evidence explorer accessibility and paired lab performance
+        env:
+          EVIDENCE_BASELINE: 9341caccb29ea2767c5bc8990bd34095986d19c2
+        run: node scripts/research-evidence-acceptance.cjs
       - name: Confirm no tracked source changes
         if: always()
         run: git diff --exit-code
