@@ -1,0 +1,52 @@
+name: Phase 11.21 final live release acceptance
+on:
+  push:
+    branches: [phase-11-21-live-acceptance]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase-11-21-live-acceptance
+  cancel-in-progress: true
+jobs:
+  live-acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      PHASE21_RELEASE: 9ff447d163854b54917d73eabf7bf65c89bbb6b4
+      PORTFOLIO_TEST_ORIGIN: https://beingrazuahmed.github.io/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm unchanged verified release
+        run: |
+          git merge-base --is-ancestor "$PHASE21_RELEASE" HEAD
+          git diff --exit-code "$PHASE21_RELEASE" HEAD -- '*.html' '*.js' '*.css' optimized-assets-manifest.json critical-css-manifest.json
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node scripts/portfolio.mjs check
+          node scripts/portfolio-integrity.cjs
+          node --check scripts/phase-11-21-live-acceptance.cjs
+      - name: Install pinned Chromium
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Verify exact published release and live browser readiness
+        run: node scripts/phase-11-21-live-acceptance.cjs
+      - name: Verify live no-script fallback and first-render identity
+        run: |
+          node scripts/first-render-fallback.cjs
+          node scripts/first-render-stability.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-11-21-live-acceptance
+          path: |
+            phase-11-21-artifacts/
+            quality-artifacts/
+            portfolio-integrity-report.json
+          if-no-files-found: warn
