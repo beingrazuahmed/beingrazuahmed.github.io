@@ -1,7 +1,7 @@
 name: Academic data consistency audit
 on:
   push:
-    branches: [phase-13-1-academic-data-audit, phase-13-2-research-object-identity, main]
+    branches: [phase-13-1-academic-data-audit, phase-13-2-research-object-identity, phase-13-3-lifecycle-provenance, main]
     paths:
       - 'data.js'
       - 'extra-data.js'
@@ -13,6 +13,7 @@ on:
       - 'annual-report-data.js'
       - 'optimized-assets-manifest.json'
       - 'scripts/academic-data-audit.cjs'
+      - 'scripts/academic-provenance-audit.cjs'
       - '.github/workflows/academic-data-audit.yml'
   pull_request:
     branches: [main]
@@ -37,7 +38,9 @@ jobs:
           node scripts/portfolio.mjs check
           node scripts/portfolio-integrity.cjs
       - name: Audit academic consistency and negative fixtures
-        run: node scripts/academic-data-audit.cjs --self-test
+        run: |
+          node scripts/academic-data-audit.cjs --self-test
+          node scripts/academic-provenance-audit.cjs --self-test
       - name: Confirm no tracked source changes
         if: always()
         run: git diff --exit-code
@@ -47,5 +50,6 @@ jobs:
           name: academic-data-audit
           path: |
             quality-artifacts/academic-data-audit.json
+            quality-artifacts/academic-provenance-audit.json
             portfolio-integrity-report.json
           if-no-files-found: warn
