@@ -12,12 +12,12 @@ for(const e of m.entries){
  assert.equal(e.file,expected[e.route]);assert.equal(hash(e.file),e.sha256,'Critical CSS hash mismatch '+e.file);assert.equal(fs.statSync(path.join(root,e.file)).size,e.bytes);
  assert(e.bytes<=120000,'Critical CSS exceeds 120 KB: '+e.file);assert(e.bytes<fullBytes*.35,'Critical CSS must be at least 65% smaller than full stylesheets: '+e.file);
  const html=read(e.route);
- if(e.route==='index.html'){
+ if(e.delivery==='inline'){
   const inline=html.match(/<style id="mra-critical-css" data-sha256="([a-f0-9]{64})" media="\(max-width: 1080px\)">([\s\S]*?)<\/style>/);
-  assert(inline,'Homepage inline critical CSS missing');assert.equal(inline[1],e.sha256);
+  assert(inline,'Inline critical CSS missing');assert.equal(inline[1],e.sha256);
   assert.equal(crypto.createHash('sha256').update(inline[2]).digest('hex'),e.sha256,'Inline CSS differs from validated extraction');
   assert.equal(e.delivery,'inline');
-  assert(!html.includes('id="mra-critical-css" href='),'Duplicate homepage critical CSS request');
+  assert(!html.includes('id="mra-critical-css" href='),'Duplicate critical CSS request');
  }else{assert(html.includes('id="mra-critical-css" href="'+e.file+'?v='+e.sha256.slice(0,12)+'" media="(max-width: 1080px)"'));}
  assert(html.includes("window.mraFullStylesReady=function(){var mobile=window.matchMedia('(max-width:1080px)').matches"));
  for(const s of m.fullStyles){

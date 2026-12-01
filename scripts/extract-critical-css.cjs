@@ -123,19 +123,12 @@ async function main(){
    const sha256=digest(css);
    Object.assign(entry,{bytes,sha256,matchedRules:ordered.length,sourceBytes:fullBytes,viewports:viewports.map(v=>v.name)});
    let html=fs.readFileSync(path.join(root,item.route),'utf8');
-   if(item.route==='index.html'){
-    // Inline the exact extracted first-paint CSS on the only route still suffering a mobile request-chain delay.
-    const criticalNode=/<link\b[^>]*\bid="mra-critical-css"[^>]*>|<style\b[^>]*\bid="mra-critical-css"[^>]*>[\s\S]*?<\/style>/;
-    assert(criticalNode.test(html),'Homepage critical style anchor missing');
-    assert(!/<\/style/i.test(css),'Unsafe inline critical stylesheet content');
-    html=html.replace(criticalNode,()=>'<style id="mra-critical-css" data-sha256="'+sha256+'" media="(max-width: 1080px)">'+css+'</style>');
-    entry.delivery='inline';
-   }else{
-   const hrefRe=new RegExp('(id="mra-critical-css" href=")'+item.file.replace(/\./g,'\\.')+'\\?v=[a-f0-9]{12}(")');
-   assert(hrefRe.test(html),'Critical CSS link missing '+item.route);
-   html=html.replace(hrefRe,'$1'+item.file+'?v='+sha256.slice(0,12)+'$2');
-    entry.delivery='external';
-   }
+   // Inline the exact verified first-paint rules on all three benchmark routes.
+   const criticalNode=/<link\b[^>]*\bid="mra-critical-css"[^>]*>|<style\b[^>]*\bid="mra-critical-css"[^>]*>[\s\S]*?<\/style>/;
+   assert(criticalNode.test(html),'Critical style anchor missing '+item.route);
+   assert(!/<\/style/i.test(css),'Unsafe inline critical stylesheet content');
+   html=html.replace(criticalNode,()=>'<style id="mra-critical-css" data-sha256="'+sha256+'" media="(max-width: 1080px)">'+css+'</style>');
+   entry.delivery='inline';
    fs.writeFileSync(path.join(root,item.route),html);
    for(const viewport of viewports){
     const {context,page}=await openPage(browser,item.route,viewport,'critical');

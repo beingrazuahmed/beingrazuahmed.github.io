@@ -53,8 +53,8 @@ async function main(){
     assert(result.captured,screen.name+' '+route.name+' initial hero was not captured');
     assert(!result.earlyFooter&&result.footerReady,screen.name+' '+route.name+' footer appeared before real page content or failed to render');
     assert(result.sameHero&&result.sameHeading,screen.name+' '+route.name+' replaced the first-painted hero or heading');
+    assert(result.sameHeader,screen.name+' '+route.name+' replaced the static navigation');
     if(route.image){
-      assert(result.sameHeader,screen.name+' homepage replaced the static navigation');
       assert(result.imageCaptured&&result.sameImage,screen.name+' homepage replaced the first-painted portrait');
       if(screen.width<=1080)assert.equal(result.portraitAnimation,'none',screen.name+' portrait animation must not delay first paint');
       assert(result.impactReady,screen.name+' homepage impact metrics did not hydrate');

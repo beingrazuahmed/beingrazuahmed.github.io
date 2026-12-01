@@ -16,8 +16,15 @@ for(const [p,route] of [['index.html','home'],['publications.html','publications
 if(m.homeData){
  const d=m.homeData;assert.equal(hash(d.output),d.sha256);assert.equal(fs.statSync(path.join(root,d.output)).size,d.outputBytes);
  assert(d.outputBytes<d.sourceBytes*.85);assert.equal(d.renderParity,true);assert.equal(d.collaborationParity,true);
- const home=read('index.html');assert(home.includes(d.output+'?v='+d.sha256.slice(0,12)));
- assert(!/<script src="(?:data|extra-data|coursework-data|v2-data)\.js\?/.test(home),'Homepage duplicates original data loads');
- for(const route of ['publications.html','dashboard-live.html'])assert(!read(route).includes(d.output),'Homepage data projection leaked to '+route);
+ const expected=d.routes||['index.html'];
+ if(d.routes){assert.deepEqual(d.routes,['index.html','publications.html','dashboard-live.html']);assert.deepEqual(d.modelParity,['records','snapshot','citations','timeline','collaboration','service','annual']);}
+ for(const route of ['index.html','publications.html','dashboard-live.html']){
+  const html=read(route);
+  if(expected.includes(route)){
+   assert(html.includes(d.output+'?v='+d.sha256.slice(0,12)),route+' missing shared data');
+   assert(!/<script src="(?:data|extra-data|coursework-data|v2-data)\.js\?/.test(html),route+' duplicates original data loads');
+  }else assert(!html.includes(d.output),'Unexpected compact data on '+route);
+ }
+
 }
 console.log('PASS: optimized asset hashes, source freshness, sizes and benchmark HTML references.');

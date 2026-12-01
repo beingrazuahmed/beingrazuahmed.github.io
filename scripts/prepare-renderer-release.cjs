@@ -12,37 +12,41 @@ async function main(){
  const vm=require('node:vm'),context=vm.createContext({window:{}},{codeGeneration:{strings:false,wasm:false}});
  for(const file of ['data.js','extra-data.js','coursework-data.js','v2-data.js'])new vm.Script(read(file),{filename:file}).runInContext(context,{timeout:2000});
  const D=context.window.MRA_V2,outputs=D.outputs||[];
- // Deliver the homepage's actual data requirements without transferring detailed profile biographies.
- // Keep all other data fields intact; canonical per-person pages still load the complete source.
- const personFields=['id','name','group','profilePage','affiliation','roles','portrait','cardPortraitPosition','researchInterests','links','sharedEditorial'];
- const homeData={...D,people:D.people.map(p=>Object.fromEntries(personFields.filter(k=>Object.hasOwn(p,k)).map(k=>[k,p[k]])))};
- const homeDataCode='window.MRA_V2='+JSON.stringify(homeData)+';\n';
+ // Shared data: retain public search and all non-person records; project unused profile detail.
+ const personFields=['id','name','group','profilePage','affiliation','roles','portrait','cardPortraitPosition','researchInterests','links','sharedEditorial','headline','description','shared'];
+ const compact={...D,people:D.people.map(p=>Object.fromEntries(personFields.filter(k=>Object.hasOwn(p,k)).map(k=>[k,p[k]])))};
+ const homeDataCode='window.MRA_V2='+JSON.stringify(compact)+';\n';
  const homeDataFile='v2-home-data.optimized.js';
  const rawDataFiles=['data.js','extra-data.js','coursework-data.js','v2-data.js'];
+ const modelFiles=['collaboration-intelligence.js','scholarly-service-intelligence.js','annual-report-data.js','research-intelligence.js'];
  const originalDataBytes=rawDataFiles.reduce((n,p)=>n+fs.statSync(path.join(root,p)).size,0);
- assert(Buffer.byteLength(homeDataCode)<originalDataBytes*.85,'Homepage data reduction below 15%');
- // Check the exact markup and collaboration graph against the authoritative full data.
- const renderSource=source.replace(/  render\(\);\s*\}\)\(\);\s*$/,'  window.__homeMarkup=home();\n})();');
- assert.notEqual(renderSource,source,'Cannot isolate canonical home renderer');
- const compareRender=data=>{
-  const sandbox=vm.createContext({window:{MRA_V2:data},document:{body:{dataset:{page:'home'}}}},{codeGeneration:{strings:false,wasm:false}});
-  new vm.Script(renderSource).runInContext(sandbox,{timeout:5000});
-  return sandbox.window.__homeMarkup;
- };
+ assert(Buffer.byteLength(homeDataCode)<originalDataBytes*.85,'Shared data reduction below 15%');
  const decoded=vm.createContext({window:{}});new vm.Script(homeDataCode).runInContext(decoded,{timeout:2000});
- assert.equal(compareRender(decoded.window.MRA_V2),compareRender(D),'Homepage markup changed after data projection');
- const collabSource=read('collaboration-intelligence.js');
- const collabModel=data=>{const sandbox=vm.createContext({window:{MRA_V2:data}});new vm.Script(collabSource).runInContext(sandbox,{timeout:2000});return JSON.stringify(sandbox.window.MRA_COLLABORATION.build(data));};
- assert.equal(collabModel(decoded.window.MRA_V2),collabModel(D),'Collaboration model changed after data projection');
+ const compactData=decoded.window.MRA_V2;
+ for(const [html,page] of routes){
+  const renderSource=source.replace(/  render\(\);\s*\}\)\(\);\s*$/,'  window.__routeMarkup='+page+'();\n})();');
+  assert.notEqual(renderSource,source,'Cannot isolate canonical '+page+' renderer');
+  const render=data=>{const sandbox=vm.createContext({window:{MRA_V2:data},document:{body:{dataset:{page}}}},{codeGeneration:{strings:false,wasm:false}});new vm.Script(renderSource).runInContext(sandbox,{timeout:5000});return sandbox.window.__routeMarkup;};
+  assert.equal(render(compactData),render(D),'Route markup changed after projection: '+page);
+ }
+ const models=data=>{
+  const sandbox=vm.createContext({window:{MRA_V2:data}});
+  for(const file of modelFiles)new vm.Script(read(file),{filename:file}).runInContext(sandbox,{timeout:5000});
+  const w=sandbox.window,i=w.MRA_INTELLIGENCE;
+  return {records:i.records(),snapshot:i.snapshot(),citations:i.citations(),timeline:i.timeline(),collaboration:w.MRA_COLLABORATION.build(),service:w.MRA_SCHOLARLY_SERVICE.build(),annual:w.MRA_ANNUAL_REPORT.build()};
+ };
+ const reference=models(D),projected=models(compactData);
+ for(const key of Object.keys(reference))assert.equal(JSON.stringify(projected[key]),JSON.stringify(reference[key]),'Data projection changed '+key);
  write(homeDataFile,homeDataCode);
  const homeDataHash=hash(homeDataCode);
- manifest.homeData={output:homeDataFile,sha256:homeDataHash,outputBytes:Buffer.byteLength(homeDataCode),sourceBytes:originalDataBytes,profileCount:D.people.length,renderParity:true,collaborationParity:true};
- for(const name of [...rawDataFiles,'collaboration-intelligence.js'])manifest.sources[name]=hashFile(name);
- let delivery=read('index.html');
+ manifest.homeData={output:homeDataFile,sha256:homeDataHash,outputBytes:Buffer.byteLength(homeDataCode),sourceBytes:originalDataBytes,profileCount:D.people.length,renderParity:true,collaborationParity:true,modelParity:Object.keys(reference),routes:routes.map(r=>r[0])};
+ for(const name of [...rawDataFiles,...modelFiles])manifest.sources[name]=hashFile(name);
  const dataTags=/<script src="data\.js\?v=[^"]+"[^>]*><\/script>\s*<script src="extra-data\.js\?v=[^"]+"[^>]*><\/script>\s*<script src="coursework-data\.js\?v=[^"]+"[^>]*><\/script>\s*<script src="v2-data\.js\?v=[^"]+"[^>]*><\/script>|<script src="v2-home-data\.optimized\.js\?v=[a-f0-9]+"[^>]*><\/script>/;
- assert(dataTags.test(delivery),'Homepage data delivery anchor missing');
- delivery=delivery.replace(dataTags,()=>'<script src="'+homeDataFile+'?v='+homeDataHash.slice(0,12)+'" defer></script>');
- write('index.html',delivery);
+ for(const [html] of routes){
+  let delivery=read(html);assert(dataTags.test(delivery),'Route data delivery anchor missing: '+html);
+  delivery=delivery.replace(dataTags,()=>'<script src="'+homeDataFile+'?v='+homeDataHash.slice(0,12)+'" defer></script>');write(html,delivery);
+ }
+ console.log(JSON.stringify({sharedData:manifest.homeData},null,2));
 
  const chips=[[outputs.filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length,'Published / Online'],[outputs.filter(x=>x.bucket==='accepted').length,'Accepted / Forthcoming'],[(D.service||[]).reduce((sum,item)=>sum+Number(item.reviews||0),0),'Peer Reviews'],[(D.conferences||[]).reduce((sum,event)=>sum+(event.papers||[]).length,0),'Conference Contributions']];
  const homeMarkup=read('index.html');
@@ -58,12 +62,13 @@ async function main(){
  const navStart=source.indexOf('  const nav = ['),headerEnd=source.indexOf('  function header(){',navStart);
  assert(navStart>=0&&headerEnd>navStart,'Canonical navigation template missing');
  const navSource=source.slice(navStart,headerEnd);
- const staticHeader=new vm.Script(navSource+'\nheaderMarkup("home");').runInContext(context,{timeout:2000});
- assert(typeof staticHeader==='string'&&staticHeader.includes('id="primaryNav"')&&staticHeader.includes('aria-current="page"'),'Static navigation generation failed');
  const headerPattern=/<header id="site-header">[\s\S]*?<\/header>/;
- const withMetrics=read('index.html');assert(headerPattern.test(withMetrics),'Static header anchor missing');
- write('index.html',withMetrics.replace(headerPattern,()=>'<header id="site-header">'+staticHeader+'</header>'));
-
+ for(const [html,page] of routes){
+  const staticHeader=new vm.Script(navSource+'\nheaderMarkup('+JSON.stringify(page)+');').runInContext(context,{timeout:2000});
+  assert(typeof staticHeader==='string'&&staticHeader.includes('id="primaryNav"')&&staticHeader.includes('aria-current="page"'),'Static navigation generation failed: '+page);
+  const markup=read(html);assert(headerPattern.test(markup),'Static header anchor missing: '+html);
+  write(html,markup.replace(headerPattern,()=>'<header id="site-header">'+staticHeader+'</header>'));
+ }
 
  assert.equal(manifest.schema,1);assert.equal(manifest.entries.length,5);
  for(const file of ['v2.optimized.css','v2-extra.optimized.css'])assert(fs.existsSync(path.join(root,file)),'Validated CSS missing: '+file);
