@@ -13,11 +13,13 @@ async function main(){
    for(const route of routes){
     const page=await context.newPage();
     await page.addInitScript(()=>{
-      const state=window.__mraHeroCapture={hero:null,heading:null,image:null,header:null,earlyFooter:false};
+      const state=window.__mraHeroCapture={hero:null,heading:null,image:null,header:null,directory:null,publicationCard:null,earlyFooter:false};
       const capture=()=>{
         const footer=document.querySelector('#site-footer .footer');const main=document.querySelector('#page-content');
         if(footer&&main&&!main.querySelector(':scope > section:not(.hero)'))state.earlyFooter=true;
         if(!state.header)state.header=document.querySelector('#site-header #primaryNav');
+        if(!state.directory)state.directory=document.querySelector('.publication-directory');
+        if(!state.publicationCard)state.publicationCard=document.querySelector('#published-articles .publication-group-grid > article');
         if(state.hero)return;
         const hero=document.querySelector('#page-content > .hero');
         const heading=hero?.querySelector('h1');
@@ -43,6 +45,9 @@ async function main(){
       earlyFooter:!!window.__mraHeroCapture?.earlyFooter,
       footerReady:!!document.querySelector('#site-footer .footer'),
       sameHeader:window.__mraHeroCapture?.header===document.querySelector('#site-header #primaryNav'),
+      staticPublications:document.querySelector('#page-content')?.dataset.mraPrerendered==='publications',
+      sameDirectory:!!window.__mraHeroCapture?.directory&&window.__mraHeroCapture.directory===document.querySelector('.publication-directory'),
+      samePublicationCard:!!window.__mraHeroCapture?.publicationCard&&window.__mraHeroCapture.publicationCard===document.querySelector('#published-articles .publication-group-grid > article'),
       sameHero:window.__mraHeroCapture?.hero===document.querySelector('#page-content > .hero'),
       sameHeading:window.__mraHeroCapture?.heading===document.querySelector('#page-content > .hero h1'),
       imageCaptured:!!window.__mraHeroCapture?.image,
@@ -54,6 +59,7 @@ async function main(){
     assert(!result.earlyFooter&&result.footerReady,screen.name+' '+route.name+' footer appeared before real page content or failed to render');
     assert(result.sameHero&&result.sameHeading,screen.name+' '+route.name+' replaced the first-painted hero or heading');
     assert(result.sameHeader,screen.name+' '+route.name+' replaced the static navigation');
+    if(route.name==='publications'){assert(result.staticPublications&&result.sameDirectory&&result.samePublicationCard,screen.name+' publication directory or first record was replaced during hydration');}
     if(route.image){
       assert(result.imageCaptured&&result.sameImage,screen.name+' homepage replaced the first-painted portrait');
       if(screen.width<=1080)assert.equal(result.portraitAnimation,'none',screen.name+' portrait animation must not delay first paint');

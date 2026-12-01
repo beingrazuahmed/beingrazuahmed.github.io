@@ -8,6 +8,7 @@ const routes=[{route:'index.html',file:'critical-home.css'},{route:'publications
 const digest=s=>crypto.createHash('sha256').update(s).digest('hex');
 const comparePath=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]??-1)!==(y[i]??-1))return (x[i]??-1)-(y[i]??-1);}return 0;};
 const snapshotSelectors=['.skip','#site-header .topbar','#site-header .nav-shell','#site-header .brand','#site-header .monogram','#site-header #menuBtn','#site-header #primaryNav','#mobilePanel','#page-content > .hero','#page-content > .hero .container','#page-content > .hero h1','#page-content > .hero .lede','#page-content > .hero .hero-grid-premium','#page-content > .hero .hero-copy','#page-content > .hero .hero-impact','#homeHero .impact-chip','#homeHero .impact-chip strong','#homeHero .impact-chip span','#page-content > .hero .portrait-stage','#page-content > .hero img.hero-portrait','.hero-home .hero-role-line','.hero-home .hero-intro','.hero-home .hero-status-line','.hero-home .hero-opportunity','.hero-home .hero-actions','.hero-home .portrait-frame','.hero.compact .eyebrow','.hero.compact .hero-domain-eyebrow'];
+snapshotSelectors.push('.publication-directory','.publication-controls','#pubSearch','#pubSectionNav','#published-articles','#published-articles .publication-group-grid','#published-articles .publication-group-grid > article:first-child','#citation-export');
 const snapshotProps=['display','position','gridTemplateColumns','gridTemplateRows','gap','padding','margin','fontFamily','fontSize','fontWeight','lineHeight','minHeight','height','width','maxWidth','borderRadius','objectFit','aspectRatio','transform','animationName','opacity','visibility','color','backgroundColor','boxShadow','textAlign','letterSpacing','whiteSpace','overflow','overflowX','overflowY','flex','alignItems','justifyContent'];
 const round=n=>Math.round(n*2)/2;
 async function waitForShell(page){
@@ -42,6 +43,8 @@ async function inspect(page,collectRules){
  return page.evaluate(({fullFiles,snapshotSelectors,snapshotProps,collectRules})=>{
   const round=n=>Math.round(n*2)/2;
   const elements=[document.documentElement,document.body,...document.querySelectorAll('body > .skip, #site-header, #site-header *, #mobilePanel, #mobilePanel *, #page-content > .hero, #page-content > .hero *')];
+  // Include publication controls and every initial scholarly card in the first-paint cascade.
+  if(document.body.dataset.page==='publications'&&document.querySelector('[data-mra-prerendered="publications"]'))elements.push(...document.querySelectorAll('#page-content .publication-directory, #page-content .publication-directory *, #citation-export, #citation-export *'));
   const unique=[...new Set(elements)];
   const themeRule=s=>/:root[^{}]*\[data-(?:mode|theme)/i.test(s);
   const matches=selector=>{

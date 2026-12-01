@@ -4359,6 +4359,12 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
       whenFullStylesReady(renderHomeBelowFold);
       return;
     }
+    // Static publication records are already rendered by the release builder.
+    // Keep the actual DOM, anchors, images, and citation controls intact.
+    if(page==='publications'&&main.dataset.mraPrerendered==='publications'&&main.querySelector('#published-articles')&&main.querySelector('#citation-export')){
+      whenFullStylesReady(()=>{footer();clock();initializePageFeatures();announcePageRendered();});
+      return;
+    }
     if((page==='publications'||page==='dashboard')&&main.firstElementChild?.classList.contains('hero')){
       let completed=false;
       const renderPageBelowFold=()=>{

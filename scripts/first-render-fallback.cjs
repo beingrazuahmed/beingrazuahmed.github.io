@@ -19,6 +19,7 @@ async function main(){
     const metrics=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,bodyText:document.body.innerText.length}));
     assert(metrics.bodyText>40,screen.name+' '+route.path+' fallback content missing');
     assert(metrics.scroll-metrics.width<=8,screen.name+' '+route.path+' horizontal overflow '+(metrics.scroll-metrics.width));
+    if(route.path==='publications.html'){assert(await page.locator('#published-articles .publication-group-grid > article').count()>0,'Published records must remain present without JavaScript');assert(await page.locator('#published-dataset a[href^="https://doi.org/"]').count()>0,'Dataset DOI must remain present without JavaScript');}
     if(route.image){const img=page.locator(route.image);await img.waitFor({state:'visible'});await img.evaluate(async el=>{await el.decode();if(!el.naturalWidth)throw Error('Homepage portrait failed to load');});}
     results.push({viewport:screen.name,route:route.path||'home',heading:(await heading.innerText()).replace(/\s+/g,' ').trim(),bodyText:metrics.bodyText,overflow:metrics.scroll-metrics.width});
     await page.close();

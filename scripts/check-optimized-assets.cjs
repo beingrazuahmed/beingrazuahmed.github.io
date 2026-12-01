@@ -26,6 +26,12 @@ if(m.routeStyles){
   for(const route of e.routes)assert(!read(route).includes(e.canonical+'?v='),route+' duplicates original full stylesheet');
  }
 }
+if(m.publicationsPrerender){
+ const p=m.publicationsPrerender,markup=read(p.route).match(/<main id="page-content" data-mra-prerendered="publications">([\s\S]*?)<\/main>/)?.[1];
+ assert(markup,'Missing static publication markup');assert.equal(p.canonicalParity,true);
+ assert.equal(crypto.createHash('sha256').update(markup).digest('hex'),p.sha256);
+ assert.equal(Buffer.byteLength(markup),p.bytes);assert(markup.includes('id="published-articles"')&&markup.includes('id="citation-export"'));
+}
 if(m.homeData){
  const d=m.homeData;assert.equal(hash(d.output),d.sha256);assert.equal(fs.statSync(path.join(root,d.output)).size,d.outputBytes);
  assert(d.outputBytes<d.sourceBytes*.85);assert.equal(d.renderParity,true);assert.equal(d.collaborationParity,true);

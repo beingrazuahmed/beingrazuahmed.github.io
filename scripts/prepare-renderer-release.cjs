@@ -26,11 +26,12 @@ async function main(){
  assert(Buffer.byteLength(homeDataCode)<originalDataBytes*.65,'Shared data reduction below 35%');
  const decoded=vm.createContext({window:{}});new vm.Script(homeDataCode).runInContext(decoded,{timeout:2000});
  const compactData=decoded.window.MRA_V2;
+ const renderedRoutes={};
  for(const [html,page] of routes){
   const renderSource=source.replace(/  render\(\);\s*\}\)\(\);\s*$/,'  window.__routeMarkup='+page+'();\n})();');
   assert.notEqual(renderSource,source,'Cannot isolate canonical '+page+' renderer');
   const render=data=>{const sandbox=vm.createContext({window:{MRA_V2:data},document:{body:{dataset:{page}}}},{codeGeneration:{strings:false,wasm:false}});new vm.Script(renderSource).runInContext(sandbox,{timeout:5000});return sandbox.window.__routeMarkup;};
-  assert.equal(render(compactData),render(D),'Route markup changed after projection: '+page);
+  const referenceMarkup=render(D);assert.equal(render(compactData),referenceMarkup,'Route markup changed after projection: '+page);renderedRoutes[page]=referenceMarkup;
  }
  const models=data=>{
   const sandbox=vm.createContext({window:{MRA_V2:data}});
@@ -49,6 +50,15 @@ async function main(){
   let delivery=read(html);assert(dataTags.test(delivery),'Route data delivery anchor missing: '+html);
   delivery=delivery.replace(dataTags,()=>'<script src="'+homeDataFile+'?v='+homeDataHash.slice(0,12)+'" defer></script>');write(html,delivery);
  }
+ // Publish real scholarly records as initial HTML, generated from the same canonical renderer.
+ const publicationMarkup=renderedRoutes.publications.trim();
+ assert(publicationMarkup.startsWith('<section class="hero compact">')&&publicationMarkup.includes('id="published-articles"')&&publicationMarkup.includes('id="citation-export"'),'Incomplete static publication markup');
+ assert(!/<\/main\b|<script\b/i.test(publicationMarkup),'Unexpected document boundary in publication renderer');
+ const publicationFile='publications.html',oldPublication=read(publicationFile);
+ const publicationMain=/<main id="page-content"(?: data-mra-prerendered="publications")?>[\s\S]*?<\/main>/;
+ assert(publicationMain.test(oldPublication),'Static publication main anchor missing');
+ write(publicationFile,oldPublication.replace(publicationMain,()=>'<main id="page-content" data-mra-prerendered="publications">'+publicationMarkup+'</main>'));
+ manifest.publicationsPrerender={route:publicationFile,sha256:hash(publicationMarkup),bytes:Buffer.byteLength(publicationMarkup),canonicalParity:true};
  console.log(JSON.stringify({sharedData:manifest.homeData},null,2));
 
  // A conservative shared full stylesheet pair for the benchmark routes. Only discard a selector
