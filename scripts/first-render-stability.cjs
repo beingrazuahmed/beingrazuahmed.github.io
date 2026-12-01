@@ -13,10 +13,11 @@ async function main(){
    for(const route of routes){
     const page=await context.newPage();
     await page.addInitScript(()=>{
-      const state=window.__mraHeroCapture={hero:null,heading:null,image:null,earlyFooter:false};
+      const state=window.__mraHeroCapture={hero:null,heading:null,image:null,header:null,earlyFooter:false};
       const capture=()=>{
         const footer=document.querySelector('#site-footer .footer');const main=document.querySelector('#page-content');
         if(footer&&main&&!main.querySelector(':scope > section:not(.hero)'))state.earlyFooter=true;
+        if(!state.header)state.header=document.querySelector('#site-header #primaryNav');
         if(state.hero)return;
         const hero=document.querySelector('#page-content > .hero');
         const heading=hero?.querySelector('h1');
@@ -41,6 +42,7 @@ async function main(){
       captured:!!window.__mraHeroCapture?.heading,
       earlyFooter:!!window.__mraHeroCapture?.earlyFooter,
       footerReady:!!document.querySelector('#site-footer .footer'),
+      sameHeader:window.__mraHeroCapture?.header===document.querySelector('#site-header #primaryNav'),
       sameHero:window.__mraHeroCapture?.hero===document.querySelector('#page-content > .hero'),
       sameHeading:window.__mraHeroCapture?.heading===document.querySelector('#page-content > .hero h1'),
       imageCaptured:!!window.__mraHeroCapture?.image,
@@ -52,6 +54,7 @@ async function main(){
     assert(!result.earlyFooter&&result.footerReady,screen.name+' '+route.name+' footer appeared before real page content or failed to render');
     assert(result.sameHero&&result.sameHeading,screen.name+' '+route.name+' replaced the first-painted hero or heading');
     if(route.image){
+      assert(result.sameHeader,screen.name+' homepage replaced the static navigation');
       assert(result.imageCaptured&&result.sameImage,screen.name+' homepage replaced the first-painted portrait');
       if(screen.width<=1080)assert.equal(result.portraitAnimation,'none',screen.name+' portrait animation must not delay first paint');
       assert(result.impactReady,screen.name+' homepage impact metrics did not hydrate');

@@ -28,9 +28,8 @@
     ['network','Network & Impact','network.html'],['resources','Resources','resources.html'],['gallery','Gallery','gallery.html'],['dashboard','Dashboard','dashboard-live.html?v=20260923-dashboardlive56'],['contact','Contact','contact.html']
   ];
 
-  function header(){
-    const el = $('#site-header'); if(!el) return;
-    el.innerHTML = `<div class="topbar"><div class="container nav-shell">
+  function headerMarkup(page){
+    return `<div class="topbar"><div class="container nav-shell">
       <a class="brand" href="index.html"><span class="monogram">MRA</span><span class="brand-name"><span class="brand-primary">Md. Razu</span><span class="brand-accent">Ahmed</span></span></a>
       <div class="nav-scroll-zone">
         <button class="nav-scroll-btn left" id="navScrollLeft" type="button" aria-label="Scroll navigation left">‹</button>
@@ -39,6 +38,11 @@
       </div>
       <div class="nav-actions"><a class="btn ghost desktop-only" href="ask-razu.html">Ask Razu AI</a><button class="icon-btn" id="searchBtn" aria-label="Search">⌕</button><button class="icon-btn" id="settingsBtn" type="button" aria-label="Appearance settings" aria-controls="settings" aria-expanded="false">◐</button><button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-controls="mobilePanel" aria-expanded="false"><span class="mobile-menu-open-icon" aria-hidden="true">☰</span><span class="mobile-menu-close-icon" aria-hidden="true">×</span></button></div>
     </div></div><nav class="mobile-panel" id="mobilePanel" aria-label="Mobile navigation">${nav.map(([k,l,h])=>`<a href="${h}" ${(page===k||(page==='network-profile'&&k==='network')||(['blogs','notes','reading'].includes(page)&&k==='resources'))?'aria-current="page"':''}>${l}</a>`).join('')}<a href="blogs.html" ${page==='blogs'?'aria-current="page"':''}>Research Blog</a><a href="notes.html" ${page==='notes'?'aria-current="page"':''}>Academic Notes</a><a href="ask-razu.html">Ask Razu AI</a><a href="cv.html">CV</a></nav>`;
+  }
+
+  function header(){
+    const el = $('#site-header'); if(!el) return;
+    if(!el.querySelector('#primaryNav'))el.innerHTML=headerMarkup(page);
 
     const menuBtn = $('#menuBtn');
     const mobilePanel = $('#mobilePanel');
@@ -4332,7 +4336,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
     };
     const whenFullStylesReady=callback=>{
       let completed=false,timer=0;
-      const run=()=>{if(completed)return;completed=true;if(timer)clearTimeout(timer);if(page==='dashboard'||page==='publications')callback();else requestAnimationFrame(callback);};
+      const run=()=>{if(completed)return;completed=true;if(timer)clearTimeout(timer);callback();};
       if(window.__MRA_CRITICAL_EXTRACTION__)return;
       if(window.__MRA_FULL_STYLES_READY__){run();return;}
       document.addEventListener('mra:fullstylesready',run,{once:true});

@@ -22,6 +22,16 @@ async function main(){
  assert(closing>=0,'Metric container missing closing tag');
  const metricHtml='<div class="hero-impact" aria-label="Research profile highlights">'+chips.map(([n,label])=>'<div class="impact-chip"><strong>'+n+'</strong><span>'+label+'</span></div>').join('')+'</div>\n';
  write('index.html',homeMarkup.slice(0,impactStart)+metricHtml+homeMarkup.slice(impactEnd));
+ // Generate the actual first-painted header from the canonical renderer, not a duplicate design.
+ const navStart=source.indexOf('  const nav = ['),headerEnd=source.indexOf('  function header(){',navStart);
+ assert(navStart>=0&&headerEnd>navStart,'Canonical navigation template missing');
+ const navSource=source.slice(navStart,headerEnd);
+ const staticHeader=new vm.Script(navSource+'\nheaderMarkup("home");').runInContext(context,{timeout:2000});
+ assert(typeof staticHeader==='string'&&staticHeader.includes('id="primaryNav"')&&staticHeader.includes('aria-current="page"'),'Static navigation generation failed');
+ const headerPattern=/<header id="site-header">[\s\S]*?<\/header>/;
+ const withMetrics=read('index.html');assert(headerPattern.test(withMetrics),'Static header anchor missing');
+ write('index.html',withMetrics.replace(headerPattern,()=>'<header id="site-header">'+staticHeader+'</header>'));
+
 
  assert.equal(manifest.schema,1);assert.equal(manifest.entries.length,5);
  for(const file of ['v2.optimized.css','v2-extra.optimized.css'])assert(fs.existsSync(path.join(root,file)),'Validated CSS missing: '+file);
