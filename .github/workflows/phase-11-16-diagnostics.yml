@@ -1,0 +1,42 @@
+name: Phase 11.16 live release and paint diagnostics
+on:
+  push:
+    branches: [phase-11-16-production-diagnostics]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase-11-16-diagnostics
+  cancel-in-progress: true
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      PHASE16_RELEASE: 64c9309e47b183553f1eff224003cd17fe48c4c0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned diagnostic browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Verify unchanged release source
+        run: |
+          git diff --exit-code "$PHASE16_RELEASE" HEAD -- index.html publications.html dashboard-live.html v2-app.js v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js v2-home-data.optimized.js v2.benchmark.optimized.css v2-extra.benchmark.optimized.css optimized-assets-manifest.json critical-css-manifest.json
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node --check scripts/phase-11-16-diagnostics.cjs
+      - name: Compare live release hashes and capture paint timeline
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/phase16-server.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          node scripts/phase-11-16-diagnostics.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-11-16-paint-diagnostics
+          path: phase-11-16-artifacts/
+          if-no-files-found: warn
