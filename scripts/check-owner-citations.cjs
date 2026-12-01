@@ -406,8 +406,15 @@ async function main(){
     'Projects submenu must identify the AI employment field-survey study');
   assert(text('v2-app.js').includes("esc(article.title||'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh')"),
     'Field survey heading must use the final official accepted article title');
-  assert(projects.includes('field-survey-project.css?v=20261106-ai-official-title3'),
-    'Field survey heading styling must use the current version');
+  assert(/<link\b[^>]*href="field-survey-project\.css\?v=[\w-]+"[^>]*>/.test(projects),
+    'Field survey stylesheet must be loaded with a cache version');
+  const surveyCss=text('field-survey-project.css');
+  assert(/\.survey-project-head h2\s*\{[^}]*font-size:clamp\(/.test(surveyCss),
+    'Field survey heading must retain its responsive typography');
+  for(const selector of ['.survey-project-image','.survey-project-image img']){
+    const rule=surveyCss.split('body[data-page="projects"] '+selector+'{')[1]?.split('}')[0]||'';
+    assert(/background:\s*#fff(?:;|$)/i.test(rule),'Field survey diagram must have a white background: '+selector);
+  }
   assert(projects.includes('ask-razu-project.css?v=20261106-ask-redesign6'));
   assert(/ask-razu-project\.js\?v=[\w-]+/.test(projects));
   assert(projects.indexOf('src="ask-razu-project.js') < projects.indexOf('src="v2-app.js'),
