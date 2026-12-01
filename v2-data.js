@@ -1443,7 +1443,7 @@
       degree: 'Bachelor of Science (B.Sc. Hons.) in Statistics',
       institution: 'Department of Statistics (now Department of Statistics and Data Science), Pabna University of Science and Technology (PUST), Pabna-6600, Bangladesh',
       year: '2021 · held in 2024',
-      detail: 'B.Sc. Statistical Project: “Predicting the Risk of Developing Chronic Kidney Disease.” Statistical Field Survey: “Measuring Attitudes towards AI’s Impact on the Job Market in Bangladesh: A Study at Pabna University of Science and Technology.”'
+      detail: 'Merit Position: 15th. B.Sc. Statistical Project: “Predicting the Risk of Developing Chronic Kidney Disease.” Statistical Field Survey: “Measuring Attitudes towards AI’s Impact on the Job Market in Bangladesh: A Study at Pabna University of Science and Technology.”'
     }
   ],
 
