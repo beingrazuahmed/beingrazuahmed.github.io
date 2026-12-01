@@ -204,3 +204,5 @@ jobs:
             quality-artifacts/
             portfolio-integrity-report.json
           if-no-files-found: warn
+
+# Phase 13.7 disposable no-op rehearsal: comment only; DO NOT MERGE.
