@@ -16,7 +16,7 @@ function server(gzip,port=8766){
    if(!item){const raw=fs.readFileSync(file),ext=path.extname(file).toLowerCase();item={raw,ext,zip:compressible.has(ext)?zlib.gzipSync(raw,{level:6}):null};cache.set(file,item);}
    const compressed=gzip&&item.zip&&/\bgzip\b/.test(req.headers['accept-encoding']||'');
    const body=compressed?item.zip:item.raw;
-   res.writeHead(200,{'Content-Type':types[item.ext]||'application/octet-stream','Content-Length':body.length,'Cache-Control':'no-store','Vary':'Accept-Encoding',...(compressed?{'Content-Encoding':'gzip'}:{})});
+   res.writeHead(200,{'Content-Type':types[item.ext]||'application/octet-stream','Content-Length':body.length,'Cache-Control':'public, max-age=600','Vary':'Accept-Encoding',...(compressed?{'Content-Encoding':'gzip'}:{})});
    res.end(req.method==='HEAD'?undefined:body);
   }catch(e){res.writeHead(404);res.end();}
  });

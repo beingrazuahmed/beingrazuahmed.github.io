@@ -19,8 +19,8 @@ async function main(){
      const url=new URL(file,origin);url.searchParams.set('v',expected.slice(0,12));
      const r=await fetch(url,{headers:{'Accept-Encoding':'gzip','Cache-Control':'no-cache'},signal:AbortSignal.timeout(20000)});
      const actual=hash(Buffer.from(await r.arrayBuffer()));
-     row={file,label,status:r.status,encoding:r.headers.get('content-encoding'),compressedBytes:Number(r.headers.get('content-length'))||null,expected,actual,attempt};
-     row.pass=r.ok&&actual===expected&&row.encoding==='gzip';
+     row={file,label,status:r.status,encoding:r.headers.get('content-encoding'),cacheControl:r.headers.get('cache-control'),compressedBytes:Number(r.headers.get('content-length'))||null,expected,actual,attempt};
+     row.pass=r.ok&&actual===expected&&row.encoding==='gzip'&&(label!=='local-gzip'||row.cacheControl==='public, max-age=600');
      if(row.pass)break;
     }catch(e){row={file,label,pass:false,error:String(e.message),attempt};}
     if(attempt<3)await new Promise(r=>setTimeout(r,1000));

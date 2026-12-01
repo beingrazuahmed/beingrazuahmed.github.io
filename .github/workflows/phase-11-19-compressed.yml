@@ -85,11 +85,17 @@ jobs:
       - name: Three complete compressed-delivery Lighthouse audits
         run: |
           set -euo pipefail
+          status=0
           for rep in 1 2 3; do
-            node scripts/production-lighthouse.cjs
-            mv quality-artifacts "phase-11-19-artifacts/gzip-rep-$rep"
+            node scripts/production-lighthouse.cjs || status=1
+            if [ -d quality-artifacts ]; then
+              mv quality-artifacts "phase-11-19-artifacts/gzip-rep-$rep"
+            else
+              status=1
+            fi
           done
-          node scripts/phase-11-19-reference.cjs
+          node scripts/phase-11-19-reference.cjs || status=1
+          exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
