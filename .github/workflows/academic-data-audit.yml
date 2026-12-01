@@ -1,0 +1,37 @@
+name: Academic data consistency audit
+on:
+  push:
+    branches: [phase-13-1-academic-data-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      AUDIT_REVISION: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate source and academic data
+        run: |
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node scripts/portfolio.mjs check
+          node scripts/portfolio-integrity.cjs
+      - name: Audit academic consistency and negative fixtures
+        run: node scripts/academic-data-audit.cjs --self-test
+      - name: Confirm no tracked source changes
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: academic-data-audit
+          path: |
+            quality-artifacts/academic-data-audit.json
+            portfolio-integrity-report.json
+          if-no-files-found: warn
