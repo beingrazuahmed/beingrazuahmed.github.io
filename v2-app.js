@@ -4326,13 +4326,21 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
     if(!main)return;
     const map={home,activity:latestActivity,profile,languages,research,publications,projects,academic,experience,conferences,workshops,recognition,network,'network-profile':networkProfile,resources,blogs:knowledgeView,notes:knowledgeView,reading:knowledgeView,gallery,dashboard,'ask-razu':askRazu,contact,copyright:copyrightPage};
     const announcePageRendered=()=>{window.__MRA_PAGE_RENDERED__=page;document.dispatchEvent(new CustomEvent('mra:page-rendered',{detail:{page}}));};
-    const initializePageFeatures=()=>{
-      try{settings();}catch(err){console.error('MRA appearance controls failed to initialize:',err);document.documentElement.dataset.theme=document.documentElement.dataset.theme||'scientific';document.documentElement.dataset.mode=document.documentElement.dataset.mode||'light';document.documentElement.dataset.motion=document.documentElement.dataset.motion||'balanced';}
-      try{initResearchConstellation();}catch(err){console.error('MRA constellation failed to initialize:',err);}
-      try{initInteractive();}catch(err){console.error('MRA interactive controls failed to initialize:',err);}
-      try{window.MRA_INTELLIGENCE_ACTIVATE?.();}catch(err){console.error('Research intelligence controls failed:',err);}
-      try{window.MRA_PROJECT_HUB_ACTIVATE?.();}catch(err){console.error('Project directory controls failed to initialize:',err);}
-      try{window.MRA_HEART_ACTIVATE?.();}catch(err){console.error('BS-CCFS figure gallery initialization failed:',err);}
+    const initializePageFeatures=(after=null,split=false)=>{
+      const stages=[
+        ()=>{try{settings();}catch(err){console.error('MRA appearance controls failed to initialize:',err);document.documentElement.dataset.theme=document.documentElement.dataset.theme||'scientific';document.documentElement.dataset.mode=document.documentElement.dataset.mode||'light';document.documentElement.dataset.motion=document.documentElement.dataset.motion||'balanced';}},
+        ()=>{try{initResearchConstellation();}catch(err){console.error('MRA constellation failed to initialize:',err);}},
+        ()=>{try{initInteractive();}catch(err){console.error('MRA interactive controls failed to initialize:',err);}},
+        ()=>{try{window.MRA_INTELLIGENCE_ACTIVATE?.();}catch(err){console.error('Research intelligence controls failed:',err);}},
+        ()=>{try{window.MRA_PROJECT_HUB_ACTIVATE?.();}catch(err){console.error('Project directory controls failed to initialize:',err);}},
+        ()=>{try{window.MRA_HEART_ACTIVATE?.();}catch(err){console.error('BS-CCFS figure gallery initialization failed:',err);}},
+      ];
+      // Keep the exact feature order. Yield only between real initialization tasks on tablets.
+      // No fixed idle delay; page readiness is announced only after every stage has executed.
+      if(!split){for(const stage of stages)stage();after?.();return;}
+      let index=0;
+      const advance=()=>{stages[index++]();if(index<stages.length)setTimeout(advance,0);else after?.();};
+      advance();
     };
     const whenFullStylesReady=callback=>{
       let completed=false,timer=0;
@@ -4354,7 +4362,9 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
           for(const child of Array.from(main.childNodes)){if(child!==currentHero)child.remove();}
           nextHero.remove();main.append(template.content);
         }else{main.innerHTML=markup;}
-        footer();clock();initializePageFeatures();announcePageRendered();
+        footer();clock();
+        const tablet=window.matchMedia('(min-width: 761px) and (max-width: 1080px)').matches&&!document.hidden;
+        initializePageFeatures(announcePageRendered,tablet);
       };
       // On portable screens, give the already-visible static hero a paint opportunity
       // after the full stylesheet swap before constructing the below-fold DOM.
