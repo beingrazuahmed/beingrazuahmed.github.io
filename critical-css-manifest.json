@@ -19,8 +19,8 @@
     {
       "route": "index.html",
       "file": "critical-home.css",
-      "bytes": 55730,
-      "sha256": "b017cde20931e138f8d4b96dc817f801867f9ff7ab8b365275ff0936637263be",
+      "bytes": 50534,
+      "sha256": "9ab649371a60cb60bab53c39b0ea797e9dab3859ad32f6117566a89cfc19c60c",
       "matchedRules": 415,
       "sourceBytes": 465071,
       "viewports": [
@@ -28,13 +28,14 @@
         "tablet-portrait",
         "tablet-landscape"
       ],
-      "delivery": "inline"
+      "delivery": "inline",
+      "unminifiedBytes": 55730
     },
     {
       "route": "publications.html",
       "file": "critical-publications.css",
-      "bytes": 64408,
-      "sha256": "97b8b1b64b334aef516892d02c963a0e6dba7b52aab8772bc0df643baea7f5b8",
+      "bytes": 58477,
+      "sha256": "785966d59a2395cd3dc8952be397f5fb9576efa75440869545b5dbdb6901cc2c",
       "matchedRules": 456,
       "sourceBytes": 465071,
       "viewports": [
@@ -42,13 +43,14 @@
         "tablet-portrait",
         "tablet-landscape"
       ],
-      "delivery": "inline"
+      "delivery": "inline",
+      "unminifiedBytes": 64408
     },
     {
       "route": "dashboard-live.html",
       "file": "critical-dashboard.css",
-      "bytes": 30094,
-      "sha256": "fc1c3d82b36c7c22c01a730194d5919731afbec76d571370f550026a400f1315",
+      "bytes": 27402,
+      "sha256": "fe5f5ffe49e577b6632bc41b713b94910899fc0381aa6665caaf569aaac502f0",
       "matchedRules": 204,
       "sourceBytes": 465071,
       "viewports": [
@@ -56,7 +58,8 @@
         "tablet-portrait",
         "tablet-landscape"
       ],
-      "delivery": "inline"
+      "delivery": "inline",
+      "unminifiedBytes": 30094
     }
   ],
   "extraction": {
