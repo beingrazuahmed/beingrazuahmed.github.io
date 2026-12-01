@@ -114,17 +114,25 @@ async function main(){
     if(!block||block.key!==key){block={key,wrappers:rule.wrappers,rules:[]};blocks.push(block);}
     block.rules.push(rule.cssText);
    }
-   const css=blocks.map(block=>{
+   const unminifiedCss=blocks.map(block=>{
     let body=block.rules.join('\n');
     for(let i=block.wrappers.length-1;i>=0;i--){const w=block.wrappers[i];body='@'+w.type+' '+w.condition+'{\n'+body+'\n}';}
     return body;
    }).join('\n')+'\n';
+   // Reduce the inline HTML payload without selector pruning or declaration reordering.
+   // Preserve the existing full computed-style, geometry and pseudo-element parity gate.
+   const {transform}=require('esbuild');
+   const compact=await transform(unminifiedCss,{loader:'css',minifyWhitespace:true,minifySyntax:false,minifyIdentifiers:false,legalComments:'inline'});
+   assert.equal(compact.warnings.length,0,'Critical CSS minifier warnings: '+item.route);
+   const css=compact.code;
+   const unminifiedBytes=Buffer.byteLength(unminifiedCss);
    const bytes=Buffer.byteLength(css);
+   assert(bytes<unminifiedBytes,'Critical CSS whitespace minification did not reduce payload: '+item.route);
    assert(bytes<fullBytes*.35,'Critical CSS reduction below 65% for '+item.route+': '+fullBytes+' -> '+bytes);
    assert(bytes<=120000,'Critical CSS exceeds 120 KB for '+item.route+': '+bytes);
    fs.writeFileSync(path.join(root,item.file),css);
    const sha256=digest(css);
-   Object.assign(entry,{bytes,sha256,matchedRules:ordered.length,sourceBytes:fullBytes,viewports:viewports.map(v=>v.name)});
+   Object.assign(entry,{bytes,unminifiedBytes,sha256,matchedRules:ordered.length,sourceBytes:fullBytes,viewports:viewports.map(v=>v.name)});
    let html=fs.readFileSync(path.join(root,item.route),'utf8');
    // Inline the exact verified first-paint rules on all three benchmark routes.
    const criticalNode=/<link\b[^>]*\bid="mra-critical-css"[^>]*>|<style\b[^>]*\bid="mra-critical-css"[^>]*>[\s\S]*?<\/style>/;
@@ -148,7 +156,7 @@ async function main(){
      }
     }finally{await context.close();}
    }
-   reports.push({route:item.route,file:item.file,sourceBytes:fullBytes,optimizedBytes:bytes,reductionPercent:Number((100*(1-bytes/fullBytes)).toFixed(1)),matchedRules:ordered.length,sha256,viewports:viewports.map(v=>v.name)});
+   reports.push({route:item.route,file:item.file,sourceBytes:fullBytes,optimizedBytes:bytes,unminifiedBytes,inlineSavingsBytes:unminifiedBytes-bytes,reductionPercent:Number((100*(1-bytes/fullBytes)).toFixed(1)),matchedRules:ordered.length,sha256,viewports:viewports.map(v=>v.name)});
   }
   manifest.extraction={method:'viewport-matched CSSOM rules from full production stylesheets',scope:'site header and initial static hero',viewports:viewports.map(v=>({name:v.name,width:v.width,height:v.height}))};
   fs.writeFileSync(path.join(root,'critical-css-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
