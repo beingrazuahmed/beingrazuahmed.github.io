@@ -1109,13 +1109,13 @@
     degree: 'Master of Science (M.S., Thesis) in Statistics',
     institution: 'Department of Statistics (now Department of Statistics and Data Science), Pabna University of Science and Technology (PUST), Pabna-6600, Bangladesh',
     year: '2023 · held in 2026',
-    detail: 'CGPA: 3.99/4.00. Thesis: “A Multimodal Deep Learning Framework for Skin Lesion Classification Using Smartphone Images and Clinical Metadata.”'
+    detail: 'CGPA: 3.99/4.00 · Merit Position: 1st. Thesis: “A Multimodal Deep Learning Framework for Skin Lesion Classification Using Smartphone Images and Clinical Metadata.”'
   },
   {
     degree: 'Bachelor of Science (B.Sc. Hons.) in Statistics',
     institution: 'Department of Statistics (now Department of Statistics and Data Science), Pabna University of Science and Technology (PUST), Pabna-6600, Bangladesh',
     year: '2021 · held in 2024',
-    detail: 'CGPA: 3.90/4.00. Project: “Optimizing Facial Emotion Recognition through Statistical Dimensionality Reduction and CNN Integration.” Statistical Field Survey: “Measuring Attitudes towards AI’s Impact on the Job Market in Bangladesh: A Study at Pabna University of Science and Technology.”'
+    detail: 'CGPA: 3.90/4.00 · Merit Position: 1st. Project: “Optimizing Facial Emotion Recognition through Statistical Dimensionality Reduction and CNN Integration.” Statistical Field Survey: “Measuring Attitudes towards AI’s Impact on the Job Market in Bangladesh: A Study at Pabna University of Science and Technology.”'
   },
   {
     degree: 'Higher Secondary Certificate (H.S.C.) · Science',
@@ -1574,13 +1574,13 @@
       degree: 'Master of Science (M.S., Thesis) in Statistics',
       institution: 'Department of Statistics (now Department of Statistics and Data Science), Pabna University of Science and Technology (PUST), Pabna-6600, Bangladesh',
       year: '2023 · held in 2026',
-      detail: 'CGPA: 3.93/4.00. Thesis: “Automated Assessment of Food Detection and Calorie Estimation from Student Meal Images at PUST Cafeteria Using Deep Learning.”'
+      detail: 'CGPA: 3.93/4.00 · Merit Position: 2nd. Thesis: “Automated Assessment of Food Detection and Calorie Estimation from Student Meal Images at PUST Cafeteria Using Deep Learning.”'
     },
     {
       degree: 'Bachelor of Science (B.Sc. Hons.) in Statistics',
       institution: 'Department of Statistics (now Department of Statistics and Data Science), Pabna University of Science and Technology (PUST), Pabna-6600, Bangladesh',
       year: '2021 · held in 2024',
-      detail: 'CGPA: 3.83/4.00. Statistical Project: “Handling Complex Censoring Mechanism in Reliability Data.” Statistical Field Survey: “Prevalence and Associated Factors of Smartphone Addiction on Family Relationship.”'
+      detail: 'CGPA: 3.83/4.00 · Merit Position: 2nd. Statistical Project: “Handling Complex Censoring Mechanism in Reliability Data.” Statistical Field Survey: “Prevalence and Associated Factors of Smartphone Addiction on Family Relationship.”'
     },
     {
       degree: 'Higher Secondary Certificate (H.S.C.) · Science',
@@ -1765,13 +1765,13 @@
           degree: 'Master of Science (M.S., Thesis) in Statistics',
           institution: 'Department of Statistics (now Department of Statistics and Data Science), Pabna University of Science and Technology (PUST), Pabna-6600, Bangladesh',
           year: '2023 · held in 2026',
-          detail: 'CGPA: 3.90/4.00. Thesis: “Automated Billing System Using RTDETR for Real-time Cafeteria Food Detection and GAN-based Platter Image Augmentation.”'
+          detail: 'CGPA: 3.90/4.00 · Merit Position: 3rd. Thesis: “Automated Billing System Using RTDETR for Real-time Cafeteria Food Detection and GAN-based Platter Image Augmentation.”'
         },
         {
           degree: 'Bachelor of Science (B.Sc. Hons.) in Statistics',
           institution: 'Department of Statistics (now Department of Statistics and Data Science), Pabna University of Science and Technology (PUST), Pabna-6600, Bangladesh',
           year: '2021 · held in 2024',
-          detail: 'CGPA: 3.81/4.00. Statistical Project: “Detection Of Alzheimer’s Disease with Deep learning models.” Statistical Field Survey: “Prevalence of Self-medication and related factors among residents of Pabna Sadar of Bangladesh.”'
+          detail: 'CGPA: 3.81/4.00 · Merit Position: 3rd. Statistical Project: “Detection Of Alzheimer’s Disease with Deep learning models.” Statistical Field Survey: “Prevalence of Self-medication and related factors among residents of Pabna Sadar of Bangladesh.”'
         },
         {
           degree: 'Higher Secondary Certificate (H.S.C.) · Science',
