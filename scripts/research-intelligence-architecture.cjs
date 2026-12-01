@@ -35,6 +35,7 @@ if(process.argv.includes('--self-test')){
  const b=clone(D);b.research.methodExplorer.push(clone(b.research.methodExplorer[0]));assert(inventory(b,records,timeline,citations).findings.some(x=>x.code==='method-id'));
  const c=clone(records),hit=c.find(x=>x.type==='Research output');hit.status='Isolated incorrect status';assert(inventory(D,c,timeline,citations).findings.some(x=>x.code==='output-search-status'));
  const editorial=D.outputs.find(x=>x.bucket==='under-review');assert(editorial);assert(inventory(D,records,timeline,[...citations,editorial]).findings.some(x=>x.code==='citation-scope'));
- assert.deepEqual(inventory(clone(D),clone(records),clone(timeline),clone(citations)),result);console.log('PASS: orphan method, duplicate method, search status drift, editorial citation inclusion and deterministic inventory');
+ // Normalize both reports to the JSON artifact's own realm before strict comparison.
+ assert.deepEqual(clone(inventory(clone(D),clone(records),clone(timeline),clone(citations))),clone(result));console.log('PASS: orphan method, duplicate method, search status drift, editorial citation inclusion and deterministic inventory');
 }
 const report={revision:process.env.AUDIT_REVISION||null,scope:'Existing local research intelligence coverage; no external verification or inferred proficiency',...result};const dir=path.join(root,'quality-artifacts');fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'research-intelligence-architecture.json'),JSON.stringify(report,null,2)+'\n');console.log('RESEARCH_ARCHITECTURE '+JSON.stringify(report));if(report.errors)process.exitCode=1;
