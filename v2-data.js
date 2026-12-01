@@ -2142,7 +2142,7 @@
           degree: 'Bachelor of Science (B.Sc. Hons.) in Statistics',
           institution: 'Department of Statistics (now Department of Statistics and Data Science), Pabna University of Science and Technology (PUST), Pabna-6600, Bangladesh',
           year: '2022 · held in 2025',
-          detail: 'CGPA 3.66'
+          detail: 'CGPA 3.66 · Merit Position: 5th'
         },
         {
           degree: 'Higher Secondary Certificate (HSC) · Science',
