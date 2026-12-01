@@ -1,0 +1,12 @@
+/* Network-only enhancement: subordinate to the existing profile directory. */
+body[data-page="network"] .network-research-context{margin-top:18px;padding:0 12px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--text);min-width:0;overflow-wrap:anywhere}
+.network-research-context summary{font-weight:700;min-height:44px;padding:10px 0;cursor:pointer;line-height:1.5}
+.network-research-context :focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
+.network-context-section{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.network-context-section h4{margin:0 0 6px;font-size:.96rem}
+.network-context-section h5{margin:10px 0 4px;font-size:.85rem}
+.network-research-context p,.network-context-section li{font-size:.85rem;line-height:1.6}
+.network-context-section ul{padding-left:1.2rem;margin:8px 0}
+.network-context-section li+li{margin-top:9px}
+.network-context-section small{display:block;color:var(--muted);font-size:.78rem}
+.network-context-note{color:var(--muted);font-size:.8rem!important}
