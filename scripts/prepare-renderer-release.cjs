@@ -64,7 +64,7 @@ async function main(){
  const navSource=source.slice(navStart,headerEnd);
  const headerPattern=/<header id="site-header">[\s\S]*?<\/header>/;
  for(const [html,page] of routes){
-  const staticHeader=new vm.Script(navSource+'\nheaderMarkup('+JSON.stringify(page)+');').runInContext(context,{timeout:2000});
+  const staticHeader=new vm.Script('(()=>{'+navSource+'\nreturn headerMarkup('+JSON.stringify(page)+');})()').runInContext(context,{timeout:2000});
   assert(typeof staticHeader==='string'&&staticHeader.includes('id="primaryNav"')&&staticHeader.includes('aria-current="page"'),'Static navigation generation failed: '+page);
   const markup=read(html);assert(headerPattern.test(markup),'Static header anchor missing: '+html);
   write(html,markup.replace(headerPattern,()=>'<header id="site-header">'+staticHeader+'</header>'));
