@@ -182,6 +182,7 @@ jobs:
           node scripts/check-owner-citations.cjs
           node scripts/academic-data-audit.cjs
           node scripts/academic-provenance-audit.cjs
+          node scripts/academic-metadata-coverage.cjs
       - name: All 18 historical Lighthouse quality profiles
         if: matrix.suite == 'lighthouse'
         run: node scripts/production-lighthouse.cjs
