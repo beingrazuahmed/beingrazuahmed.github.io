@@ -770,13 +770,13 @@
     degree: 'Master of Science (M.S., Thesis) in Statistics',
     institution: 'Department of Statistics (now Department of Statistics and Data Science), Pabna University of Science and Technology (PUST), Pabna-6600, Bangladesh',
     year: '2021 · held in 2023',
-    detail: 'Thesis: “Multi-Modal Osteoporosis Diagnosis: Clinical Risk Factors & Interpolated X-Ray Images with Machine Learning Approach.”'
+    detail: 'CGPA: 3.89/4.00 · Merit Position: 2nd. Thesis: “Multi-Modal Osteoporosis Diagnosis: Clinical Risk Factors & Interpolated X-Ray Images with Machine Learning Approach.”'
   },
   {
     degree: 'Bachelor of Science (B.Sc. Hons.) in Statistics',
     institution: 'Department of Statistics (now Department of Statistics and Data Science), Pabna University of Science and Technology (PUST), Pabna-6600, Bangladesh',
     year: '2019 · held in 2021',
-    detail: 'Served as Class Representative (CR) throughout the B.Sc. and M.S. programmes.'
+    detail: 'CGPA: 3.51/4.00 · Merit Position: 3rd. Statistical Project: “K-Means Clustering and Its Application to Image Segmentation.” Served as Class Representative (CR) throughout the B.Sc. and M.S. programmes.'
   }
 ],
       careerTimeline: [
