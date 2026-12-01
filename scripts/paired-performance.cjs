@@ -37,7 +37,7 @@ const summary=routes.map(route=>{
  const a=source.map(r=>r.scores.performance),b=candidate.map(r=>r.scores.performance);
  const paired=source.map(r=>candidate.find(x=>x.rep===r.rep).scores.performance-r.scores.performance);
  const metricSummary=Object.fromEntries(metrics.map(k=>{const aa=source.map(r=>r.metrics[k]),bb=candidate.map(r=>r.metrics[k]);return [k,aa.every(Number.isFinite)&&bb.every(Number.isFinite)?{sourceMedian:median(aa),candidateMedian:median(bb),change:median(bb)-median(aa)}:null];}));
- return {route:name,profile:profileName,complete:true,sourceScores:a,candidateScores:b,sourceMedian:median(a),candidateMedian:median(b),medianPairedChange:median(paired),pairedChanges:paired,metrics:metricSummary,regression:median(paired)<-5,targetMet:median(b)>=90};
+ return {route:name,profile:profileName,complete:true,sourceScores:a,candidateScores:b,sourceMedian:median(a),candidateMedian:median(b),marginalMedianChange:median(b)-median(a),marginalMedianWarning:median(b)-median(a)<-5,medianPairedChange:median(paired),pairedChanges:paired,metrics:metricSummary,regression:median(paired)<-5,targetMet:median(b)>=90};
 });
 const report={profile:profileName,repetitions:reps,candidateCommit:process.env.GITHUB_SHA||null,baselineCommit:process.env.PORTFOLIO_BASELINE_COMMIT||null,labOnly:true,summary,errors,diagnostics:rows.map(({route,variant,rep,lcpDiagnostics})=>({route,variant,rep,lcpDiagnostics}))};
 fs.writeFileSync(path.join(out,'paired-summary.json'),JSON.stringify(report,null,2)+'\n');
