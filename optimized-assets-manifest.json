@@ -5,12 +5,17 @@
     "terser": "5.39.0"
   },
   "sources": {
-    "v2-app.js": "7bcf86ee3d894322a3c94f367ec2813f8a6d0b28f124b50a91c5fe4bf801f7cc",
+    "v2-app.js": "bff89b4a0bfc12d746281d2315ce9d1bcd40b54883024f4c2384080eb06efd6f",
     "v2.css": "31ffc14f7b2984d34e47ef7f59f1997313587c7721256a44d80c8c24d9277490",
     "v2-extra.css": "47ee4f832efeb875e6f4586b3597157cc9bf1453c760fc31669b0b3657202018",
     "scripts/optimization-experiment.cjs": "fd500dea64fac49507dbffdd79cc756dae868c28d747f3e16c3c3728686351de",
     "scripts/prepare-optimized-release.cjs": "11d38e70b1f12da801ecfa1dda66684d48b74e9a7165dfe880f8a93bc07b557e",
-    "scripts/prepare-renderer-release.cjs": "9b6ca40ca3d657a6af2ff43ebbe908b1266ef25fda4ff950230d47329f73da8f"
+    "scripts/prepare-renderer-release.cjs": "9b0822b1d6c26cafc7ccdf5d6e676ed4003bf8c31c439f27190d1cd7a47b9ba9",
+    "data.js": "b7973c93d14eb91612c8a9b67ffd7e9b2ba3ed1e208d7e40656283400e273b2e",
+    "extra-data.js": "585c09b359d8a700b1801e0894b54e91c10a0c05a67485a37d2e14d19d28f92e",
+    "coursework-data.js": "66aa23a384f333e0429bcfe6c6f5206fb53143ceba502d7a719e2b94733f2135",
+    "v2-data.js": "eaafe3f10da7d379f392d5d553ba6d7c4bdee6eedbc1bd3b8354af109a3a087d",
+    "collaboration-intelligence.js": "acfcb390a92b8121f2f2d94591408a5cf7e89d67a478a0fd2476e45030d18323"
   },
   "entries": [
     {
@@ -33,34 +38,43 @@
       "source": "v2-app.js",
       "route": "index.html",
       "output": "v2-app.home.optimized.js",
-      "sourceBytes": 391165,
-      "esbuildOnlyBytes": 350639,
+      "sourceBytes": 394191,
+      "esbuildOnlyBytes": 352459,
       "deepPrune": true,
-      "outputBytes": 80437,
-      "sha256": "480f0b30a4b841e0cd3ad41a02ef09c85ba3400de2002c8870acb9c260269ad6",
+      "outputBytes": 81597,
+      "sha256": "e7429d7343f8539541265e3ddbe2564a9760e8539cb90eedb3d913ac1184fafb",
       "warnings": []
     },
     {
       "source": "v2-app.js",
       "route": "publications.html",
       "output": "v2-app.publications.optimized.js",
-      "sourceBytes": 391165,
-      "esbuildOnlyBytes": 350647,
+      "sourceBytes": 394191,
+      "esbuildOnlyBytes": 352467,
       "deepPrune": true,
-      "outputBytes": 64166,
-      "sha256": "da067f56bc3e5c96307705b6e7a1d2004190575142e480f71cd98e78ee8079c6",
+      "outputBytes": 65275,
+      "sha256": "dcfee07131e845538fa127286f6ed9f32ef0552e4ecf092070ba5abbb5b228b3",
       "warnings": []
     },
     {
       "source": "v2-app.js",
       "route": "dashboard-live.html",
       "output": "v2-app.dashboard.optimized.js",
-      "sourceBytes": 391165,
-      "esbuildOnlyBytes": 350644,
+      "sourceBytes": 394191,
+      "esbuildOnlyBytes": 352464,
       "deepPrune": true,
-      "outputBytes": 56490,
-      "sha256": "b3160d87d21255790813492494878a0d7a71ddf7567a155d42e9c01830832f4c",
+      "outputBytes": 57584,
+      "sha256": "3cc8c52a7ec8683a9a2199c719c5a1fe4f1fe71cc2a6243816d4f4a2b6b4df85",
       "warnings": []
     }
-  ]
+  ],
+  "homeData": {
+    "output": "v2-home-data.optimized.js",
+    "sha256": "37bf5cab83c76975046db41baa47293bac75560e100e83cbfb01da0ea888a547",
+    "outputBytes": 276403,
+    "sourceBytes": 375038,
+    "profileCount": 16,
+    "renderParity": true,
+    "collaborationParity": true
+  }
 }

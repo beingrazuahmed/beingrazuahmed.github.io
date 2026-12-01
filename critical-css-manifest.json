@@ -19,20 +19,65 @@
     {
       "route": "index.html",
       "file": "critical-home.css",
-      "bytes": 128621,
-      "sha256": "50dbffda33afe4e6191d72b457430250a06ec228ca1fe06c033344114d2f1a57"
+      "bytes": 55730,
+      "sha256": "b017cde20931e138f8d4b96dc817f801867f9ff7ab8b365275ff0936637263be",
+      "matchedRules": 415,
+      "sourceBytes": 465071,
+      "viewports": [
+        "mobile",
+        "tablet-portrait",
+        "tablet-landscape"
+      ],
+      "delivery": "inline"
     },
     {
       "route": "publications.html",
       "file": "critical-publications.css",
-      "bytes": 96804,
-      "sha256": "55c3acf202ea51a1f489c9554620e8574b2cbf9783e62a98d625345fbded4cf8"
+      "bytes": 30094,
+      "sha256": "fc1c3d82b36c7c22c01a730194d5919731afbec76d571370f550026a400f1315",
+      "matchedRules": 204,
+      "sourceBytes": 465071,
+      "viewports": [
+        "mobile",
+        "tablet-portrait",
+        "tablet-landscape"
+      ],
+      "delivery": "external"
     },
     {
       "route": "dashboard-live.html",
       "file": "critical-dashboard.css",
-      "bytes": 77135,
-      "sha256": "87ef9258658720831e5af6a20ca1985196797667f329740fcb92e48642dbf06c"
+      "bytes": 30094,
+      "sha256": "fc1c3d82b36c7c22c01a730194d5919731afbec76d571370f550026a400f1315",
+      "matchedRules": 204,
+      "sourceBytes": 465071,
+      "viewports": [
+        "mobile",
+        "tablet-portrait",
+        "tablet-landscape"
+      ],
+      "delivery": "external"
     }
-  ]
+  ],
+  "extraction": {
+    "method": "viewport-matched CSSOM rules from full production stylesheets",
+    "scope": "site header and initial static hero",
+    "viewports": [
+      {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "name": "tablet-portrait",
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "name": "tablet-landscape",
+        "width": 1024,
+        "height": 768
+      }
+    ]
+  }
 }
