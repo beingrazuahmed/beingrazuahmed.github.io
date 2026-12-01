@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "scope": "Curated classification of documented formal research outputs. Not a measure of expertise, clinical validation or publication quality. Status and bibliographic metadata are derived from canonical records.",
+  "domains": {
+    "signal-processing": "Statistical signal processing",
+    "biomedical": "Biomedical and clinical data science",
+    "public-health": "Public health and decision analytics",
+    "food-computing": "Food computing and computer vision",
+    "ai-society": "AI, employment and society",
+    "language": "Natural language processing",
+    "education": "Education and student outcomes"
+  },
+  "families": {
+    "multivariate": "Multivariate statistics",
+    "predictive": "Machine learning and prediction",
+    "forecasting": "Temporal and hierarchical forecasting",
+    "vision-data": "Image data and annotation",
+    "vision-models": "Computer vision modelling",
+    "survey": "Survey and observational analysis",
+    "causal": "Causal discovery and feature stability",
+    "missing-data": "Missing-data reconstruction",
+    "decision": "Decision emulation",
+    "nlp": "Recurrent language modelling"
+  },
+  "records": [
+    {
+      "id": "fastica",
+      "domain": "signal-processing",
+      "domainEvidence": {
+        "field": "title",
+        "term": "Audio Source Separation"
+      },
+      "methods": [
+        {
+          "family": "multivariate",
+          "role": "investigated-method",
+          "evidence": [
+            {
+              "field": "tags",
+              "term": "FastICA"
+            },
+            {
+              "field": "tags",
+              "term": "Blind Source Separation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ckd",
+      "domain": "biomedical",
+      "domainEvidence": {
+        "field": "title",
+        "term": "Chronic Kidney Disease"
+      },
+      "methods": [
+        {
+          "family": "predictive",
+          "role": "investigated-method",
+          "evidence": [
+            {
+              "field": "tags",
+              "term": "Stacking"
+            },
+            {
+              "field": "tags",
+              "term": "Feature Selection"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dib",
+      "domain": "food-computing",
+      "domainEvidence": {
+        "field": "title",
+        "term": "Cafeteria Food Image Dataset"
+      },
+      "methods": [
+        {
+          "family": "vision-data",
+          "role": "data-method",
+          "evidence": [
+            {
+              "field": "tags",
+              "term": "YOLO Annotations"
+            },
+            {
+              "field": "tags",
+              "term": "COCO Annotations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dengue-forecast",
+      "domain": "public-health",
+      "domainEvidence": {
+        "field": "title",
+        "term": "Dengue Hospital Admissions"
+      },
+      "methods": [
+        {
+          "family": "forecasting",
+          "role": "investigated-method",
+          "evidence": [
+            {
+              "field": "tags",
+              "term": "Forecasting"
+            }
+          ]
+        },
+        {
+          "family": "predictive",
+          "role": "investigated-method",
+          "evidence": [
+            {
+              "field": "tags",
+              "term": "LightGBM"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pust-cafeteria-dataset",
+      "domain": "food-computing",
+      "domainEvidence": {
+        "field": "title",
+        "term": "Cafeteria Food Image Dataset"
+      },
+      "methods": [
+        {
+          "family": "vision-data",
+          "role": "data-method",
+          "evidence": [
+            {
+              "field": "tags",
+              "term": "YOLO"
+            },
+            {
+              "field": "tags",
+              "term": "COCO"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-employment",
+      "domain": "ai-society",
+      "domainEvidence": {
+        "field": "title",
+        "term": "Employment in Bangladesh"
+      },
+      "methods": [
+        {
+          "family": "multivariate",
+          "role": "investigated-method",
+          "evidence": [
+            {
+              "field": "tags",
+              "term": "PCA"
+            },
+            {
+              "field": "tags",
+              "term": "Correspondence Analysis"
+            }
+          ]
+        },
+        {
+          "family": "survey",
+          "role": "investigated-method",
+          "evidence": [
+            {
+              "field": "title",
+              "term": "Perceptions of Artificial Intelligence"
+            },
+            {
+              "field": "tags",
+              "term": "AI Perception"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-ccfs-heart-disease",
+      "domain": "biomedical",
+      "domainEvidence": {
+        "field": "title",
+        "term": "Heart Disease Prediction"
+      },
+      "methods": [
+        {
+          "family": "causal",
+          "role": "investigated-method",
+          "evidence": [
+            {
+              "field": "tags",
+              "term": "Causal Discovery"
+            },
+            {
+              "field": "tags",
+              "term": "Bootstrap Stability"
+            },
+            {
+              "field": "tags",
+              "term": "Consensus Feature Selection"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dr",
+      "domain": "biomedical",
+      "domainEvidence": {
+        "field": "title",
+        "term": "Diabetic Retinopathy Grading"
+      },
+      "methods": [
+        {
+          "family": "vision-models",
+          "role": "investigated-method",
+          "evidence": [
+            {
+              "field": "tags",
+              "term": "Deep Learning"
+            },
+            {
+              "field": "tags",
+              "term": "Feature Fusion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hcv",
+      "domain": "biomedical",
+      "domainEvidence": {
+        "field": "title",
+        "term": "Hepatitis C Prediction"
+      },
+      "methods": [
+        {
+          "family": "missing-data",
+          "role": "investigated-method",
+          "evidence": [
+            {
+              "field": "tags",
+              "term": "Missing Data"
+            },
+            {
+              "field": "tags",
+              "term": "MICE"
+            }
+          ]
+        },
+        {
+          "family": "predictive",
+          "role": "investigated-method",
+          "evidence": [
+            {
+              "field": "tags",
+              "term": "Machine Learning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond-burden",
+      "domain": "public-health",
+      "domainEvidence": {
+        "field": "title",
+        "term": "Dengue Preparedness"
+      },
+      "methods": [
+        {
+          "family": "decision",
+          "role": "investigated-method",
+          "evidence": [
+            {
+              "field": "tags",
+              "term": "Decision Emulation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food-billing",
+      "domain": "food-computing",
+      "domainEvidence": {
+        "field": "title",
+        "term": "Food Detection for Automated Cafeteria Billing"
+      },
+      "methods": [
+        {
+          "family": "vision-models",
+          "role": "investigated-method",
+          "evidence": [
+            {
+              "field": "tags",
+              "term": "RT-DETR"
+            },
+            {
+              "field": "tags",
+              "term": "GAN"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sentiment",
+      "domain": "language",
+      "domainEvidence": {
+        "field": "title",
+        "term": "Sentiment Classification"
+      },
+      "methods": [
+        {
+          "family": "nlp",
+          "role": "investigated-method",
+          "evidence": [
+            {
+              "field": "tags",
+              "term": "RNN"
+            },
+            {
+              "field": "tags",
+              "term": "BiLSTM"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "academic-performance",
+      "domain": "education",
+      "domainEvidence": {
+        "field": "title",
+        "term": "Academic Performance"
+      },
+      "methods": [
+        {
+          "family": "survey",
+          "role": "investigated-method",
+          "evidence": [
+            {
+              "field": "tags",
+              "term": "Ordinal Regression"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

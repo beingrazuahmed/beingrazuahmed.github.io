@@ -1,7 +1,7 @@
 name: Research intelligence architecture audit
 on:
   push:
-    branches: [phase-14-1-research-intelligence-architecture]
+    branches: [phase-14-1-research-intelligence-architecture, phase-14-2-research-taxonomy]
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +27,8 @@ jobs:
           node scripts/academic-integrity-summary.cjs --self-test
       - name: Inventory research intelligence architecture
         run: node scripts/research-intelligence-architecture.cjs --self-test
+      - name: Validate source-linked research taxonomy
+        run: node scripts/research-taxonomy-audit.cjs --self-test
       - name: Confirm no tracked source changes
         if: always()
         run: git diff --exit-code
