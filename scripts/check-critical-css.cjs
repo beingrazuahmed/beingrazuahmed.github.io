@@ -4,6 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),hash=p=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex');
 if(!fs.existsSync(path.join(root,'critical-css-manifest.json'))){if(process.argv.includes('--required'))throw Error('Critical CSS manifest absent');process.exit(0);}
 const m=JSON.parse(read('critical-css-manifest.json'));
+const optimized=JSON.parse(read('optimized-assets-manifest.json'));
 assert.equal(m.schema,1);assert.equal(m.breakpoint,1080);assert.equal(m.entries.length,3);assert.equal(m.fullStyles.length,2);
 const expected={'index.html':'critical-home.css','publications.html':'critical-publications.css','dashboard-live.html':'critical-dashboard.css'};
 let fullBytes=0;
@@ -21,7 +22,8 @@ for(const e of m.entries){
  }else{assert(html.includes('id="mra-critical-css" href="'+e.file+'?v='+e.sha256.slice(0,12)+'" media="(max-width: 1080px)"'));}
  assert(html.includes("window.mraFullStylesReady=function(){var mobile=window.matchMedia('(max-width:1080px)').matches"));
  for(const s of m.fullStyles){
-  const url=s.file+'?v='+s.sha256.slice(0,12);
+  const routeStyle=optimized.routeStyles?.find(x=>x.canonical===s.file&&x.routes.includes(e.route));
+  const url=routeStyle?routeStyle.output+'?v='+routeStyle.sha256.slice(0,12):s.file+'?v='+s.sha256.slice(0,12);
   assert(html.includes('data-mra-href="'+url+'" media="(min-width: 1081px)" data-mra-full-css'));
   assert(html.includes('data-mra-href="'+url+'" media="(max-width: 1080px)" data-mra-mobile-css'));
   assert(html.includes('<noscript><link rel="stylesheet" href="'+url+'"></noscript>'));

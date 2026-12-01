@@ -9,9 +9,22 @@ assert.equal(m.schema,1);assert.equal(m.entries.length,5);
 for(const [p,h] of Object.entries(m.sources))assert.equal(hash(p),h,'Stale canonical source: '+p+'; regenerate optimized release');
 for(const e of m.entries){assert.equal(hash(e.output),e.sha256,'Stale generated output '+e.output);assert.equal(fs.statSync(path.join(root,e.output)).size,e.outputBytes);assert(e.outputBytes<e.sourceBytes);assert.equal(e.warnings.length,0);}
 for(const [p,route] of [['index.html','home'],['publications.html','publications'],['dashboard-live.html','dashboard']]){
- const s=read(p);for(const e of m.entries.filter(e=>!e.route||e.route===p))assert(s.includes(e.output+'?v='+e.sha256.slice(0,12)),p+' missing generated asset '+e.output);
+ const s=read(p);for(const e of m.entries.filter(e=>!e.route||e.route===p)){
+  const delivery=m.routeStyles?.find(x=>x.canonical===e.output&&x.routes.includes(p))||e;
+  assert(s.includes(delivery.output+'?v='+delivery.sha256.slice(0,12)),p+' missing generated asset '+delivery.output);
+ }
  assert(!/src="v2-app\.js\?/.test(s),p+' also loads original renderer');
  assert(s.includes('v2-app.'+route+'.optimized.js'));
+}
+if(m.routeStyles){
+ assert.equal(m.routeStyles.length,2);
+ for(const e of m.routeStyles){
+  assert.equal(hash(e.canonical),e.canonicalSha256);assert.equal(hash(e.output),e.sha256);
+  assert.equal(fs.statSync(path.join(root,e.output)).size,e.outputBytes);
+  assert(e.outputBytes<e.sourceBytes&&e.removedSelectors>0);
+  assert.deepEqual(e.routes,['index.html','publications.html','dashboard-live.html']);
+  for(const route of e.routes)assert(!read(route).includes(e.canonical+'?v='),route+' duplicates original full stylesheet');
+ }
 }
 if(m.homeData){
  const d=m.homeData;assert.equal(hash(d.output),d.sha256);assert.equal(fs.statSync(path.join(root,d.output)).size,d.outputBytes);

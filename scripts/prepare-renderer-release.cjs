@@ -15,12 +15,15 @@ async function main(){
  // Shared data: retain public search and all non-person records; project unused profile detail.
  const personFields=['id','name','group','profilePage','affiliation','roles','portrait','cardPortraitPosition','researchInterests','links','sharedEditorial','headline','description','shared'];
  const compact={...D,people:D.people.map(p=>Object.fromEntries(personFields.filter(k=>Object.hasOwn(p,k)).map(k=>[k,p[k]])))};
+ // These top-level fields belong to dedicated routes; keep identity, footer, profile IDs and all nested records.
+ const dedicatedFields=['quickProfile','publications','manuscripts','education','academicProjects','instructorLinks','mentorshipSupport','engagements','languages','languageProfile','strengths','engagement','personalInterests','computationalEnvironments','technicalSkills','publicationLinks'];
+ for(const key of dedicatedFields)delete compact[key];
  const homeDataCode='window.MRA_V2='+JSON.stringify(compact)+';\n';
  const homeDataFile='v2-home-data.optimized.js';
  const rawDataFiles=['data.js','extra-data.js','coursework-data.js','v2-data.js'];
  const modelFiles=['collaboration-intelligence.js','scholarly-service-intelligence.js','annual-report-data.js','research-intelligence.js'];
  const originalDataBytes=rawDataFiles.reduce((n,p)=>n+fs.statSync(path.join(root,p)).size,0);
- assert(Buffer.byteLength(homeDataCode)<originalDataBytes*.85,'Shared data reduction below 15%');
+ assert(Buffer.byteLength(homeDataCode)<originalDataBytes*.65,'Shared data reduction below 35%');
  const decoded=vm.createContext({window:{}});new vm.Script(homeDataCode).runInContext(decoded,{timeout:2000});
  const compactData=decoded.window.MRA_V2;
  for(const [html,page] of routes){
@@ -47,6 +50,39 @@ async function main(){
   delivery=delivery.replace(dataTags,()=>'<script src="'+homeDataFile+'?v='+homeDataHash.slice(0,12)+'" defer></script>');write(html,delivery);
  }
  console.log(JSON.stringify({sharedData:manifest.homeData},null,2));
+
+ // A conservative shared full stylesheet pair for the benchmark routes. Only discard a selector
+ // whose leading body[data-page=...] equality explicitly excludes every benchmark page.
+ // Global, ambiguous, nested state, print and all relevant route selectors are retained.
+ const postcss=require('postcss'),allowed=new Set(routes.map(r=>r[1]));
+ const routeStyles=[];
+ for(const canonical of ['v2.optimized.css','v2-extra.optimized.css']){
+  const output=canonical.replace('.optimized.css','.benchmark.optimized.css');
+  const original=read(canonical),ast=postcss.parse(original,{from:canonical});
+  let removedSelectors=0,removedRules=0;
+  ast.walkRules(rule=>{
+   const selectors=rule.selectors;
+   const keep=selectors.filter(selector=>{
+    const match=selector.trim().match(/^body\[data-page=(?:"([\w-]+)"|'([\w-]+)'|([\w-]+))\](?=$|[\s.:#\[>+~])/);
+    if(!match||allowed.has(match[1]||match[2]||match[3]))return true;
+    removedSelectors++;return false;
+   });
+   if(!keep.length){rule.remove();removedRules++;}else if(keep.length!==selectors.length)rule.selectors=keep;
+  });
+  const css=ast.toString();assert(Buffer.byteLength(css)<Buffer.byteLength(original),'No scoped CSS reduction for '+canonical);
+  write(output,css);
+  const sha256=hash(css);
+  routeStyles.push({canonical,canonicalSha256:hash(original),output,sha256,sourceBytes:Buffer.byteLength(original),outputBytes:Buffer.byteLength(css),removedSelectors,removedRules,routes:routes.map(r=>r[0])});
+  const url=output+'?v='+sha256.slice(0,12);
+  for(const [html] of routes){
+   let markup=read(html);
+   const reference=new RegExp('(?:'+canonical.replace(/\./g,'\\.')+'|'+output.replace(/\./g,'\\.')+')\\?v=[a-f0-9]{12}','g');
+   const found=markup.match(reference)||[];assert.equal(found.length,4,'Expected desktop href/data-href, portable data-href and noscript reference: '+html+' '+canonical);
+   write(html,markup.replace(reference,()=>url));
+  }
+ }
+ manifest.routeStyles=routeStyles;
+ console.log(JSON.stringify({routeStyles},null,2));
 
  const chips=[[outputs.filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length,'Published / Online'],[outputs.filter(x=>x.bucket==='accepted').length,'Accepted / Forthcoming'],[(D.service||[]).reduce((sum,item)=>sum+Number(item.reviews||0),0),'Peer Reviews'],[(D.conferences||[]).reduce((sum,event)=>sum+(event.papers||[]).length,0),'Conference Contributions']];
  const homeMarkup=read('index.html');

@@ -25,7 +25,7 @@ jobs:
           node-version: '22'
       - name: Install pinned build and audit tools
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3 jsdom@26.1.0 lighthouse@12.5.1 esbuild@0.25.5 terser@5.39.0
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3 jsdom@26.1.0 lighthouse@12.5.1 esbuild@0.25.5 terser@5.39.0 postcss@8.5.6
           npx playwright install --with-deps chromium
       - name: Prepare exact baseline and optimized candidate
         run: |
@@ -57,6 +57,7 @@ jobs:
           node "$RUNNER_TEMP/candidate/scripts/first-render-fallback.cjs"
           node "$RUNNER_TEMP/candidate/scripts/first-render-stability.cjs"
           cd "$RUNNER_TEMP/candidate"
+          node scripts/verify-benchmark-css.cjs
           node scripts/check-owner-citations.cjs
           node scripts/portfolio-integrity.cjs
           node -e 'const m=require("./critical-css-manifest.json");if(m.entries.some(e=>e.delivery!=="inline"))process.exit(1)'
@@ -86,6 +87,8 @@ jobs:
             ${{ runner.temp }}/candidate/critical-dashboard.css
             ${{ runner.temp }}/candidate/v2.optimized.css
             ${{ runner.temp }}/candidate/v2-extra.optimized.css
+            ${{ runner.temp }}/candidate/v2.benchmark.optimized.css
+            ${{ runner.temp }}/candidate/v2-extra.benchmark.optimized.css
             ${{ runner.temp }}/candidate/v2-app.*.optimized.js
             ${{ runner.temp }}/candidate/v2-home-data.optimized.js
           if-no-files-found: warn
@@ -102,7 +105,7 @@ jobs:
           node-version: '22'
       - name: Install build and browser tools
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 playwright@1.51.1
+          npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 playwright@1.51.1
           npx playwright install --with-deps chromium
       - name: Regenerate exact candidate outputs
         env:
@@ -120,7 +123,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add v2-home-data.optimized.js index.html publications.html dashboard-live.html critical-home.css critical-publications.css critical-dashboard.css critical-css-manifest.json optimized-assets-manifest.json v2.optimized.css v2-extra.optimized.css v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js
+          git add v2.benchmark.optimized.css v2-extra.benchmark.optimized.css v2-home-data.optimized.js index.html publications.html dashboard-live.html critical-home.css critical-publications.css critical-dashboard.css critical-css-manifest.json optimized-assets-manifest.json v2.optimized.css v2-extra.optimized.css v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js
           git diff --cached --check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
