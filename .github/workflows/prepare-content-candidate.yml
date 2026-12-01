@@ -1,0 +1,117 @@
+name: Prepare academic content candidate
+on:
+  push:
+    branches:
+      - 'content-update/**'
+      - phase-12-3-content-preparation
+    paths:
+      - 'data.js'
+      - 'extra-data.js'
+      - 'coursework-data.js'
+      - 'v2-data.js'
+      - '.github/workflows/prepare-content-candidate.yml'
+      - 'scripts/prepare-content-candidate.sh'
+      - 'scripts/regenerate-content-release.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: content-candidate-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  self-test:
+    if: github.ref == 'refs/heads/phase-12-3-content-preparation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned content build tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 playwright@1.51.1 jsdom@26.1.0
+          npx playwright install --with-deps chromium
+      - name: Test guarded regeneration in an isolated synthetic repository
+        run: |
+          set -euo pipefail
+          bash -n scripts/prepare-content-candidate.sh
+          mkdir -p "$RUNNER_TEMP/content-candidate-fixture"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/content-candidate-fixture"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/content-candidate-fixture/node_modules"
+          cd "$RUNNER_TEMP/content-candidate-fixture"
+          git init -b main
+          git config user.name "Isolated CI fixture"
+          git config user.email "fixture@example.invalid"
+          git add -A
+          git commit -qm "Baseline fixture"
+          if bash scripts/prepare-content-candidate.sh main "$(git rev-parse HEAD)"; then
+            echo "ERROR: main branch accepted"; exit 1
+          fi
+          git switch -c content-update/phase-12-3-fixture
+          printf '\nwindow.MRA_V2.lastUpdated = "1 January 2000"; // isolated synthetic CI fixture\n' >> v2-data.js
+          if bash scripts/prepare-content-candidate.sh content-update/phase-12-3-fixture "$(git rev-parse HEAD)"; then
+            echo "ERROR: dirty canonical edit accepted"; exit 1
+          fi
+          git add v2-data.js
+          git commit -qm "Synthetic canonical content change"
+          if bash scripts/prepare-content-candidate.sh content-update/phase-12-3-fixture "$(git rev-parse HEAD^)" ; then
+            echo "ERROR: outdated revision accepted"; exit 1
+          fi
+          bash scripts/prepare-content-candidate.sh content-update/phase-12-3-fixture "$(git rev-parse HEAD)"
+          git diff --cached --name-only | grep -Fx optimized-assets-manifest.json
+          git diff --cached --name-only | grep -Fx v2-home-data.optimized.js
+          git diff --exit-code HEAD -- v2-data.js
+          node -e 'const fs=require("fs"),vm=require("vm"),assert=require("node:assert/strict");const c={window:{}};vm.runInNewContext(fs.readFileSync("v2-home-data.optimized.js","utf8"),c);assert.equal(c.window.MRA_V2.lastUpdated,"1 January 2000")'
+          git commit -qm "Regenerated isolated fixture"
+          bash scripts/prepare-content-candidate.sh content-update/phase-12-3-fixture "$(git rev-parse HEAD)"
+          git diff --cached --exit-code
+          cd "$GITHUB_WORKSPACE"
+          git diff --exit-code
+          echo "PASS: forbidden branch, dirty tree and wrong revision rejected; fixture regenerated; second run no-op; source checkout unchanged"
+  prepare:
+    if: startsWith(github.ref, 'refs/heads/content-update/') && github.repository == 'beingrazuahmed/beingrazuahmed.github.io'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned content build tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 playwright@1.51.1 jsdom@26.1.0
+          npx playwright install --with-deps chromium
+      - name: Prepare and verify only the exact candidate revision
+        env:
+          CANDIDATE_BRANCH: ${{ github.ref_name }}
+          CANDIDATE_SHA: ${{ github.sha }}
+        run: bash scripts/prepare-content-candidate.sh "$CANDIDATE_BRANCH" "$CANDIDATE_SHA"
+      - name: Commit generated outputs to the same candidate branch only
+        env:
+          CANDIDATE_BRANCH: ${{ github.ref_name }}
+          CANDIDATE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$CANDIDATE_BRANCH" == content-update/* && "$CANDIDATE_BRANCH" != content-update/ ]]
+          [[ "$(git branch --show-current)" == "$CANDIDATE_BRANCH" && "$(git rev-parse HEAD)" == "$CANDIDATE_SHA" ]]
+          remote="$(git ls-remote --heads origin "refs/heads/$CANDIDATE_BRANCH" | cut -f1)"
+          [[ "$remote" == "$CANDIDATE_SHA" ]] || { echo "Candidate advanced; refusing push"; exit 1; }
+          if git diff --cached --quiet; then echo "No generated changes needed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate verified academic content assets"
+          git push origin "HEAD:refs/heads/$CANDIDATE_BRANCH"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidate-regeneration-report
+          path: |
+            quality-artifacts/
+            portfolio-integrity-report.json
+          if-no-files-found: warn
