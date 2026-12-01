@@ -1,7 +1,7 @@
-name: Phase 15.1 collaboration architecture and Phase 14 live closure
+name: Collaboration architecture and evidence classification
 on:
   push:
-    branches: [phase-15-1-collaboration-architecture]
+    branches: [phase-15-1-collaboration-architecture, phase-15-2-relationship-evidence-classification, phase-15-2-relationship-classification-reconciled, phase-15-3-collaborative-research-intelligence]
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,6 +32,10 @@ jobs:
           node scripts/research-evidence-explorer-audit.cjs
       - name: Audit collaboration identities and documented edges
         run: node scripts/collaboration-architecture-audit.cjs --self-test
+      - name: Classify canonical relationships and independent evidence links
+        run: node scripts/collaboration-relationship-classification.cjs --self-test
+      - name: Map per-person collaborative research evidence
+        run: node scripts/collaborative-research-intelligence.cjs --self-test
       - name: Verify unchanged tracked files
         if: always()
         run: git diff --exit-code
@@ -41,6 +45,7 @@ jobs:
           name: collaboration-architecture
           path: quality-artifacts/
   live-closure:
+    if: github.ref == 'refs/heads/phase-15-1-collaboration-architecture'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
