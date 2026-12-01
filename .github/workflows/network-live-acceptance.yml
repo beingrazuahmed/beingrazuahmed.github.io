@@ -1,0 +1,38 @@
+name: Phase 15.8 network live production acceptance
+on:
+  push:
+    branches: [phase-15-8-network-live-acceptance]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      NETWORK_RELEASE: 9df9c46550c78b7c187b91fbc73fb6784629a28b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm exact production runtime
+        run: |
+          git merge-base --is-ancestor "$NETWORK_RELEASE" HEAD
+          git diff --exit-code "$NETWORK_RELEASE" HEAD -- '*.html' '*.js' '*.css' '*.json'
+          node scripts/portfolio.mjs check
+          node --check scripts/network-live-acceptance.cjs
+          mkdir -p quality-artifacts
+      - name: Install pinned browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Verify actual public release and network interactions
+        run: node scripts/network-live-acceptance.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: network-live-acceptance
+          path: quality-artifacts/
