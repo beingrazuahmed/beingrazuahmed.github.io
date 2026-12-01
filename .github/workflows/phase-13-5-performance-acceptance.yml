@@ -1,0 +1,103 @@
+name: Phase 13.5 exact-revision performance acceptance
+on:
+  push:
+    branches: [phase-13-5-performance-acceptance]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [academic-fixtures, mobile, tablet-portrait, tablet-landscape, gzip-mobile, gzip-tablet-portrait, gzip-tablet-landscape]
+    env:
+      BASELINE: 248a9c57ba68dd539067c16167cdc91b989d9566
+      CANDIDATE: beb641e08d0fcd3916b0270861175c0535a7f68e
+      SUITE: ${{ matrix.suite }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm exact source and candidate provenance
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$BASELINE" "$CANDIDATE"
+          git merge-base --is-ancestor "$CANDIDATE" HEAD
+          git diff --exit-code "$CANDIDATE" HEAD -- . ':!docs/MAINTENANCE.md' ':!.github/workflows/phase-13-5-performance-acceptance.yml'
+          [[ "$(git ls-remote --heads origin refs/heads/main | cut -f1)" == "$BASELINE" ]]
+          [[ "$(git ls-remote --heads origin refs/heads/content-update/phase-13-5-lifecycle-enrichment | cut -f1)" == "$CANDIDATE" ]]
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/candidate"
+          git archive "$BASELINE" | tar -x -C "$RUNNER_TEMP/source"
+          git archive "$CANDIDATE" | tar -x -C "$RUNNER_TEMP/candidate"
+          for folder in source candidate; do
+            (cd "$RUNNER_TEMP/$folder"; node scripts/check-optimized-assets.cjs --required; node scripts/check-critical-css.cjs --required)
+          done
+      - name: Academic audit negative fixtures on exact candidate
+        if: matrix.suite == 'academic-fixtures'
+        env:
+          AUDIT_REVISION: ${{ env.CANDIDATE }}
+        run: |
+          cd "$RUNNER_TEMP/candidate"
+          node scripts/academic-data-audit.cjs --self-test
+          node scripts/academic-provenance-audit.cjs --self-test
+          node scripts/academic-metadata-coverage.cjs --self-test
+      - name: Install pinned performance tools
+        if: matrix.suite != 'academic-fixtures'
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 lighthouse@12.5.1
+          npx playwright install --with-deps chromium
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/candidate/node_modules"
+      - name: Start exact archived baseline and candidate
+        if: matrix.suite != 'academic-fixtures'
+        run: |
+          set -euo pipefail
+          if [[ "$SUITE" == gzip-* ]]; then
+            PORTFOLIO_GZIP_PORT=8767 node "$RUNNER_TEMP/source/scripts/benchmark-gzip-server.cjs" > /tmp/source.log 2>&1 &
+            PORTFOLIO_GZIP_PORT=8768 node "$RUNNER_TEMP/candidate/scripts/benchmark-gzip-server.cjs" > /tmp/candidate.log 2>&1 &
+            for port in 8767 8768; do
+              curl --retry 10 --retry-connrefused -fsS --compressed -D "/tmp/gzip-$port.headers" "http://127.0.0.1:$port/" >/dev/null
+              grep -qi '^content-encoding: gzip' "/tmp/gzip-$port.headers"
+              grep -qi '^cache-control: public, max-age=600' "/tmp/gzip-$port.headers"
+            done
+          else
+            python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/source" > /tmp/source.log 2>&1 &
+            python3 -m http.server 8766 --bind 127.0.0.1 --directory "$RUNNER_TEMP/candidate" > /tmp/candidate.log 2>&1 &
+            for port in 8765 8766; do curl --retry 10 --retry-connrefused -fsS "http://127.0.0.1:$port/" >/dev/null; done
+          fi
+      - name: Five-run paired portable regression gate
+        if: matrix.suite != 'academic-fixtures'
+        run: |
+          set -euo pipefail
+          export PORTFOLIO_BASELINE_COMMIT="$BASELINE"
+          export PORTFOLIO_PROFILE="${SUITE#gzip-}"
+          if [[ "$SUITE" == gzip-* ]]; then
+            export PORTFOLIO_BASELINE_ORIGIN=http://127.0.0.1:8767/
+            export PORTFOLIO_CANDIDATE_ORIGIN=http://127.0.0.1:8768/
+          else
+            export PORTFOLIO_BASELINE_ORIGIN=http://127.0.0.1:8765/
+            export PORTFOLIO_CANDIDATE_ORIGIN=http://127.0.0.1:8766/
+          fi
+          node "$RUNNER_TEMP/candidate/scripts/paired-performance.cjs"
+          if [[ "$SUITE" == gzip-* ]]; then
+            node -e 'const r=require(process.argv[1]);const failures=r.summary.filter(x=>!x.complete||!x.targetMet||x.metrics?.["cumulative-layout-shift"]?.candidateMedian>0.1);console.log("Compressed portable target failures",JSON.stringify(failures));if(failures.length)process.exit(1)' "$RUNNER_TEMP/candidate/paired-quality-artifacts/paired-summary.json"
+          fi
+      - name: Confirm candidate and production still match audited revisions
+        run: |
+          set -euo pipefail
+          [[ "$(git ls-remote --heads origin refs/heads/main | cut -f1)" == "$BASELINE" ]]
+          [[ "$(git ls-remote --heads origin refs/heads/content-update/phase-13-5-lifecycle-enrichment | cut -f1)" == "$CANDIDATE" ]]
+          echo "PASS: exact candidate $CANDIDATE against $BASELINE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-13-5-${{ matrix.suite }}
+          path: |
+            ${{ runner.temp }}/candidate/quality-artifacts/
+            ${{ runner.temp }}/candidate/paired-quality-artifacts/
+          if-no-files-found: warn
