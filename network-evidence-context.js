@@ -47,7 +47,18 @@ const names={publication:'Publication',acceptance:'Acceptance',submission:'Submi
 function mount(){
  const panel=document.querySelector('.ci-disclosure'),detail=document.getElementById('ciDetail'),list=document.getElementById('ciPeople');if(!panel||!detail||!list)return;
  const groups=[...document.querySelectorAll('#ci-profile-directory .network-group')],nav=document.querySelector('.network-chapter-nav');
- groups.forEach((g,i)=>{const head=g.querySelector('.network-group-head h2'),entry=chapters[head?.textContent.trim()];if(!entry)return;const p=g.querySelector('.network-group-head p');if(p)p.textContent=entry[1];const a=nav?.children[i]?.querySelector('span');if(a)a.textContent=entry[0];});
+ const profiles=new Map(arr(window.MRA_V2?.people).map(p=>['academic-person-'+p.id,p]));
+ let mapped=0;
+ groups.forEach(g=>{
+  const groupNames=new Set([...g.querySelectorAll('.network-person-card[id]')].map(card=>profiles.get(card.id)?.group).filter(Boolean));
+  if(groupNames.size!==1)return;
+  const group=[...groupNames][0],entry=chapters[group];if(!entry)return;
+  const head=g.querySelector('.network-group-head h2'),p=g.querySelector('.network-group-head p');
+  if(head)head.textContent=group;if(p)p.textContent=entry[1];
+  const a=[...nav?.querySelectorAll('a')||[]].find(a=>a.getAttribute('href')==='#'+g.id)?.querySelector('span');
+  if(a){a.textContent=entry[0];mapped++;}
+ });
+ if(nav&&groups.length&&mapped===groups.length)nav.dataset.contextReady='true';
  let model=null,loading=false,failed=false;
  function render(){
   if(!panel.open||detail.querySelector('.network-research-context'))return;
@@ -85,5 +96,7 @@ function mount(){
  new MutationObserver(()=>{if(panel.open)render();}).observe(detail,{childList:true});
  panel.addEventListener('toggle',init);init();
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+// The existing collaboration renderer registers DOMContentLoaded while parsing.
+// A deferred script executes at interactive, before that callback has mounted the hub.
+if(document.readyState!=='complete'&&!document.querySelector('.ci-disclosure'))document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
