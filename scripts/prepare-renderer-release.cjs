@@ -57,7 +57,14 @@ async function main(){
  const publicationFile='publications.html',oldPublication=read(publicationFile);
  const publicationMain=/<main id="page-content"(?: data-mra-prerendered="publications")?>[\s\S]*?<\/main>/;
  assert(publicationMain.test(oldPublication),'Static publication main anchor missing');
- write(publicationFile,oldPublication.replace(publicationMain,()=>'<main id="page-content" data-mra-prerendered="publications">'+publicationMarkup+'</main>'));
+ // Initial published content is real, not an asynchronously inserted view. Do not hide or
+ // translate it during first paint; the old entrance animation otherwise restarts when CSS is applied.
+ const stablePublicationStyle='<style id="mra-static-publications-paint">main[data-mra-prerendered="publications"] .publication-status-group{animation:none!important}</style>';
+ let publicationHtml=oldPublication.replace(publicationMain,()=>'<main id="page-content" data-mra-prerendered="publications">'+publicationMarkup+'</main>');
+ const stableStylePattern=/<style id="mra-static-publications-paint">[\s\S]*?<\/style>/;
+ publicationHtml=stableStylePattern.test(publicationHtml)?publicationHtml.replace(stableStylePattern,()=>stablePublicationStyle):publicationHtml.replace('</head>',()=>stablePublicationStyle+'</head>');
+ assert(publicationHtml.includes(stablePublicationStyle),'Static publication paint rule missing');
+ write(publicationFile,publicationHtml);
  manifest.publicationsPrerender={route:publicationFile,sha256:hash(publicationMarkup),bytes:Buffer.byteLength(publicationMarkup),canonicalParity:true};
  console.log(JSON.stringify({sharedData:manifest.homeData},null,2));
 

@@ -46,6 +46,7 @@ async function main(){
       footerReady:!!document.querySelector('#site-footer .footer'),
       sameHeader:window.__mraHeroCapture?.header===document.querySelector('#site-header #primaryNav'),
       staticPublications:document.querySelector('#page-content')?.dataset.mraPrerendered==='publications',
+      publicationAnimation:document.querySelector('#published-articles')?getComputedStyle(document.querySelector('#published-articles')).animationName:null,
       sameDirectory:!!window.__mraHeroCapture?.directory&&window.__mraHeroCapture.directory===document.querySelector('.publication-directory'),
       samePublicationCard:!!window.__mraHeroCapture?.publicationCard&&window.__mraHeroCapture.publicationCard===document.querySelector('#published-articles .publication-group-grid > article'),
       sameHero:window.__mraHeroCapture?.hero===document.querySelector('#page-content > .hero'),
@@ -59,7 +60,7 @@ async function main(){
     assert(!result.earlyFooter&&result.footerReady,screen.name+' '+route.name+' footer appeared before real page content or failed to render');
     assert(result.sameHero&&result.sameHeading,screen.name+' '+route.name+' replaced the first-painted hero or heading');
     assert(result.sameHeader,screen.name+' '+route.name+' replaced the static navigation');
-    if(route.name==='publications'){assert(result.staticPublications&&result.sameDirectory&&result.samePublicationCard,screen.name+' publication directory or first record was replaced during hydration');}
+    if(route.name==='publications'){assert(result.staticPublications&&result.sameDirectory&&result.samePublicationCard,screen.name+' publication directory or first record was replaced during hydration');assert.equal(result.publicationAnimation,'none',screen.name+' static publications must not restart an entrance animation');}
     if(route.image){
       assert(result.imageCaptured&&result.sameImage,screen.name+' homepage replaced the first-painted portrait');
       if(screen.width<=1080)assert.equal(result.portraitAnimation,'none',screen.name+' portrait animation must not delay first paint');
