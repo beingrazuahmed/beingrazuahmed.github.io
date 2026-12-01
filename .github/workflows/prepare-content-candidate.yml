@@ -49,7 +49,7 @@ jobs:
             echo "ERROR: main branch accepted"; exit 1
           fi
           git switch -c content-update/phase-12-3-fixture
-          printf '\nwindow.MRA_V2.lastUpdated = "1 January 2000"; // isolated synthetic CI fixture\n' >> v2-data.js
+          printf '\nwindow.MRA_V2.lastUpdated = "30 November 2026"; // isolated synthetic CI fixture\n' >> v2-data.js
           if bash scripts/prepare-content-candidate.sh content-update/phase-12-3-fixture "$(git rev-parse HEAD)"; then
             echo "ERROR: dirty canonical edit accepted"; exit 1
           fi
@@ -62,7 +62,7 @@ jobs:
           git diff --cached --name-only | grep -Fx optimized-assets-manifest.json
           git diff --cached --name-only | grep -Fx v2-home-data.optimized.js
           git diff --exit-code HEAD -- v2-data.js
-          node -e 'const fs=require("fs"),vm=require("vm"),assert=require("node:assert/strict");const c={window:{}};vm.runInNewContext(fs.readFileSync("v2-home-data.optimized.js","utf8"),c);assert.equal(c.window.MRA_V2.lastUpdated,"1 January 2000")'
+          node -e 'const fs=require("fs"),vm=require("vm"),assert=require("node:assert/strict");const c={window:{}};vm.runInNewContext(fs.readFileSync("v2-home-data.optimized.js","utf8"),c);assert.equal(c.window.MRA_V2.lastUpdated,"30 November 2026")'
           git commit -qm "Regenerated isolated fixture"
           bash scripts/prepare-content-candidate.sh content-update/phase-12-3-fixture "$(git rev-parse HEAD)"
           git diff --cached --exit-code
