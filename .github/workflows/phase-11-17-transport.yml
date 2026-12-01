@@ -1,0 +1,44 @@
+name: Phase 11.17 controlled transport performance
+on:
+  push:
+    branches: [phase-11-17-transport-performance]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase-11-17-transport
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      PHASE17_RELEASE: 64c9309e47b183553f1eff224003cd17fe48c4c0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact release and diagnostic syntax
+        run: |
+          git cat-file -e "$PHASE17_RELEASE^{commit}"
+          git merge-base --is-ancestor "$PHASE17_RELEASE" HEAD
+          git diff --exit-code "$PHASE17_RELEASE" HEAD -- index.html publications.html dashboard-live.html v2-app.js v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js v2-home-data.optimized.js v2.benchmark.optimized.css v2-extra.benchmark.optimized.css optimized-assets-manifest.json critical-css-manifest.json
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node --check scripts/phase-11-16-diagnostics.cjs
+          node --check scripts/phase-11-17-transport.cjs
+      - name: Install pinned diagnostic browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Compare identical content under identity and gzip delivery
+        run: node scripts/phase-11-17-transport.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-11-17-transport-comparison
+          path: phase-11-17-artifacts/
+          if-no-files-found: warn

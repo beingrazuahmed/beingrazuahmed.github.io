@@ -28,10 +28,11 @@ async function verifyLive(){
  }
  return results;
 }
-async function measure(browser,route,profile,origin,mode,rep){
+async function measure(browser,route,profile,origin,mode,rep,{isolateExternal=false}={}){
  const [file,name]=route,[screen,width,height]=profile;
  const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:2,isMobile:true,hasTouch:true});
  try{
+  if(isolateExternal)await context.route('**/*',r=>new URL(r.request().url()).origin===new URL(origin).origin?r.continue():r.abort());
   const page=await context.newPage(),errors=[],failed=[];
   page.on('pageerror',e=>errors.push(String(e.message)));
   page.on('requestfailed',r=>failed.push({url:r.url(),error:r.failure()?.errorText}));
@@ -86,4 +87,5 @@ async function main(){
  console.log('SUMMARY',JSON.stringify({hashMatches:liveHashes.filter(x=>x.match).length,hashChecks:liveHashes.length,observations:rows.length,errors}));
  if(liveHashes.some(x=>!x.match)||errors.length||rows.length!==39)process.exitCode=1;
 }
-main().catch(e=>{console.error(e);process.exitCode=1;});
+module.exports={measure};
+if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1;});
