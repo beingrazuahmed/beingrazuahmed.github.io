@@ -91,7 +91,13 @@ function mount(){
   loading=true;render();
   try{const r=await fetch('research-taxonomy.json',{cache:'no-cache'});if(!r.ok)throw Error('Taxonomy unavailable');model=build(window.MRA_V2,window.MRA_COLLABORATION,await r.json());}
   catch{failed=true;}
-  finally{loading=false;detail.querySelector('.network-research-context')?.remove();render();}
+  finally{
+   loading=false;
+   const previous=detail.querySelector('.network-research-context'),person=previous?.dataset.person,wasOpen=previous?.open,hadFocus=previous?.contains(document.activeElement);
+   previous?.remove();render();
+   const next=detail.querySelector('.network-research-context');
+   if(next&&next.dataset.person===person){if(wasOpen)next.open=true;if(hadFocus)next.querySelector('summary')?.focus({preventScroll:true});}
+  }
  }
  new MutationObserver(()=>{if(panel.open)render();}).observe(detail,{childList:true});
  panel.addEventListener('toggle',init);init();

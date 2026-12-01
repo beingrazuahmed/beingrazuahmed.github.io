@@ -10,3 +10,11 @@ body[data-page="network"] .network-research-context{margin-top:18px;padding:0 12
 .network-context-section li+li{margin-top:9px}
 .network-context-section small{display:block;color:var(--muted);font-size:.78rem}
 .network-context-note{color:var(--muted);font-size:.8rem!important}
+/* Five canonical chapters; keep primary profiles ahead of optional context. */
+body[data-page="network"] .network-chapter-nav[data-context-ready="true"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+body[data-page="network"] .network-chapter-nav[data-context-ready="true"] a{min-height:44px;min-width:0;overflow-wrap:anywhere;align-items:center}
+body[data-page="network"] .network-chapter-nav[data-context-ready="true"] a:focus-visible,.network-research-context>summary:focus-visible{outline:3px solid var(--accent-2);outline-offset:-3px}
+.network-research-context>summary{min-width:0;min-height:44px;color:var(--text);overflow-wrap:anywhere}
+.network-research-context .network-context-section{min-width:0}
+@media(max-width:760px){body[data-page="network"] .network-chapter-nav[data-context-ready="true"]{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-page="network"] .network-chapter-nav[data-context-ready="true"] a:nth-child(odd){border-left:0}}
+@media(max-width:360px){body[data-page="network"] .network-chapter-nav[data-context-ready="true"]{grid-template-columns:1fr}body[data-page="network"] .network-chapter-nav[data-context-ready="true"] a+a{border-left:0;border-top:1px solid var(--line)}}

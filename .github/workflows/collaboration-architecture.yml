@@ -1,18 +1,21 @@
 name: Collaboration architecture and evidence classification
 on:
   push:
-    branches: [phase-15-1-collaboration-architecture, phase-15-2-relationship-evidence-classification, phase-15-2-relationship-classification-reconciled, phase-15-3-collaborative-research-intelligence, phase-15-4-institutional-relationship-mapping, phase-15-5-collaboration-timelines, phase-15-6-professional-network-presentation]
+    branches: [phase-15-1-collaboration-architecture, phase-15-2-relationship-evidence-classification, phase-15-2-relationship-classification-reconciled, phase-15-3-collaborative-research-intelligence, phase-15-4-institutional-relationship-mapping, phase-15-5-collaboration-timelines, phase-15-6-professional-network-presentation, phase-15-7-network-acceptance]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       AUDIT_REVISION: ${{ github.sha }}
+      NETWORK_BASELINE: 1740f511fb07b3f402588b19f947e07c120b7d1a
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -44,7 +47,7 @@ jobs:
         run: node scripts/network-evidence-context-audit.cjs
       - name: Install pinned Chromium
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3
           npx playwright install --with-deps chromium
       - name: Serve candidate site
         run: |
@@ -52,6 +55,13 @@ jobs:
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
       - name: Validate network context on six devices and fallback
         run: node scripts/network-evidence-context-browser.cjs
+      - name: Serve exact Phase 15.5 baseline
+        run: |
+          git worktree add --detach /tmp/network-acceptance-baseline "$NETWORK_BASELINE"
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory /tmp/network-acceptance-baseline > /tmp/network-baseline.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+      - name: Accept network accessibility and paired local performance
+        run: node scripts/network-evidence-acceptance.cjs
       - name: Verify unchanged tracked files
         if: always()
         run: git diff --exit-code
