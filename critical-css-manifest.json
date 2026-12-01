@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sourceCommit": "cd9dda960607fc233957f493077ccd3989b32825",
-  "testedCommit": "823567fa582dfbeb9f7ca34b3c572688a1485c44",
-  "auditRun": 46388197316,
-  "artifactId": 15362355511,
+  "sourceCommit": "9e5dbfedcbb35b8aeb9ace7e0abc8bf41e5d0cac",
+  "testedCommit": "8cc4d9a13aa6c250fd53e84812f9a84311ea34b6",
+  "auditRun": 46572689481,
+  "artifactId": 15452175108,
   "breakpoint": 1080,
   "fullStyles": [
     {
@@ -79,5 +79,6 @@
         "height": 768
       }
     ]
-  }
+  },
+  "stagedCommit": "ca789331c8a9707c894e66bb7a4d208443c59d0e"
 }
