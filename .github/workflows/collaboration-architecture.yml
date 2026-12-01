@@ -1,7 +1,7 @@
 name: Collaboration architecture and evidence classification
 on:
   push:
-    branches: [phase-15-1-collaboration-architecture, phase-15-2-relationship-evidence-classification, phase-15-2-relationship-classification-reconciled, phase-15-3-collaborative-research-intelligence]
+    branches: [phase-15-1-collaboration-architecture, phase-15-2-relationship-evidence-classification, phase-15-2-relationship-classification-reconciled, phase-15-3-collaborative-research-intelligence, phase-15-4-institutional-relationship-mapping]
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,6 +36,8 @@ jobs:
         run: node scripts/collaboration-relationship-classification.cjs --self-test
       - name: Map per-person collaborative research evidence
         run: node scripts/collaborative-research-intelligence.cjs --self-test
+      - name: Map institutional affiliation evidence with source separation
+        run: node scripts/institutional-relationship-map.cjs --self-test
       - name: Verify unchanged tracked files
         if: always()
         run: git diff --exit-code
