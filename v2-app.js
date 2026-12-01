@@ -4356,7 +4356,15 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
         }else{main.innerHTML=markup;}
         footer();clock();initializePageFeatures();announcePageRendered();
       };
-      whenFullStylesReady(renderHomeBelowFold);
+      // On portable screens, give the already-visible static hero a paint opportunity
+      // after the full stylesheet swap before constructing the below-fold DOM.
+      whenFullStylesReady(()=>{
+        if(!window.matchMedia('(max-width:1080px)').matches||document.hidden){renderHomeBelowFold();return;}
+        let started=false;
+        const start=()=>{if(started)return;started=true;clearTimeout(fallback);renderHomeBelowFold();};
+        const fallback=setTimeout(start,120);
+        requestAnimationFrame(()=>requestAnimationFrame(start));
+      });
       return;
     }
     // Static publication records are already rendered by the release builder.

@@ -25,7 +25,7 @@ function measure(route,variant,rep){
  if(profile.width&&(screen?.width!==profile.width||screen?.height!==profile.height||screen?.deviceScaleFactor!==2||screen?.mobile!==true))throw Error('Screen emulation mismatch');
  const scores=Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)]));
  if(!Number.isFinite(scores.performance))throw Error('Missing performance score');
- return {route:route||'home',profile:profileName,variant,rep,scores,metrics:Object.fromEntries(metrics.map(k=>[k,r.audits[k]?.numericValue??null])),screen,throttling:r.configSettings?.throttling,labOnly:true};
+ return {route:route||'home',profile:profileName,variant,rep,scores,metrics:Object.fromEntries(metrics.map(k=>[k,r.audits[k]?.numericValue??null])),screen,throttling:r.configSettings?.throttling,lcpDiagnostics:{element:r.audits['largest-contentful-paint-element']?.details??null,breakdown:r.audits['lcp-breakdown-insight']?.details??null,phases:r.audits['lcp-lazy-loaded']?.details??null},labOnly:true};
 }
 for(const route of routes)for(let rep=1;rep<=reps;rep++){
  const order=rep%2?['source','candidate']:['candidate','source'];
