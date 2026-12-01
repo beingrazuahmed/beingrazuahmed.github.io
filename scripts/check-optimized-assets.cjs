@@ -29,6 +29,7 @@ if(m.routeStyles){
 if(m.publicationsPrerender){
  const p=m.publicationsPrerender,markup=read(p.route).match(/<main id="page-content" data-mra-prerendered="publications">([\s\S]*?)<\/main>/)?.[1];
  assert(markup,'Missing static publication markup');assert.equal(p.canonicalParity,true);
+ assert(!/[ \t]+$/m.test(markup),'Static publication markup contains trailing whitespace');
  assert.equal(crypto.createHash('sha256').update(markup).digest('hex'),p.sha256);
  assert.equal(Buffer.byteLength(markup),p.bytes);assert(markup.includes('id="published-articles"')&&markup.includes('id="citation-export"'));
 }

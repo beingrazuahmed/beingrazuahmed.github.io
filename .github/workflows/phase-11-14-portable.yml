@@ -48,6 +48,17 @@ jobs:
           node scripts/check-critical-css.cjs --required
           node scripts/check-optimized-assets.cjs --required
           node scripts/portfolio.mjs check
+          # Check generated changes before expensive browser and performance audits.
+          # Use the tracked source as the old side; no-index returns 1 for valid differences.
+          for file in index.html publications.html dashboard-live.html critical-home.css critical-publications.css critical-dashboard.css critical-css-manifest.json optimized-assets-manifest.json v2-home-data.optimized.js v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js v2.benchmark.optimized.css v2-extra.benchmark.optimized.css; do
+            old="$GITHUB_WORKSPACE/$file"
+            if [ ! -f "$old" ]; then old=/dev/null; fi
+            report="$(git diff --no-index --check -- "$old" "$RUNNER_TEMP/candidate/$file" 2>&1)" || {
+              code=$?
+              if [ "$code" -ne 1 ] || [ -n "$report" ]; then printf '%s\n' "$report"; exit "$code"; fi
+            }
+            if [ -n "$report" ]; then printf '%s\n' "$report"; exit 1; fi
+          done
       - name: Six-device browser and accessibility gate
         if: matrix.suite == 'browser'
         env:

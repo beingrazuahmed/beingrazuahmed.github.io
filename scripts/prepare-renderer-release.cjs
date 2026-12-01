@@ -51,7 +51,11 @@ async function main(){
   delivery=delivery.replace(dataTags,()=>'<script src="'+homeDataFile+'?v='+homeDataHash.slice(0,12)+'" defer></script>');write(html,delivery);
  }
  // Publish real scholarly records as initial HTML, generated from the same canonical renderer.
- const publicationMarkup=renderedRoutes.publications.trim();
+ // Normalize only whitespace-only template lines, before content hashing and all CI audits.
+ const rawPublicationMarkup=renderedRoutes.publications.trim();
+ const publicationMarkup=rawPublicationMarkup.replace(/^[ \t]+(?=\r?$)/gm,'');
+ assert(!/[ \t]+$/m.test(publicationMarkup),'Static publication markup contains trailing whitespace');
+ assert.equal(publicationMarkup.replace(/\s+/g,''),rawPublicationMarkup.replace(/\s+/g,''),'Publication normalization changed scholarly content');
  assert(publicationMarkup.startsWith('<section class="hero compact">')&&publicationMarkup.includes('id="published-articles"')&&publicationMarkup.includes('id="citation-export"'),'Incomplete static publication markup');
  assert(!/<\/main\b|<script\b/i.test(publicationMarkup),'Unexpected document boundary in publication renderer');
  const publicationFile='publications.html',oldPublication=read(publicationFile);
