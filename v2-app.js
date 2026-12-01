@@ -3749,7 +3749,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
     const host=document.body;
     const root=document.documentElement;
     const page=host.dataset.page||'home';
-    const mobileQuery=window.matchMedia('(max-width: 720px)');
+    const mobileQuery=window.matchMedia(page==='home'?'(max-width: 1080px)':'(max-width: 720px)');
     const reducedQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
     const canvas=document.createElement('canvas');
     canvas.id='mraResearchConstellation';

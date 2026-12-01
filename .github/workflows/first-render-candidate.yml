@@ -83,6 +83,7 @@ jobs:
             ${{ runner.temp }}/candidate/v2.optimized.css
             ${{ runner.temp }}/candidate/v2-extra.optimized.css
             ${{ runner.temp }}/candidate/v2-app.*.optimized.js
+            ${{ runner.temp }}/candidate/v2-home-data.optimized.js
           if-no-files-found: warn
   stage:
     needs: verify
@@ -115,7 +116,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add index.html publications.html dashboard-live.html critical-home.css critical-publications.css critical-dashboard.css critical-css-manifest.json optimized-assets-manifest.json v2.optimized.css v2-extra.optimized.css v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js
+          git add v2-home-data.optimized.js index.html publications.html dashboard-live.html critical-home.css critical-publications.css critical-dashboard.css critical-css-manifest.json optimized-assets-manifest.json v2.optimized.css v2-extra.optimized.css v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js
           git diff --cached --check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

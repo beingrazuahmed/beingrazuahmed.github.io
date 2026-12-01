@@ -12,6 +12,38 @@ async function main(){
  const vm=require('node:vm'),context=vm.createContext({window:{}},{codeGeneration:{strings:false,wasm:false}});
  for(const file of ['data.js','extra-data.js','coursework-data.js','v2-data.js'])new vm.Script(read(file),{filename:file}).runInContext(context,{timeout:2000});
  const D=context.window.MRA_V2,outputs=D.outputs||[];
+ // Deliver the homepage's actual data requirements without transferring detailed profile biographies.
+ // Keep all other data fields intact; canonical per-person pages still load the complete source.
+ const personFields=['id','name','group','profilePage','affiliation','roles','portrait','cardPortraitPosition','researchInterests','links','sharedEditorial'];
+ const homeData={...D,people:D.people.map(p=>Object.fromEntries(personFields.filter(k=>Object.hasOwn(p,k)).map(k=>[k,p[k]])))};
+ const homeDataCode='window.MRA_V2='+JSON.stringify(homeData)+';\n';
+ const homeDataFile='v2-home-data.optimized.js';
+ const rawDataFiles=['data.js','extra-data.js','coursework-data.js','v2-data.js'];
+ const originalDataBytes=rawDataFiles.reduce((n,p)=>n+fs.statSync(path.join(root,p)).size,0);
+ assert(Buffer.byteLength(homeDataCode)<originalDataBytes*.85,'Homepage data reduction below 15%');
+ // Check the exact markup and collaboration graph against the authoritative full data.
+ const renderSource=source.replace(/  render\(\);\s*\}\)\(\);\s*$/,'  window.__homeMarkup=home();\n})();');
+ assert.notEqual(renderSource,source,'Cannot isolate canonical home renderer');
+ const compareRender=data=>{
+  const sandbox=vm.createContext({window:{MRA_V2:data},document:{body:{dataset:{page:'home'}}}},{codeGeneration:{strings:false,wasm:false}});
+  new vm.Script(renderSource).runInContext(sandbox,{timeout:5000});
+  return sandbox.window.__homeMarkup;
+ };
+ const decoded=vm.createContext({window:{}});new vm.Script(homeDataCode).runInContext(decoded,{timeout:2000});
+ assert.equal(compareRender(decoded.window.MRA_V2),compareRender(D),'Homepage markup changed after data projection');
+ const collabSource=read('collaboration-intelligence.js');
+ const collabModel=data=>{const sandbox=vm.createContext({window:{MRA_V2:data}});new vm.Script(collabSource).runInContext(sandbox,{timeout:2000});return JSON.stringify(sandbox.window.MRA_COLLABORATION.build(data));};
+ assert.equal(collabModel(decoded.window.MRA_V2),collabModel(D),'Collaboration model changed after data projection');
+ write(homeDataFile,homeDataCode);
+ const homeDataHash=hash(homeDataCode);
+ manifest.homeData={output:homeDataFile,sha256:homeDataHash,outputBytes:Buffer.byteLength(homeDataCode),sourceBytes:originalDataBytes,profileCount:D.people.length,renderParity:true,collaborationParity:true};
+ for(const name of [...rawDataFiles,'collaboration-intelligence.js'])manifest.sources[name]=hashFile(name);
+ let delivery=read('index.html');
+ const dataTags=/<script src="data\.js\?v=[^"]+"[^>]*><\/script>\s*<script src="extra-data\.js\?v=[^"]+"[^>]*><\/script>\s*<script src="coursework-data\.js\?v=[^"]+"[^>]*><\/script>\s*<script src="v2-data\.js\?v=[^"]+"[^>]*><\/script>|<script src="v2-home-data\.optimized\.js\?v=[a-f0-9]+"[^>]*><\/script>/;
+ assert(dataTags.test(delivery),'Homepage data delivery anchor missing');
+ delivery=delivery.replace(dataTags,()=>'<script src="'+homeDataFile+'?v='+homeDataHash.slice(0,12)+'" defer></script>');
+ write('index.html',delivery);
+
  const chips=[[outputs.filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length,'Published / Online'],[outputs.filter(x=>x.bucket==='accepted').length,'Accepted / Forthcoming'],[(D.service||[]).reduce((sum,item)=>sum+Number(item.reviews||0),0),'Peer Reviews'],[(D.conferences||[]).reduce((sum,event)=>sum+(event.papers||[]).length,0),'Conference Contributions']];
  const homeMarkup=read('index.html');
  // Match the complete existing metric container, including any previously generated chips.
