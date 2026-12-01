@@ -1382,7 +1382,7 @@
       ${f.workflowAsset?`<figure class="field-survey-workflow">
         <div class="workflow-titlebar"><span class="workflow-title-icon">${uiIcon('field')}</span><div><span class="section-kicker">Methodological workflow</span><strong>B.Sc. Statistical Field Survey Workflow</strong></div></div>
         <div class="workflow-frame workflow-frame-light">
-          <a href="${esc(f.workflowAsset)}" target="_blank" rel="noopener noreferrer" aria-label="Open original field survey workflow"><img src="assets/optimized/ai-employment-workflow-1000.webp" alt="Workflow of the statistical field survey on attitudes toward AI and the job market" loading="lazy" decoding="async"></a>
+          <a href="${esc(f.workflowAsset)}" target="_blank" rel="noopener noreferrer" aria-label="Open original field survey workflow"><img src="assets/academic/field-survey/ai-job-market-field-survey-workflow.png" alt="Workflow of the statistical field survey on attitudes toward AI and the job market" loading="lazy" decoding="async"></a>
         </div>
         <figcaption><strong>Workflow.</strong> ${esc(f.workflowCaption||'Field-survey methodology workflow.')}</figcaption>
       </figure>`:''}
