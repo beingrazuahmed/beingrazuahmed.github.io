@@ -61,8 +61,94 @@ function start(){
  }
  if($('collaboration-intelligence'))return;
  const section=document.createElement('section');section.id='collaboration-intelligence';section.className='ci-section section alt';
- section.innerHTML='<div class="container"><header class="ci-head"><div><span class="section-kicker">Research collaboration intelligence</span><h2>People, research and shared evidence</h2><p>Explore the public academic network and complete available author lists. Mentorship and innovation are distinct from authorship; editorial-stage work is not published research.</p></div><a class="btn ghost" href="#ci-profile-directory">Academic profile directory ↓</a></header><div class="ci-stats">'+[[M.summary.people,'Documented people'],[M.summary.coauthors,'Named co-authors / contributors'],[M.summary.profiles,'Detailed profiles'],[M.summary.works,'Linked records']].map(([n,l])=>'<div><strong>'+n+'</strong><span>'+esc(l)+'</span></div>').join('')+'</div><div class="ci-legend">'+Object.entries(labels).map(([k,v])=>'<span class="ci-kind ci-'+k+'">'+esc(v)+'</span>').join('')+'</div><div class="ci-controls"><label>Search name, institution or method<input id="ciSearch" type="search" placeholder="e.g. Feroz Ali, Sunway, LightGBM"></label><label>Record category<select id="ciCategory"><option value="">All categories</option>'+Object.entries(labels).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('')+'</select></label><label>Academic relationship<select id="ciGroup"><option value="">All relationships</option>'+[...new Set(people.map(p=>p.group))].map(g=>'<option value="'+esc(g)+'">'+esc(g)+'</option>').join('')+'</select></label><button class="btn" type="button" id="ciReset">Reset</button></div><p id="ciCount" role="status" aria-live="polite"></p><div class="ci-map-scroll" id="ciMap" aria-label="Interactive relationship diagram"></div><div class="ci-explorer"><div class="ci-people" id="ciPeople" aria-label="Select a researcher"></div><article class="ci-detail" id="ciDetail" aria-live="polite"></article></div><h3 class="ci-heading">Shared-work matrix</h3><p class="ci-note">A dot means a named author-list connection or a separately identified public shared-work relationship. An empty cell means no documented connection in this record, not proof of no collaboration.</p><div class="ci-matrix" id="ciMatrix" tabindex="0" aria-label="Scrollable collaboration matrix"></div><h3 class="ci-heading">Institutional connections</h3><p class="ci-note">Recorded profile affiliations and publication-time affiliations are shown separately. They do not establish institutional partnerships.</p><div id="ciInstitutions" class="ci-institutions"></div><h3 class="ci-heading">Research domains & timeline</h3><div id="ciTimeline" class="ci-institutions"></div><aside class="ci-scope"><strong>Collaboration opportunities</strong><p>Discuss statistical modelling, reproducible computational research, responsible AI and interdisciplinary public-health projects. Existing public records only; no confidential manuscripts or editorial correspondence are exposed.</p>'+link('contact.html','Discuss collaboration')+'</aside></div>';
- const anchor=main.querySelector('.network-section');if(anchor){anchor.id='ci-profile-directory';anchor.before(section);}else main.prepend(section);
+ section.innerHTML='<div class="container"><header class="ci-head"><div><span class="section-kicker">Research collaboration intelligence</span><h2>Research evidence and authorship</h2><p>Explore the public academic network and complete available author lists. Mentorship and innovation are distinct from authorship; editorial-stage work is not published research.</p></div><a class="ci-back" href="#ci-profile-directory">Back to academic profiles ↑</a></header><div class="ci-stats">'+[[M.summary.people,'Documented people'],[M.summary.coauthors,'Named co-authors / contributors'],[M.summary.profiles,'Detailed profiles'],[M.summary.works,'Linked records']].map(([n,l])=>'<div><strong>'+n+'</strong><span>'+esc(l)+'</span></div>').join('')+'</div><div class="ci-legend">'+Object.entries(labels).map(([k,v])=>'<span class="ci-kind ci-'+k+'">'+esc(v)+'</span>').join('')+'</div><div class="ci-controls"><label>Search name, institution or method<input id="ciSearch" type="search" placeholder="e.g. Feroz Ali, Sunway, LightGBM"></label><label>Record category<select id="ciCategory"><option value="">All categories</option>'+Object.entries(labels).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('')+'</select></label><label>Academic relationship<select id="ciGroup"><option value="">All relationships</option>'+[...new Set(people.map(p=>p.group))].map(g=>'<option value="'+esc(g)+'">'+esc(g)+'</option>').join('')+'</select></label><button class="btn" type="button" id="ciReset">Reset</button></div><p id="ciCount" role="status" aria-live="polite"></p><div class="ci-map-scroll" id="ciMap" aria-label="Interactive relationship diagram"></div><div class="ci-explorer"><div class="ci-people" id="ciPeople" aria-label="Select a researcher"></div><article class="ci-detail" id="ciDetail" aria-live="polite"></article></div><h3 class="ci-heading">Shared-work matrix</h3><p class="ci-note">A dot means a named author-list connection or a separately identified public shared-work relationship. An empty cell means no documented connection in this record, not proof of no collaboration.</p><div class="ci-matrix" id="ciMatrix" tabindex="0" aria-label="Scrollable collaboration matrix"></div><h3 class="ci-heading">Institutional connections</h3><p class="ci-note">Recorded profile affiliations and publication-time affiliations are shown separately. They do not establish institutional partnerships.</p><div id="ciInstitutions" class="ci-institutions"></div><h3 class="ci-heading">Research domains & timeline</h3><div id="ciTimeline" class="ci-institutions"></div><aside class="ci-scope"><strong>Collaboration opportunities</strong><p>Discuss statistical modelling, reproducible computational research, responsible AI and interdisciplinary public-health projects. Existing public records only; no confidential manuscripts or editorial correspondence are exposed.</p>'+link('contact.html','Discuss collaboration')+'</aside></div>';
+ const anchor=main.querySelector('.network-section');
+ const panel=document.createElement('details');panel.className='ci-disclosure';
+ const heading=document.createElement('summary');heading.innerHTML='<span><strong>Research collaboration explorer</strong><small>Complete available author lists, shared-work matrix and institutional records</small></span><span class="ci-disclosure-indicator" aria-hidden="true"></span>';
+ panel.append(heading);
+ const inner=section.firstElementChild;const content=document.createElement('div');content.className='ci-disclosure-content';
+ while(inner.firstChild)content.append(inner.firstChild);
+ panel.append(content);inner.append(panel);
+ if(anchor){
+  anchor.id='ci-profile-directory';
+  anchor.classList.add('academic-relationship-portfolio');
+  const profiles=arr(window.MRA_V2.people).filter(p=>p.id!=='rezwan-babu'&&norm(p.name)!=='rezwan babu');
+  const groups=[...anchor.querySelectorAll('.network-group')];
+  const chapters=[
+   {label:'Academic guidance',description:'Research supervision, scholarly advice and the academic foundations of my work.',short:'Guidance'},
+   {label:'Senior collaboration',description:'Departmental seniors and experienced researchers with whom I share research activities.',short:'Senior collaboration'},
+   {label:'Peer collaboration',description:'Batchmates and research partners contributing to joint scholarship and interdisciplinary projects.',short:'Peer collaboration'},
+   {label:'Junior collaboration',description:'Research engagement, knowledge sharing and mentoring relationships with junior colleagues.',short:'Junior collaboration'}
+  ];
+  const nav=document.createElement('nav');nav.className='network-chapter-nav';nav.setAttribute('aria-label','Academic network chapters');
+  function evidenceFor(profile,card){
+   const p=people.find(v=>v.id===key(profile.name));if(!p)return;
+   const records=works.filter(w=>w.participants.some(e=>e.id===p.id));
+   if(!records.length)return;
+   const categories=['published','dataset','accepted','conference','upcoming','innovation','editorial'];
+   const counts=categories.map(k=>({k,n:records.filter(w=>w.category===k).length})).filter(v=>v.n);
+   const singular={published:'published article',dataset:'public dataset',accepted:'accepted article',conference:'conference contribution',upcoming:'conference acceptance',innovation:'innovation project',editorial:'editorial-stage record'};
+   const plural={published:'published articles',dataset:'public datasets',accepted:'accepted articles',conference:'conference contributions',upcoming:'conference acceptances',innovation:'innovation projects',editorial:'editorial-stage records'};
+   const evidence=document.createElement('div');evidence.className='network-evidence';
+   const ordered=categories.flatMap(k=>records.filter(w=>w.category===k));
+   const spotlight=ordered.filter(w=>['published','dataset','accepted','conference','innovation'].includes(w.category)).slice(0,profile.id==='shamim-reza'?2:1);
+   evidence.innerHTML='<h4>Shared scholarship</h4><p class="network-evidence-types">'+counts.map(v=>esc(v.n+' '+(v.n===1?singular[v.k]:plural[v.k]))).join(' · ')+'</p>'+spotlight.map(w=>'<a class="network-evidence-work" href="'+esc(w.href)+'"><small>'+esc(labels[w.category])+'</small><span>'+esc(w.title)+'</span></a>').join('')+'<a class="network-evidence-link" href="network.html?person='+encodeURIComponent(p.id)+'#collaboration-intelligence">Explore shared research records <span aria-hidden="true">↗</span></a>';
+   const shared=card.querySelector('.network-shared');if(shared)shared.before(evidence);else card.querySelector('.network-person-body')?.append(evidence);
+  }
+  groups.forEach((g,i)=>{
+   const chapter=chapters[i]||{label:'Academic relationships',description:'Documented academic connections.',short:'Relationships'};
+   g.id='academic-network-group-'+(i+1);
+   const head=g.querySelector('.network-group-head'),original=head?.querySelector('h2,h3')?.textContent||chapter.label;
+   if(head){head.innerHTML='<div class="network-chapter-index">Chapter '+String(i+1).padStart(2,'0')+'</div><h2>'+esc(original)+'</h2><p>'+esc(chapter.description)+'</p>';}
+   const a=document.createElement('a');a.href='#'+g.id;a.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small><span>'+esc(chapter.short)+'</span>';nav.append(a);
+   const board=g.querySelector('.network-board');
+   for(const card of [...g.querySelectorAll('.network-person-card')]){
+    const profile=profiles.find(p=>norm(p.name)===norm(card.querySelector('h3')?.textContent));if(!profile)continue;
+    card.id='academic-person-'+profile.id;
+    const body=card.querySelector('.network-person-body'),media=card.querySelector('.network-person-media'),name=card.querySelector('h3');
+    if(!body||!media||!name)continue;
+    const identity=document.createElement('div');identity.className='network-identity';
+    const role=card.querySelector('.network-roleline');
+    const headline=document.createElement('p');headline.className='network-profile-headline';headline.textContent=profile.headline||arr(profile.roles).join(' · ');
+    const roleText=arr(profile.profileBadges).filter(Boolean).join(' · ');
+    if(role){role.textContent=roleText||arr(profile.roles).join(' · ');}
+    identity.append(name);if(role)identity.append(role);if(headline.textContent)identity.append(headline);
+    const affiliation=body.querySelector('.network-affiliation');if(affiliation)identity.append(affiliation);
+    const chips=body.querySelector('.network-role-chips');if(chips)chips.remove();
+    const top=document.createElement('div');top.className='network-identity-row';top.append(media,identity);body.prepend(top);
+    const note=body.querySelector('.network-person-relationship-note');
+    if(profile.relationship&&typeof profile.relationship.detail==='string'&&profile.relationship.detail){
+     const detail=note||document.createElement('div');detail.className='network-person-relationship-note';
+     detail.innerHTML='<span>'+esc(profile.relationship.title||'Academic relationship')+'</span><p>'+esc(profile.relationship.detail)+'</p>';
+     if(!note){const desc=body.querySelector('.network-description');if(desc)desc.after(detail);else top.after(detail);}
+    }
+    evidenceFor(profile,card);
+    const shared=body.querySelector('.network-shared');if(shared){const summary=shared.querySelector('summary');if(summary){const count=summary.querySelector('span');summary.textContent='All shared work & activities';if(count)summary.append(count);}}
+    const action=body.querySelector('.network-person-profile-action a');if(action)action.textContent='Read full academic profile →';
+    if(profile.id==='shamim-reza'){card.classList.add('network-primary-supervisor');const tag=document.createElement('p');tag.className='network-supervision-label';tag.textContent='Primary research supervision';body.prepend(tag);board?.prepend(card);const img=media.querySelector('img');if(img){img.loading='eager';img.setAttribute('fetchpriority','high');}}
+   }
+  });
+  const container=anchor.firstElementChild;
+  container.prepend(nav);
+  const hero=main.querySelector('.hero.compact');
+  if(hero){
+   hero.classList.add('network-editorial-hero');
+   const heroContainer=hero.querySelector('.container');
+   if(heroContainer)heroContainer.innerHTML='<div class="network-hero-main"><p class="network-hero-kicker">Md. Razu Ahmed / Academic portfolio</p><h1>Academic Network <span>&amp; Impact</span></h1><p class="lede">The people, relationships and shared scholarship that shape my academic journey.</p></div><div class="network-hero-context"><p>From research supervision and academic guidance to peer collaboration and mentoring, this page documents the relationships behind my research.</p><a href="#academic-network-group-1">Explore the academic network <span aria-hidden="true">↓</span></a></div>';
+  }
+  anchor.after(section);
+ }else main.append(section);
+ for(const [id,title] of [['ciMap','Relationship diagram'],['ciMatrix','Shared-work matrix'],['ciInstitutions','Institutional connections'],['ciTimeline','Research domains & timeline']]){
+  const node=$(id);if(!node)continue;
+  const disclosure=document.createElement('details');disclosure.className='ci-secondary';
+  const summary=document.createElement('summary');summary.textContent=title;disclosure.append(summary);
+  if(id!=='ciMap'){
+   const previous=node.previousElementSibling;
+   const head=previous?.matches('.ci-note')?previous.previousElementSibling:previous;
+   if(head?.matches('.ci-heading')){head.before(disclosure);head.remove();if(previous?.matches('.ci-note'))disclosure.append(previous);}else node.before(disclosure);
+  }else node.before(disclosure);
+  disclosure.append(node);
+ }
  const q=$('ciSearch'),cat=$('ciCategory'),group=$('ciGroup');const defaultPerson=people.find(p=>p.id===key('Md. Shamim Reza'))?.id||people[0]?.id;let selected=new URLSearchParams(location.search).get('person')||defaultPerson;
  function filtered(){
   const words=norm(q.value).split(' ').filter(Boolean),w=works.filter(w=>!cat.value||w.category===cat.value);
@@ -88,8 +174,12 @@ function start(){
  }
  section.addEventListener('keydown',e=>{const b=e.target.closest('g[data-ci-person]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selected=b.dataset.ciPerson;draw();[...section.querySelectorAll('g[data-ci-person]')].find(x=>x.dataset.ciPerson===selected)?.focus();}});
  section.addEventListener('click',e=>{const b=e.target.closest('[data-ci-person]');if(b){selected=b.dataset.ciPerson;draw();const next=[...section.querySelectorAll('[data-ci-person]')].find(x=>x.dataset.ciPerson===selected);next?.focus();}});
- q.addEventListener('input',draw);cat.addEventListener('change',draw);group.addEventListener('change',draw);$('ciReset').addEventListener('click',()=>{q.value='';cat.value='';group.value='';selected=defaultPerson;draw();q.focus();});draw();
- if(location.hash==='#collaboration-intelligence')requestAnimationFrame(()=>section.scrollIntoView());
+ q.addEventListener('input',draw);cat.addEventListener('change',draw);group.addEventListener('change',draw);$('ciReset').addEventListener('click',()=>{q.value='';cat.value='';group.value='';selected=defaultPerson;draw();q.focus();});
+ let initialized=false;
+ function openPanel(){if(!initialized){draw();initialized=true;}}
+ panel.addEventListener('toggle',()=>{if(panel.open)openPanel();});
+ function handleDeepLink(){if(location.hash==='#collaboration-intelligence'||/^#ci(?:Detail|Matrix|Map|Institutions|Timeline|People|Search|Category|Group)$/.test(location.hash)||new URLSearchParams(location.search).has('person')){panel.open=true;openPanel();const target=location.hash.slice(1);const node=$(target);if(node){const disclosure=node.closest('.ci-secondary');if(disclosure)disclosure.open=true;requestAnimationFrame(()=>node.scrollIntoView());}}}
+ window.addEventListener('hashchange',handleDeepLink);handleDeepLink();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();

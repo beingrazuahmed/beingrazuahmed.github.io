@@ -31,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/candidate"
-          git archive 95f276d2850e4d21978cac0577bcf0b7af9f65cb | tar -x -C "$RUNNER_TEMP/source"
+          git archive 9e5dbfedcbb35b8aeb9ace7e0abc8bf41e5d0cac | tar -x -C "$RUNNER_TEMP/source"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/candidate"
           ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/candidate/node_modules"
           cd "$RUNNER_TEMP/candidate"

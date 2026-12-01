@@ -4333,7 +4333,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
     };
     const whenFullStylesReady=callback=>{
       let completed=false,timer=0;
-      const run=()=>{if(completed)return;completed=true;if(timer)clearTimeout(timer);requestAnimationFrame(callback);};
+      const run=()=>{if(completed)return;completed=true;if(timer)clearTimeout(timer);if(page==='dashboard'||page==='publications')callback();else requestAnimationFrame(callback);};
       if(window.__MRA_CRITICAL_EXTRACTION__)return;
       if(window.__MRA_FULL_STYLES_READY__){run();return;}
       document.addEventListener('mra:fullstylesready',run,{once:true});

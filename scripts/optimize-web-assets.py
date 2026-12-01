@@ -13,7 +13,9 @@ records=[]
 for source,name,width,quality in specs:
     original=root/source
     with Image.open(original) as im:
-        image=ImageOps.exif_transpose(im).convert("RGB")
+        rgba=ImageOps.exif_transpose(im).convert("RGBA")
+        image=Image.new("RGB",rgba.size,"white")
+        image.paste(rgba,mask=rgba.getchannel("A"))
         image.thumbnail((width,1600),Image.Resampling.LANCZOS)
         dest=out/name
         image.save(dest,"WEBP",quality=quality,method=6)
@@ -37,7 +39,12 @@ if old in s:
     assert s.count(old)==1
     s=s.replace(old,new)
 else:
-    assert new in s
+    # The site may temporarily use the original PNG to retain its transparency.
+    fallback=new.replace("assets/optimized/ai-employment-workflow-1000.webp","assets/academic/field-survey/ai-job-market-field-survey-workflow.png")
+    if fallback in s:
+        s=s.replace(fallback,new)
+    else:
+        assert new in s
 app.write_text(s)
 for file in root.glob("*.html"):
     s=file.read_text()
