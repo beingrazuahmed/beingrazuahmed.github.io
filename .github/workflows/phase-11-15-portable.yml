@@ -64,6 +64,7 @@ jobs:
         env:
           PORTFOLIO_TEST_ORIGIN: http://127.0.0.1:8766/
         run: |
+          node "$RUNNER_TEMP/candidate/scripts/verify-portable-font-delivery.cjs"
           node "$RUNNER_TEMP/candidate/scripts/production-browser.cjs"
           node "$RUNNER_TEMP/candidate/scripts/first-render-fallback.cjs"
           node "$RUNNER_TEMP/candidate/scripts/first-render-stability.cjs"
