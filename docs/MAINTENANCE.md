@@ -455,3 +455,13 @@ Run 46670183691 passed at 20414a1c45049510302f29b052593719c0795292: all 14 scope
 ### Phase 14.7 — production release and acceptance
 
 Promote the tested Phase 14.6 tree from 20414a1c45049510302f29b052593719c0795292 with this documentation note only, using a non-forced fast-forward from 9341caccb29ea2767c5bc8990bd34095986d19c2. Require successful Pages deployment, production quality checks, and a live research explorer smoke test before marking Phase 14 closed. Existing academic facts and shared optimized renderer remain unchanged. Future content updates must maintain taxonomy coverage and public contract parity. No external verification or proficiency claims.
+
+### Phase 14.7 — production workflow verification
+
+At ce4104c0b2a5a855795ec30775a91f107941fe6f, all four triggered workflows passed: Pages 46673119846, production browser and Lighthouse 46673122597, portfolio integrity 46673122853, and citation validation 46673122640. Direct interactive public-site inspection unavailable in this session; dedicated exact-byte and live-browser smoke verification is included as a separate job on the next isolated candidate. Do not declare live acceptance complete until that job passes.
+
+## Phase 15 — Academic Network & Collaboration Intelligence
+
+### Phase 15.1 — collaboration architecture and evidence inventory
+
+Preserve the professional people-first network design, primary supervision emphasis, profile directory and existing collapsed collaboration explorer. Inventory canonical profiles, author-order evidence, public shared editorial references, documented co-development, lifecycle categories, reciprocal edges, affiliation labels, missing links and summary counts. Report gaps as advisory, without inferring individual contribution, complete author lists or institutional partnerships. Seven fixtures, exact revision and existing academic/research gates. No runtime or academic record changes. Next use verified findings to design a conservative relationship/evidence contract before any UI changes. Phase 14 live closure is an independent gate in this candidate workflow.
