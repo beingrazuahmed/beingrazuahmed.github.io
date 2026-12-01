@@ -96,6 +96,51 @@ jobs:
           CANDIDATE_BRANCH: ${{ github.ref_name }}
           CANDIDATE_SHA: ${{ github.sha }}
         run: bash scripts/prepare-content-candidate.sh "$CANDIDATE_BRANCH" "$CANDIDATE_SHA"
+      - name: Validate all three certificates and render previews
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v pdftoppm >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y poppler-utils
+          fi
+          python3 -m venv /tmp/review-preview
+          /tmp/review-preview/bin/pip install -q pillow
+          for journal in bspc eaai array; do
+            pdf="assets/recognition/${journal}-reviewing-certificate-2026.pdf"
+            test -s "$pdf"
+            pdfinfo "$pdf" | grep -E '^(Pages|Page size|File size):'
+            pdftotext -layout "$pdf" "/tmp/${journal}-certificate.txt"
+            cat "/tmp/${journal}-certificate.txt"
+            pdftoppm -f 1 -singlefile -r 165 -png "$pdf" "/tmp/${journal}-certificate"
+          done
+          /tmp/review-preview/bin/python - <<'PY'
+          from pathlib import Path
+          import re
+          from PIL import Image
+
+          expected = [
+              ('bspc', 19, 'Biomedical Signal Processing and Control'),
+              ('eaai', 8, 'Engineering Applications of Artificial Intelligence'),
+              ('array', 5, 'Array')
+          ]
+          for journal, count, title in expected:
+              txt = Path(f'/tmp/{journal}-certificate.txt').read_text(encoding='utf-8')
+              assert re.search(r'Razu\s+Ahmed', txt, re.I), f'{journal}: recipient not found'
+              assert re.search(r'\s+'.join(map(re.escape, title.split())), txt, re.I), f'{journal}: journal name not found'
+              assert re.search(rf'\b{count}\s+reviews?\b', txt, re.I), f'{journal}: expected {count} reviews not found'
+              output = Path(f'assets/gallery/{journal}-reviewing-certificate-2026.webp')
+              Image.open(f'/tmp/{journal}-certificate.png').convert('RGB').save(
+                  output, 'WEBP', quality=91, method=6
+              )
+              assert output.stat().st_size > 10000
+              print(f'{journal.upper()}: certificate confirms {count} reviews; preview {output.stat().st_size} bytes')
+          PY
+
+      - name: Stage certificate previews
+        run: |
+          git add -- assets/gallery/bspc-reviewing-certificate-2026.webp assets/gallery/eaai-reviewing-certificate-2026.webp assets/gallery/array-reviewing-certificate-2026.webp
+          git diff --cached --check
       - name: Commit generated outputs to the same candidate branch only
         id: publish
         env:
