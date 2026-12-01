@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),base=process.env.PORTFOLIO_TEST_ORIGIN||
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'optimized-assets-manifest.json'),'utf8'));
 const files=manifest.routeStyles;
 assert.equal(files.length,2);
-const css=files.map(f=>fs.readFileSync(path.join(root,f.canonical),'utf8'));
+const css=files.map(f=>({canonical:fs.readFileSync(path.join(root,f.canonical),'utf8'),candidate:fs.readFileSync(path.join(root,f.output),'utf8')}));
 const screens=[['mobile',390,844],['tablet-portrait',768,1024],['tablet-landscape',1024,768],['compact-notebook',1280,720],['laptop',1366,768],['desktop',1440,900]];
 const routes=[['index.html','home'],['publications.html','publications'],['dashboard-live.html','dashboard']];
 async function main(){
@@ -21,26 +21,39 @@ async function main(){
      await page.waitForFunction(name=>window.__MRA_PAGE_RENDERED__===name,routeName,{timeout:20000});
      await page.waitForFunction(()=>window.__MRA_FULL_STYLES_READY__===true,null,{timeout:20000});
      await page.evaluate(()=>document.fonts.ready);
-     const result=await page.evaluate(({files,css})=>{
-      const links=files.map(f=>Array.from(document.querySelectorAll('link[data-mra-href]')).find(l=>l.dataset.mraHref.startsWith(f.output+'?')&&l.media==='all'));
+     // The load event and a matching media query are not proof that a stylesheet has
+     // participated in a paint. Wait for the live cascade to be applied before testing.
+     await page.waitForFunction(()=>getComputedStyle(document.body).margin==='0px'&&getComputedStyle(document.body).position==='relative'&&getComputedStyle(document.body).fontFamily.includes('sans-serif'),null,{timeout:10000});
+     const result=await page.evaluate(async({files,css})=>{
+      const links=files.map(f=>Array.from(document.querySelectorAll('link[data-mra-href]')).find(l=>l.dataset.mraHref.startsWith(f.output+'?')&&l.media==='all'&&l.sheet));
       if(links.some(l=>!l?.sheet))throw Error('Benchmark full stylesheet inactive');
+      const settle=async()=>{
+       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+       await document.fonts.ready;
+       await new Promise(resolve=>requestAnimationFrame(resolve));
+       const body=getComputedStyle(document.body);
+       if(body.margin!=='0px'||body.position!=='relative'||!body.fontFamily.includes('sans-serif'))throw Error('Stylesheet comparison is not fully styled: '+JSON.stringify({margin:body.margin,position:body.position,font:body.fontFamily}));
+      };
       const props=['display','position','visibility','opacity','color','backgroundColor','fontFamily','fontSize','fontWeight','lineHeight','padding','margin','borderRadius','borderWidth','gridTemplateColumns','gap','alignItems','justifyContent','overflow','boxShadow','transform'];
       const nodes=[document.documentElement,document.body,...document.querySelectorAll('header,main,footer,header *,main *,footer *')].filter(e=>e instanceof HTMLElement||e instanceof SVGElement);
       const snapshot=()=>nodes.map(el=>{const c=getComputedStyle(el),r=el.getBoundingClientRect();return {v:props.map(k=>c[k]),r:[r.x,r.y,r.width,r.height].map(n=>Math.round(n*2)/2)};});
       const restoreMode=document.documentElement.dataset.mode,restoreScheme=document.documentElement.style.colorScheme;
-      const styles=css.map((s,i)=>{const st=document.createElement('style');st.media='not all';st.textContent=s;links[i].after(st);return st;});
+      // Use the identical inline stylesheet nodes for both variants; replacing text in place
+      // avoids the asynchronous link-media activation race and preserves cascade order.
+      const styles=links.map((link,i)=>{const st=document.createElement('style');st.textContent=css[i].candidate;link.replaceWith(st);return st;});
+      const apply=async variant=>{styles.forEach((st,i)=>{st.textContent=css[i][variant];});await settle();};
       const out=[];
       for(const mode of ['light','dark']){
        document.documentElement.dataset.mode=mode;document.documentElement.style.colorScheme=mode;
-       links.forEach(l=>l.media='all');styles.forEach(st=>st.media='not all');
+       await apply('candidate');
        const actual=snapshot();
-       links.forEach(l=>l.media='not all');styles.forEach(st=>st.media='all');
+       await apply('canonical');
        const reference=snapshot();
        const mismatches=[];
        for(let i=0;i<nodes.length;i++)if(JSON.stringify(actual[i])!==JSON.stringify(reference[i])){mismatches.push({element:nodes[i].tagName+' '+String(nodes[i].getAttribute('class')||'').slice(0,120),actual:actual[i],reference:reference[i]});if(mismatches.length===3)break;}
        out.push({mode,nodes:nodes.length,mismatches});
       }
-      links.forEach(l=>l.media='all');styles.forEach(st=>st.remove());
+      await apply('candidate');
       document.documentElement.dataset.mode=restoreMode;document.documentElement.style.colorScheme=restoreScheme;
       return out;
      },{files,css});
