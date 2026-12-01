@@ -1,0 +1,38 @@
+name: Research intelligence architecture audit
+on:
+  push:
+    branches: [phase-14-1-research-intelligence-architecture]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      AUDIT_REVISION: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check canonical freshness and existing academic gates
+        run: |
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node scripts/portfolio.mjs check
+          node scripts/academic-data-audit.cjs --self-test
+          node scripts/academic-provenance-audit.cjs --self-test
+          node scripts/academic-metadata-coverage.cjs --self-test
+          node scripts/academic-integrity-summary.cjs --self-test
+      - name: Inventory research intelligence architecture
+        run: node scripts/research-intelligence-architecture.cjs --self-test
+      - name: Confirm no tracked source changes
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-intelligence-architecture
+          path: quality-artifacts/
+          if-no-files-found: warn
