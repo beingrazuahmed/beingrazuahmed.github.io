@@ -1,0 +1,27 @@
+/* Research page only: evidence is the focal point, not decorative analytics. */
+.evidence-explorer{scroll-margin-top:120px}
+.evidence-explorer .container{min-width:0}
+.evidence-explorer h2{margin:.35rem 0 .75rem}
+.evidence-intro{max-width:78ch;line-height:1.65;margin:.7rem 0 1.2rem}
+.evidence-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1.2rem 0}
+.evidence-totals>div,.evidence-card{border:1px solid currentColor;border-color:var(--line,rgba(100,116,139,.35));border-radius:12px;padding:1rem;min-width:0}
+.evidence-totals strong{display:block;font-size:1.75rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.evidence-totals span{display:block;margin-top:.3rem;font-size:.9rem}
+.evidence-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;align-items:end;margin:1rem 0}
+.evidence-filters label{display:grid;gap:.3rem;font-size:.9rem;font-weight:600;min-width:0}
+.evidence-filters select,.evidence-filters input{width:100%;min-width:0;box-sizing:border-box;min-height:44px;font:inherit;background:var(--card,#fff);color:var(--text,#172033);border:1px solid var(--line,#94a3b8);border-radius:8px;padding:.55rem}
+.evidence-filters button{justify-self:start;min-height:44px}
+.evidence-explorer :focus-visible{outline:3px solid #1976d2;outline-offset:3px}
+.evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.evidence-card{display:flex;flex-direction:column;gap:.65rem;overflow-wrap:anywhere}
+.evidence-card h3,.evidence-card p{margin:0}
+.evidence-card h3{font-size:1.05rem;line-height:1.5}
+.evidence-meta,.evidence-methods{display:flex;flex-wrap:wrap;gap:.4rem .7rem;font-size:.82rem;line-height:1.5}
+.evidence-meta span:last-child{font-weight:700}
+.evidence-lifecycle{font-size:.85rem}
+.evidence-methods span{border:1px solid var(--line,rgba(100,116,139,.35));padding:.15rem .45rem;border-radius:5px}
+.evidence-resource{display:grid;gap:.35rem;border-top:1px solid var(--line,rgba(100,116,139,.35));padding-top:.65rem;font-size:.87rem}
+.evidence-card>a:last-child{margin-top:auto;padding-top:.4rem}
+.evidence-explorer a{text-decoration:underline;text-underline-offset:3px}
+.evidence-result-status{margin:.8rem 0;font-weight:600}
+@media(max-width:700px){.evidence-grid,.evidence-filters{grid-template-columns:minmax(0,1fr)}.evidence-totals{gap:.4rem}.evidence-totals>div{padding:.6rem}.evidence-totals span{font-size:.75rem}.evidence-totals strong{font-size:1.4rem}}

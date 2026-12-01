@@ -435,3 +435,7 @@ From 986b54395a062010818378971475b2b163a1cc68, project the exact-revision eviden
 ### Phase 14.4 — verified public evidence contract release
 
 Run 46664022502 passed at 95c80361b93e5cefcddcc6406237abddb26e45b5: all eleven scenarios and previous academic/research gates passed. The public presentation contains six outputs (four published articles, one published dataset, one separately labelled accepted article), five domains, five method families and eight assignments. Phase 14.3 Pages run 46663799719 passed. Promote tooling and documentation only. Phase 14.5 will add a research-page-only progressive enhancement, preserving the existing method explorer and deriving current evidence from canonical data with contract parity checks.
+
+### Phase 14.5 — interactive research evidence explorer candidate
+
+Add a research-route-only progressive enhancement immediately before the existing methods explorer, with domain, methodology, lifecycle and search filters, result announcements, reset, distinct direct/related resource links and publication-directory fallback. Derive records from the current canonical data and existing taxonomy; the companion rule mirrors the academic audit. Fail closed if taxonomy or evidence is missing. Exact public contract parity, filter and negative fixtures, route isolation, six browser viewport interactions and taxonomy-failure fallback are required before promotion. No shared renderer, academic records or optimized asset changes. Browser screenshots are artifacts; full accessibility and performance acceptance remain Phase 14.6.

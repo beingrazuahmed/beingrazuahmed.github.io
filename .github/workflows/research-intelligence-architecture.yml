@@ -1,7 +1,7 @@
 name: Research intelligence architecture audit
 on:
   push:
-    branches: [phase-14-1-research-intelligence-architecture, phase-14-2-research-taxonomy, phase-14-3-research-evidence-map, phase-14-4-public-evidence-contract]
+    branches: [phase-14-1-research-intelligence-architecture, phase-14-2-research-taxonomy, phase-14-3-research-evidence-map, phase-14-4-public-evidence-contract, phase-14-5-research-evidence-explorer]
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,6 +33,18 @@ jobs:
         run: node scripts/research-evidence-map.cjs --self-test
       - name: Validate public research evidence presentation contract
         run: node scripts/public-research-evidence.cjs --self-test
+      - name: Check research explorer contract parity and filters
+        run: node scripts/research-evidence-explorer-audit.cjs
+      - name: Install browser tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Serve checked-out site
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/evidence-server.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+      - name: Verify explorer interaction and responsive candidate
+        run: node scripts/research-evidence-browser.cjs
       - name: Confirm no tracked source changes
         if: always()
         run: git diff --exit-code
