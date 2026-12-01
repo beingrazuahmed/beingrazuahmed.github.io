@@ -3,7 +3,18 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [phase-12-1-content-release-safety]
+    branches:
+      - phase-12-1-content-release-safety
+      - main
+    paths:
+      - 'data.js'
+      - 'extra-data.js'
+      - 'coursework-data.js'
+      - 'v2-data.js'
+      - 'optimized-assets-manifest.json'
+      - 'critical-css-manifest.json'
+      - '.github/workflows/content-release-safety.yml'
+      - 'scripts/regenerate-content-release.sh'
   workflow_dispatch:
 permissions:
   contents: read

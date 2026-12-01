@@ -11,6 +11,7 @@ on:
       - 'coursework-data.js'
       - 'v2-data.js'
       - '.github/workflows/prepare-content-candidate.yml'
+      - '.github/workflows/content-release-safety.yml'
       - 'scripts/prepare-content-candidate.sh'
       - 'scripts/regenerate-content-release.sh'
   workflow_dispatch:
