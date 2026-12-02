@@ -1,0 +1,65 @@
+name: Phase 16.6 retained delivery recheck and 16.7 JS DOM diagnostics
+on:
+  push:
+    branches: [phase-16-7-js-dom-diagnostics]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [resource, desktop, tablet-landscape, mobile]
+    env:
+      PHASE16_BASELINE: f67d623617fb382fed494eb435bba02216a1b71e
+      PHASE16_SUITE: ${{ matrix.suite }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate unchanged runtime and source contracts
+        run: |
+          git merge-base --is-ancestor "$PHASE16_BASELINE" HEAD
+          test -z "$(git diff --name-only "$PHASE16_BASELINE" HEAD -- '*.html' '*.js' '*.css')"
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node --check scripts/phase16-js-dom-diagnostics.cjs
+          git diff --check
+      - name: Install pinned browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Serve compressed baseline
+        run: |
+          PORTFOLIO_GZIP_PORT=8766 node scripts/benchmark-gzip-server.cjs > /tmp/phase16-gzip.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS --compressed -D /tmp/gzip.headers http://127.0.0.1:8766/ >/dev/null
+          grep -qi '^content-encoding: gzip' /tmp/gzip.headers
+      - name: Source-only stylesheet delivery and fallback recheck
+        if: matrix.suite == 'resource'
+        env:
+          PORTFOLIO_TEST_ORIGIN: http://127.0.0.1:8766/
+        run: |
+          status=0
+          node scripts/phase16-js-dom-diagnostics.cjs || status=1
+          node scripts/first-render-fallback.cjs || status=1
+          node scripts/first-render-stability.cjs || status=1
+          exit "$status"
+      - name: JS DOM and sampled attribution diagnostics
+        if: matrix.suite != 'resource'
+        run: node scripts/phase16-js-dom-diagnostics.cjs
+      - name: Confirm source unchanged
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase16-diagnostics-${{ matrix.suite }}
+          path: quality-artifacts/
+          if-no-files-found: warn
