@@ -10,7 +10,7 @@
     "v2-extra.css": "47ee4f832efeb875e6f4586b3597157cc9bf1453c760fc31669b0b3657202018",
     "scripts/optimization-experiment.cjs": "fd500dea64fac49507dbffdd79cc756dae868c28d747f3e16c3c3728686351de",
     "scripts/prepare-optimized-release.cjs": "11d38e70b1f12da801ecfa1dda66684d48b74e9a7165dfe880f8a93bc07b557e",
-    "scripts/prepare-renderer-release.cjs": "bad1312241583adce3dc605f74d7a97389d49a2588baa7fc0e711f4982d70c55",
+    "scripts/prepare-renderer-release.cjs": "bcd70de38a9ce393afcef3c131973d0bf42a5af761bf0b3c9fc823b71a3680e6",
     "data.js": "14efa39896e496d73b49cf9a7aad5f26aecf15ca57a9803bd5cf351f0ae8d829",
     "extra-data.js": "ee948b70cd5b8dcc520be5cb9a1849cc8529fa6806a4057b445b187ad17653eb",
     "coursework-data.js": "66aa23a384f333e0429bcfe6c6f5206fb53143ceba502d7a719e2b94733f2135",
@@ -47,29 +47,32 @@
       "deepPrune": true,
       "outputBytes": 82149,
       "sha256": "9368886538a5cd61a01e0c4a57e38afd3bc8012a6cd4b4642ac8237b95395034",
-      "warnings": []
+      "warnings": [],
+      "portableFeatureYield": false
     },
     {
       "source": "v2-app.js",
       "route": "publications.html",
       "output": "v2-app.publications.optimized.js",
       "sourceBytes": 395808,
-      "esbuildOnlyBytes": 353169,
+      "esbuildOnlyBytes": 353579,
       "deepPrune": true,
-      "outputBytes": 65675,
-      "sha256": "7942256c9f22a31412ff3cf341bc5fd2d874bd55462c8d0e18365ba703041dce",
-      "warnings": []
+      "outputBytes": 66089,
+      "sha256": "a77bbe18cd262df91cf473b0a7145d574b412f0b950c5103ba06fb836da1e0a7",
+      "warnings": [],
+      "portableFeatureYield": true
     },
     {
       "source": "v2-app.js",
       "route": "dashboard-live.html",
       "output": "v2-app.dashboard.optimized.js",
       "sourceBytes": 395808,
-      "esbuildOnlyBytes": 353166,
+      "esbuildOnlyBytes": 353576,
       "deepPrune": true,
-      "outputBytes": 57812,
-      "sha256": "c3f111c22ee9d17f8620a988cc72d9e55a6be54bde4a4696b37d84db9b2a7570",
-      "warnings": []
+      "outputBytes": 58163,
+      "sha256": "e7b734f4eb04a2b83cafaded36bbc4b53452bd3d954b0bfc7cc08c0ac37d64cc",
+      "warnings": [],
+      "portableFeatureYield": true
     }
   ],
   "homeData": {
@@ -105,32 +108,98 @@
     {
       "canonical": "v2.optimized.css",
       "canonicalSha256": "a844edb8fd884b61ecbf566e632b395ba1dd6ca0b91a5efa1e119320341c997b",
-      "output": "v2.benchmark.optimized.css",
-      "sha256": "1893e17ac415026f135ec568b4edbcf59822dc22833be9ffc18a7a2889189f5c",
+      "output": "v2.home.benchmark.optimized.css",
+      "sha256": "e950c342579cf718e3a5615ff0864d1e70509ae47e593d885bfb22a5c146d4a1",
       "sourceBytes": 374874,
-      "outputBytes": 362393,
-      "removedSelectors": 124,
-      "removedRules": 101,
+      "outputBytes": 357467,
+      "removedSelectors": 160,
+      "removedRules": 133,
       "routes": [
-        "index.html",
-        "publications.html",
-        "dashboard-live.html"
-      ]
+        "index.html"
+      ],
+      "gzipBytes": 54822,
+      "sharedBytes": 362393,
+      "sharedGzipBytes": 55534
     },
     {
       "canonical": "v2-extra.optimized.css",
       "canonicalSha256": "e6d8b45fbfc2eb30d12eae0fa2f4444f9d24fd9224ad0efab4e900afa59df0f9",
-      "output": "v2-extra.benchmark.optimized.css",
+      "output": "v2-extra.home.benchmark.optimized.css",
+      "sha256": "d0f4bf6c950ac6c529ae46ce88166817ee7dc4edca650685010c80517c0d1e79",
+      "sourceBytes": 90197,
+      "outputBytes": 82922,
+      "removedSelectors": 78,
+      "removedRules": 28,
+      "routes": [
+        "index.html"
+      ],
+      "gzipBytes": 14377,
+      "sharedBytes": 83112,
+      "sharedGzipBytes": 14407
+    },
+    {
+      "canonical": "v2.optimized.css",
+      "canonicalSha256": "a844edb8fd884b61ecbf566e632b395ba1dd6ca0b91a5efa1e119320341c997b",
+      "output": "v2.publications.benchmark.optimized.css",
+      "sha256": "692e059cef3255b2b0cc1ee9f8e3c74117e0ba478500ba039c8fcf7e602afd44",
+      "sourceBytes": 374874,
+      "outputBytes": 358470,
+      "removedSelectors": 157,
+      "removedRules": 130,
+      "routes": [
+        "publications.html"
+      ],
+      "gzipBytes": 54967,
+      "sharedBytes": 362393,
+      "sharedGzipBytes": 55534
+    },
+    {
+      "canonical": "v2-extra.optimized.css",
+      "canonicalSha256": "e6d8b45fbfc2eb30d12eae0fa2f4444f9d24fd9224ad0efab4e900afa59df0f9",
+      "output": "v2-extra.publications.benchmark.optimized.css",
       "sha256": "1d721017fe6a837af6b51a5de502df981c5a0344013e2ef8258cb935d9fcefbe",
       "sourceBytes": 90197,
       "outputBytes": 83112,
       "removedSelectors": 77,
       "removedRules": 27,
       "routes": [
-        "index.html",
-        "publications.html",
+        "publications.html"
+      ],
+      "gzipBytes": 14407,
+      "sharedBytes": 83112,
+      "sharedGzipBytes": 14407
+    },
+    {
+      "canonical": "v2.optimized.css",
+      "canonicalSha256": "a844edb8fd884b61ecbf566e632b395ba1dd6ca0b91a5efa1e119320341c997b",
+      "output": "v2.dashboard.benchmark.optimized.css",
+      "sha256": "a101b760d6f5ab873100e2bc2e4f0d53832373472f899b7e571e3bde92ff2375",
+      "sourceBytes": 374874,
+      "outputBytes": 360645,
+      "removedSelectors": 139,
+      "removedRules": 115,
+      "routes": [
         "dashboard-live.html"
-      ]
+      ],
+      "gzipBytes": 55272,
+      "sharedBytes": 362393,
+      "sharedGzipBytes": 55534
+    },
+    {
+      "canonical": "v2-extra.optimized.css",
+      "canonicalSha256": "e6d8b45fbfc2eb30d12eae0fa2f4444f9d24fd9224ad0efab4e900afa59df0f9",
+      "output": "v2-extra.dashboard.benchmark.optimized.css",
+      "sha256": "d0f4bf6c950ac6c529ae46ce88166817ee7dc4edca650685010c80517c0d1e79",
+      "sourceBytes": 90197,
+      "outputBytes": 82922,
+      "removedSelectors": 78,
+      "removedRules": 28,
+      "routes": [
+        "dashboard-live.html"
+      ],
+      "gzipBytes": 14377,
+      "sharedBytes": 83112,
+      "sharedGzipBytes": 14407
     }
   ],
   "networkRenderer": {

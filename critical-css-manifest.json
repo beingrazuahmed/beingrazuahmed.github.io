@@ -19,9 +19,9 @@
     {
       "route": "index.html",
       "file": "critical-home.css",
-      "bytes": 50534,
-      "sha256": "9ab649371a60cb60bab53c39b0ea797e9dab3859ad32f6117566a89cfc19c60c",
-      "matchedRules": 415,
+      "bytes": 52600,
+      "sha256": "0d9511e9564dd5c371d466866b59d50b40555019c97bba82c246fdae056c7e27",
+      "matchedRules": 437,
       "sourceBytes": 465071,
       "viewports": [
         "mobile",
@@ -29,14 +29,18 @@
         "tablet-landscape"
       ],
       "delivery": "inline",
-      "unminifiedBytes": 55730
+      "unminifiedBytes": 59911,
+      "whitespaceBytes": 54311,
+      "whitespaceGzipBytes": 10829,
+      "syntaxGzipBytes": 10648,
+      "prunedSelectorBranches": 0
     },
     {
       "route": "publications.html",
       "file": "critical-publications.css",
-      "bytes": 58477,
-      "sha256": "785966d59a2395cd3dc8952be397f5fb9576efa75440869545b5dbdb6901cc2c",
-      "matchedRules": 456,
+      "bytes": 59653,
+      "sha256": "790e3e3d11064b9dd9d8eeb1b3c4e3cb51b4f15bd1b50f6a1a8a450de18fe488",
+      "matchedRules": 478,
       "sourceBytes": 465071,
       "viewports": [
         "mobile",
@@ -44,14 +48,18 @@
         "tablet-landscape"
       ],
       "delivery": "inline",
-      "unminifiedBytes": 64408
+      "unminifiedBytes": 67776,
+      "whitespaceBytes": 61487,
+      "whitespaceGzipBytes": 11304,
+      "syntaxGzipBytes": 11105,
+      "prunedSelectorBranches": 35
     },
     {
       "route": "dashboard-live.html",
       "file": "critical-dashboard.css",
-      "bytes": 27402,
-      "sha256": "fe5f5ffe49e577b6632bc41b713b94910899fc0381aa6665caaf569aaac502f0",
-      "matchedRules": 204,
+      "bytes": 29952,
+      "sha256": "00b3c3ab9392d490a0c31ead172a09144b1660756759a4da456f6d2db43ba6e9",
+      "matchedRules": 226,
       "sourceBytes": 465071,
       "viewports": [
         "mobile",
@@ -59,12 +67,16 @@
         "tablet-landscape"
       ],
       "delivery": "inline",
-      "unminifiedBytes": 30094
+      "unminifiedBytes": 34275,
+      "whitespaceBytes": 31179,
+      "whitespaceGzipBytes": 6527,
+      "syntaxGzipBytes": 6363,
+      "prunedSelectorBranches": 0
     }
   ],
   "extraction": {
     "method": "viewport-matched CSSOM rules from full production stylesheets",
-    "scope": "site header and initial static hero",
+    "scope": "site header, closed/open mobile navigation and initial static hero/publications",
     "viewports": [
       {
         "name": "mobile",
