@@ -26,7 +26,7 @@ Verified 16.1–16.5 (5/101). Main 95d5f5f363744c37fd1f70d3f8eb1a6efee4a9db has 
 16.6 Resource/image/font delivery — diagnose, paired compressed before/after; reject ineffective scheduling.
 16.7 JavaScript and DOM efficiency — parse/execution/data loading/DOM cost, shared code and lazy optional services.
 16.8 Navigation and interaction efficiency — keyboard/touch, task-oriented discovery, history/deep links, response latency.
-16.9 Cross-device/theme regression — preserve prior tests and performance budget.
+16.9 Cross-device/theme regression — preserve prior tests and performance budget; shared visual design tokens, hierarchy, composition and reusable component consistency.
 16.10 HD/HD+/FHD/QHD and 16:10.
 16.11 4K/5K/8K, effective CSS viewport and high resolution.
 16.12 Ultrawide/super-ultrawide, vertical, split view, foldable, TV-sized stress.
@@ -35,7 +35,7 @@ Verified 16.1–16.5 (5/101). Main 95d5f5f363744c37fd1f70d3f8eb1a6efee4a9db has 
 16.15 Refresh-rate independence, motion and energy/resource efficiency.
 16.16 Scientific 2D SVG/Canvas, accessible data alternatives and exports.
 16.17 Scientifically justified optional 3D/GPU rendering, capability detection, 2D fallback.
-16.18 Display/input/browser/accessibility/degraded-network regression, HCI task baseline, documented manual gaps.
+16.18 Display/input/browser/accessibility/degraded-network regression, HCI task baseline, full visual-quality review and accessibility intelligence; documented manual gaps.
 16.19 Exact-revision deployment and live acceptance.
 
 ### Phase 17 — Security, privacy, copyright and digital trust (14)
@@ -43,8 +43,8 @@ Verified 16.1–16.5 (5/101). Main 95d5f5f363744c37fd1f70d3f8eb1a6efee4a9db has 
 17.1 Threat model and vulnerability/permission audit (including workflow write paths and current integrations).
 17.2 Headers/CSP and hosting security within actual host constraints.
 17.3 Dependency/third-party inventory, licensing and supply-chain checks.
-17.4 API security, authentication/authorization, credential isolation, rate limits, abuse/budget controls; design owner command-center trust boundary.
-17.5 Personal information and public/private data-classification audit; voice/vision/feedback risks.
+17.4 Digital identity management, API security, authentication/authorization, credential isolation, rate limits, abuse/budget controls; design owner command-center and Data Hub trust boundaries.
+17.5 Personal information and intelligent data-governance audit: ownership, classification, lineage, retention, public/private boundaries, voice/vision/feedback risks.
 17.6 Privacy policy, consent, retention, export/deletion and clear visitor controls.
 17.7 Cookie/analytics/visitor feedback transparency, minimal telemetry and moderation design.
 17.8 Copyright and IP audit.
@@ -58,7 +58,7 @@ Verified 16.1–16.5 (5/101). Main 95d5f5f363744c37fd1f70d3f8eb1a6efee4a9db has 
 ### Phase 18 — Shared multimodal intelligence and academic productivity (36)
 
 18.1 Audit existing assistant and baseline; shared capability registry.
-18.2 Canonical public-approved academic KB and service contracts.
+18.2 Central Data Hub service contracts, canonical public-approved academic KB, stable record IDs, catalogue, ownership, source lineage and public/private classification; reuse existing records and avoid duplicating truth.
 18.3 NLP preprocessing.
 18.4 English/Bengali/Banglish and multilingual understanding.
 18.5 Intent classification and typed command routing.
@@ -77,31 +77,31 @@ Verified 16.1–16.5 (5/101). Main 95d5f5f363744c37fd1f70d3f8eb1a6efee4a9db has 
 18.18 Professional accessible conversational and system-wide command UI.
 18.19 Authorized synchronization and source freshness.
 18.20 Scientific NLP/ML/DL/RAG/LLM comparisons, held-out evaluations, model registry.
-18.21 Security, privacy, latency, cost, abuse and model/provider controls.
+18.21 Responsible AI governance, model risk and human-in-the-loop controls; security, privacy, latency, cost, abuse and model/provider controls.
 18.22 Cross-device, accessibility, low bandwidth.
 18.23 Limited validated public-core deployment.
 18.24 Productivity/task workflow architecture.
 18.25 Bounded reasoning, planning and agent orchestration.
 18.26 Authorized tools, isolated computation and interoperable adapters.
-18.27 Optional private Digital Command Center/workspace foundation: identity, role-based least privilege, project scoping, audit, approved records and task control; no activation without separate authorization.
+18.27 Optional private Digital Command Center/workspace foundation: identity, role-based least privilege, project scoping, audit, approved records and task control; Data Hub administration and reviewed decision support; no activation without separate authorization.
 18.28 Scholarly discovery, data mining, recommendations, evidence synthesis.
-18.29 Scientific computing/statistics, reproducibility, ML/DL, explainable/predictive analytics where real data justifies it.
+18.29 Scientific computing/statistics, reproducibility, ML/DL, explainable/predictive analytics and decision support where real data justifies it.
 18.30 Manuscript/academic writing and communication workflows, reviewed artifacts.
 18.31 Research project operations, milestones, dependencies, authorized task scheduling.
 18.32 Career/collaboration intelligence, verified CV and opportunity discovery.
 18.33 Multimodal understanding, opt-in voice command/STT/TTS, computer vision, OCR/table/chart analysis, accessible fallbacks.
-18.34 Personalization, localization, provider/model portability, MLOps/LLMOps, reviewed experimental local/edge inference or privacy-preserving learning.
+18.34 Personalization, localization, digital accessibility intelligence, provider/model portability and migration, MLOps/LLMOps, reviewed experimental local/edge inference or privacy-preserving learning.
 18.35 Integrated productivity, comparative task trials, model/agent/adversarial evaluation, command-center permission checks.
 18.36 Final exact-revision intelligence acceptance, public/private separation and recovery.
 
 ### Phase 19 — Intelligent research lifecycle and digital scholarly evidence (8)
 
-19.1 Canonical research lifecycle and schema architecture.
+19.1 Central Data Hub and canonical research lifecycle/schema architecture; searchable approved catalogue, lineage, data ownership, versioning and validation.
 19.2 Manuscript/record state transitions and source-backed editorial status.
 19.3 Research project/method/people/output linkage.
 19.4 Publication/dataset/code interoperability, citation and data export.
-19.5 Open science, reproducible computing, versioned methods/artifacts.
-19.6 Digital provenance, rights, identity and preservation metadata.
+19.5 Open science, reproducible computing, versioned methods/artifacts, structured public data discovery, rights-cleared downloads and portable formats.
+19.6 Digital provenance, rights, identity, data lineage and preservation metadata; manifests, checksums and authoritative-original retention.
 19.7 Research impact/evolution, data mining, explainable trend analytics from real time series.
 19.8 Academic evidence consistency, independent regeneration and acceptance.
 
@@ -118,27 +118,31 @@ Verified 16.1–16.5 (5/101). Main 95d5f5f363744c37fd1f70d3f8eb1a6efee4a9db has 
 
 ### Phase 21 — Academic professionalism, career productivity and visitor experience (8)
 
-21.1 Professional positioning and HCI/visitor task baseline.
+21.1 Professional positioning, system-wide visual-quality audit and HCI/visitor task baseline.
 21.2 Research identity and specialization presentation.
 21.3 Evidence-linked CV/resume, document generation and reviewed application workflow.
 21.4 PhD/research/career opportunity intelligence, authorized discovery and fit analysis.
 21.5 Expertise/method evidence and scientific computing presentation.
 21.6 Flagship research case studies and accessible scientific visuals.
-21.7 International professional presentation, multilingual/localized experience, voluntary visitor feedback and transparent corrections; optional user testing.
+21.7 International professional visual presentation and coherent design system, multilingual/localized experience, voluntary visitor feedback and transparent corrections; optional user testing.
 21.8 Independent comparative academic-portfolio benchmark, real task usability and professional acceptance.
 
 ### Phase 22 — Full automation, command center, operational intelligence and sustainability (8)
 
 22.1 Inventory automation/dependencies/owners/triggers and baseline eligible workflow coverage, user feedback and operational risks.
-22.2 Unified orchestration, event/plan/run/release contracts, authorized administration interface, dependency graph, guarded concurrency.
-22.3 Update-once canonical record and derived artifact synchronization, DataOps, idempotency/conflict tests.
+22.2 Unified orchestration, event/plan/run/release contracts, authorized administration/Data Hub interface, dependency graph, guarded concurrency and scalable capacity engineering.
+22.3 Data Hub governance, update-once canonical record and derived artifact synchronization, DataOps, versioning, idempotency/conflict tests and portable exports.
 22.4 Approved knowledge/index/model synchronization, interoperable adapters, controlled MLOps/LLMOps registry and evaluated rollout.
-22.5 DevSecOps/AIOps/FinOps, security/rights/freshness monitoring, feedback triage, privacy-safe operational metrics and budgets.
-22.6 Cyber resilience, backup/restore drills, versioned archives, digital preservation, portable exports, recovery and rollback.
-22.7 Comprehensive end-to-end regression, automation and failure fixtures, comparative task/productivity and green-computing evaluation, controlled innovation review.
-22.8 Final production acceptance and operations documentation, approved command-center integration where authorized, live parity, limitations, recurring maintenance policy.
+22.5 System observability, DevSecOps/AIOps/FinOps, security/rights/freshness monitoring, feedback triage, privacy-safe operational metrics, capacity/load limits and budgets.
+22.6 Cyber resilience and independent backup/recovery center: 3-2-1 with offline/immutable copy where feasible, integrity checks, retention, versioned archives, digital preservation, portable exports, recovery drills, measured RPO/RTO and guarded rollback.
+22.7 Comprehensive end-to-end regression, visual/accessibility/load/automation and failure fixtures, comparative task/productivity and green-computing evaluation, technology migration drills and Innovation & Technology Evaluation Lab.
+22.8 Final production acceptance and operations documentation, approved command-center/Data Hub/backup integration where authorized, live parity, measured restore readiness, limitations and recurring maintenance policy.
 
 Total: 19 + 14 + 36 + 8 + 8 + 8 + 8 = 101.
+
+## Priority additions — Data Hub, backup and visual quality
+
+The [Data Hub, visual engineering and resilience annex](PORTFOLIO-4-DATA-VISUAL-RESILIENCE.md) is a binding planning reference for every affected subphase. It incorporates all ten final requirements: digital identity management, intelligent data governance, decision support, human-in-the-loop intelligence, responsible AI governance, system observability, scalability/load engineering, technology migration, data portability/vendor independence and digital accessibility intelligence. It also defines the Innovation & Technology Evaluation Lab, a system-wide visual quality standard, a central Data Hub and an independent backup/recovery center. Keep 101 numbered stages; no duplicated data source, artificial phase inflation or unapproved private services. Data preservation and visual quality are P0 safeguards: baseline the backup inventory and recovery gaps before major structural/data migrations, then implement and validate comprehensive independent backups under approved storage/access policy. Phase 22.6 consolidates and tests recovery; it must not be the first time recovery is considered. Current planning commit does not create backups, a private data hub, a new runtime or an operational SLA.
 
 ## Mandatory cross-cutting capability requirements
 
@@ -184,5 +188,6 @@ Each subphase: inspect current main and dependencies -> establish reproducible b
 - [Phase 18 detailed intelligence roadmap](RAZU-SI-ROADMAP.md)
 - [Full lifecycle automation](PORTFOLIO-4-AUTOMATION.md)
 - [Advanced capability architecture](PORTFOLIO-4-ADVANCED-CAPABILITIES.md)
+- [Data Hub, visual engineering and resilience](PORTFOLIO-4-DATA-VISUAL-RESILIENCE.md)
 
 This file is the consolidated sequence, scope and priority register. Annexes supply detailed acceptance criteria; if older wording is ambiguous, the system-wide trust boundaries, explicit approval requirements and latest verified evidence govern. Current implementation status remains 5/101, not 101 completed. Future technology adoption is conditional and evidence-driven.

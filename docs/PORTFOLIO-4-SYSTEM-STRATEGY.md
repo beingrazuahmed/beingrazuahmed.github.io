@@ -101,3 +101,7 @@ Apply the [Advanced Capability Architecture](PORTFOLIO-4-ADVANCED-CAPABILITIES.m
 ## Consolidated implementation reference
 
 See the [final consolidated Portfolio 4.0 execution plan](PORTFOLIO-4-FINAL-PLAN.md) for all 101 subphases, cross-cutting capabilities, the optional private Digital Command Center, operational intelligence, independent comparative benchmarking, priority gates and release protocol. This annex retains detailed requirements; do not interpret planning as implementation or authorization to activate external services.
+
+## Data Hub, visual quality and resilience requirements
+
+The [Data Hub, visual engineering and resilience annex](PORTFOLIO-4-DATA-VISUAL-RESILIENCE.md) and updated [final implementation plan](PORTFOLIO-4-FINAL-PLAN.md) define the central governed Data Hub, public catalogue/private administration boundaries, independent backup and restore strategy, system-wide visual quality, ten final governance/engineering requirements and Innovation & Technology Evaluation Lab. Apply to relevant existing phases without increasing 101 subphases. Backup inventory and recovery readiness begin before structural migration; approved independent storage and actual restore validation are required before claiming backup coverage. Preserve verified canonical records and academic-first visual identity. Planning does not authorize external services or imply completed backups.
