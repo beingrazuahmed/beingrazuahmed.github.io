@@ -26,6 +26,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Generate release and validate contracts
         run: |
+          node --check scripts/paired-performance.cjs
           node scripts/phase16-lifecycle-refresh.cjs
           bash scripts/regenerate-content-release.sh
           node scripts/check-owner-citations.cjs
