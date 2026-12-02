@@ -1,0 +1,43 @@
+#!/usr/bin/env node
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process'),{chromium,firefox,webkit}=require('playwright');
+const revision=process.env.AUDIT_REVISION,baseline=process.env.PORTABLE_BASELINE;
+assert.equal(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),revision);
+assert.equal(execFileSync('git',['diff','--name-only',baseline,revision,'--','*.html','*.js','*.css','*.json'],{encoding:'utf8'}).trim(),'','Audit must preserve runtime');
+const origin='http://127.0.0.1:8765',screens=[['laptop',1366,768],['notebook',1280,720],['compact-wide',1100,720],['compact-navigation',1080,720]],core=['index.html','research.html','publications.html','network.html','network-shamim-reza.html','experience.html','dashboard-live.html','projects.html','ask-razu.html','search.html','cv.html','resources.html'],compat=['index.html','publications.html','network.html','ask-razu.html'],rows=[],interactions=[],failures=[];
+const output='quality-artifacts';fs.mkdirSync(output,{recursive:true});
+async function open(p,route){const response=await p.goto(origin+'/'+route,{waitUntil:'load',timeout:30000});assert.equal(response.status(),200);await p.waitForFunction(()=>document.querySelector('main')?.innerText.trim().length>0&&(!document.querySelector('link[data-mra-full-css][data-mra-href]')||window.__MRA_FULL_STYLES_READY__===true),null,{timeout:18000});if(route==='network.html')await p.locator('.network-chapter-nav[data-context-ready="true"]').waitFor({timeout:12000});}
+function observers(){
+ const t=window.__portableTrace={shifts:[],lcp:[],paints:[],support:[...(PerformanceObserver.supportedEntryTypes||[])]};
+ const record=(type,fn)=>{if(t.support.includes(type))new PerformanceObserver(list=>list.getEntries().forEach(fn)).observe({type,buffered:true});};
+ record('layout-shift',e=>{if(!e.hadRecentInput)t.shifts.push({time:e.startTime,value:e.value});});record('largest-contentful-paint',e=>t.lcp.push(e.startTime));record('paint',e=>t.paints.push({name:e.name,time:e.startTime}));
+}
+function cls(es){let max=0,sum=0,start=-Infinity,last=-Infinity;for(const e of [...es].sort((a,b)=>a.time-b.time)){if(e.time-last>=1000||e.time-start>=5000){start=e.time;sum=0;}sum+=e.value;last=e.time;max=Math.max(max,sum);}return max;}
+async function context(b,width,height){const c=await b.newContext({viewport:{width,height},deviceScaleFactor:1,colorScheme:'light',reducedMotion:'reduce',serviceWorkers:'block'});await c.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());await c.addInitScript(observers);return c;}
+async function measure(b,engine,screen,route){
+ const [profile,width,height]=screen,c=await context(b,width,height);try{
+  const p=await c.newPage(),errors=[],failed=[];p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.url().startsWith(origin+'/')&&r.status()>=400)failed.push({path:new URL(r.url()).pathname,status:r.status()});});
+  await open(p,route);await p.waitForTimeout(600);
+  const data=await p.evaluate(()=>{const t=window.__portableTrace,n=performance.getEntriesByType('navigation')[0],root=document.documentElement;return {viewport:root.clientWidth,overflow:Math.max(0,root.scrollWidth-root.clientWidth),header:!!document.querySelector('#site-header a'),mainText:document.querySelector('main')?.innerText.trim().length||0,navMode:document.querySelector('#menuBtn')&&getComputedStyle(document.querySelector('#menuBtn')).display!=='none'?'compact':'full',dcl:n.domContentLoadedEventEnd,load:n.loadEventEnd,trace:t,offenders:[...document.querySelectorAll('main *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>root.clientWidth+2&&getComputedStyle(e).position!=='fixed';}).slice(0,12).map(e=>({tag:e.localName,id:e.id,classes:typeof e.className==='string'?e.className:''}))};});
+  assert.equal(data.viewport,width);assert(data.header&&data.mainText>0);assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
+  assert.equal(data.navMode,width<=1080?'compact':'full','Unexpected navigation breakpoint');
+  const metrics={cls:data.trace.support.includes('layout-shift')?cls(data.trace.shifts):null,lcp:data.trace.lcp.at(-1)??null,fcp:data.trace.paints.find(e=>e.name==='first-contentful-paint')?.time??null,dcl:data.dcl,load:data.load};
+  if(route==='network.html'&&engine==='chromium')assert(metrics.cls!==null&&metrics.cls<=.1,'Network layout stability regressed');
+  if(['network.html','index.html'].includes(route))await p.screenshot({path:output+'/'+engine+'-'+profile+'-'+route.replace('.html','')+'.png',timeout:15000});
+  return {engine,profile,route,width,height,overflow:data.overflow,offenders:data.overflow>2?data.offenders:[],navMode:data.navMode,metrics,observerSupport:data.trace.support};
+ }finally{await c.close();}
+}
+async function testNetwork(b,engine,screen){
+ const [profile,width,height]=screen,c=await context(b,width,height);try{
+  const p=await c.newPage(),requests=[],errors=[];p.on('request',r=>requests.push(new URL(r.url()).pathname));p.on('pageerror',e=>errors.push(e.message));
+  await open(p,'network.html');assert.equal(await p.locator('.network-person-card').count(),16);assert.equal(await p.locator('.network-chapter-nav a').count(),5);assert.equal(await p.locator('.network-primary-supervisor').getAttribute('id'),'academic-person-shamim-reza');assert.equal(await p.locator('.ci-disclosure').getAttribute('open'),null);assert(!requests.includes('/research-taxonomy.json'));
+  const summary=p.locator('.ci-disclosure > summary');await summary.focus();await p.keyboard.press('Enter');await p.waitForFunction(()=>document.querySelector('.network-research-context .network-context-section'),null,{timeout:12000});assert.match(await p.locator('#ciDetail h3').innerText(),/Shamim Reza/);assert.equal(requests.filter(x=>x==='/research-taxonomy.json').length,1);
+  await p.locator('#ciSearch').fill('Ashad Alam');await p.waitForFunction(()=>document.querySelector('.network-research-context')?.dataset.person==='md-ashad-alam');await p.locator('#ciReset').click();await p.waitForFunction(()=>document.querySelector('.network-research-context')?.dataset.person==='md-shamim-reza');assert.equal(await p.locator('.network-research-context').count(),1);
+  await open(p,'index.html');if(width<=1080){await p.locator('#menuBtn').click();assert.equal(await p.locator('#menuBtn').getAttribute('aria-expanded'),'true');await p.locator('#mobilePanel a[href="publications.html"]').first().click();}else{await p.locator('#primaryNav a[href="publications.html"]').first().click();}
+  await p.waitForURL('**/publications.html',{timeout:15000});assert.deepEqual(errors,[]);
+  return {engine,profile,passed:true};
+ }finally{await c.close();}
+}
+(async()=>{const engines=[['chromium',chromium],['firefox',firefox],['webkit',webkit]];for(const [engine,type] of engines){let b;try{b=await type.launch();for(const screen of screens){for(const route of (engine==='chromium'?core:compat)){try{rows.push(await measure(b,engine,screen,route));}catch(e){failures.push({engine,profile:screen[0],route,error:e.message.slice(0,1500)});}}try{interactions.push(await testNetwork(b,engine,screen));}catch(e){failures.push({engine,profile:screen[0],interaction:true,error:e.message.slice(0,1500)});}}}catch(e){failures.push({engine,error:e.message});}finally{await b?.close();}console.log('Completed '+engine+': '+rows.length+' route observations, '+interactions.length+' interaction checks, '+failures.length+' failures');}
+ const advisories=rows.filter(r=>r.overflow>2).map(({engine,profile,route,overflow,offenders})=>({engine,profile,route,overflow,offenders}));const report={revision,baseline,scope:'Local desktop-class viewports and three browser engines; third-party requests blocked. Layout shift and paint metrics only where the engine exposes the corresponding PerformanceObserver entry. One route observation per configuration, not field CWV or a repeated timing benchmark. Overflow advisories are measured findings requiring review, not silent fixes.',expectedRoutes:80,expectedInteractions:12,validRoutes:rows.length,validInteractions:interactions.length,advisories,rows,interactions,failures};fs.writeFileSync(output+'/phase16-portable-compatibility.json',JSON.stringify(report,null,2)+'\n');console.log('PHASE16_PORTABLE_ACCEPTANCE '+JSON.stringify({...report,rows:undefined,networkMetrics:rows.filter(r=>r.route==='network.html').map(({engine,profile,metrics,overflow})=>({engine,profile,metrics,overflow}))}));if(failures.length||rows.length!==80||interactions.length!==12)process.exitCode=1;
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,47 @@
+name: Phase 16.4 laptop notebook and browser compatibility
+on:
+  push:
+    branches: [phase-16-4-portable-browser-acceptance]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      AUDIT_REVISION: ${{ github.sha }}
+      PORTABLE_BASELINE: a8bd2b32c69af43d601c9f0b3c45c752c6198352
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify source and optimization contracts
+        run: |
+          git diff --exit-code "$PORTABLE_BASELINE" HEAD -- '*.html' '*.js' '*.css' '*.json'
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node --check scripts/phase16-portable-compatibility.cjs
+          git diff --check
+      - name: Install pinned three-engine browser suite
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Serve verified source
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/portable-browser.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+      - name: Portable layouts and cross-engine interaction tests
+        run: node scripts/phase16-portable-compatibility.cjs
+      - name: Verify tracked files unchanged
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase16-portable-compatibility
+          path: quality-artifacts/
