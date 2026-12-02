@@ -37,6 +37,12 @@ for(const e of m.entries){
  assert(html.includes("requestAnimationFrame(function(){requestAnimationFrame(function(){load('animation-frame')})})"));
  assert(html.includes("deadline=setTimeout(function(){load('frame-deadline')},350)"));
  assert(html.includes("if(paintObserver)paintObserver.disconnect();if(deadline)clearTimeout(deadline)"));
+ if(e.route==='publications.html'){
+  assert(html.includes("var tabletPublication=mobile&&window.matchMedia('(min-width: 761px)').matches"));
+  assert(html.includes("document.addEventListener('DOMContentLoaded',schedule,{once:true})"));
+  assert(html.includes("idle=requestIdleCallback(function(){load('first-contentful-paint')},{timeout:180})"));
+  assert(html.includes("if(idle&&typeof cancelIdleCallback==='function')cancelIdleCallback(idle)"));
+ }else assert(!html.includes('var tabletPublication='),'Do not change the verified scheduler on other routes');
  assert(html.includes("link.setAttribute('blocking','render')"));
  assert(!html.includes("link.media='print'"),'Do not switch full stylesheet media after loading');
  assert(!html.includes("a.forEach(function(x){x.media='all'})"),'Do not reapply loaded stylesheet media');
