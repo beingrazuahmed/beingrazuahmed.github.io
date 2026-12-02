@@ -1,0 +1,52 @@
+name: Phase 16.6 resource delivery diagnostics
+on:
+  push:
+    branches: [phase-16-6-resource-delivery-diagnostics]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [mobile, tablet-landscape, tablet-portrait]
+    env:
+      AUDIT_REVISION: ${{ github.sha }}
+      RESOURCE_BASELINE: fa174d9f138ff33ebe4cd8bcb6f6ab62bc5222cf
+      RESOURCE_PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate source and optimization contracts
+        run: |
+          git diff --exit-code "$RESOURCE_BASELINE" HEAD -- '*.html' '*.js' '*.css' '*.json'
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node --check scripts/phase16-resource-delivery.cjs
+          git diff --check
+      - name: Install pinned Lighthouse and Chromium
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 lighthouse@12.5.1
+          npx playwright install --with-deps chromium
+      - name: Serve verified local source
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/resource-diagnostics.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+      - name: Repeated resource and paint diagnostics
+        run: node scripts/phase16-resource-delivery.cjs
+      - name: Verify tracked source unchanged
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase16-resource-${{ matrix.profile }}
+          path: quality-artifacts/
