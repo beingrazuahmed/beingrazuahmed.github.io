@@ -138,7 +138,11 @@ async function main(){
    // Use the same date/time format as clock() immediately beside the initial hero. Avoid late text expansion.
    const clock='<script id="mra-initial-hero-clock">(function(){var el=document.querySelector("#homeHero [data-clock]");if(!el)return;try{var now=new Date(),time=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Dhaka",hour:"2-digit",minute:"2-digit",hour12:true}),date=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",weekday:"short",day:"2-digit",month:"short",year:"numeric"});el.textContent=date.format(now)+" · "+time.format(now)+" · Dhaka"}catch(e){}})();</script>';
    const clockPattern=/<script id="mra-initial-hero-clock">[\s\S]*?<\/script>/;
-   pageMarkup=clockPattern.test(pageMarkup)?pageMarkup.replace(clockPattern,()=>clock):pageMarkup.replace('</main>',()=>'</main>'+clock);
+   pageMarkup=pageMarkup.replace(clockPattern,'');
+   // Format the clock at its own markup boundary, before the remainder of the hero streams in.
+   const clockSpan=/<span class="clock" data-clock>[^<]*<\/span>/;
+   assert(clockSpan.test(pageMarkup),'Missing static hero clock');
+   pageMarkup=pageMarkup.replace(clockSpan,span=>span+clock);
   }
   write(html,pageMarkup);
  }
