@@ -23,27 +23,34 @@ async function ready(p,route){
 }
 async function verifyNavReachability(p){
  const nav=p.locator('#primaryNav');if(!await nav.count())return null;
- const measure=()=>nav.evaluate(n=>{const r=n.getBoundingClientRect(),links=[...n.querySelectorAll('a[href]')],first=links[0]?.getBoundingClientRect(),last=links.at(-1)?.getBoundingClientRect();return{left:n.scrollLeft,max:n.scrollWidth-n.clientWidth,first:!!first&&first.left>=r.left-2&&first.right<=r.right+2,last:!!last&&last.left>=r.left-2&&last.right<=r.right+2,active:document.activeElement?.getAttribute('href')||null};});
- const initial=await measure();if(initial.max<=4){assert(initial.first&&initial.last,'Non-overflowing navigation hides endpoint');return {initial,first:initial,last:initial};}
+ // Measure one atomic DOM snapshot, including the control state and endpoint geometry.
+ const measure=()=>nav.evaluate(n=>{const r=n.getBoundingClientRect(),links=[...n.querySelectorAll('a[href]')],first=links[0]?.getBoundingClientRect(),last=links.at(-1)?.getBoundingClientRect(),l=document.querySelector('#navScrollLeft'),b=document.querySelector('#navScrollRight');return{left:n.scrollLeft,width:n.clientWidth,total:n.scrollWidth,max:Math.max(0,n.scrollWidth-n.clientWidth),first:!!first&&first.left>=r.left-2&&first.right<=r.right+2,last:!!last&&last.left>=r.left-2&&last.right<=r.right+2,leftDisabled:l?.disabled,rightDisabled:b?.disabled,leftAria:l?.getAttribute('aria-disabled'),rightAria:b?.getAttribute('aria-disabled'),active:document.activeElement?.getAttribute('href')||null};});
  const left=p.locator('#navScrollLeft'),right=p.locator('#navScrollRight');
+ const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ const consistent=m=>{const ld=m.max<=4||m.left<=4,rd=m.max<=4||m.left>=m.max-4;return m.leftDisabled===ld&&m.rightDisabled===rd&&m.leftAria===String(ld)&&m.rightAria===String(rd);};
+ const same=(a,b)=>Math.abs(a.left-b.left)<.25&&a.width===b.width&&a.total===b.total&&a.leftDisabled===b.leftDisabled&&a.rightDisabled===b.rightDisabled&&a.first===b.first&&a.last===b.last;
+ // Do not pass async predicates to waitForFunction: a Promise is truthy even
+ // before its boolean result is known. Poll resolved snapshots on the runner.
+ const settled=async(predicate=()=>true,reason='Navigation did not settle')=>{
+  const deadline=Date.now()+8000;let anchor=null,since=0,last=null;
+  while(Date.now()<deadline){last=await measure();if(consistent(last)&&predicate(last)){
+   if(!anchor||!same(anchor,last)){anchor=last;since=Date.now();}
+   else if(Date.now()-since>=400)return last;
+  }else{anchor=null;since=0;}await delay(50);}
+  throw Error(reason+'; last snapshot '+JSON.stringify(last));
+ };
+ const initial=await settled();if(initial.max<=4){assert(initial.first&&initial.last,'Non-overflowing navigation hides endpoint');return {initial,first:initial,last:initial};}
  assert(await left.isVisible()&&await right.isVisible());
- // Reach both endpoints using real controls; never scroll the document to hide an overflow defect.
- // Smooth scrolling, deferred active-link centering and changing button states can
- // overlap. Sample the actual scrollport until its geometry AND controls settle.
- const settled=async()=>{await p.waitForFunction(async()=>{const n=document.querySelector('#primaryNav'),l=document.querySelector('#navScrollLeft'),r=document.querySelector('#navScrollRight');if(!n||!l||!r)return false;const snap=()=>[n.scrollLeft,n.clientWidth,n.scrollWidth,l.disabled,r.disabled];const a=snap();for(let i=0;i<6;i++){await new Promise(resolve=>setTimeout(resolve,50));const b=snap();if(Math.abs(a[0]-b[0])>.5||a.slice(1).some((x,j)=>x!==b[j+1]))return false;}const max=n.scrollWidth-n.clientWidth;return l.disabled===(max<=4||n.scrollLeft<=4)&&r.disabled===(max<=4||n.scrollLeft>=max-4);},null,{timeout:8000});return measure();};
  const atEnd=(m,end)=>end?m.left>=m.max-4:m.left<=4;
  const travel=async(control,end)=>{for(let i=0;i<24;i++){
   const before=await settled();if(atEnd(before,end))return before;
-  assert(await control.isEnabled(),'Navigation control disabled before settled endpoint');
-  try{await control.click({timeout:3000});}catch(error){
-   // A prior animation can finish while Playwright waits for actionability.
-   // Accept only independently measured endpoint/progress, never a forced click.
-   const after=await settled();if(atEnd(after,end))return after;
-   if(end?after.left>before.left+1:after.left<before.left-1)continue;
-   throw error;
-  }
-  const after=await settled();if(atEnd(after,end))return after;
-  assert(end?after.left>before.left+1:after.left<before.left-1,'Navigation click did not advance toward endpoint');
+  assert(end?!before.rightDisabled:!before.leftDisabled,'Navigation control disabled before settled endpoint '+JSON.stringify(before));
+  // A genuine user click must produce measurable directional movement before
+  // the next settled sample can pass. No forced click or synthetic scrolling.
+  await control.click({timeout:5000});
+  const advanced=m=>end?m.left>before.left+1:m.left<before.left-1;
+  const after=await settled(advanced,'Navigation click did not advance toward endpoint from '+JSON.stringify(before));
+  if(atEnd(after,end))return after;
  }throw Error('Navigation endpoint unreachable');};
  const first=await travel(left,false);assert(first.first,'First navigation link clipped at left endpoint');
  const last=await travel(right,true);assert(last.last,'Last navigation link clipped at right endpoint');
