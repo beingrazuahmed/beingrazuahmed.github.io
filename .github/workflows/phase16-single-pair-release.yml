@@ -1,4 +1,4 @@
-name: Phase 16.6 and 16.9 route-specific CSS and atomic delivery acceptance
+name: Phase 16.6 and 16.9 critical navigation and route CSS acceptance
 on:
   push:
     branches: [phase-16-6-9-reconciled-delivery]
@@ -102,6 +102,7 @@ jobs:
           node scripts/first-render-stability.cjs
           node scripts/verify-benchmark-css.cjs
           node scripts/phase16-atomic-css-fallback.cjs
+          node scripts/phase16-early-navigation.cjs
           node scripts/production-browser.cjs
       - name: Paired compressed performance, strict first-paint gates
         if: "!startsWith(matrix.suite, 'cache-')"
@@ -167,6 +168,9 @@ jobs:
           PORTFOLIO_GZIP_PORT=8765 node scripts/phase16-gzip-server-smoke.cjs
       - name: Verify theme, resolved mode, academic link parity and layout
         run: node scripts/phase16-cross-device-theme.cjs
+      - name: Verify navigation before and after full CSS arrives
+        if: matrix.profile == 'tablet-landscape' || matrix.profile == 'tablet-portrait' || matrix.profile == 'mobile' || matrix.profile == 'narrow'
+        run: node scripts/phase16-early-navigation.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

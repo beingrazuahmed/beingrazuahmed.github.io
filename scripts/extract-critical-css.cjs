@@ -14,6 +14,7 @@ const round=n=>Math.round(n*2)/2;
 async function waitForShell(page){
  await page.locator('#site-header #primaryNav').waitFor({state:'attached',timeout:20000});
  await page.locator('#page-content > .hero h1').waitFor({state:'attached',timeout:20000});
+ await page.waitForFunction(()=>typeof window.__mraSetMobileMenu==='function'&&document.getElementById('mobilePanel')?.parentElement===document.body,null,{timeout:12000});
  await page.waitForTimeout(60);
 }
 async function openPage(browser,route,viewport,mode){
@@ -68,22 +69,37 @@ async function inspect(page,collectRules){
     if(r.cssRules&&r.conditionText&&matchMedia(r.conditionText).matches)walk(r.cssRules,next,[...wrappers,{type:'media',condition:r.conditionText}],sheetIndex);
    }
   }
-  if(collectRules){
+  function collect(){
    for(const file of fullFiles){
     const sheet=[...document.styleSheets].find(x=>x.ownerNode?.dataset?.mraFullFile===file);
     if(!sheet)throw Error('Full production stylesheet not found: '+file);
     walk(sheet.cssRules,[],[],fullFiles.indexOf(file));
    }
   }
-  const styles=snapshotSelectors.map(selector=>{
+  if(collectRules)collect();
+  const snapshot=selectors=>selectors.map(selector=>{
    const el=document.querySelector(selector);
    if(!el)return {selector,missing:true};
    const s=getComputedStyle(el),r=el.getBoundingClientRect();
    const pseudo=['::before','::after'].map(p=>{const x=getComputedStyle(el,p);return {pseudo:p,content:x.content,display:x.display,position:x.position,opacity:x.opacity,color:x.color,backgroundColor:x.backgroundColor,transform:x.transform};});
    return {selector,missing:false,rect:{x:round(r.x),y:round(r.y),width:round(r.width),height:round(r.height)},values:Object.fromEntries(snapshotProps.map(p=>[p,s[p]])),pseudo};
   });
+  const styles=snapshot(snapshotSelectors);
+  // The menu is interactive before the full CSS arrives. Extract actual open-state
+  // selectors as well as closed-state selectors, preserving their original cascade order.
+  const menu=document.getElementById('menuBtn'),panel=document.getElementById('mobilePanel');
+  if(!menu||!panel||typeof window.__mraSetMobileMenu!=='function')throw Error('Critical menu controls missing');
+  const menuSelectors=['#menuBtn','#menuBtn .mobile-menu-open-icon','#menuBtn .mobile-menu-close-icon','#mobilePanel',...Array.from(panel.querySelectorAll('a')).map((_,i)=>'#mobilePanel a:nth-of-type('+(i+1)+')')];
+  let openStyles;
+  try{
+   window.__mraSetMobileMenu(true);
+   if(menu.getAttribute('aria-expanded')!=='true'||!panel.classList.contains('mobile-open'))throw Error('Critical menu failed to open');
+   if(getComputedStyle(panel).display==='none'||panel.getBoundingClientRect().height<=0)throw Error('Critical menu is not visible in open state');
+   if(collectRules)collect();
+   openStyles=snapshot(menuSelectors);
+  }finally{window.__mraSetMobileMenu(false);}
   const debug={bodyColor:getComputedStyle(document.body).color,rootMode:document.documentElement.getAttribute('data-mode'),rootTheme:document.documentElement.getAttribute('data-theme'),scrollY:window.scrollY,fullStyleNodes:Array.from(document.querySelectorAll('style[data-mra-full-file]')).map(x=>({file:x.dataset.mraFullFile,hasSheet:!!x.sheet,rules:x.sheet?.cssRules?.length}))};
-  return {rules,styles,ruleCount:rules.length,debug};
+  return {rules,styles,openStyles,ruleCount:rules.length,debug};
  },{fullFiles,snapshotSelectors,snapshotProps,collectRules});
 }
 async function main(){
@@ -102,7 +118,7 @@ async function main(){
     try{
      const data=await inspect(page,true);
      for(const rule of data.rules){const key=rule.sheetIndex+':'+rule.path;if(!collected.has(key))collected.set(key,rule);}
-     before.push({viewport:viewport.name,styles:data.styles,debug:data.debug});
+     before.push({viewport:viewport.name,styles:data.styles,openStyles:data.openStyles,debug:data.debug});
     }finally{await context.close();}
    }
    const ordered=[...collected.values()].sort((a,b)=>a.sheetIndex-b.sheetIndex||comparePath(a.path,b.path));
@@ -145,6 +161,8 @@ async function main(){
     const {context,page}=await openPage(browser,item.route,viewport,'critical');
     try{
      const after=await inspect(page,false),expected=before.find(x=>x.viewport===viewport.name).styles;
+     const expectedOpen=before.find(x=>x.viewport===viewport.name).openStyles;
+     assert.deepEqual(after.openStyles,expectedOpen,'Critical open-menu computed styles/geometry changed for '+item.route+' at '+viewport.name);
      assert.equal(after.styles.length,expected.length,'Critical snapshot length changed for '+item.route+' at '+viewport.name);
      for(let i=0;i<expected.length;i++){
       assert.equal(after.styles[i].selector,expected[i].selector,'Critical selector order changed for '+item.route+' at '+viewport.name);
@@ -158,7 +176,7 @@ async function main(){
    }
    reports.push({route:item.route,file:item.file,sourceBytes:fullBytes,optimizedBytes:bytes,unminifiedBytes,inlineSavingsBytes:unminifiedBytes-bytes,reductionPercent:Number((100*(1-bytes/fullBytes)).toFixed(1)),matchedRules:ordered.length,sha256,viewports:viewports.map(v=>v.name)});
   }
-  manifest.extraction={method:'viewport-matched CSSOM rules from full production stylesheets',scope:'site header and initial static hero',viewports:viewports.map(v=>({name:v.name,width:v.width,height:v.height}))};
+  manifest.extraction={method:'viewport-matched CSSOM rules from full production stylesheets',scope:'site header, closed/open mobile navigation and initial static hero/publications',viewports:viewports.map(v=>({name:v.name,width:v.width,height:v.height}))};
   fs.writeFileSync(path.join(root,'critical-css-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
   const output={generatedAt:new Date().toISOString(),routes:reports,styleParity:'full computed-style, geometry and pseudo-element parity passed'};
   const dir=path.join(root,'quality-artifacts');fs.mkdirSync(dir,{recursive:true});
