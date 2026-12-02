@@ -1,4 +1,4 @@
-name: Phase 16.6 and 16.9 streamed portrait and paint-yield acceptance
+name: Phase 16.6 and 16.9 targeted Publications paint acceptance
 on:
   push:
     branches: [phase-16-6-9-reconciled-delivery]
@@ -103,6 +103,7 @@ jobs:
           node scripts/verify-benchmark-css.cjs
           node scripts/phase16-atomic-css-fallback.cjs
           node scripts/phase16-early-navigation.cjs
+          node scripts/phase16-publication-heading.cjs
           node scripts/production-browser.cjs
       - name: Direct throttled homepage geometry
         if: matrix.suite == 'cache-enabled' && !cancelled()

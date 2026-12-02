@@ -58,10 +58,12 @@ async function inspect(page,collectRules){
   const animationNames=new Set(unique.flatMap(el=>String(getComputedStyle(el).animationName||'').split(',').map(x=>x.trim()).filter(x=>x&&x!=='none')));
   const fontFamilies=new Set(unique.flatMap(el=>String(getComputedStyle(el).fontFamily||'').split(',').map(x=>x.trim().replace(/^["']|["']$/g,''))));
   const rules=[];
+  // Split selector lists only at top-level commas. Preserve commas in functional pseudo-classes, attribute values and escaped identifiers.
+  function selectorList(s){let depth=0,quote='',escaped=false,start=0,result=[];for(let i=0;i<s.length;i++){const c=s[i];if(escaped){escaped=false;continue;}if(c==='\\'){escaped=true;continue;}if(quote){if(c===quote)quote='';continue;}if(c==='"'||c==="'"){quote=c;continue;}if(c==='('||c==='[')depth++;else if(c===')'||c===']')depth--;else if(c===','&&depth===0){result.push(s.slice(start,i).trim());start=i+1;}}result.push(s.slice(start).trim());return depth===0&&!quote&&!escaped&&result.every(Boolean)?result:[s];}
   function walk(list,indices,wrappers,sheetIndex){
    for(let i=0;i<list.length;i++){
     const r=list[i],next=[...indices,i],p=next.join('.');
-    if(r.type===1){if(matches(r.selectorText))rules.push({sheetIndex,path:p,wrappers,cssText:r.cssText});continue;}
+    if(r.type===1){if(matches(r.selectorText)){const selectors=selectorList(r.selectorText);const matched=selectors.map(s=>matches(s)||/:(?:has|is|where|not|nth-|host|focus|hover|active|target|checked|disabled|enabled|visited|link)|\\\\/i.test(s));rules.push({sheetIndex,path:p,wrappers,cssText:r.cssText,selectorText:r.selectorText,selectors,matched});}continue;}
     if(r.type===4){if(matchMedia(r.conditionText).matches)walk(r.cssRules,next,[...wrappers,{type:'media',condition:r.conditionText}],sheetIndex);continue;}
     if(r.type===12){if(CSS.supports(r.conditionText))walk(r.cssRules,next,[...wrappers,{type:'supports',condition:r.conditionText}],sheetIndex);continue;}
     if(r.type===5){const family=String(r.style?.getPropertyValue('font-family')||'').replace(/["']/g,'').trim();if(family&&fontFamilies.has(family))rules.push({sheetIndex,path:p,wrappers,cssText:r.cssText});continue;}
@@ -117,19 +119,30 @@ async function main(){
     const {context,page}=await openPage(browser,item.route,viewport,'full');
     try{
      const data=await inspect(page,true);
-     for(const rule of data.rules){const key=rule.sheetIndex+':'+rule.path;if(!collected.has(key))collected.set(key,rule);}
+     for(const rule of data.rules){const key=rule.sheetIndex+':'+rule.path,previous=collected.get(key);if(!previous){collected.set(key,rule);continue;}if(previous.matched&&rule.matched){assert.deepEqual(previous.selectors,rule.selectors);previous.matched=previous.matched.map((yes,i)=>yes||rule.matched[i]);}}
      before.push({viewport:viewport.name,styles:data.styles,openStyles:data.openStyles,debug:data.debug});
     }finally{await context.close();}
    }
    const ordered=[...collected.values()].sort((a,b)=>a.sheetIndex-b.sheetIndex||comparePath(a.path,b.path));
    assert(ordered.length>0,'No full-stylesheet rules matched '+item.route);
    const blocks=[];
+   let prunedBranches=0;
+   // Keep the full rule set and cascade order. On Publications, omit only unmatched
+   // simple branches of an otherwise matched selector list, based on the union of
+   // all sampled widths and open/closed states. Complex/stateful branches survive.
+   const publicationRules=item.route==='publications.html';
    for(const rule of ordered){
     const key=rule.sheetIndex+':'+JSON.stringify(rule.wrappers);
     let block=blocks[blocks.length-1];
     if(!block||block.key!==key){block={key,wrappers:rule.wrappers,rules:[]};blocks.push(block);}
-    block.rules.push(rule.cssText);
+    let cssText=rule.cssText;
+    if(publicationRules&&rule.selectors?.length>1&&rule.matched&&rule.cssText.startsWith(rule.selectorText)){
+     const kept=rule.selectors.filter((_,i)=>rule.matched[i]);
+     if(kept.length&&kept.length<rule.selectors.length){prunedBranches+=rule.selectors.length-kept.length;cssText=kept.join(',')+cssText.slice(rule.selectorText.length);}
+    }
+    block.rules.push(cssText);
    }
+   if(publicationRules)assert(prunedBranches>0,'Expected at least one irrelevant simple selector branch to be removed');
    const unminifiedCss=blocks.map(block=>{
     let body=block.rules.join('\n');
     for(let i=block.wrappers.length-1;i>=0;i--){const w=block.wrappers[i];body='@'+w.type+' '+w.condition+'{\n'+body+'\n}';}
@@ -152,7 +165,7 @@ async function main(){
    assert(bytes<=120000,'Critical CSS exceeds 120 KB for '+item.route+': '+bytes);
    fs.writeFileSync(path.join(root,item.file),css);
    const sha256=digest(css);
-   Object.assign(entry,{bytes,unminifiedBytes,sha256,matchedRules:ordered.length,sourceBytes:fullBytes,viewports:viewports.map(v=>v.name),whitespaceBytes:Buffer.byteLength(whitespace.code),whitespaceGzipBytes,syntaxGzipBytes});
+   Object.assign(entry,{bytes,unminifiedBytes,sha256,matchedRules:ordered.length,sourceBytes:fullBytes,viewports:viewports.map(v=>v.name),whitespaceBytes:Buffer.byteLength(whitespace.code),whitespaceGzipBytes,syntaxGzipBytes,prunedSelectorBranches:prunedBranches});
    let html=fs.readFileSync(path.join(root,item.route),'utf8');
    // Inline the exact verified first-paint rules on all three benchmark routes.
    const criticalNode=/<link\b[^>]*\bid="mra-critical-css"[^>]*>|<style\b[^>]*\bid="mra-critical-css"[^>]*>[\s\S]*?<\/style>/;
@@ -179,7 +192,7 @@ async function main(){
      }
     }finally{await context.close();}
    }
-   reports.push({route:item.route,file:item.file,sourceBytes:fullBytes,optimizedBytes:bytes,unminifiedBytes,inlineSavingsBytes:unminifiedBytes-bytes,whitespaceBytes:Buffer.byteLength(whitespace.code),whitespaceGzipBytes,syntaxGzipBytes,reductionPercent:Number((100*(1-bytes/fullBytes)).toFixed(1)),matchedRules:ordered.length,sha256,viewports:viewports.map(v=>v.name)});
+   reports.push({route:item.route,file:item.file,sourceBytes:fullBytes,optimizedBytes:bytes,unminifiedBytes,inlineSavingsBytes:unminifiedBytes-bytes,whitespaceBytes:Buffer.byteLength(whitespace.code),whitespaceGzipBytes,syntaxGzipBytes,reductionPercent:Number((100*(1-bytes/fullBytes)).toFixed(1)),matchedRules:ordered.length,prunedSelectorBranches:prunedBranches,sha256,viewports:viewports.map(v=>v.name)});
   }
   manifest.extraction={method:'viewport-matched CSSOM rules from full production stylesheets',scope:'site header, closed/open mobile navigation and initial static hero/publications',viewports:viewports.map(v=>({name:v.name,width:v.width,height:v.height}))};
   fs.writeFileSync(path.join(root,'critical-css-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
