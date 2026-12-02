@@ -36,3 +36,7 @@ Historical user-discussion references; live/visual and performance measurements 
 
 ## Acceptance
 Compare identical approved data/routes and visitor tasks, matched device/browser/conditions and repeat samples. Preserve exact records, authorship, identifiers, citations, link parity, keyboard/touch and text scaling. Track compressed bytes, FCP/LCP/CLS, interaction latency, no-JS fallback, errors, usability, dependency and operational cost. Existing strict regression gates stay in force; proposed stretch targets 95+ performance and 100 accessibility/SEO/best practices are not achieved scores or universal guarantees. Physical devices and field measurements remain separate. Record failed trials and reject additions with no demonstrated value. 21.8 compares all 14 references with evidence and limitations; no fabricated rankings. Approval gates for spending, sensitive data and deployment remain unchanged.
+
+
+## Next-generation scientific and enterprise engineering (2026-12-02)
+The approved [Scientific Computing, Enterprise Data, BI and Digital Engineering annex](PORTFOLIO-4-SCIENTIFIC-ENTERPRISE-ENGINEERING.md) extends the existing 101-subphase plan with scientific computing/open science, advanced SQL and database interoperability, data pipelines, BI, low-code administration, privacy-aware analytics, AI interoperability and advanced security/operations. It is a cross-phase requirement and evaluation register, not a new phase or an installed technology stack. Current 16.6/16.9 acceptance order and approval boundaries remain unchanged.

@@ -26,3 +26,7 @@ Documentation: https://developers.cloudflare.com/web-analytics/get-started/ and 
 - Website form: `contact.html` → `contact-page.js` → FormSubmit → academic email. A successful service response confirms request acceptance, not guaranteed final inbox delivery.
 - Direct email: the `mailto:` action opens the visitor's configured email handler; Copy Address is available as another route.
 - Privacy: `privacy.html` explains the external enquiry forwarding and Cloudflare Web Analytics.
+
+
+## 2026-12-02 planned analytics extension (not activated)
+See [scientific and enterprise engineering annex](PORTFOLIO-4-SCIENTIFIC-ENTERPRISE-ENGINEERING.md), section 7. GA4, Search Console, optional GTM, privacy-conscious alternatives and aggregate BI reporting are evaluation candidates. Existing Cloudflare setup remains the documented baseline; confirm actual live instrumentation and private dashboard reception separately. No GA4 ID, tag, tracking change or account connection has been added. Consent, data minimization, event allowlist, no PII or sensitive URLs, retention, deletion, opt-out and performance checks are required before new telemetry. Do not publish visitor-level data through public BI embeds.

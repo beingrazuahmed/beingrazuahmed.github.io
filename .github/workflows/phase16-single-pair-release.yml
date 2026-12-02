@@ -1,4 +1,4 @@
-name: Phase 16.6 reconciled nonblocking single-pair experiment
+name: Phase 16.6 and 16.9 reconciled exact-candidate acceptance
 on:
   push:
     branches: [phase-16-6-9-reconciled-delivery]
@@ -27,6 +27,8 @@ jobs:
       - name: Generate release and validate contracts
         run: |
           node --check scripts/paired-performance.cjs
+          node --check scripts/phase16-cross-device-theme.cjs
+          node scripts/check-critical-css.cjs --required
           bash scripts/regenerate-content-release.sh
           node scripts/check-owner-citations.cjs
           git diff --check
@@ -51,7 +53,7 @@ jobs:
       matrix:
         suite: [cache-enabled, cache-disabled, mobile, tablet-landscape, tablet-portrait]
     env:
-      PHASE16_BASELINE: e591bccf39d4e655988adccbf9c4c0b518614076
+      PHASE16_BASELINE: 6b68fbb209249bb361c226a2862010330cb746b6
       PHASE16_EXPERIMENT: ${{ matrix.suite }}
     steps:
       - uses: actions/checkout@v4
@@ -118,8 +120,58 @@ jobs:
             quality-artifacts/
             paired-quality-artifacts/
           if-no-files-found: warn
+  theme:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+        profile: [desktop, laptop, notebook, tablet-landscape, tablet-portrait, mobile, narrow]
+    env:
+      PHASE16_PROFILE: ${{ matrix.profile }}
+      PHASE16_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: exact-css-candidate
+          path: ${{ runner.temp }}/candidate
+      - name: Install pinned validation and browser dependencies
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 jsdom@26.1.0
+          npx playwright install --with-deps "$PHASE16_ENGINE"
+      - name: Materialize candidate and verify static contracts
+        run: |
+          tar -xzf "$RUNNER_TEMP/candidate/css-candidate.tgz"
+          node --check scripts/phase16-cross-device-theme.cjs
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node scripts/check-owner-citations.cjs
+          node scripts/portfolio.mjs check
+          git diff --check
+      - name: Serve and check exact release
+        run: |
+          mkdir -p quality-artifacts
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >/tmp/phase16-theme.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS --compressed http://127.0.0.1:8765/ >/dev/null
+          PORTFOLIO_GZIP_PORT=8765 node scripts/phase16-gzip-server-smoke.cjs
+      - name: Verify theme, resolved mode, academic link parity and layout
+        run: node scripts/phase16-cross-device-theme.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theme-${{ matrix.engine }}-${{ matrix.profile }}
+          path: quality-artifacts/
+          if-no-files-found: warn
   stage:
-    needs: [build, compare]
+    needs: [build, compare, theme]
     if: github.event_name == 'push' && github.ref == 'refs/heads/phase-16-6-9-reconciled-delivery'
     runs-on: ubuntu-24.04
     permissions:
@@ -149,5 +201,6 @@ jobs:
           done < <(git diff --cached --name-only -z)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Materialize validated single-pair deferred stylesheet release"
+          if git diff --cached --quiet; then echo 'Exact candidate already materialized; no staging commit needed'; exit 0; fi
+          git commit -m "Materialize validated Phase 16.6 and 16.9 exact release candidate"
           git push origin HEAD:refs/heads/phase-16-6-9-reconciled-delivery

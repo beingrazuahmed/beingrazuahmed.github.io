@@ -33,7 +33,13 @@ for(const e of m.entries){
  assert(html.includes("var selector=mobile?'link[data-mra-mobile-css][data-mra-href]'"));
  assert(html.includes("requestAnimationFrame(function(){requestAnimationFrame(function(){load('animation-frame')})})"));
  assert(html.includes("setTimeout(function(){load('frame-deadline')},350)"));
- assert(html.includes("link.media='print';link.setAttribute('fetchpriority','low')"));
+ // Preserve the released route-specific resource scheduling contract, not one global priority.
+ const priority=e.route==='publications.html'?'low':'auto';
+ const scheduler=html.match(/<script>\(function\(\)\{if\(window\.__MRA_CRITICAL_EXTRACTION__\)[\s\S]*?<\/script>/);
+ assert(scheduler,'Missing resource scheduler: '+e.route);
+ assert(scheduler[0].includes("link.media='print';link.setAttribute('fetchpriority','"+priority+"')"),'Incorrect resource priority: '+e.route);
+ assert.equal((scheduler[0].match(/link\.setAttribute\('fetchpriority',/g)||[]).length,1,'Unexpected duplicate priority assignment: '+e.route);
+ assert(scheduler[0].includes("if(!link.hasAttribute('href'))"),'Missing one-time href guard: '+e.route);
  assert(html.includes("a.forEach(function(x){x.media='all'})"));
  assert(html.includes("if(!window.__MRA_FULL_STYLES_READY__&&a.length===2"));
  assert(html.includes('window.__MRA_FULL_STYLES_READY__=true'));

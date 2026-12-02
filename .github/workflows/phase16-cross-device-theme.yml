@@ -1,7 +1,5 @@
-name: Phase 16.9 reconciled cross-engine and theme acceptance candidate
+name: Phase 16.9 manual independent theme diagnostics
 on:
-  push:
-    branches: [phase-16-6-9-reconciled-delivery]
   workflow_dispatch:
 permissions:
   contents: read
