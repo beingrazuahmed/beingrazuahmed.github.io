@@ -24,13 +24,18 @@ for(const e of m.entries){
  for(const s of m.fullStyles){
   const routeStyle=optimized.routeStyles?.find(x=>x.canonical===s.file&&x.routes.includes(e.route));
   const url=routeStyle?routeStyle.output+'?v='+routeStyle.sha256.slice(0,12):s.file+'?v='+s.sha256.slice(0,12);
-  assert(html.includes('data-mra-href="'+url+'" media="(min-width: 1081px)" data-mra-full-css'));
-  assert(html.includes('data-mra-href="'+url+'" media="(max-width: 1080px)" data-mra-mobile-css'));
-  assert(html.includes('<noscript><link rel="stylesheet" href="'+url+'"></noscript>'));
-  assert(!html.includes('<link rel="stylesheet" href="'+url+'" media="(max-width: 1080px)">'),'Duplicate eager mobile stylesheet '+e.route+' '+s.file);
+  const shared='<link rel="stylesheet" data-mra-href="'+url+'" media="all" data-mra-full-css data-mra-mobile-css';
+  const fallback='<noscript><link rel="stylesheet" href="'+url+'"></noscript>';
+  assert.equal(html.split(shared).length-1,1,'Exactly one shared stylesheet placeholder: '+e.route+' '+s.file);
+  assert.equal(html.split(fallback).length-1,1,'Exactly one no-script fallback');
+  assert.equal(html.split(url).length-1,2,'Unexpected duplicate stylesheet reference: '+e.route+' '+s.file);
  }
  assert(html.includes("var selector=mobile?'link[data-mra-mobile-css][data-mra-href]'"));
- assert(html.includes('requestAnimationFrame(function(){requestAnimationFrame(load)})'));
+ assert(html.includes("requestAnimationFrame(function(){requestAnimationFrame(function(){load('animation-frame')})})"));
+ assert(html.includes("setTimeout(function(){load('frame-deadline')},350)"));
+ assert(html.includes("link.media='print';link.setAttribute('fetchpriority','low')"));
+ assert(html.includes("a.forEach(function(x){x.media='all'})"));
+ assert(html.includes("if(!window.__MRA_FULL_STYLES_READY__&&a.length===2"));
  assert(html.includes('window.__MRA_FULL_STYLES_READY__=true'));
  assert(html.includes("document.dispatchEvent(new Event('mra:fullstylesready'))"));
  assert(html.includes('window.__MRA_CRITICAL_EXTRACTION__'));

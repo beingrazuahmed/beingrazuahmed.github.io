@@ -1,0 +1,53 @@
+name: Phase 16.9 reconciled cross-engine and theme acceptance candidate
+on:
+  push:
+    branches: [phase-16-6-9-reconciled-delivery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  theme:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+        profile: [desktop, laptop, notebook, tablet-landscape, tablet-portrait, mobile, narrow]
+    env:
+      PHASE16_PROFILE: ${{ matrix.profile }}
+      PHASE16_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned validation and browser dependencies
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 jsdom@26.1.0 esbuild@0.25.5 terser@5.39.0 postcss@8.5.6
+          npx playwright install --with-deps chromium "$PHASE16_ENGINE"
+      - name: Materialize candidate and verify static contracts
+        run: |
+          bash scripts/regenerate-content-release.sh
+          node --check scripts/phase16-cross-device-theme.cjs
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node scripts/check-owner-citations.cjs
+          node scripts/portfolio.mjs check
+          git diff --check
+      - name: Serve and check exact release
+        run: |
+          mkdir -p quality-artifacts
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >/tmp/phase16-theme.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS --compressed http://127.0.0.1:8765/ >/dev/null
+          PORTFOLIO_GZIP_PORT=8765 node scripts/phase16-gzip-server-smoke.cjs
+      - name: Verify theme, resolved mode, academic link parity and layout
+        run: node scripts/phase16-cross-device-theme.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theme-${{ matrix.engine }}-${{ matrix.profile }}
+          path: quality-artifacts/
+          if-no-files-found: warn
