@@ -89,3 +89,7 @@ Measure with representative real tasks and controlled tests; do not invent user 
 ## Innovation review
 
 Candidate technologies: structured data and scholarly identifiers, semantic retrieval and knowledge graphs, deterministic workflow engines, interoperable exports, privacy-preserving local computation, responsive SVG/Canvas/WebGL only when justified, secure model/tool adapters, optional WebGPU/XR for demonstrated scientific use, accessible interaction and automated quality/security checks. Avoid blockchain, digital twins, mandatory immersive UI, unnecessary agents, hardware fingerprinting, speculative "superintelligence" claims or duplicate functionality solely for marketing. Record decision, baseline, user value, feasibility, support/fallback, rights, costs and rejection criteria for each trial. Use stable implementations today and review future options when they become practical.
+
+## Full lifecycle automation
+
+Full automation is a mandatory system-wide design objective, applied to routine eligible operations throughout all 101 subphases. See [automation architecture](PORTFOLIO-4-AUTOMATION.md). Automation coverage measures eligible workflows, not all human decisions. Human approval and authoritative evidence remain required for novel academic facts, sensitive access, external actions, spending, destructive changes and unverified production releases. Existing automations must be audited and consolidated before adding duplicates or expanding write privileges.
