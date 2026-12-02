@@ -93,3 +93,7 @@ Candidate technologies: structured data and scholarly identifiers, semantic retr
 ## Full lifecycle automation
 
 Full automation is a mandatory system-wide design objective, applied to routine eligible operations throughout all 101 subphases. See [automation architecture](PORTFOLIO-4-AUTOMATION.md). Automation coverage measures eligible workflows, not all human decisions. Human approval and authoritative evidence remain required for novel academic facts, sensitive access, external actions, spending, destructive changes and unverified production releases. Existing automations must be audited and consolidated before adding duplicates or expanding write privileges.
+
+## Advanced capabilities and responsible innovation
+
+Apply the [Advanced Capability Architecture](PORTFOLIO-4-ADVANCED-CAPABILITIES.md) to the whole product, not just Ask Razu. Public voice/text navigation, opt-in vision/document tools, shared data mining and synchronization, transparent provenance/status, and consent-aware feedback are separate service capabilities with measurable value, data boundaries and fallback. Use modular adapters and progressive enhancement. No camera/microphone access by default, facial recognition or visitor fingerprinting. No direct feedback-to-training or feedback-to-release loop.

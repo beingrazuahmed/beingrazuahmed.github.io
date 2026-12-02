@@ -65,3 +65,7 @@ Total: 19+14+36+8+8+8+8 = 101. This is a living plan, not a list of implemented 
 - Responsive images: https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images
 - Device pixel ratio: https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio
 - WebGL best practices: https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices
+
+## Advanced technology and transparent intelligence
+
+The [Advanced Capability Architecture](PORTFOLIO-4-ADVANCED-CAPABILITIES.md) is a mandatory planning and evaluation annex spanning all seven phases. It expands voice, multimodal interaction, computer vision, deep learning, data mining, synchronization, visitor feedback, public transparency and future technology readiness without changing the 101 existing subphase identifiers. Map each capability to an accountable phase and acceptance gate. Do not imply universal compatibility, unrestricted autonomy, industry-leading status or actual artificial superintelligence without evidence.

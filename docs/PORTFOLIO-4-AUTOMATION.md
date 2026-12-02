@@ -82,3 +82,7 @@ Establish eligible routine workflow inventory with owner, input/output, expected
 ## Next action
 
 Preserve production and resolve failed Phase 16.6 candidate. During Phase 17 inspect all workflows' triggers and write permissions (especially direct main write paths), and during Phase 22 consolidate rather than duplicate. Reconcile this documentation branch into the next verified release; no runtime change is made by this plan.
+
+## Feedback-driven and multimodal automation
+
+Integrate the [Advanced Capability Architecture](PORTFOLIO-4-ADVANCED-CAPABILITIES.md) into existing event/plan/run/release contracts. Feedback is an untrusted improvement proposal, not canonical truth or an execution command. Deduplicate, redact/minimize, moderate and classify before review; use only approved aggregates or curated de-identified evaluation fixtures. Voice, images, PDFs and other multimodal submissions require explicit scope and rights, separate permission and resource budgets. Sync conflicts, stale sources, model changes and feedback-derived changes require evidence, validation and guarded release. No autonomous retraining, privilege expansion or unattended publication of unverified content.
