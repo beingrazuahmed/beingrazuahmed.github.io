@@ -41,7 +41,11 @@ async function sample(b,arm,screen,route,scale,mode,rep){
     if(d.cssLoadTrigger==='first-contentful-paint'){
      const fcp=d.trace.paint.find(e=>e.name==='first-contentful-paint')?.time;assert(Number.isFinite(fcp),'Observed paint trigger without FCP trace');
      assert(Number.isFinite(d.cssAppliedAt)&&d.cssAppliedAt>=fcp-2,'Stylesheet applied before recorded first contentful paint');
-     assert(Number.isFinite(d.cssFetchAt)&&d.cssFetchAt<=d.cssAppliedAt,'Missing prefetch/activation timing');
+     assert(Number.isFinite(d.cssFetchAt)&&d.cssFetchAt<=d.cssAppliedAt,'Missing acquisition/activation timing');
+     if(route!=='index.html'){
+      assert(d.cssFetchAt>=fcp-2,'Compact route CSS acquisition began before FCP');
+      for(const t of transfers)for(const entry of t.entries)assert(entry.start>=fcp-2,'Compact route stylesheet request preceded FCP');
+     }
     }
    }
   }

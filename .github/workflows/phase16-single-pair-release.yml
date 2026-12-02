@@ -1,4 +1,4 @@
-name: Phase 16.6 and 16.9 targeted Publications paint acceptance
+name: Phase 16.6 and 16.9 compact-route paint-first acquisition acceptance
 on:
   push:
     branches: [phase-16-6-9-reconciled-delivery]
