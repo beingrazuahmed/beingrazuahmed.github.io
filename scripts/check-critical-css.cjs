@@ -40,7 +40,8 @@ for(const e of m.entries){
  const scheduler=html.match(/<script>\(function\(\)\{if\(window\.__MRA_CRITICAL_EXTRACTION__\)[\s\S]*?<\/script>/);
  assert(scheduler,'Missing resource scheduler: '+e.route);
  const code=scheduler[0];
- assert(code.includes("priority:'"+priority+"'"),'Incorrect portable resource priority: '+e.route);
+ assert(code.includes("priority:'low'"),'Portable fetch must be low priority: '+e.route);
+ assert(code.includes('pending=fetchPair()')&&code.includes('pending.then(function(result)')&&code.includes('dataset.mraCssAppliedAt=String(performance.now())'),'Missing separated fetch and paint activation gates');
  assert(code.includes("link.setAttribute('fetchpriority','"+priority+"')"),'Incorrect native resource priority: '+e.route);
  assert(code.includes("if(!link.hasAttribute('href'))")&&code.includes('if(started)return;started=true'),'Missing single-start guard: '+e.route);
  assert(code.includes("link.setAttribute('blocking','render')"),'Missing desktop render protection');

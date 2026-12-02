@@ -122,12 +122,25 @@ async function main(){
  const navStart=source.indexOf('  const nav = ['),headerEnd=source.indexOf('  function header(){',navStart);
  assert(navStart>=0&&headerEnd>navStart,'Canonical navigation template missing');
  const navSource=source.slice(navStart,headerEnd);
- const headerPattern=/<header id="site-header">[\s\S]*?<\/header>/;
+ const headerPattern=/<header id="site-header">[\s\S]*?<\/header>(?:<nav class="mobile-panel" id="mobilePanel"[^>]*>[\s\S]*?<\/nav>)?/;
  for(const [html,page] of routes){
   const staticHeader=new vm.Script('(()=>{'+navSource+'\nreturn headerMarkup('+JSON.stringify(page)+');})()').runInContext(context,{timeout:2000});
   assert(typeof staticHeader==='string'&&staticHeader.includes('id="primaryNav"')&&staticHeader.includes('aria-current="page"'),'Static navigation generation failed: '+page);
   const markup=read(html);assert(headerPattern.test(markup),'Static header anchor missing: '+html);
-  write(html,markup.replace(headerPattern,()=>'<header id="site-header">'+staticHeader+'</header>'));
+  const panelStart=staticHeader.indexOf('<nav class="mobile-panel" id="mobilePanel"');
+  assert(panelStart>0,'Canonical mobile panel missing: '+page);
+  const bar=staticHeader.slice(0,panelStart),panel=staticHeader.slice(panelStart);
+  assert(panel.endsWith('</nav>'),'Unexpected panel boundary: '+page);
+  // Match the runtime body-level stacking context before the first paint; no reparenting on hydration.
+  let pageMarkup=markup.replace(headerPattern,()=>'<header id="site-header">'+bar+'</header>'+panel);
+  assert.equal((pageMarkup.match(/id="mobilePanel"/g)||[]).length,1);
+  if(page==='home'){
+   // Use the same date/time format as clock() immediately beside the initial hero. Avoid late text expansion.
+   const clock='<script id="mra-initial-hero-clock">(function(){var el=document.querySelector("#homeHero [data-clock]");if(!el)return;try{var now=new Date(),time=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Dhaka",hour:"2-digit",minute:"2-digit",hour12:true}),date=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",weekday:"short",day:"2-digit",month:"short",year:"numeric"});el.textContent=date.format(now)+" · "+time.format(now)+" · Dhaka"}catch(e){}})();</script>';
+   const clockPattern=/<script id="mra-initial-hero-clock">[\s\S]*?<\/script>/;
+   pageMarkup=clockPattern.test(pageMarkup)?pageMarkup.replace(clockPattern,()=>clock):pageMarkup.replace('</main>',()=>'</main>'+clock);
+  }
+  write(html,pageMarkup);
  }
 
  assert.equal(manifest.schema,1);assert.equal(manifest.entries.length,5);

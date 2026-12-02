@@ -1,4 +1,4 @@
-name: Phase 16.6 and 16.9 compact critical CSS and dual-throttling acceptance
+name: Phase 16.6 and 16.9 early resource fetch and stable shell acceptance
 on:
   push:
     branches: [phase-16-6-9-reconciled-delivery]

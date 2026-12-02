@@ -30,7 +30,7 @@ function measure(route,variant,rep){
  const scheduling={observedFcp:observed.observedFirstContentfulPaint??null,observedLcp:observed.observedLargestContentfulPaint??null,observedDcl:observed.observedDomContentLoaded??null,stylesheetRequests:(r.audits['network-requests']?.details?.items||[]).filter(x=>/\/v2(?:-extra)?(?:\.(?:home|publications|dashboard))?\.benchmark\.optimized\.css(?:\?|$)/.test(String(x.url||''))).map(x=>({url:x.url,start:x.networkRequestTime??x.startTime??null,end:x.networkEndTime??x.endTime??null,priority:x.priority??null,transfer:x.transferSize??null}))};
  const scores=Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)]));
  if(!Number.isFinite(scores.performance))throw Error('Missing performance score');
- return {route:route||'home',profile:profileName,variant,rep,scores,metrics:Object.fromEntries(metrics.map(k=>[k,r.audits[k]?.numericValue??null])),screen,throttling:r.configSettings?.throttling,scheduling,lcpDiagnostics:{element:r.audits['largest-contentful-paint-element']?.details??null,breakdown:r.audits['lcp-breakdown-insight']?.details??null,phases:r.audits['lcp-lazy-loaded']?.details??null},labOnly:true};
+ return {route:route||'home',profile:profileName,variant,rep,scores,metrics:Object.fromEntries(metrics.map(k=>[k,r.audits[k]?.numericValue??null])),screen,throttling:r.configSettings?.throttling,scheduling,lcpDiagnostics:{element:r.audits['largest-contentful-paint-element']?.details??null,breakdown:r.audits['lcp-breakdown-insight']?.details??null,phases:r.audits['lcp-lazy-loaded']?.details??null},layoutDiagnostics:{elements:r.audits['layout-shift-elements']?.details??null,culprits:r.audits['cls-culprits-insight']?.details??null},labOnly:true};
 }
 for(const route of routes)for(let rep=1;rep<=reps;rep++){
  const order=(rep+routes.indexOf(route))%2?['source','candidate']:['candidate','source'];
@@ -45,7 +45,7 @@ const summary=routes.map(route=>{
  const metricSummary=Object.fromEntries(metrics.map(k=>{const aa=source.map(r=>r.metrics[k]),bb=candidate.map(r=>r.metrics[k]);return [k,aa.every(Number.isFinite)&&bb.every(Number.isFinite)?{sourceMedian:median(aa),candidateMedian:median(bb),change:median(bb)-median(aa)}:null];}));
  return {route:name,profile:profileName,complete:true,sourceScores:a,candidateScores:b,sourceMedian:median(a),candidateMedian:median(b),marginalMedianChange:median(b)-median(a),marginalMedianWarning:median(b)-median(a)<-5,medianPairedChange:median(paired),pairedChanges:paired,metrics:metricSummary,observedMetrics:observedSummary,regression:median(paired)<-5,targetMet:median(b)>=90};
 });
-const report={profile:profileName,throttlingMethod:method,repetitions:reps,candidateCommit:process.env.GITHUB_SHA||null,baselineCommit:process.env.PORTFOLIO_BASELINE_COMMIT||null,labOnly:true,summary,errors,diagnostics:rows.map(({route,variant,rep,lcpDiagnostics,scheduling})=>({route,variant,rep,lcpDiagnostics,scheduling}))};
+const report={profile:profileName,throttlingMethod:method,repetitions:reps,candidateCommit:process.env.GITHUB_SHA||null,baselineCommit:process.env.PORTFOLIO_BASELINE_COMMIT||null,labOnly:true,summary,errors,diagnostics:rows.map(({route,variant,rep,lcpDiagnostics,layoutDiagnostics,scheduling})=>({route,variant,rep,lcpDiagnostics,layoutDiagnostics,scheduling}))};
 fs.writeFileSync(path.join(out,'paired-summary.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));
 if(errors.length||summary.some(x=>!x.complete||x.regression))process.exitCode=1;

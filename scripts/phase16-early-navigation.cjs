@@ -24,7 +24,14 @@ const routes=['index.html','publications.html','dashboard-live.html'];
     assert.equal(await p.evaluate(()=>!!window.__MRA_FULL_STYLES_READY__),false);assert(held>=1,'Expected pending full CSS request');
     release();await p.waitForFunction(()=>window.__MRA_FULL_STYLES_READY__===true,null,{timeout:15000});
     await panel.waitFor({state:'visible',timeout:2000});assert.equal(await menu.getAttribute('aria-expanded'),'true');assert(await link.isVisible());
-    const destination=panel.locator('a[href="contact.html"]').first();await activate(destination);await p.waitForURL('**/contact.html',{timeout:12000});
+    const destination=panel.locator('a[href="contact.html"]').first();
+    await destination.scrollIntoViewIfNeeded({timeout:4000});
+    await destination.waitFor({state:'visible',timeout:2000});
+    // Separate input dispatch from navigation completion; the former 2s timeout included
+    // WebKit navigation waiting. Still require a genuine user action and destination URL.
+    const navigation=p.waitForURL('**/contact.html',{waitUntil:'domcontentloaded',timeout:12000});
+    try{await Promise.all([navigation,engine==='firefox'?destination.click({timeout:12000,noWaitAfter:true}):destination.tap({timeout:12000,noWaitAfter:true})]);}
+    catch(error){console.error('EARLY_NAVIGATION_FAILURE '+JSON.stringify({engine,profile,route,url:p.url(),held,error:String(error)}));throw error;}
     assert.deepEqual(errors,[]);rows.push({engine,profile,route,held,earlyOpen:true,earlyClose:true,retainedOpen:true,navigation:true});
    }finally{release();await c.close();}
   }
