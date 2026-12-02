@@ -1,0 +1,74 @@
+name: Phase 16.6 portable resource priority acceptance
+on:
+  push:
+    branches: [phase-16-6-resource-priority]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [browser, mobile, tablet-landscape, tablet-portrait]
+    env:
+      RESOURCE_BASELINE: 95d5f5f363744c37fd1f70d3f8eb1a6efee4a9db
+      SUITE: ${{ matrix.suite }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify source and optimization contracts
+        run: |
+          git merge-base --is-ancestor "$RESOURCE_BASELINE" HEAD
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node --check scripts/phase16-resource-parity.cjs
+          git diff --check
+      - name: Install pinned tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 lighthouse@12.5.1
+          npx playwright install --with-deps chromium
+      - name: Serve paired identical gzip environments
+        run: |
+          git worktree add --detach /tmp/phase16-resource-base "$RESOURCE_BASELINE"
+          PORTFOLIO_GZIP_PORT=8767 node /tmp/phase16-resource-base/scripts/benchmark-gzip-server.cjs > /tmp/phase16-gzip-source.log 2>&1 &
+          PORTFOLIO_GZIP_PORT=8768 node scripts/benchmark-gzip-server.cjs > /tmp/phase16-gzip-candidate.log 2>&1 &
+          for port in 8767 8768; do
+            curl --retry 10 --retry-connrefused -fsS --compressed -D "/tmp/gzip-$port.headers" "http://127.0.0.1:$port/" >/dev/null
+            grep -qi '^content-encoding: gzip' "/tmp/gzip-$port.headers"
+          done
+      - name: Browser content parity and first-render fallback
+        if: matrix.suite == 'browser'
+        env:
+          PORTFOLIO_TEST_ORIGIN: http://127.0.0.1:8768/
+        run: |
+          node scripts/phase16-resource-parity.cjs
+          node scripts/first-render-fallback.cjs
+          node scripts/first-render-stability.cjs
+      - name: Five-run paired Lighthouse benchmarks
+        if: matrix.suite != 'browser'
+        env:
+          PORTFOLIO_BASELINE_ORIGIN: http://127.0.0.1:8767/
+          PORTFOLIO_CANDIDATE_ORIGIN: http://127.0.0.1:8768/
+          PORTFOLIO_BASELINE_COMMIT: ${{ env.RESOURCE_BASELINE }}
+          PORTFOLIO_PROFILE: ${{ matrix.suite }}
+        run: |
+          node scripts/paired-performance.cjs
+          node -e 'const r=require("./paired-quality-artifacts/paired-summary.json");const s=r.summary.map(x=>({route:x.route,before:x.sourceMedian,after:x.candidateMedian,paired:x.medianPairedChange,lcp:x.metrics?.["largest-contentful-paint"],cls:x.metrics?.["cumulative-layout-shift"],fcp:x.metrics?.["first-contentful-paint"]}));const bad=s.filter(x=>!x.lcp||!x.cls||x.cls.candidateMedian>0.1||x.lcp.change>Math.max(250,x.lcp.sourceMedian*.1));console.log("PHASE16_RESOURCE_PRIORITY "+JSON.stringify({profile:r.profile,summary:s,failures:bad}));if(bad.length)process.exit(1)'
+      - name: Verify tracked source unchanged
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase16-resource-priority-${{ matrix.suite }}
+          path: |
+            quality-artifacts/
+            paired-quality-artifacts/
