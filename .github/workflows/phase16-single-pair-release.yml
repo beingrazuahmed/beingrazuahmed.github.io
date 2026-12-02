@@ -1,0 +1,151 @@
+name: Phase 16.6 single-pair deferred stylesheet release
+on:
+  push:
+    branches: [phase-16-6-single-pair-release]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase16-single-pair
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 playwright@1.51.1 jsdom@26.1.0
+          npx playwright install --with-deps chromium
+      - name: Generate release and validate contracts
+        run: |
+          node scripts/phase16-lifecycle-refresh.cjs
+          bash scripts/regenerate-content-release.sh
+          node scripts/check-owner-citations.cjs
+          git diff --check
+          git diff --name-only -z > "$RUNNER_TEMP/candidate-paths"
+          tar -czf "$RUNNER_TEMP/css-candidate.tgz" --null -T "$RUNNER_TEMP/candidate-paths"
+          bash scripts/regenerate-content-release.sh
+          git diff --name-only -z > "$RUNNER_TEMP/rebuilt-paths"
+          cmp "$RUNNER_TEMP/candidate-paths" "$RUNNER_TEMP/rebuilt-paths"
+          mkdir "$RUNNER_TEMP/first-build"
+          tar -xzf "$RUNNER_TEMP/css-candidate.tgz" -C "$RUNNER_TEMP/first-build"
+          while IFS= read -r -d '' f; do cmp "$f" "$RUNNER_TEMP/first-build/$f"; done < "$RUNNER_TEMP/candidate-paths"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-css-candidate
+          path: ${{ runner.temp }}/css-candidate.tgz
+  compare:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [cache-enabled, cache-disabled, mobile, tablet-landscape, tablet-portrait]
+    env:
+      PHASE16_BASELINE: 53bd5ecbdcd517e1e589d9fbfb3965b437bcdd62
+      PHASE16_EXPERIMENT: ${{ matrix.suite }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: exact-css-candidate
+          path: ${{ runner.temp }}/candidate
+      - name: Materialize exact candidate and shared-lifecycle control
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 lighthouse@12.5.1 esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 jsdom@26.1.0 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+          tar -xzf "$RUNNER_TEMP/candidate/css-candidate.tgz"
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          git worktree add --detach /tmp/phase16-css-control "$PHASE16_BASELINE"
+          ln -s "$GITHUB_WORKSPACE/node_modules" /tmp/phase16-css-control/node_modules
+          cd /tmp/phase16-css-control
+          node scripts/phase16-lifecycle-refresh.cjs
+          bash scripts/regenerate-content-release.sh
+      - name: Serve gzip variants
+        run: |
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >/tmp/css-candidate.log 2>&1 &
+          PORTFOLIO_GZIP_PORT=8766 node /tmp/phase16-css-control/scripts/benchmark-gzip-server.cjs >/tmp/css-control.log 2>&1 &
+          for port in 8765 8766; do
+            curl --retry 10 --retry-connrefused -fsS --compressed -D "/tmp/gzip-$port.headers" "http://127.0.0.1:$port/" >/dev/null
+            grep -qi '^content-encoding: gzip' "/tmp/gzip-$port.headers"
+          done
+      - name: Strict paired cache and academic link parity
+        if: startsWith(matrix.suite, 'cache-')
+        run: node scripts/phase16-single-pair-browser.cjs
+      - name: Candidate navigation lifecycle, fallback and stability
+        if: matrix.suite == 'cache-enabled'
+        env:
+          PORTFOLIO_TEST_ORIGIN: http://127.0.0.1:8765/
+        run: |
+          node scripts/phase16-lifecycle-browser.cjs
+          node scripts/first-render-fallback.cjs
+          node scripts/first-render-stability.cjs
+          node scripts/production-browser.cjs
+      - name: Paired compressed performance, strict first-paint gates
+        if: "!startsWith(matrix.suite, 'cache-')"
+        env:
+          PORTFOLIO_BASELINE_ORIGIN: http://127.0.0.1:8766/
+          PORTFOLIO_CANDIDATE_ORIGIN: http://127.0.0.1:8765/
+          PORTFOLIO_BASELINE_COMMIT: ${{ env.PHASE16_BASELINE }}
+          PORTFOLIO_PROFILE: ${{ matrix.suite }}
+        run: |
+          status=0
+          node scripts/paired-performance.cjs || status=1
+          node -e 'const r=require("./paired-quality-artifacts/paired-summary.json");const s=r.summary.map(x=>({route:x.route,before:x.sourceMedian,after:x.candidateMedian,paired:x.medianPairedChange,lcp:x.metrics?.["largest-contentful-paint"],fcp:x.metrics?.["first-contentful-paint"],cls:x.metrics?.["cumulative-layout-shift"]}));const bad=s.filter(x=>!x.lcp||!x.fcp||!x.cls||x.cls.candidateMedian>0.1||[x.lcp,x.fcp].some(m=>m.change>Math.max(250,m.sourceMedian*.1)));console.log("PHASE16_SINGLE_PAIR_PERFORMANCE "+JSON.stringify({profile:r.profile,summary:s,failures:bad}));if(bad.length)process.exit(1)' || status=1
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: single-pair-${{ matrix.suite }}
+          path: |
+            quality-artifacts/
+            paired-quality-artifacts/
+          if-no-files-found: warn
+  stage:
+    needs: [build, compare]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/phase-16-6-single-pair-release'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: exact-css-candidate
+          path: ${{ runner.temp }}/candidate
+      - name: Stage exact verified candidate only
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/phase-16-6-single-pair-release | cut -f1)" = "$GITHUB_SHA"
+          tar -xzf "$RUNNER_TEMP/candidate/css-candidate.tgz"
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          git add -A
+          git diff --cached --check
+          while IFS= read -r -d '' f; do
+            case "$f" in
+              *.html|optimized-assets-manifest.json|critical-css-manifest.json|critical-home.css|critical-publications.css|critical-dashboard.css|v2-app.*.optimized.js|v2-home-data.optimized.js|v2*.benchmark.optimized.css) ;;
+              *) echo "Unexpected generated output: $f"; exit 1;;
+            esac
+          done < <(git diff --cached --name-only -z)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Materialize validated single-pair deferred stylesheet release"
+          git push origin HEAD:refs/heads/phase-16-6-single-pair-release

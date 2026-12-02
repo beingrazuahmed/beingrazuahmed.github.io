@@ -98,7 +98,7 @@ async function main(){
   for(const [html] of routes){
    let markup=read(html);
    const reference=new RegExp('(?:'+canonical.replace(/\./g,'\\.')+'|'+output.replace(/\./g,'\\.')+')\\?v=[a-f0-9]{12}','g');
-   const found=markup.match(reference)||[];assert.equal(found.length,4,'Expected desktop href/data-href, portable data-href and noscript reference: '+html+' '+canonical);
+   const found=markup.match(reference)||[];assert.equal(found.length,2,'Expected single shared data-href and noscript reference: '+html+' '+canonical);
    write(html,markup.replace(reference,()=>url));
   }
  }
