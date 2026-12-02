@@ -210,3 +210,7 @@ Phase 16.7 verified on production-equivalent f74869aa9b40730b098ae8ea38012a8e98e
 
 ## Build modernization and reference benchmarking (2026-12-02)
 See [Build modernization and comparative reference register](PORTFOLIO-4-BUILD-MODERNIZATION.md) for the 14 references, phased technology selections and adoption gates. This annex is part of the existing 101-subphase execution plan; no new numbering, runtime migration or paid service is authorized. Current acceptance evidence and open Phase 16.6/16.9 status are recorded in MAINTENANCE.md.
+
+
+## Next-generation scientific and enterprise engineering (2026-12-02)
+The approved [Scientific Computing, Enterprise Data, BI and Digital Engineering annex](PORTFOLIO-4-SCIENTIFIC-ENTERPRISE-ENGINEERING.md) extends the existing 101-subphase plan with scientific computing/open science, advanced SQL and database interoperability, data pipelines, BI, low-code administration, privacy-aware analytics, AI interoperability and advanced security/operations. It is a cross-phase requirement and evaluation register, not a new phase or an installed technology stack. Current 16.6/16.9 acceptance order and approval boundaries remain unchanged.
