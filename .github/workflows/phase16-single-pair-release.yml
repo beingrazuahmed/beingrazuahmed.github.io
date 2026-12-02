@@ -1,4 +1,4 @@
-name: Phase 16.6 and 16.9 critical navigation and route CSS acceptance
+name: Phase 16.6 and 16.9 compact critical CSS and dual-throttling acceptance
 on:
   push:
     branches: [phase-16-6-9-reconciled-delivery]
@@ -124,6 +124,61 @@ jobs:
             quality-artifacts/
             paired-quality-artifacts/
           if-no-files-found: warn
+  tablet-observed:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [tablet-landscape, tablet-portrait]
+    env:
+      PHASE16_BASELINE: 6b68fbb209249bb361c226a2862010330cb746b6
+      PORTFOLIO_BASELINE_COMMIT: 6b68fbb209249bb361c226a2862010330cb746b6
+      PORTFOLIO_BASELINE_ORIGIN: http://127.0.0.1:8766/
+      PORTFOLIO_CANDIDATE_ORIGIN: http://127.0.0.1:8765/
+      PORTFOLIO_PROFILE: ${{ matrix.profile }}
+      PORTFOLIO_THROTTLING_METHOD: devtools
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: exact-css-candidate
+          path: ${{ runner.temp }}/candidate
+      - name: Prepare exact candidate and matched baseline
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 lighthouse@12.5.1 esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 jsdom@26.1.0
+          npx playwright install --with-deps chromium
+          tar -xzf "$RUNNER_TEMP/candidate/css-candidate.tgz"
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          git worktree add --detach /tmp/phase16-css-control "$PHASE16_BASELINE"
+          ln -s "$GITHUB_WORKSPACE/node_modules" /tmp/phase16-css-control/node_modules
+          cp scripts/benchmark-gzip-server.cjs /tmp/phase16-css-control/scripts/benchmark-gzip-server.cjs
+          (cd /tmp/phase16-css-control && bash scripts/regenerate-content-release.sh)
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >/tmp/observed-candidate.log 2>&1 &
+          PORTFOLIO_GZIP_PORT=8766 node /tmp/phase16-css-control/scripts/benchmark-gzip-server.cjs >/tmp/observed-control.log 2>&1 &
+          for port in 8765 8766; do
+            curl --retry 10 --retry-connrefused -fsS --compressed -D "/tmp/observed-$port.headers" "http://127.0.0.1:$port/" >/dev/null
+            grep -qi '^content-encoding: gzip' "/tmp/observed-$port.headers"
+          done
+      - name: Independently measure applied-throttling tablet paint
+        run: |
+          status=0
+          node scripts/paired-performance.cjs || status=1
+          node -e 'const r=require("./paired-quality-artifacts/paired-summary.json");const s=r.summary.map(x=>({route:x.route,fcp:x.metrics?.["first-contentful-paint"],lcp:x.metrics?.["largest-contentful-paint"],cls:x.metrics?.["cumulative-layout-shift"],observed:x.observedMetrics}));const bad=s.filter(x=>!x.fcp||!x.lcp||!x.cls||x.cls.candidateMedian>0.1||[x.fcp,x.lcp].some(m=>m.change>Math.max(250,m.sourceMedian*.1)));console.log("PHASE16_APPLIED_TABLET "+JSON.stringify({profile:r.profile,method:r.throttlingMethod,summary:s,failures:bad}));if(bad.length||r.throttlingMethod!=="devtools")process.exit(1)' || status=1
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: applied-tablet-${{ matrix.profile }}
+          path: paired-quality-artifacts/
+          if-no-files-found: warn
   theme:
     needs: build
     runs-on: ubuntu-24.04
@@ -178,7 +233,7 @@ jobs:
           path: quality-artifacts/
           if-no-files-found: warn
   stage:
-    needs: [build, compare, theme]
+    needs: [build, compare, tablet-observed, theme]
     if: github.event_name == 'push' && github.ref == 'refs/heads/phase-16-6-9-reconciled-delivery'
     runs-on: ubuntu-24.04
     permissions:

@@ -138,9 +138,13 @@ async function main(){
    // Reduce the inline HTML payload without selector pruning or declaration reordering.
    // Preserve the existing full computed-style, geometry and pseudo-element parity gate.
    const {transform}=require('esbuild');
-   const compact=await transform(unminifiedCss,{loader:'css',minifyWhitespace:true,minifySyntax:false,minifyIdentifiers:false,legalComments:'inline'});
-   assert.equal(compact.warnings.length,0,'Critical CSS minifier warnings: '+item.route);
+   const whitespace=await transform(unminifiedCss,{loader:'css',minifyWhitespace:true,minifySyntax:false,minifyIdentifiers:false,legalComments:'inline'});
+   const compact=await transform(unminifiedCss,{loader:'css',minifyWhitespace:true,minifySyntax:true,minifyIdentifiers:false,legalComments:'inline'});
+   assert.equal(whitespace.warnings.length+compact.warnings.length,0,'Critical CSS minifier warnings: '+item.route);
    const css=compact.code;
+   assert(Buffer.byteLength(css)<Buffer.byteLength(whitespace.code),'Syntax minification must reduce critical CSS: '+item.route);
+   const zlib=require('node:zlib'),whitespaceGzipBytes=zlib.gzipSync(whitespace.code).length,syntaxGzipBytes=zlib.gzipSync(css).length;
+   assert(syntaxGzipBytes<=whitespaceGzipBytes,'Critical CSS gzip payload expanded: '+item.route);
    const unminifiedBytes=Buffer.byteLength(unminifiedCss);
    const bytes=Buffer.byteLength(css);
    assert(bytes<unminifiedBytes,'Critical CSS whitespace minification did not reduce payload: '+item.route);
@@ -148,7 +152,7 @@ async function main(){
    assert(bytes<=120000,'Critical CSS exceeds 120 KB for '+item.route+': '+bytes);
    fs.writeFileSync(path.join(root,item.file),css);
    const sha256=digest(css);
-   Object.assign(entry,{bytes,unminifiedBytes,sha256,matchedRules:ordered.length,sourceBytes:fullBytes,viewports:viewports.map(v=>v.name)});
+   Object.assign(entry,{bytes,unminifiedBytes,sha256,matchedRules:ordered.length,sourceBytes:fullBytes,viewports:viewports.map(v=>v.name),whitespaceBytes:Buffer.byteLength(whitespace.code),whitespaceGzipBytes,syntaxGzipBytes});
    let html=fs.readFileSync(path.join(root,item.route),'utf8');
    // Inline the exact verified first-paint rules on all three benchmark routes.
    const criticalNode=/<link\b[^>]*\bid="mra-critical-css"[^>]*>|<style\b[^>]*\bid="mra-critical-css"[^>]*>[\s\S]*?<\/style>/;
@@ -174,7 +178,7 @@ async function main(){
      }
     }finally{await context.close();}
    }
-   reports.push({route:item.route,file:item.file,sourceBytes:fullBytes,optimizedBytes:bytes,unminifiedBytes,inlineSavingsBytes:unminifiedBytes-bytes,reductionPercent:Number((100*(1-bytes/fullBytes)).toFixed(1)),matchedRules:ordered.length,sha256,viewports:viewports.map(v=>v.name)});
+   reports.push({route:item.route,file:item.file,sourceBytes:fullBytes,optimizedBytes:bytes,unminifiedBytes,inlineSavingsBytes:unminifiedBytes-bytes,whitespaceBytes:Buffer.byteLength(whitespace.code),whitespaceGzipBytes,syntaxGzipBytes,reductionPercent:Number((100*(1-bytes/fullBytes)).toFixed(1)),matchedRules:ordered.length,sha256,viewports:viewports.map(v=>v.name)});
   }
   manifest.extraction={method:'viewport-matched CSSOM rules from full production stylesheets',scope:'site header, closed/open mobile navigation and initial static hero/publications',viewports:viewports.map(v=>({name:v.name,width:v.width,height:v.height}))};
   fs.writeFileSync(path.join(root,'critical-css-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
