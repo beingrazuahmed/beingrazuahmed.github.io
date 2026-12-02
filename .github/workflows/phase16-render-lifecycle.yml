@@ -56,6 +56,7 @@ jobs:
         run: |
           PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs > /tmp/lifecycle.log 2>&1 &
           curl --retry 10 --retry-connrefused -fsS --compressed http://127.0.0.1:8765/ >/dev/null
+          PORTFOLIO_GZIP_PORT=8765 node scripts/phase16-gzip-server-smoke.cjs
       - name: Verify shortcut lifecycle and all existing interactions
         run: |
           node scripts/phase16-lifecycle-browser.cjs
