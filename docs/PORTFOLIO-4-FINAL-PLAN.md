@@ -206,3 +206,7 @@ The high-priority CSS preload experiment was rejected after acceptance run 46781
 ## 2026-12-02 verified Network release and execution status
 
 Phase 16.7 verified on production-equivalent f74869aa9b40730b098ae8ea38012a8e98ec5b16. All corrected production gates passed. 6/101 verified. Reject native CSS experiment 46797454066 for first-paint regressions; retain original delivery and documented cache-disabled stress limitation; 16.6 remains open. Phase 16.8 begins with targeted deferred-render navigation shortcut lifecycle correction on an isolated candidate. No runtime change is authorized until validation.
+
+
+## Build modernization and reference benchmarking (2026-12-02)
+See [Build modernization and comparative reference register](PORTFOLIO-4-BUILD-MODERNIZATION.md) for the 14 references, phased technology selections and adoption gates. This annex is part of the existing 101-subphase execution plan; no new numbering, runtime migration or paid service is authorized. Current acceptance evidence and open Phase 16.6/16.9 status are recorded in MAINTENANCE.md.
