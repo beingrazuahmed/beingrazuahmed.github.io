@@ -1,0 +1,87 @@
+name: Phase 16.10 exact-candidate recovery acceptance
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/phase16-10-recovery.yml']
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: 'Exact Phase 16.10 candidate commit (40 hexadecimal characters)'
+        required: true
+        default: '5e75ddb0fd67c07c7aede3bcba657f3434b8e3d0'
+        type: string
+permissions:
+  contents: read
+env:
+  CANDIDATE_SHA: ${{ inputs.candidate_sha || '5e75ddb0fd67c07c7aede3bcba657f3434b8e3d0' }}
+concurrency:
+  group: phase1610-display
+  cancel-in-progress: false
+jobs:
+  static-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Validate immutable candidate identifier
+        run: |
+          [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact candidate and ancestry
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          git merge-base --is-ancestor 8ea1a145a761fdd9049d2b33b39c7fd7395ea906 HEAD
+          git merge-base --is-ancestor HEAD refs/remotes/origin/phase-16-10-display-engineering
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check scripts/phase16-10-display.cjs
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          git diff --check 8ea1a145a761fdd9049d2b33b39c7fd7395ea906 HEAD
+          test -z "$(git diff --name-only 8ea1a145a761fdd9049d2b33b39c7fd7395ea906 HEAD -- '*.html' '*.js' '*.css' '*.json')"
+  display:
+    needs: static-contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+        profile: [hd, hdplus, fhd, qhd, wuxga, fhd-125, qhd-125, qhd-150, wuxga-150]
+    env:
+      PHASE1610_ENGINE: ${{ matrix.engine }}
+      PHASE1610_PROFILE: ${{ matrix.profile }}
+      PORTFOLIO_TEST_ORIGIN: http://127.0.0.1:8765/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          persist-credentials: false
+      - name: Verify checked-out revision
+        run: test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps "$PHASE1610_ENGINE"
+      - name: Serve exact candidate
+        run: |
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >/tmp/phase1610-server.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS --compressed http://127.0.0.1:8765/ >/dev/null
+          PORTFOLIO_GZIP_PORT=8765 node scripts/phase16-gzip-server-smoke.cjs
+      - name: Verify native and scaled desktop geometry and interactions
+        run: GITHUB_SHA="$CANDIDATE_SHA" node scripts/phase16-10-display.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovery-display-${{ matrix.engine }}-${{ matrix.profile }}
+          path: quality-artifacts/
+          if-no-files-found: warn
