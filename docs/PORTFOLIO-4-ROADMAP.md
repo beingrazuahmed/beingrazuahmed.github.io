@@ -1,6 +1,6 @@
 # Portfolio 4.0 — Future-ready engineering roadmap
 
-Approved direction: comprehensive, evidence-driven improvements, not indiscriminate feature addition. Extend Phase 16 to 19 subphases; retain Phase 17–22 numbering. Total 89 subphases; verified 16.1–16.5 (5/89) as of the initial plan. Phase 16.6 candidate 5d258d91cd3dd008490f88745e78e8248b1bcacd, run 46781281248, remains under validation. This document changes no runtime. Reconcile it into the next verified release without overwriting independent changes.
+Approved direction: comprehensive, evidence-driven improvements, not indiscriminate feature addition. Extend Phase 16 to 19 subphases; retain Phase 17–22 numbering and expand Phase 18 from 24 to 36 subphases. Total 101 subphases; verified 16.1–16.5 (5/101) as of the initial plan. Phase 16.6 candidate 5d258d91cd3dd008490f88745e78e8248b1bcacd, run 46781281248, remains under validation. This document changes no runtime. Reconcile it into the next verified release without overwriting independent changes.
 
 ## Phase 16 — Performance, visual stability and display engineering
 
@@ -42,15 +42,15 @@ Physical display resolution is not CSS viewport width. Example: a 3840x2160 scre
 
 Distinguish local controlled lab, throttled Lighthouse, live production checks, field CWV (only if sufficient actual field data), and manual physical hardware results. Targets: LCP <=2.5s, CLS <=0.1, INP <=200ms at field 75th percentile where measurable; Lighthouse performance >=95, accessibility >=98, SEO 100 are aspirational lab goals, not guarantees. Measure baseline/candidate under identical conditions; use paired repetitions and report tradeoffs, no threshold manipulation. No unexpected document overflow >2px at tested geometry, no lost controls/records/links, no unhandled page errors or broken local assets. WCAG 2.2 review includes manual criteria; no certification claim. Store exact revision, tool versions, environment, cases, measured output and status (passed/failed/not tested/unsupported). Distinguish unavailable metrics from zero. Record documented limitations. Gate release on meaningful benefit, feature/academic-data parity, scoped changes, regression and live deployment; guarded non-force updates and rollback. Prioritize common high-impact configurations before rare stress cases. No mandatory WebGL, WebGPU, AR/VR, service worker, HDR or 3D feature merely to tick a checkbox.
 
-## Subsequent phases (unchanged 70 subphases)
+## Subsequent phases (82 subphases)
 
 17 Security/privacy/copyright/IP (14): audit, headers/CSP within hosting constraints, dependency/third-party security, API credentials, privacy audit/policy/analytics transparency, copyright/rights/licensing, AI source permissions, terms/disclaimers, monitoring and validation.
 
-18 Ask Razu AI 2.0 (24): architecture audit; canonical approved public knowledge; NLP preprocessing, multilingual language understanding, intent/entity resolution/query reformulation; ingestion/chunking, embeddings, hybrid retrieval, reranking; secure backend and LLM; orchestration, research intelligence, multi-turn context, citations, UI, sync, evaluation, safety/privacy/cost, accessibility, deployment and acceptance. No paid service or secret provisioning without separate approval. Keep deterministic fallback; scientific ablation and honest unknown responses. Protect against injection, confidential content, abuse/spend and unsupported citations.
+18 Razu SI / Scholarly Intelligence (36): retain Ask Razu AI as the public assistant; develop an integrated academic intelligence and productivity platform under the expanded [Phase 18 roadmap](RAZU-SI-ROADMAP.md). Super Intelligence is an aspiration, not a claim of demonstrated artificial superintelligence. Original Phase 18.1–18.23 remain, additional 18.24–18.35 productivity and agentic workflow capabilities, original final acceptance moves to 18.36. Public/private separation, model-provider portability, cost limits, permission and human approval, scientific evaluation and verified source provenance are required. No paid service, private data ingestion or external actions without separate approval.
 
 19 Research lifecycle/evidence (8); 20 discoverability (8); 21 career/research positioning (8); 22 governance and sustainability (8). Retain existing detailed maintenance roadmap and subphase definitions. Future work includes source provenance, interoperable metadata, accessibility/SEO, open science, dependency and security monitoring, backups, rollback and periodic regression. No promise of search ranking, external certification or indefinite compatibility.
 
-Total: 19+14+24+8+8+8+8 = 89. This is a living plan, not a list of implemented features.
+Total: 19+14+36+8+8+8+8 = 101. This is a living plan, not a list of implemented features.
 
 ## Standards references
 
