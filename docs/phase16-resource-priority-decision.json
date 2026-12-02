@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-02",
+  "baseline": "95d5f5f363744c37fd1f70d3f8eb1a6efee4a9db",
+  "candidate": "5d258d91cd3dd008490f88745e78e8248b1bcacd",
+  "run": 46781281248,
+  "decision": "REJECT_RUNTIME_CANDIDATE",
+  "browser": {
+    "expected": 27,
+    "passed": 21,
+    "duplicateAssertionFailures": 6,
+    "attribution": "The original assertion runs in both baseline and candidate; failure rows omit the arm. Not attributed exclusively to candidate.",
+    "job": 143119836817
+  },
+  "scope": "Five repetitions per variant/route/profile, gzip local servers, Lighthouse lab medians; not live field results.",
+  "rows": [
+    {
+      "profile": "mobile",
+      "route": "home",
+      "scoreBefore": 96,
+      "scoreAfter": 94,
+      "lcpBeforeMs": 2311.9734,
+      "lcpAfterMs": 2501.8716,
+      "fcpBeforeMs": 1561.9734,
+      "fcpAfterMs": 2351.8716,
+      "medianClsBefore": 0,
+      "medianClsAfter": 0
+    },
+    {
+      "profile": "mobile",
+      "route": "publications",
+      "scoreBefore": 100,
+      "scoreAfter": 99,
+      "lcpBeforeMs": 1652.9298,
+      "lcpAfterMs": 1651.6873,
+      "fcpBeforeMs": 858.4649,
+      "fcpAfterMs": 1351.6873,
+      "medianClsBefore": 0,
+      "medianClsAfter": 0
+    },
+    {
+      "profile": "mobile",
+      "route": "dashboard",
+      "scoreBefore": 100,
+      "scoreAfter": 98,
+      "lcpBeforeMs": 1503.9004,
+      "lcpAfterMs": 2052.1735,
+      "fcpBeforeMs": 666.6393,
+      "fcpAfterMs": 1902.1735,
+      "medianClsBefore": 0,
+      "medianClsAfter": 0
+    },
+    {
+      "profile": "tablet-landscape",
+      "route": "home",
+      "scoreBefore": 95,
+      "scoreAfter": 95,
+      "lcpBeforeMs": 2555.7036,
+      "lcpAfterMs": 2484.634,
+      "fcpBeforeMs": 1703.6469,
+      "fcpAfterMs": 2334.634,
+      "medianClsBefore": 0,
+      "medianClsAfter": 0
+    },
+    {
+      "profile": "tablet-landscape",
+      "route": "publications",
+      "scoreBefore": 100,
+      "scoreAfter": 99,
+      "lcpBeforeMs": 1730.509125,
+      "lcpAfterMs": 1877.5097,
+      "fcpBeforeMs": 883.0834,
+      "fcpAfterMs": 1352.5097,
+      "medianClsBefore": 0,
+      "medianClsAfter": 0
+    },
+    {
+      "profile": "tablet-landscape",
+      "route": "dashboard",
+      "scoreBefore": 99,
+      "scoreAfter": 97,
+      "lcpBeforeMs": 2150.6201,
+      "lcpAfterMs": 2204.4497,
+      "fcpBeforeMs": 1312.935,
+      "fcpAfterMs": 2054.4497,
+      "medianClsBefore": 0,
+      "medianClsAfter": 0
+    },
+    {
+      "profile": "tablet-portrait",
+      "route": "home",
+      "scoreBefore": 95,
+      "scoreAfter": 95,
+      "lcpBeforeMs": 2554.7775,
+      "lcpAfterMs": 2480.8207,
+      "fcpBeforeMs": 948.5585,
+      "fcpAfterMs": 2330.8207,
+      "medianClsBefore": 0,
+      "medianClsAfter": 0
+    },
+    {
+      "profile": "tablet-portrait",
+      "route": "publications",
+      "scoreBefore": 96,
+      "scoreAfter": 94,
+      "lcpBeforeMs": 2586.8493,
+      "lcpAfterMs": 2723.8723,
+      "fcpBeforeMs": 1743.7798,
+      "fcpAfterMs": 2198.8316,
+      "medianClsBefore": 0,
+      "medianClsAfter": 0
+    },
+    {
+      "profile": "tablet-portrait",
+      "route": "dashboard",
+      "scoreBefore": 98,
+      "scoreAfter": 97,
+      "lcpBeforeMs": 2209.4607,
+      "lcpAfterMs": 2218.0527,
+      "fcpBeforeMs": 1610.8452,
+      "fcpAfterMs": 2068.0527,
+      "medianClsBefore": 0,
+      "medianClsAfter": 0
+    }
+  ],
+  "artifacts": {
+    "mobile": 15555809574,
+    "landscape": 15557137744,
+    "portrait": 15557472805,
+    "browser": 15556966737
+  }
+}
