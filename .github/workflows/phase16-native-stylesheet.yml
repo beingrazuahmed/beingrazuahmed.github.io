@@ -1,0 +1,86 @@
+name: Phase 16.6 native stylesheet delivery experiment
+on:
+  push:
+    branches: [phase-16-6-native-stylesheet-experiment]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [cache-enabled, cache-disabled, mobile, tablet-landscape, tablet-portrait]
+    env:
+      PHASE16_BASELINE: 00e8e3f5ffe6467dbe6ac19d55be57d6d3a7104a
+      PHASE16_EXPERIMENT: ${{ matrix.suite }}
+      PHASE16_EXPERIMENT_DIR: /tmp/phase16-native
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check original source contracts
+        run: |
+          git merge-base --is-ancestor "$PHASE16_BASELINE" HEAD
+          test -z "$(git diff --name-only "$PHASE16_BASELINE" HEAD -- '*.html' '*.js' '*.css')"
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node --check scripts/phase16-native-stylesheet-build.cjs
+          node --check scripts/phase16-native-stylesheet-browser.cjs
+      - name: Install pinned tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 lighthouse@12.5.1
+          npx playwright install --with-deps chromium
+      - name: Build isolated native delivery variant
+        run: |
+          git worktree add --detach "$PHASE16_EXPERIMENT_DIR" "$PHASE16_BASELINE"
+          node scripts/phase16-native-stylesheet-build.cjs
+          git -C "$PHASE16_EXPERIMENT_DIR" diff --check
+          test "$(git -C "$PHASE16_EXPERIMENT_DIR" diff --name-only | sort)" = "$(printf '%s\n' dashboard-live.html index.html publications.html | sort)"
+      - name: Serve identical compressed environments
+        run: |
+          PORTFOLIO_GZIP_PORT=8766 node scripts/benchmark-gzip-server.cjs > /tmp/phase16-source.log 2>&1 &
+          PORTFOLIO_GZIP_PORT=8765 node "$PHASE16_EXPERIMENT_DIR/scripts/benchmark-gzip-server.cjs" > /tmp/phase16-candidate.log 2>&1 &
+          for port in 8765 8766; do
+            curl --retry 10 --retry-connrefused -fsS --compressed -D "/tmp/gzip-$port.headers" "http://127.0.0.1:$port/" >/dev/null
+            grep -qi '^content-encoding: gzip' "/tmp/gzip-$port.headers"
+          done
+      - name: Paired browser delivery and content checks
+        if: startsWith(matrix.suite, 'cache-')
+        run: node scripts/phase16-native-stylesheet-browser.cjs
+      - name: Candidate no-script and first-render checks
+        if: always() && matrix.suite == 'cache-enabled'
+        env:
+          PORTFOLIO_TEST_ORIGIN: http://127.0.0.1:8765/
+        run: |
+          node scripts/first-render-fallback.cjs
+          node scripts/first-render-stability.cjs
+      - name: Five-repeat paired Lighthouse with FCP and LCP guard
+        if: "!startsWith(matrix.suite, 'cache-')"
+        env:
+          PORTFOLIO_BASELINE_ORIGIN: http://127.0.0.1:8766/
+          PORTFOLIO_CANDIDATE_ORIGIN: http://127.0.0.1:8765/
+          PORTFOLIO_BASELINE_COMMIT: ${{ env.PHASE16_BASELINE }}
+          PORTFOLIO_PROFILE: ${{ matrix.suite }}
+        run: |
+          status=0
+          node scripts/paired-performance.cjs || status=1
+          node -e 'const r=require("./paired-quality-artifacts/paired-summary.json");const s=r.summary.map(x=>({route:x.route,before:x.sourceMedian,after:x.candidateMedian,paired:x.medianPairedChange,lcp:x.metrics?.["largest-contentful-paint"],fcp:x.metrics?.["first-contentful-paint"],cls:x.metrics?.["cumulative-layout-shift"]}));const bad=s.filter(x=>!x.lcp||!x.fcp||!x.cls||x.cls.candidateMedian>0.1||[x.lcp,x.fcp].some(m=>m.change>Math.max(250,m.sourceMedian*.1)));console.log("PHASE16_NATIVE_PERFORMANCE "+JSON.stringify({profile:r.profile,summary:s,failures:bad}));if(bad.length)process.exit(1)' || status=1
+          exit "$status"
+      - name: Verify tracked source unchanged
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase16-native-${{ matrix.suite }}
+          path: |
+            quality-artifacts/
+            paired-quality-artifacts/
+          if-no-files-found: warn
