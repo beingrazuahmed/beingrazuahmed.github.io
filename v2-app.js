@@ -113,6 +113,18 @@
         if(e.key === 'ArrowLeft'){ e.preventDefault(); navEl.scrollBy({left:-step(),behavior:'smooth'}); }
       });
       window.addEventListener('resize', updateNavControls, {passive:true});
+      // Header initialization can precede desktop stylesheet/font application.
+      // Scroll events alone cannot repair disabled controls when a formerly
+      // non-overflowing scrollport becomes scrollable without a user scroll.
+      updateNavControls();
+      document.addEventListener('mra:fullstylesready', updateNavControls, {once:true});
+      window.addEventListener('load', updateNavControls, {once:true});
+      if(document.fonts?.ready) document.fonts.ready.then(updateNavControls, updateNavControls);
+      if(typeof ResizeObserver==='function'){
+        const observer = new ResizeObserver(updateNavControls);
+        observer.observe(navEl);
+        navEl.querySelectorAll('a[href]').forEach(link => observer.observe(link));
+      }
       const active = navEl.querySelector('[aria-current="page"]');
       requestAnimationFrame(() => {
         if(active) active.scrollIntoView({behavior:'auto', inline:'center', block:'nearest'});
