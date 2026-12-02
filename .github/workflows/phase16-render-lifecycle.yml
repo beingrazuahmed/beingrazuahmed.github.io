@@ -1,0 +1,108 @@
+name: Phase 16.8 render lifecycle and navigation shortcut acceptance
+on:
+  push:
+    branches: [phase-16-8-render-lifecycle]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase16-lifecycle
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 playwright@1.51.1 jsdom@26.1.0 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - name: Refresh module hashes and exact consumer versions
+        run: |
+          node --check collaboration-intelligence.js
+          node --check scholarly-service-intelligence.js
+          node scripts/phase16-lifecycle-refresh.cjs
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node scripts/check-owner-citations.cjs
+          node scripts/portfolio.mjs check
+          node scripts/portfolio-integrity.cjs
+          git diff --check
+          git diff --name-only -z > "$RUNNER_TEMP/lifecycle-paths"
+          while IFS= read -r -d '' f; do
+            case "$f" in
+              *.html|optimized-assets-manifest.json) ;;
+              *) echo "Unexpected generated change: $f"; exit 1;;
+            esac
+          done < "$RUNNER_TEMP/lifecycle-paths"
+          tar -czf "$RUNNER_TEMP/lifecycle.tgz" --null -T "$RUNNER_TEMP/lifecycle-paths"
+      - name: Rebuild independently to verify generated freshness
+        run: |
+          mkdir -p "$RUNNER_TEMP/regen"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/regen"
+          tar -xzf "$RUNNER_TEMP/lifecycle.tgz" -C "$RUNNER_TEMP/regen"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/regen/node_modules"
+          cd "$RUNNER_TEMP/regen"
+          bash scripts/regenerate-content-release.sh
+          for f in index.html publications.html dashboard-live.html network.html optimized-assets-manifest.json critical-css-manifest.json critical-home.css critical-publications.css critical-dashboard.css v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js v2-app.network.optimized.js v2-home-data.optimized.js v2.benchmark.optimized.css v2-extra.benchmark.optimized.css; do
+            cmp "$GITHUB_WORKSPACE/$f" "$f"
+          done
+      - name: Serve compressed release candidate
+        run: |
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs > /tmp/lifecycle.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS --compressed http://127.0.0.1:8765/ >/dev/null
+      - name: Verify shortcut lifecycle and all existing interactions
+        run: |
+          node scripts/phase16-lifecycle-browser.cjs
+          node scripts/network-evidence-context-browser.cjs
+          node scripts/first-render-fallback.cjs
+          node scripts/first-render-stability.cjs
+          node scripts/production-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lifecycle-evidence
+          path: quality-artifacts/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-lifecycle-release
+          path: ${{ runner.temp }}/lifecycle.tgz
+  stage:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/phase-16-8-render-lifecycle'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: exact-lifecycle-release
+          path: ${{ runner.temp }}/package
+      - name: Materialize tested candidate only
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/phase-16-8-render-lifecycle | cut -f1)" = "$GITHUB_SHA"
+          tar -xzf "$RUNNER_TEMP/package/lifecycle.tgz"
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          git add -A
+          git diff --cached --check
+          while IFS= read -r -d '' f; do
+            case "$f" in
+              *.html|optimized-assets-manifest.json) ;;
+              *) echo "Unexpected staged path: $f"; exit 1;;
+            esac
+          done < <(git diff --cached --name-only -z)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Materialize verified lifecycle module references"
+          git push origin HEAD:refs/heads/phase-16-8-render-lifecycle

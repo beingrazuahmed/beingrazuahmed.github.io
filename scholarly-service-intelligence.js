@@ -49,5 +49,8 @@ function init(){
  document.getElementById('ssiExport').addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([csv(M)],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='razu-peer-review-journal-summary.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);});
  if(location.hash==='#scholarly-service-intelligence')requestAnimationFrame(()=>node.scrollIntoView());
 }
+// Portable core routes can replace their main content after DOMContentLoaded.
+// Reconcile shortcuts after the canonical render event; leave other routes unchanged.
+document.addEventListener('mra:page-rendered',()=>{if(['home','publications','dashboard'].includes(document.body.dataset.page))init();});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

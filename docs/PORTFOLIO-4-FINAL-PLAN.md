@@ -24,7 +24,7 @@ Verified 16.1–16.5 (5/101). Main 95d5f5f363744c37fd1f70d3f8eb1a6efee4a9db has 
 16.4 Laptop, notebook, cross-browser compatibility — verified.
 16.5 Tablet, smartphone and narrow reflow — verified within tested scope.
 16.6 Resource/image/font delivery — diagnose, paired compressed before/after; reject ineffective scheduling.
-16.7 JavaScript and DOM efficiency — parse/execution/data loading/DOM cost, shared code and lazy optional services.
+16.7 JavaScript and DOM efficiency — verified scoped Network renderer optimization, reproducible build and production checks; broader performance improvements continue in later phases.
 16.8 Navigation and interaction efficiency — keyboard/touch, task-oriented discovery, history/deep links, response latency.
 16.9 Cross-device/theme regression — preserve prior tests and performance budget; shared visual design tokens, hierarchy, composition and reusable component consistency.
 16.10 HD/HD+/FHD/QHD and 16:10.
@@ -195,9 +195,14 @@ Each subphase: inspect current main and dependencies -> establish reproducible b
 - [Data Hub, visual engineering and resilience](PORTFOLIO-4-DATA-VISUAL-RESILIENCE.md)
 - [Intelligent System Maintenance & Operations Plan](PORTFOLIO-4-SYSTEM-MAINTENANCE.md)
 
-This file is the consolidated sequence, scope and priority register. Annexes supply detailed acceptance criteria; if older wording is ambiguous, the system-wide trust boundaries, explicit approval requirements and latest verified evidence govern. Current implementation status remains 5/101, not 101 completed. Future technology adoption is conditional and evidence-driven.
+This file is the consolidated sequence, scope and priority register. Annexes supply detailed acceptance criteria; if older wording is ambiguous, the system-wide trust boundaries, explicit approval requirements and latest verified evidence govern. Current implementation status: 6/101 verified (16.1–16.5 and 16.7); 16.6 remains unresolved under cache-disabled stress. Not 101 completed. Future technology adoption is conditional and evidence-driven.
 
 
 ## 2026-12-02 execution decision — Phase 16.6
 
 The high-priority CSS preload experiment was rejected after acceptance run 46781281248 on 5d258d91cd3dd008490f88745e78e8248b1bcacd. Neither experimental HTML nor an unverified runtime is promoted. The original production revision 95d5f5f363744c37fd1f70d3f8eb1a6efee4a9db remains runtime-equivalent to this documentation reconciliation. The compressed baseline scored 95–100 across nine route/profile medians. The candidate slowed dashboard mobile median LCP 1503.9004 to 2052.1735 ms (+36.46%), and increased median FCP for all nine route/profile combinations. Browser parity completed 21/27 pairs; six duplicate stylesheet transfer assertions failed. The legacy test did not identify the failing arm, so duplicate transfers cannot be attributed exclusively to the candidate. Retain original delivery, recheck source-only resource transfers with explicit per-case evidence, and begin audit-only Phase 16.7 diagnostics in parallel. Do not mark 16.6 accepted until the retained baseline checks and decision are recorded. No data, CSS, JS, page HTML or existing workflow changed by this reconciliation. All 101 roadmap subphases and historical plans remain preserved.
+
+
+## 2026-12-02 verified Network release and execution status
+
+Phase 16.7 verified on production-equivalent f74869aa9b40730b098ae8ea38012a8e98ec5b16. All corrected production gates passed. 6/101 verified. Reject native CSS experiment 46797454066 for first-paint regressions; retain original delivery and documented cache-disabled stress limitation; 16.6 remains open. Phase 16.8 begins with targeted deferred-render navigation shortcut lifecycle correction on an isolated candidate. No runtime change is authorized until validation.

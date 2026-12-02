@@ -51,6 +51,8 @@ const $=id=>document.getElementById(id);
 function start(){
  const page=document.body.dataset.page,main=$('page-content')||document.querySelector('main');
  if(!main||!window.MRA_V2)return;
+ // A deferred page render may replace the shortcut; repeated lifecycle events must not duplicate it.
+ if(page!=='network'&&main.querySelector('.ci-shortcut'))return;
  const M=build(),{people,works}=M;
  const link=(href,label)=>'<a href="'+esc(href)+'">'+esc(label)+' ↗</a>';
  if(page!=='network'){
@@ -181,5 +183,8 @@ function start(){
  function handleDeepLink(){if(location.hash==='#collaboration-intelligence'||/^#ci(?:Detail|Matrix|Map|Institutions|Timeline|People|Search|Category|Group)$/.test(location.hash)||new URLSearchParams(location.search).has('person')){panel.open=true;openPanel();const target=location.hash.slice(1);const node=$(target);if(node){const disclosure=node.closest('.ci-secondary');if(disclosure)disclosure.open=true;requestAnimationFrame(()=>node.scrollIntoView());}}}
  window.addEventListener('hashchange',handleDeepLink);handleDeepLink();
 }
+// Portable core routes can replace their main content after DOMContentLoaded.
+// Reconcile shortcuts after the canonical render event; leave other routes unchanged.
+document.addEventListener('mra:page-rendered',()=>{if(['home','publications','dashboard'].includes(document.body.dataset.page))start();});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
