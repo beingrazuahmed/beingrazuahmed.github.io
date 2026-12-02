@@ -1,4 +1,4 @@
-name: Phase 16.9 preliminary cross-device and theme diagnostics
+name: Phase 16.9 expanded cross-engine and theme diagnostics
 on:
   push:
     branches: [phase-16-9-cross-device-theme]
@@ -12,9 +12,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        engine: [chromium, firefox, webkit]
         profile: [desktop, laptop, notebook, tablet-landscape, tablet-portrait, mobile, narrow]
     env:
       PHASE16_PROFILE: ${{ matrix.profile }}
+      PHASE16_ENGINE: ${{ matrix.engine }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,7 +27,7 @@ jobs:
       - name: Install pinned validation and browser dependencies
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 jsdom@26.1.0
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps "$PHASE16_ENGINE"
       - name: Verify unchanged runtime and static contracts
         run: |
           test -z "$(git diff --name-only 9bb9d88242f4229914daea4758c18d4ce341aa4c HEAD -- '*.html' '*.js' '*.css' '*.json')"
@@ -46,6 +48,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: theme-${{ matrix.profile }}
+          name: theme-${{ matrix.engine }}-${{ matrix.profile }}
           path: quality-artifacts/
           if-no-files-found: warn
