@@ -161,6 +161,22 @@ async function main(){
   assert(js.split(mapExpression).length>1,'No route render calls found for '+page);
   js=js.replaceAll(mapExpression,page+'()');
   assert(!js.includes('map[page]'),'Dynamic route map survived specialization for '+page);
+  if(page==='publications'||page==='dashboard'){
+   // The static heading/navigation are already present. Keep the header synchronous,
+   // but give the browser a real render opportunity after full CSS activation before
+   // running the below-fold renderer and page feature initialization.
+   const original="const run=()=>{if(completed)return;completed=true;if(timer)clearTimeout(timer);callback();};";
+   const scheduled="const run=()=>{if(completed)return;completed=true;if(timer)clearTimeout(timer);if(document.hidden||!window.matchMedia('(max-width:1080px)').matches){callback();return;}let invoked=false;const invoke=()=>{if(invoked)return;invoked=true;clearTimeout(deadline);document.documentElement.dataset.mraFeatureStart=String(performance.now());callback();};const deadline=setTimeout(invoke,120);requestAnimationFrame(()=>requestAnimationFrame(invoke));};";
+   assert.equal(js.split(original).length,2,'Page feature scheduling anchor changed: '+page);
+   js=js.replace(original,scheduled);
+   const pubFeatures="whenFullStylesReady(()=>{footer();clock();initializePageFeatures();announcePageRendered();});";
+   const dashboardFeatures="footer();clock();initializePageFeatures();announcePageRendered();\n      };\n      whenFullStylesReady(renderPageBelowFold);";
+   assert.equal(js.split(pubFeatures).length,2,'Static publication feature anchor changed');
+   assert.equal(js.split(dashboardFeatures).length,2,'Dashboard feature anchor changed');
+   const chunked="initializePageFeatures(announcePageRendered,!document.hidden&&window.matchMedia('(max-width:1080px)').matches);";
+   js=js.replace(pubFeatures,"whenFullStylesReady(()=>{footer();clock();"+chunked+"});");
+   js=js.replace(dashboardFeatures,"footer();clock();"+chunked+"\n      };\n      whenFullStylesReady(renderPageBelowFold);");
+  }
   const baseline=await esbuild.transform(js,{loader:'js',minify:true,treeShaking:true,legalComments:'inline',target:'es2020'});
   const pruned=await minify(js,{ecma:2020,compress:{passes:3,unused:true,dead_code:true,reduce_funcs:true,toplevel:true},mangle:false,format:{comments:/^!/}});
   assert(typeof pruned.code==='string'&&pruned.code.length,'Terser returned empty renderer '+page);
@@ -170,7 +186,7 @@ async function main(){
   const output='v2-app.'+page+'.optimized.js';write(output,result.code);
   const entry=manifest.entries.find(e=>e.route===html&&e.output===output);
   assert(entry,'Missing manifest entry '+output);
-  Object.assign(entry,{sourceBytes:Buffer.byteLength(source),esbuildOnlyBytes:Buffer.byteLength(baseline.code),deepPrune:true,outputBytes:Buffer.byteLength(result.code),sha256:hash(result.code),warnings:result.warnings.map(w=>w.text)});
+  Object.assign(entry,{sourceBytes:Buffer.byteLength(source),esbuildOnlyBytes:Buffer.byteLength(baseline.code),deepPrune:true,portableFeatureYield:page==='publications'||page==='dashboard',outputBytes:Buffer.byteLength(result.code),sha256:hash(result.code),warnings:result.warnings.map(w=>w.text)});
   assert.equal(entry.warnings.length,0,'Renderer warnings '+page);
   let markup=read(html);
   const re=new RegExp('(<script src=")'+output.replace(/\./g,'\\.')+'\\?v=[a-f0-9]+(" defer fetchpriority="high"></script>)');

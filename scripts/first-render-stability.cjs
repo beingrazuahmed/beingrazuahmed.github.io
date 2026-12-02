@@ -13,20 +13,22 @@ async function main(){
    for(const route of routes){
     const page=await context.newPage();
     await page.addInitScript(()=>{
-      const state=window.__mraHeroCapture={hero:null,heading:null,image:null,header:null,directory:null,publicationCard:null,earlyFooter:false};
+      const state=window.__mraHeroCapture={hero:null,heading:null,image:null,imageCapturedBeforeRender:false,header:null,directory:null,publicationCard:null,earlyFooter:false};
       const capture=()=>{
         const footer=document.querySelector('#site-footer .footer');const main=document.querySelector('#page-content');
         if(footer&&main&&!main.querySelector(':scope > section:not(.hero)'))state.earlyFooter=true;
         if(!state.header)state.header=document.querySelector('#site-header #primaryNav');
         if(!state.directory)state.directory=document.querySelector('.publication-directory');
         if(!state.publicationCard)state.publicationCard=document.querySelector('#published-articles .publication-group-grid > article');
-        if(state.hero)return;
+        // Streaming HTML can deliver the heading before the portrait, especially at
+        // an inline script boundary. Capture each first node independently, never
+        // overwrite a captured reference with a subsequently hydrated node.
         const hero=document.querySelector('#page-content > .hero');
         const heading=hero?.querySelector('h1');
-        if(hero&&heading){
-          state.hero=hero;
-          state.heading=heading;
-          state.image=hero.querySelector('img.hero-portrait');
+        if(!state.hero&&hero&&heading){state.hero=hero;state.heading=heading;}
+        if(!state.image&&state.hero&&hero===state.hero){
+          const image=state.hero.querySelector('img.hero-portrait');
+          if(image){state.image=image;state.imageCapturedBeforeRender=!window.__MRA_PAGE_RENDERED__;}
         }
       };
       const observer=new MutationObserver(capture);
@@ -52,6 +54,7 @@ async function main(){
       sameHero:window.__mraHeroCapture?.hero===document.querySelector('#page-content > .hero'),
       sameHeading:window.__mraHeroCapture?.heading===document.querySelector('#page-content > .hero h1'),
       imageCaptured:!!window.__mraHeroCapture?.image,
+      imageCapturedBeforeRender:!!window.__mraHeroCapture?.imageCapturedBeforeRender,
       sameImage:window.__mraHeroCapture?.image===document.querySelector('#page-content > .hero img.hero-portrait'),
       portraitAnimation:document.querySelector('.portrait-float-editorial')?getComputedStyle(document.querySelector('.portrait-float-editorial')).animationName:null,
       impactReady:document.querySelector('.hero-impact')?(!document.querySelector('.hero-impact').hasAttribute('aria-hidden')&&document.querySelector('.hero-impact').children.length>0):null
@@ -62,7 +65,9 @@ async function main(){
     assert(result.sameHeader,screen.name+' '+route.name+' replaced the static navigation');
     if(route.name==='publications'){assert(result.staticPublications&&result.sameDirectory&&result.samePublicationCard,screen.name+' publication directory or first record was replaced during hydration');assert.equal(result.publicationAnimation,'none',screen.name+' static publications must not restart an entrance animation');}
     if(route.image){
-      assert(result.imageCaptured&&result.sameImage,screen.name+' homepage replaced the first-painted portrait');
+      assert(result.imageCaptured,screen.name+' initial portrait was never captured');
+      assert(result.imageCapturedBeforeRender,screen.name+' portrait was not captured before renderer readiness');
+      assert(result.sameImage,screen.name+' homepage replaced the first-painted portrait');
       if(screen.width<=1080)assert.equal(result.portraitAnimation,'none',screen.name+' portrait animation must not delay first paint');
       assert(result.impactReady,screen.name+' homepage impact metrics did not hydrate');
     }
