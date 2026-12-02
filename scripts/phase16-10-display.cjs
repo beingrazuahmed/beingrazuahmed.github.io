@@ -18,17 +18,31 @@ async function ready(p,route){
  if(rendered[route]){await p.waitForFunction(name=>window.__MRA_PAGE_RENDERED__===name,rendered[route],{timeout:20000});await p.locator('main .ci-shortcut').waitFor({state:'attached',timeout:12000});}
  if(route==='network.html')await p.locator('.network-chapter-nav[data-context-ready="true"]').waitFor({timeout:12000});
  await p.waitForFunction(()=>!document.querySelector('link[data-mra-full-css][data-mra-href]')||window.__MRA_FULL_STYLES_READY__===true,null,{timeout:18000});
- await p.locator('main h1').first().waitFor({state:'visible',timeout:12000});
+ await p.locator(route==='ask-razu.html'?'main #ask-ui-heading':'main h1').first().waitFor({state:'visible',timeout:12000});
  await p.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
 }
+async function verifyNavReachability(p){
+ const nav=p.locator('#primaryNav');if(!await nav.count())return null;
+ const measure=()=>nav.evaluate(n=>{const r=n.getBoundingClientRect(),links=[...n.querySelectorAll('a[href]')],first=links[0]?.getBoundingClientRect(),last=links.at(-1)?.getBoundingClientRect();return{left:n.scrollLeft,max:n.scrollWidth-n.clientWidth,first:!!first&&first.left>=r.left-2&&first.right<=r.right+2,last:!!last&&last.left>=r.left-2&&last.right<=r.right+2,active:document.activeElement?.getAttribute('href')||null};});
+ const initial=await measure();if(initial.max<=4){assert(initial.first&&initial.last,'Non-overflowing navigation hides endpoint');return {initial,first:initial,last:initial};}
+ const left=p.locator('#navScrollLeft'),right=p.locator('#navScrollRight');
+ assert(await left.isVisible()&&await right.isVisible());
+ // Reach both endpoints using real controls; never scroll the document to hide an overflow defect.
+ const travel=async(control,end)=>{for(let i=0;i<24;i++){let m=await measure();if(end?m.left>=m.max-4:m.left<=4)return m;assert(await control.isEnabled(),'Navigation control disabled before endpoint');await control.click();await p.waitForFunction(({previous,end})=>{const n=document.querySelector('#primaryNav');return end?n.scrollLeft>previous+1:n.scrollLeft<previous-1;},{previous:m.left,end},{timeout:3000});await p.waitForFunction(()=>{const n=document.querySelector('#primaryNav'),a=n.scrollLeft;return new Promise(resolve=>setTimeout(()=>resolve(Math.abs(n.scrollLeft-a)<1),100));},null,{timeout:4000});}throw Error('Navigation endpoint unreachable');};
+ const first=await travel(left,false);assert(first.first,'First navigation link clipped at left endpoint');
+ const last=await travel(right,true);assert(last.last,'Last navigation link clipped at right endpoint');
+ // Keyboard focus must reveal the first and last actual destination.
+ for(const a of [nav.locator('a[href]').first(),nav.locator('a[href]').last()]){await a.focus();await p.waitForFunction(()=>{const a=document.activeElement,n=document.querySelector('#primaryNav');if(!n.contains(a))return false;const r=a.getBoundingClientRect(),b=n.getBoundingClientRect();return r.left>=b.left-2&&r.right<=b.right+2;},null,{timeout:4000});}
+ await nav.evaluate((n,x)=>{n.scrollLeft=x;},initial.left);return {initial,first,last};
+}
 async function geometry(p){return p.evaluate(()=>{
- const root=document.documentElement,main=document.querySelector('main'),heading=main.querySelector('h1'),rect=e=>{if(!e)return null;const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom};};
+ const root=document.documentElement,main=document.querySelector('main'),heading=main.querySelector('h1')||main.querySelector('#ask-ui-heading'),rect=e=>{if(!e)return null;const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom};};
  const visible=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden';};
  const overflow=Math.max(0,root.scrollWidth-root.clientWidth),offenders=[];
  if(overflow>2){for(const e of document.querySelectorAll('body *')){if(!(e instanceof HTMLElement)||!visible(e))continue;const r=e.getBoundingClientRect();if(r.right<=root.clientWidth+2&&r.x>=-2)continue;let clipped=false;for(let a=e.parentElement;a&&a!==document.body;a=a.parentElement){if(/^(auto|scroll|hidden|clip)$/.test(getComputedStyle(a).overflowX)){clipped=true;break;}}if(!clipped)offenders.push({node:e.tagName,id:e.id,cls:String(e.className).slice(0,120),rect:rect(e),overflowX:getComputedStyle(e).overflowX});if(offenders.length>=16)break;}}
  const nav=document.querySelector('#primaryNav'),items=nav?[...nav.querySelectorAll('a')].filter(visible).map(a=>({text:a.innerText,rect:rect(a)})):[];
  const image=document.querySelector('img.hero-portrait');
- return{viewport:{width:root.clientWidth,height:innerHeight,dpr:devicePixelRatio},overflow,offenders,heading:heading.innerText,headingRect:rect(heading),mainRect:rect(main),heroRect:rect(main.querySelector('.hero')),theme:root.dataset.theme||null,mode:root.dataset.mode||null,scale:root.dataset.textScale||null,nav:nav?{visible:visible(nav),rect:rect(nav),items}:null,portrait:image?{rect:rect(image),naturalWidth:image.naturalWidth,naturalHeight:image.naturalHeight,source:image.getAttribute('src')}:null,links:[...main.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).sort(),profiles:document.querySelectorAll('.network-person-card').length};
+ return{viewport:{width:root.clientWidth,height:innerHeight,dpr:devicePixelRatio},overflow,offenders,heading:heading.innerText,headingRect:rect(heading),mainRect:rect(main),heroRect:rect(main.querySelector('.hero')),theme:root.dataset.theme||null,mode:root.dataset.mode||null,scale:root.dataset.textScale||null,nav:nav?{visible:visible(nav),rect:rect(nav),items,clientWidth:nav.clientWidth,scrollWidth:nav.scrollWidth,scrollLeft:nav.scrollLeft,overflowX:getComputedStyle(nav).overflowX,left:rect(document.querySelector('#navScrollLeft')),right:rect(document.querySelector('#navScrollRight')),active:rect(nav.querySelector('[aria-current="page"]'))}:null,portrait:image?{rect:rect(image),naturalWidth:image.naturalWidth,naturalHeight:image.naturalHeight,source:image.getAttribute('src')}:null,links:[...main.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).sort(),profiles:document.querySelectorAll('.network-person-card').length};
  });}
 function validate(d,route,v){
  assert.equal(d.viewport.width,width);assert.equal(d.viewport.height,height);assert(Math.abs(d.viewport.dpr-dpr)<.02,'DPR mismatch '+JSON.stringify(d.viewport));
@@ -36,7 +50,13 @@ function validate(d,route,v){
  assert(d.heading.trim()&&d.headingRect.w>0&&d.headingRect.h>0,'Missing visible heading');
  assert(d.headingRect.x>=-2&&d.headingRect.right<=width+2,'Heading outside viewport '+JSON.stringify(d.headingRect));
  if(route!=='bazarbondhu-ai/'){assert.equal(d.theme,v.theme);assert.equal(d.mode,v.mode);assert.equal(d.scale,String(v.scale));}
- if(d.nav){assert(d.nav.visible,'Desktop primary navigation is hidden');for(const item of d.nav.items)assert(item.rect.x>=-2&&item.rect.right<=width+2,'Navigation link outside viewport '+JSON.stringify(item));}
+ if(d.nav){
+  const n=d.nav,within=r=>r&&r.w>0&&r.x>=-2&&r.right<=width+2;
+  assert(n.visible&&within(n.rect),'Desktop navigation scrollport outside viewport '+JSON.stringify(n.rect));
+  assert(n.items.length>0,'Missing navigation links');
+  if(n.scrollWidth>n.clientWidth+4){assert(/^(auto|scroll)$/.test(n.overflowX),'Overflowing navigation is not scrollable');assert(within(n.left)&&within(n.right),'Scroll controls outside viewport');assert(n.scrollLeft>=-2&&n.scrollLeft<=n.scrollWidth-n.clientWidth+2,'Invalid scroll position');}
+  else for(const item of n.items)assert(item.rect.x>=n.rect.x-2&&item.rect.right<=n.rect.right+2,'Unscrollable link clipped '+JSON.stringify(item));
+ }
  if(route==='network.html')assert.equal(d.profiles,16);
  if(route==='index.html'){assert(d.portrait?.naturalWidth>0&&d.portrait.naturalHeight>0,'Portrait did not decode');assert(d.portrait.rect.w>0&&d.portrait.rect.h>0);}
 }
@@ -50,9 +70,9 @@ function validate(d,route,v){
    p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(new URL(r.url()).origin===new URL(origin).origin&&r.status()>=400)http.push({url:r.url(),status:r.status()});});
    try{
     await ready(p,route);if(route==='index.html')await p.locator('img.hero-portrait').evaluate(i=>i.decode());
-    d=await geometry(p);validate(d,route,v);assert.deepEqual(errors,[]);assert.deepEqual(http,[]);
+    d=await geometry(p);validate(d,route,v);d.navReachability=await verifyNavReachability(p);assert.deepEqual(errors,[]);assert.deepEqual(http,[]);
     if(['index.html','publications.html','dashboard-live.html','network.html'].includes(route)){
-     const signature={heading:d.heading,links:d.links,profiles:d.profiles};if(signatures.has(route))assert.deepEqual(signature,signatures.get(route),'Appearance altered core academic content');else signatures.set(route,signature);
+     const signature={heading:d.heading.replace(/\s+/g,' ').trim(),links:d.links,profiles:d.profiles};if(signatures.has(route))assert.deepEqual(signature,signatures.get(route),'Appearance altered core academic content');else signatures.set(route,signature);
      await p.screenshot({path:path.join(out,profile+'-'+v.mode+'-'+route.replace('.html','')+'.png'),fullPage:false,scale:'css',timeout:20000});
     }
     rows.push({route,variant:v,geometry:d,passed:true});
@@ -67,7 +87,7 @@ function validate(d,route,v){
  try{
   await test('Desktop keyboard appearance and text-size control',async()=>{await ready(p,'index.html');const settings=p.locator('#settingsBtn');await settings.focus();await p.keyboard.press('Enter');await p.locator('#themeSel').waitFor({state:'visible'});await p.locator('#textSel').selectOption('120');await p.waitForFunction(()=>document.documentElement.dataset.textScale==='120');await p.locator('#appearanceClose').click();assert.equal(await settings.getAttribute('aria-expanded'),'false');const trigger=p.locator('#textSizeTrigger');await trigger.focus();await p.keyboard.press('Enter');await p.locator('#textSizePanel').waitFor({state:'visible'});assert.equal(await trigger.getAttribute('aria-expanded'),'true');assert.equal(await p.locator('.text-size-option[data-text-scale="120"]').getAttribute('aria-pressed'),'true');await p.locator('.text-size-option[data-text-scale="100"]').click();await p.waitForFunction(()=>document.documentElement.dataset.textScale==='100');assert.equal(await p.locator('.text-size-option[data-text-scale="100"]').getAttribute('aria-pressed'),'true');await p.locator('#textSizeClose').click();assert.equal(await trigger.getAttribute('aria-expanded'),'false');});
   await test('Desktop primary navigation and active state',async()=>{await ready(p,'index.html');await p.locator('#primaryNav a[href="publications.html"]').first().click();await p.waitForURL('**/publications.html');await p.locator('#primaryNav a[aria-current="page"]').waitFor({state:'attached'});});
-  await test('Resize desktop without reload, preserve heading and route',async()=>{await ready(p,'index.html');const url=p.url(),heading=await p.locator('main h1').first().innerText();await p.evaluate(()=>{window.__phase1610ResizeSentinel=1;});for(const [w,h] of [[1280,720],[2560,1440],[width,height]]){await p.setViewportSize({width:w,height:h});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const g=await geometry(p);assert.equal(g.viewport.width,w);assert(g.overflow<=2,'Resize overflow '+JSON.stringify(g.offenders));assert.equal(g.heading,heading);assert.equal(p.url(),url);assert.equal(await p.evaluate(()=>window.__phase1610ResizeSentinel),1);assert(g.nav?.visible);}});
+  await test('Resize desktop without reload, preserve heading and route',async()=>{await ready(p,'index.html');const url=p.url(),heading=await p.locator('main h1').first().innerText();await p.evaluate(()=>{window.__phase1610ResizeSentinel=1;});for(const [w,h] of [[1280,720],[2560,1440],[width,height]]){await p.setViewportSize({width:w,height:h});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const g=await geometry(p);assert.equal(g.viewport.width,w);assert(g.overflow<=2,'Resize overflow '+JSON.stringify(g.offenders));assert.equal(g.heading.replace(/\s+/g,' ').trim(),heading.replace(/\s+/g,' ').trim());assert.equal(p.url(),url);assert.equal(await p.evaluate(()=>window.__phase1610ResizeSentinel),1);assert(g.nav?.visible);}});
  }finally{await c.close();}
 }finally{await browser.close();const report={revision:process.env.GITHUB_SHA||null,engine,profile,viewport:{width,height,dpr,referencePhysicalWidth:physicalWidth,referencePhysicalHeight:physicalHeight},expected:routes.length*variants.length,passed:rows.length,expectedInteractions:3,interactions,failures,scope:'Desktop browser viewport/DPR emulation; scaled profiles approximate effective CSS sizes, not actual OS scaling or hardware certification. Site appearance is tested where supported; BazarBondhu is a standalone application. Third-party requests excluded. No field-performance or WCAG certification claim.',rows};fs.writeFileSync(path.join(out,'phase1610-report.json'),JSON.stringify(report,null,2)+'\n');console.log('PHASE1610_DISPLAY '+JSON.stringify({...report,rows:undefined}));}
 assert.equal(rows.length,routes.length*variants.length);assert.equal(interactions.length,3);assert.deepEqual(failures,[]);
