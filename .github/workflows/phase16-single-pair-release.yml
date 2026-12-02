@@ -73,6 +73,7 @@ jobs:
           node scripts/check-critical-css.cjs --required
           git worktree add --detach /tmp/phase16-css-control "$PHASE16_BASELINE"
           ln -s "$GITHUB_WORKSPACE/node_modules" /tmp/phase16-css-control/node_modules
+          cp scripts/benchmark-gzip-server.cjs /tmp/phase16-css-control/scripts/benchmark-gzip-server.cjs
           cd /tmp/phase16-css-control
           node scripts/phase16-lifecycle-refresh.cjs
           bash scripts/regenerate-content-release.sh
@@ -84,6 +85,8 @@ jobs:
             curl --retry 10 --retry-connrefused -fsS --compressed -D "/tmp/gzip-$port.headers" "http://127.0.0.1:$port/" >/dev/null
             grep -qi '^content-encoding: gzip' "/tmp/gzip-$port.headers"
           done
+          PORTFOLIO_GZIP_PORT=8765 node scripts/phase16-gzip-server-smoke.cjs
+          PORTFOLIO_GZIP_PORT=8766 node scripts/phase16-gzip-server-smoke.cjs
       - name: Strict paired cache and academic link parity
         if: startsWith(matrix.suite, 'cache-')
         run: node scripts/phase16-single-pair-browser.cjs

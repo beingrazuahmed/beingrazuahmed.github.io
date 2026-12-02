@@ -10,7 +10,8 @@ function server(gzip,port=8766){
  const instance=http.createServer((req,res)=>{
   try{
    const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
-   const file=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));
+   // Match static hosting directory-index semantics, including nested project routes.
+   const file=path.resolve(root,'.'+(pathname.endsWith('/')?pathname+'index.html':pathname));
    if(!file.startsWith(root+path.sep)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
    let item=cache.get(file);
    if(!item){const raw=fs.readFileSync(file),ext=path.extname(file).toLowerCase();item={raw,ext,zip:compressible.has(ext)?zlib.gzipSync(raw,{level:6}):null};cache.set(file,item);}

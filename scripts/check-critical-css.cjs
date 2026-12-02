@@ -31,7 +31,12 @@ for(const e of m.entries){
   assert.equal(html.split(url).length-1,2,'Unexpected duplicate stylesheet reference: '+e.route+' '+s.file);
  }
  assert(html.includes("var selector=mobile?'link[data-mra-mobile-css][data-mra-href]'"));
- assert(html.includes('requestAnimationFrame(function(){requestAnimationFrame(load)})'));
+ assert(html.includes("paintObserver.observe({type:'paint',buffered:true})"));
+ assert(html.includes("e.name==='first-contentful-paint'"));
+ assert(html.includes("deadline=setTimeout(function(){load('paint-deadline')},1000)"));
+ assert(html.includes("requestAnimationFrame(function(){requestAnimationFrame(function(){load('animation-frame')})})"));
+ assert(html.includes("deadline=setTimeout(function(){load('frame-deadline')},350)"));
+ assert(html.includes("if(paintObserver)paintObserver.disconnect();if(deadline)clearTimeout(deadline)"));
  assert(html.includes("link.setAttribute('blocking','render')"));
  assert(!html.includes("link.media='print'"),'Do not switch full stylesheet media after loading');
  assert(!html.includes("a.forEach(function(x){x.media='all'})"),'Do not reapply loaded stylesheet media');
