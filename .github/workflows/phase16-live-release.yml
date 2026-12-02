@@ -1,0 +1,42 @@
+name: Phase 16 exact live release verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/phase16-live-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: da1cae198ac333ea1d3623539fa99796198989cd
+      - name: Verify public HTML and versioned CSS and renderer bytes
+        run: |
+          set -euo pipefail
+          mkdir -p quality-artifacts
+          node -e 'const m=require("./optimized-assets-manifest.json");const a=[...m.routeStyles,...m.entries.filter(x=>x.route),m.homeData].filter(x=>x?.output&&x?.sha256);for(const x of a)console.log(x.output+" "+x.sha256)' > /tmp/phase16-assets
+          test "$(wc -l < /tmp/phase16-assets)" -ge 9
+          verify() {
+            local file="$1" url="$2" expected="$3" got
+            curl --fail --silent --show-error --compressed --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 45 -H 'Cache-Control: no-cache' "$url" -o /tmp/phase16-live-body
+            got="$(sha256sum /tmp/phase16-live-body | cut -d' ' -f1)"
+            test "$got" = "$expected" || { echo "Live bytes differ for $file: $got != $expected"; return 1; }
+            printf '%s %s PASS\n' "$file" "$got" | tee -a quality-artifacts/live-release.txt
+          }
+          for file in index.html publications.html dashboard-live.html; do
+            verify "$file" "https://beingrazuahmed.github.io/$file?release=da1cae198ac333ea1d3623539fa99796198989cd" "$(sha256sum "$file" | cut -d' ' -f1)"
+          done
+          verify "/" "https://beingrazuahmed.github.io/?release=da1cae198ac333ea1d3623539fa99796198989cd" "$(sha256sum index.html | cut -d' ' -f1)"
+          while read -r file hash; do
+            test "$(sha256sum "$file" | cut -d' ' -f1)" = "$hash"
+            verify "$file" "https://beingrazuahmed.github.io/$file?v=${hash:0:12}" "$hash"
+          done < /tmp/phase16-assets
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase16-live-release
+          path: quality-artifacts/
