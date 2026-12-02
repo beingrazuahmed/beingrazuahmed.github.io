@@ -1,0 +1,73 @@
+name: Phase 16.6 cache attribution and 16.7 targeted renderer experiments
+on:
+  push:
+    branches: [phase-16-6-7-targeted-experiments]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [cache-enabled, cache-disabled, network]
+    env:
+      PHASE16_BASELINE: f67d623617fb382fed494eb435bba02216a1b71e
+      PHASE16_EXPERIMENT: ${{ matrix.suite }}
+      PHASE16_EXPERIMENT_DIR: /tmp/phase16-experiment
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify audit-only source
+        run: |
+          git merge-base --is-ancestor "$PHASE16_BASELINE" HEAD
+          test -z "$(git diff --name-only "$PHASE16_BASELINE" HEAD -- '*.html' '*.js' '*.css')"
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node --check scripts/phase16-targeted-experiment-build.cjs
+          node --check scripts/phase16-targeted-experiment-browser.cjs
+      - name: Install pinned tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 esbuild@0.25.5 terser@5.39.0
+          npx playwright install --with-deps chromium
+      - name: Build isolated experimental worktree
+        run: |
+          git worktree add --detach "$PHASE16_EXPERIMENT_DIR" "$PHASE16_BASELINE"
+          node scripts/phase16-targeted-experiment-build.cjs
+          git -C "$PHASE16_EXPERIMENT_DIR" diff --check
+      - name: Serve identical compressed environments
+        run: |
+          PORTFOLIO_GZIP_PORT=8766 node scripts/benchmark-gzip-server.cjs > /tmp/phase16-source.log 2>&1 &
+          PORTFOLIO_GZIP_PORT=8765 node "$PHASE16_EXPERIMENT_DIR/scripts/benchmark-gzip-server.cjs" > /tmp/phase16-candidate.log 2>&1 &
+          for port in 8765 8766; do
+            curl --retry 10 --retry-connrefused -fsS --compressed -D "/tmp/gzip-$port.headers" "http://127.0.0.1:$port/" >/dev/null
+            grep -qi '^content-encoding: gzip' "/tmp/gzip-$port.headers"
+          done
+      - name: Paired experiment
+        run: node scripts/phase16-targeted-experiment-browser.cjs
+      - name: Candidate fallback and first-render stability
+        if: always() && matrix.suite == 'cache-enabled'
+        env:
+          PORTFOLIO_TEST_ORIGIN: http://127.0.0.1:8765/
+        run: |
+          node scripts/first-render-fallback.cjs
+          node scripts/first-render-stability.cjs
+      - name: Network interaction acceptance
+        if: always() && matrix.suite == 'network'
+        run: node scripts/network-evidence-context-browser.cjs
+      - name: Check tracked source remains unchanged
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase16-targeted-${{ matrix.suite }}
+          path: quality-artifacts/
+          if-no-files-found: warn

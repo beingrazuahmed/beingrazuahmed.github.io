@@ -1,0 +1,5818 @@
+{
+  "run": 46792039437,
+  "revision": "d875b66e6bff555dd1fed76973791dbd922974e5",
+  "baseline": "f67d623617fb382fed494eb435bba02216a1b71e",
+  "scope": "Local gzip Chromium, fresh contexts, external requests blocked via Playwright routing (HTTP cache disabled), no CPU/network throttling; diagnostics not field metrics; separate instrumented observations not used in clean medians.",
+  "resource": {
+    "expected": 27,
+    "measured": 27,
+    "duplicateFindings": [
+      {
+        "profile": "tablet-landscape",
+        "route": "dashboard-live.html",
+        "scale": 100,
+        "mode": "light",
+        "transfer": {
+          "path": "/v2.benchmark.optimized.css",
+          "entries": [
+            {
+              "path": "/v2.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 55834,
+              "encoded": 55534,
+              "decoded": 362393,
+              "start": 11.5,
+              "duration": 22.80000000000291
+            },
+            {
+              "path": "/v2.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 55834,
+              "encoded": 55534,
+              "decoded": 362393,
+              "start": 65.69999999999709,
+              "duration": 5.600000000005821
+            },
+            {
+              "path": "/v2.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 55834,
+              "encoded": 55534,
+              "decoded": 362393,
+              "start": 78.59999999999854,
+              "duration": 37
+            }
+          ],
+          "positiveTransfers": 3
+        }
+      },
+      {
+        "profile": "tablet-landscape",
+        "route": "dashboard-live.html",
+        "scale": 100,
+        "mode": "light",
+        "transfer": {
+          "path": "/v2-extra.benchmark.optimized.css",
+          "entries": [
+            {
+              "path": "/v2-extra.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 14707,
+              "encoded": 14407,
+              "decoded": 83112,
+              "start": 11.599999999998545,
+              "duration": 22.599999999998545
+            },
+            {
+              "path": "/v2-extra.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 14707,
+              "encoded": 14407,
+              "decoded": 83112,
+              "start": 65.80000000000291,
+              "duration": 5.19999999999709
+            },
+            {
+              "path": "/v2-extra.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 14707,
+              "encoded": 14407,
+              "decoded": 83112,
+              "start": 78.69999999999709,
+              "duration": 36.5
+            }
+          ],
+          "positiveTransfers": 3
+        }
+      },
+      {
+        "profile": "tablet-portrait",
+        "route": "index.html",
+        "scale": 100,
+        "mode": "light",
+        "transfer": {
+          "path": "/v2.benchmark.optimized.css",
+          "entries": [
+            {
+              "path": "/v2.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 55834,
+              "encoded": 55534,
+              "decoded": 362393,
+              "start": 15.80000000000291,
+              "duration": 24
+            },
+            {
+              "path": "/v2.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 55834,
+              "encoded": 55534,
+              "decoded": 362393,
+              "start": 84.5,
+              "duration": 9.30000000000291
+            },
+            {
+              "path": "/v2.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 55834,
+              "encoded": 55534,
+              "decoded": 362393,
+              "start": 117.09999999999854,
+              "duration": 5.80000000000291
+            }
+          ],
+          "positiveTransfers": 3
+        }
+      },
+      {
+        "profile": "tablet-portrait",
+        "route": "index.html",
+        "scale": 100,
+        "mode": "light",
+        "transfer": {
+          "path": "/v2-extra.benchmark.optimized.css",
+          "entries": [
+            {
+              "path": "/v2-extra.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 14707,
+              "encoded": 14407,
+              "decoded": 83112,
+              "start": 16,
+              "duration": 22.099999999998545
+            },
+            {
+              "path": "/v2-extra.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 14707,
+              "encoded": 14407,
+              "decoded": 83112,
+              "start": 84.70000000000437,
+              "duration": 11.099999999998545
+            },
+            {
+              "path": "/v2-extra.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 14707,
+              "encoded": 14407,
+              "decoded": 83112,
+              "start": 117.09999999999854,
+              "duration": 5.700000000004366
+            }
+          ],
+          "positiveTransfers": 3
+        }
+      },
+      {
+        "profile": "narrow",
+        "route": "publications.html",
+        "scale": 100,
+        "mode": "light",
+        "transfer": {
+          "path": "/v2.benchmark.optimized.css",
+          "entries": [
+            {
+              "path": "/v2.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 55834,
+              "encoded": 55534,
+              "decoded": 362393,
+              "start": 13,
+              "duration": 16.69999999999709
+            },
+            {
+              "path": "/v2.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 55834,
+              "encoded": 55534,
+              "decoded": 362393,
+              "start": 81.5,
+              "duration": 18.79999999998836
+            },
+            {
+              "path": "/v2.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 55834,
+              "encoded": 55534,
+              "decoded": 362393,
+              "start": 117.39999999999418,
+              "duration": 45.69999999999709
+            }
+          ],
+          "positiveTransfers": 3
+        }
+      },
+      {
+        "profile": "narrow",
+        "route": "publications.html",
+        "scale": 100,
+        "mode": "light",
+        "transfer": {
+          "path": "/v2-extra.benchmark.optimized.css",
+          "entries": [
+            {
+              "path": "/v2-extra.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 14707,
+              "encoded": 14407,
+              "decoded": 83112,
+              "start": 13.099999999991269,
+              "duration": 16.10000000000582
+            },
+            {
+              "path": "/v2-extra.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 14707,
+              "encoded": 14407,
+              "decoded": 83112,
+              "start": 81.59999999999127,
+              "duration": 18.19999999999709
+            },
+            {
+              "path": "/v2-extra.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 14707,
+              "encoded": 14407,
+              "decoded": 83112,
+              "start": 117.5,
+              "duration": 45.19999999999709
+            }
+          ],
+          "positiveTransfers": 3
+        }
+      },
+      {
+        "profile": "narrow",
+        "route": "publications.html",
+        "scale": 120,
+        "mode": "light",
+        "transfer": {
+          "path": "/v2.benchmark.optimized.css",
+          "entries": [
+            {
+              "path": "/v2.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 55834,
+              "encoded": 55534,
+              "decoded": 362393,
+              "start": 12.60000000000582,
+              "duration": 16.19999999999709
+            },
+            {
+              "path": "/v2.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 55834,
+              "encoded": 55534,
+              "decoded": 362393,
+              "start": 79.80000000000291,
+              "duration": 16.30000000000291
+            },
+            {
+              "path": "/v2.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 55834,
+              "encoded": 55534,
+              "decoded": 362393,
+              "start": 111.80000000000291,
+              "duration": 40.39999999999418
+            }
+          ],
+          "positiveTransfers": 3
+        }
+      },
+      {
+        "profile": "narrow",
+        "route": "publications.html",
+        "scale": 120,
+        "mode": "light",
+        "transfer": {
+          "path": "/v2-extra.benchmark.optimized.css",
+          "entries": [
+            {
+              "path": "/v2-extra.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 14707,
+              "encoded": 14407,
+              "decoded": 83112,
+              "start": 12.69999999999709,
+              "duration": 16.20000000001164
+            },
+            {
+              "path": "/v2-extra.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 14707,
+              "encoded": 14407,
+              "decoded": 83112,
+              "start": 79.80000000000291,
+              "duration": 15.89999999999418
+            },
+            {
+              "path": "/v2-extra.benchmark.optimized.css",
+              "initiator": "link",
+              "transfer": 14707,
+              "encoded": 14407,
+              "decoded": 83112,
+              "start": 112,
+              "duration": 39.69999999999709
+            }
+          ],
+          "positiveTransfers": 3
+        }
+      }
+    ],
+    "failures": []
+  },
+  "jsDom": [
+    {
+      "profile": "mobile",
+      "summary": [
+        {
+          "route": "index.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.050451,
+            "TaskDuration": 0.174076,
+            "LayoutDuration": 0.055043,
+            "RecalcStyleDuration": 0.026389,
+            "JSHeapUsedSize": 2595192,
+            "Nodes": 2706,
+            "JSEventListeners": 107
+          },
+          "medianDomElements": 1245,
+          "medianLongTaskMs": 70,
+          "scriptResources": [
+            {
+              "path": "/v2-home-data.optimized.js",
+              "initiator": "script",
+              "transfer": 57803,
+              "encoded": 57503,
+              "decoded": 225964,
+              "start": 15.299999999988358,
+              "duration": 50.5
+            },
+            {
+              "path": "/v2-app.home.optimized.js",
+              "initiator": "script",
+              "transfer": 24887,
+              "encoded": 24587,
+              "decoded": 82149,
+              "start": 15.5,
+              "duration": 27.59999999999127
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 15.799999999988358,
+              "duration": 49.60000000000582
+            },
+            {
+              "path": "/scholarly-service-intelligence.js",
+              "initiator": "script",
+              "transfer": 4538,
+              "encoded": 4238,
+              "decoded": 11306,
+              "start": 15.799999999988358,
+              "duration": 49.80000000000291
+            },
+            {
+              "path": "/collection-views.js",
+              "initiator": "script",
+              "transfer": 3276,
+              "encoded": 2976,
+              "decoded": 9577,
+              "start": 15.599999999991269,
+              "duration": 42.69999999999709
+            },
+            {
+              "path": "/annual-report-data.js",
+              "initiator": "script",
+              "transfer": 2481,
+              "encoded": 2181,
+              "decoded": 5365,
+              "start": 15.89999999999418,
+              "duration": 42.19999999999709
+            },
+            {
+              "path": "/annual-report-ui.js",
+              "initiator": "script",
+              "transfer": 2315,
+              "encoded": 2015,
+              "decoded": 4470,
+              "start": 15.89999999999418,
+              "duration": 50.89999999999418
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 15.69999999999709,
+              "duration": 47.59999999999127
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 1236311,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                1129880
+              ],
+              [
+                "/v2-app.home.optimized.js",
+                78653
+              ],
+              [
+                "/collaboration-intelligence.js",
+                9512
+              ],
+              [
+                "/owner-emphasis.js",
+                7495
+              ],
+              [
+                "/collection-views.js",
+                6474
+              ],
+              [
+                "/scholarly-service-intelligence.js",
+                2135
+              ],
+              [
+                "/annual-report-ui.js",
+                1089
+              ],
+              [
+                "/v2-home-data.optimized.js",
+                1073
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/index.html",
+                "sourceBytes": 933,
+                "functions": 3,
+                "ranges": 11,
+                "executedRanges": 3
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 464,
+                "functions": 3,
+                "ranges": 6,
+                "executedRanges": 3
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 552,
+                "functions": 4,
+                "ranges": 6,
+                "executedRanges": 5
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 636,
+                "functions": 5,
+                "ranges": 9,
+                "executedRanges": 6
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 45,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-home-data.optimized.js",
+                "sourceBytes": 225964,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-app.home.optimized.js",
+                "sourceBytes": 82149,
+                "functions": 209,
+                "ranges": 511,
+                "executedRanges": 205
+              },
+              {
+                "path": "/collection-views.js",
+                "sourceBytes": 9577,
+                "functions": 19,
+                "ranges": 24,
+                "executedRanges": 4
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 9,
+                "ranges": 29,
+                "executedRanges": 19
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 58,
+                "ranges": 130,
+                "executedRanges": 78
+              },
+              {
+                "path": "/scholarly-service-intelligence.js",
+                "sourceBytes": 11306,
+                "functions": 43,
+                "ranges": 74,
+                "executedRanges": 33
+              },
+              {
+                "path": "/annual-report-data.js",
+                "sourceBytes": 5365,
+                "functions": 39,
+                "ranges": 61,
+                "executedRanges": 49
+              },
+              {
+                "path": "/annual-report-ui.js",
+                "sourceBytes": 4470,
+                "functions": 17,
+                "ranges": 24,
+                "executedRanges": 7
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              }
+            ]
+          }
+        },
+        {
+          "route": "publications.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.038429,
+            "TaskDuration": 0.150338,
+            "LayoutDuration": 0.025698,
+            "RecalcStyleDuration": 0.031073,
+            "JSHeapUsedSize": 2860156,
+            "Nodes": 2362,
+            "JSEventListeners": 103
+          },
+          "medianDomElements": 990,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-home-data.optimized.js",
+              "initiator": "script",
+              "transfer": 57803,
+              "encoded": 57503,
+              "decoded": 225964,
+              "start": 12,
+              "duration": 5.80000000000291
+            },
+            {
+              "path": "/v2-app.publications.optimized.js",
+              "initiator": "script",
+              "transfer": 21954,
+              "encoded": 21654,
+              "decoded": 65675,
+              "start": 12.19999999999709,
+              "duration": 6.400000000008731
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 12.69999999999709,
+              "duration": 19.10000000000582
+            },
+            {
+              "path": "/research-intelligence.js",
+              "initiator": "script",
+              "transfer": 5514,
+              "encoded": 5214,
+              "decoded": 14271,
+              "start": 12.400000000008731,
+              "duration": 19
+            },
+            {
+              "path": "/research-intelligence-ui.js",
+              "initiator": "script",
+              "transfer": 2005,
+              "encoded": 1705,
+              "decoded": 4171,
+              "start": 12.5,
+              "duration": 17.19999999999709
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 12.69999999999709,
+              "duration": 18.30000000000291
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 694842,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                643212
+              ],
+              [
+                "/v2-app.publications.optimized.js",
+                34271
+              ],
+              [
+                "/collaboration-intelligence.js",
+                9595
+              ],
+              [
+                "/owner-emphasis.js",
+                4279
+              ],
+              [
+                "/publications.html",
+                1334
+              ],
+              [
+                "/v2-home-data.optimized.js",
+                1085
+              ],
+              [
+                "/research-intelligence-ui.js",
+                1066
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/publications.html",
+                "sourceBytes": 933,
+                "functions": 3,
+                "ranges": 11,
+                "executedRanges": 3
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 552,
+                "functions": 4,
+                "ranges": 6,
+                "executedRanges": 5
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 635,
+                "functions": 5,
+                "ranges": 9,
+                "executedRanges": 6
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 464,
+                "functions": 3,
+                "ranges": 6,
+                "executedRanges": 3
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 49,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-home-data.optimized.js",
+                "sourceBytes": 225964,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-app.publications.optimized.js",
+                "sourceBytes": 65675,
+                "functions": 171,
+                "ranges": 287,
+                "executedRanges": 108
+              },
+              {
+                "path": "/research-intelligence.js",
+                "sourceBytes": 14271,
+                "functions": 27,
+                "ranges": 36,
+                "executedRanges": 11
+              },
+              {
+                "path": "/research-intelligence-ui.js",
+                "sourceBytes": 4171,
+                "functions": 22,
+                "ranges": 32,
+                "executedRanges": 13
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 9,
+                "ranges": 29,
+                "executedRanges": 19
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 58,
+                "ranges": 130,
+                "executedRanges": 78
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              }
+            ]
+          }
+        },
+        {
+          "route": "dashboard-live.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.041755,
+            "TaskDuration": 0.150933,
+            "LayoutDuration": 0.026938,
+            "RecalcStyleDuration": 0.0127,
+            "JSHeapUsedSize": 2602276,
+            "Nodes": 1544,
+            "JSEventListeners": 88
+          },
+          "medianDomElements": 752,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-home-data.optimized.js",
+              "initiator": "script",
+              "transfer": 57803,
+              "encoded": 57503,
+              "decoded": 225964,
+              "start": 10.900000000008731,
+              "duration": 6
+            },
+            {
+              "path": "/v2-app.dashboard.optimized.js",
+              "initiator": "script",
+              "transfer": 19791,
+              "encoded": 19491,
+              "decoded": 57812,
+              "start": 11,
+              "duration": 10
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 11.5,
+              "duration": 19.60000000000582
+            },
+            {
+              "path": "/research-intelligence.js",
+              "initiator": "script",
+              "transfer": 5514,
+              "encoded": 5214,
+              "decoded": 14271,
+              "start": 11.10000000000582,
+              "duration": 12.89999999999418
+            },
+            {
+              "path": "/scholarly-service-intelligence.js",
+              "initiator": "script",
+              "transfer": 4538,
+              "encoded": 4238,
+              "decoded": 11306,
+              "start": 11.5,
+              "duration": 20.5
+            },
+            {
+              "path": "/annual-report-data.js",
+              "initiator": "script",
+              "transfer": 2481,
+              "encoded": 2181,
+              "decoded": 5365,
+              "start": 11.5,
+              "duration": 23.10000000000582
+            },
+            {
+              "path": "/annual-report-ui.js",
+              "initiator": "script",
+              "transfer": 2315,
+              "encoded": 2015,
+              "decoded": 4470,
+              "start": 11.60000000000582,
+              "duration": 23.30000000000291
+            },
+            {
+              "path": "/research-intelligence-ui.js",
+              "initiator": "script",
+              "transfer": 2005,
+              "encoded": 1705,
+              "decoded": 4171,
+              "start": 11.10000000000582,
+              "duration": 13.89999999999418
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 11.400000000008731,
+              "duration": 18.89999999999418
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 676389,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                614058
+              ],
+              [
+                "/v2-app.dashboard.optimized.js",
+                41702
+              ],
+              [
+                "/collaboration-intelligence.js",
+                10667
+              ],
+              [
+                "/owner-emphasis.js",
+                3504
+              ],
+              [
+                "/dashboard-live.html",
+                2179
+              ],
+              [
+                "/scholarly-service-intelligence.js",
+                1078
+              ],
+              [
+                "/v2-home-data.optimized.js",
+                1072
+              ],
+              [
+                "/annual-report-ui.js",
+                1065
+              ],
+              [
+                "/annual-report-data.js",
+                1064
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 933,
+                "functions": 3,
+                "ranges": 11,
+                "executedRanges": 3
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 552,
+                "functions": 4,
+                "ranges": 6,
+                "executedRanges": 5
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 636,
+                "functions": 5,
+                "ranges": 9,
+                "executedRanges": 6
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 464,
+                "functions": 3,
+                "ranges": 6,
+                "executedRanges": 3
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 49,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-home-data.optimized.js",
+                "sourceBytes": 225964,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-app.dashboard.optimized.js",
+                "sourceBytes": 57812,
+                "functions": 169,
+                "ranges": 335,
+                "executedRanges": 136
+              },
+              {
+                "path": "/research-intelligence.js",
+                "sourceBytes": 14271,
+                "functions": 20,
+                "ranges": 20,
+                "executedRanges": 2
+              },
+              {
+                "path": "/research-intelligence-ui.js",
+                "sourceBytes": 4171,
+                "functions": 20,
+                "ranges": 29,
+                "executedRanges": 7
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 9,
+                "ranges": 29,
+                "executedRanges": 19
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 58,
+                "ranges": 130,
+                "executedRanges": 78
+              },
+              {
+                "path": "/scholarly-service-intelligence.js",
+                "sourceBytes": 11306,
+                "functions": 43,
+                "ranges": 74,
+                "executedRanges": 33
+              },
+              {
+                "path": "/annual-report-data.js",
+                "sourceBytes": 5365,
+                "functions": 39,
+                "ranges": 61,
+                "executedRanges": 49
+              },
+              {
+                "path": "/annual-report-ui.js",
+                "sourceBytes": 4470,
+                "functions": 18,
+                "ranges": 35,
+                "executedRanges": 19
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              }
+            ]
+          }
+        },
+        {
+          "route": "network.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.039463,
+            "TaskDuration": 0.134707,
+            "LayoutDuration": 0.027082,
+            "RecalcStyleDuration": 0.015265,
+            "JSHeapUsedSize": 2866004,
+            "Nodes": 2493,
+            "JSEventListeners": 102
+          },
+          "medianDomElements": 950,
+          "medianLongTaskMs": 69,
+          "scriptResources": [
+            {
+              "path": "/v2-app.js",
+              "initiator": "script",
+              "transfer": 97942,
+              "encoded": 97642,
+              "decoded": 395808,
+              "start": 11.400000000008731,
+              "duration": 44
+            },
+            {
+              "path": "/v2-data.js",
+              "initiator": "script",
+              "transfer": 57977,
+              "encoded": 57677,
+              "decoded": 221382,
+              "start": 11.400000000008731,
+              "duration": 30.69999999999709
+            },
+            {
+              "path": "/data.js",
+              "initiator": "script",
+              "transfer": 22839,
+              "encoded": 22539,
+              "decoded": 115713,
+              "start": 11.10000000000582,
+              "duration": 23.89999999999418
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 11.60000000000582,
+              "duration": 41.60000000000582
+            },
+            {
+              "path": "/extra-data.js",
+              "initiator": "script",
+              "transfer": 7134,
+              "encoded": 6834,
+              "decoded": 22504,
+              "start": 11.10000000000582,
+              "duration": 43.30000000000291
+            },
+            {
+              "path": "/coursework-data.js",
+              "initiator": "script",
+              "transfer": 4990,
+              "encoded": 4690,
+              "decoded": 16536,
+              "start": 11.200000000011642,
+              "duration": 21.29999999998836
+            },
+            {
+              "path": "/network-evidence-context.js",
+              "initiator": "script",
+              "transfer": 4205,
+              "encoded": 3905,
+              "decoded": 10097,
+              "start": 11.700000000011642,
+              "duration": 42.39999999999418
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 11.80000000000291,
+              "duration": 42
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 716925,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                649644
+              ],
+              [
+                "/v2-app.js",
+                54499
+              ],
+              [
+                "/collaboration-intelligence.js",
+                8526
+              ],
+              [
+                "/owner-emphasis.js",
+                3184
+              ],
+              [
+                "/v2-data.js",
+                1072
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/data.js",
+                "sourceBytes": 115713,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/extra-data.js",
+                "sourceBytes": 22504,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/coursework-data.js",
+                "sourceBytes": 16536,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-data.js",
+                "sourceBytes": 221382,
+                "functions": 23,
+                "ranges": 98,
+                "executedRanges": 34
+              },
+              {
+                "path": "/v2-app.js",
+                "sourceBytes": 395808,
+                "functions": 258,
+                "ranges": 423,
+                "executedRanges": 135
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 71,
+                "ranges": 171,
+                "executedRanges": 119
+              },
+              {
+                "path": "/network-evidence-context.js",
+                "sourceBytes": 10097,
+                "functions": 14,
+                "ranges": 23,
+                "executedRanges": 9
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 6,
+                "ranges": 23,
+                "executedRanges": 13
+              }
+            ]
+          }
+        },
+        {
+          "route": "search.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.027375,
+            "TaskDuration": 0.088412,
+            "LayoutDuration": 0.015811,
+            "RecalcStyleDuration": 0.007593,
+            "JSHeapUsedSize": 2850068,
+            "Nodes": 991,
+            "JSEventListeners": 42
+          },
+          "medianDomElements": 466,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-data.js",
+              "initiator": "script",
+              "transfer": 57977,
+              "encoded": 57677,
+              "decoded": 221382,
+              "start": 10.900000000008731,
+              "duration": 25
+            },
+            {
+              "path": "/data.js",
+              "initiator": "script",
+              "transfer": 22839,
+              "encoded": 22539,
+              "decoded": 115713,
+              "start": 10.69999999999709,
+              "duration": 16.30000000000291
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 10.900000000008731,
+              "duration": 22.89999999999418
+            },
+            {
+              "path": "/extra-data.js",
+              "initiator": "script",
+              "transfer": 7134,
+              "encoded": 6834,
+              "decoded": 22504,
+              "start": 10.69999999999709,
+              "duration": 18.30000000000291
+            },
+            {
+              "path": "/coursework-data.js",
+              "initiator": "script",
+              "transfer": 4990,
+              "encoded": 4690,
+              "decoded": 16536,
+              "start": 10.80000000000291,
+              "duration": 19.30000000000291
+            },
+            {
+              "path": "/research-intelligence.js",
+              "initiator": "script",
+              "transfer": 5514,
+              "encoded": 5214,
+              "decoded": 14271,
+              "start": 11.60000000000582,
+              "duration": 24.69999999999709
+            },
+            {
+              "path": "/accessibility.js",
+              "initiator": "script",
+              "transfer": 3857,
+              "encoded": 3557,
+              "decoded": 11765,
+              "start": 11.69999999999709,
+              "duration": 27.70000000001164
+            },
+            {
+              "path": "/scholarly-service-intelligence.js",
+              "initiator": "script",
+              "transfer": 4538,
+              "encoded": 4238,
+              "decoded": 11306,
+              "start": 11,
+              "duration": 24.80000000000291
+            },
+            {
+              "path": "/annual-report-data.js",
+              "initiator": "script",
+              "transfer": 2481,
+              "encoded": 2181,
+              "decoded": 5365,
+              "start": 11.30000000000291,
+              "duration": 23.39999999999418
+            },
+            {
+              "path": "/research-intelligence-ui.js",
+              "initiator": "script",
+              "transfer": 2005,
+              "encoded": 1705,
+              "decoded": 4171,
+              "start": 11.69999999999709,
+              "duration": 24.40000000000873
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 11.900000000008731,
+              "duration": 28.39999999999418
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 640671,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                607589
+              ],
+              [
+                "/collaboration-intelligence.js",
+                9591
+              ],
+              [
+                "/v2-data.js",
+                6446
+              ],
+              [
+                "/research-intelligence.js",
+                4278
+              ],
+              [
+                "/owner-emphasis.js",
+                4269
+              ],
+              [
+                "/accessibility.js",
+                4238
+              ],
+              [
+                "/annual-report-data.js",
+                1069
+              ],
+              [
+                "/scholarly-service-intelligence.js",
+                1067
+              ],
+              [
+                "/data.js",
+                1063
+              ],
+              [
+                "/research-intelligence-ui.js",
+                1061
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/data.js",
+                "sourceBytes": 115713,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/extra-data.js",
+                "sourceBytes": 22504,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/coursework-data.js",
+                "sourceBytes": 16536,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-data.js",
+                "sourceBytes": 221382,
+                "functions": 23,
+                "ranges": 98,
+                "executedRanges": 34
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 57,
+                "ranges": 124,
+                "executedRanges": 76
+              },
+              {
+                "path": "/scholarly-service-intelligence.js",
+                "sourceBytes": 11306,
+                "functions": 42,
+                "ranges": 66,
+                "executedRanges": 30
+              },
+              {
+                "path": "/annual-report-data.js",
+                "sourceBytes": 5365,
+                "functions": 39,
+                "ranges": 61,
+                "executedRanges": 49
+              },
+              {
+                "path": "/research-intelligence.js",
+                "sourceBytes": 14271,
+                "functions": 60,
+                "ranges": 91,
+                "executedRanges": 63
+              },
+              {
+                "path": "/research-intelligence-ui.js",
+                "sourceBytes": 4171,
+                "functions": 22,
+                "ranges": 33,
+                "executedRanges": 14
+              },
+              {
+                "path": "/accessibility.js",
+                "sourceBytes": 11765,
+                "functions": 34,
+                "ranges": 49,
+                "executedRanges": 16
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 9,
+                "ranges": 28,
+                "executedRanges": 18
+              }
+            ]
+          }
+        },
+        {
+          "route": "cv.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.024128,
+            "TaskDuration": 0.107631,
+            "LayoutDuration": 0.021781,
+            "RecalcStyleDuration": 0.013821,
+            "JSHeapUsedSize": 2958012,
+            "Nodes": 1251,
+            "JSEventListeners": 40
+          },
+          "medianDomElements": 625,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-data.js",
+              "initiator": "script",
+              "transfer": 57977,
+              "encoded": 57677,
+              "decoded": 221382,
+              "start": 11.69999999999709,
+              "duration": 22.80000000000291
+            },
+            {
+              "path": "/data.js",
+              "initiator": "script",
+              "transfer": 22839,
+              "encoded": 22539,
+              "decoded": 115713,
+              "start": 11.5,
+              "duration": 21.59999999999127
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 12.599999999991269,
+              "duration": 27.90000000000873
+            },
+            {
+              "path": "/extra-data.js",
+              "initiator": "script",
+              "transfer": 7134,
+              "encoded": 6834,
+              "decoded": 22504,
+              "start": 11.599999999991269,
+              "duration": 20.90000000000873
+            },
+            {
+              "path": "/coursework-data.js",
+              "initiator": "script",
+              "transfer": 4990,
+              "encoded": 4690,
+              "decoded": 16536,
+              "start": 11.69999999999709,
+              "duration": 20.89999999999418
+            },
+            {
+              "path": "/accessibility.js",
+              "initiator": "script",
+              "transfer": 3857,
+              "encoded": 3557,
+              "decoded": 11765,
+              "start": 12.299999999988358,
+              "duration": 21.90000000000873
+            },
+            {
+              "path": "/scholarly-service-intelligence.js",
+              "initiator": "script",
+              "transfer": 4538,
+              "encoded": 4238,
+              "decoded": 11306,
+              "start": 12.69999999999709,
+              "duration": 27.89999999999418
+            },
+            {
+              "path": "/annual-report-data.js",
+              "initiator": "script",
+              "transfer": 2481,
+              "encoded": 2181,
+              "decoded": 5365,
+              "start": 12.799999999988358,
+              "duration": 25.20000000001164
+            },
+            {
+              "path": "/annual-report-ui.js",
+              "initiator": "script",
+              "transfer": 2315,
+              "encoded": 2015,
+              "decoded": 4470,
+              "start": 12.89999999999418,
+              "duration": 26.80000000000291
+            },
+            {
+              "path": "/application-centre.js",
+              "initiator": "script",
+              "transfer": 1917,
+              "encoded": 1617,
+              "decoded": 3518,
+              "start": 12.099999999991269,
+              "duration": 19.30000000000291
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 12.5,
+              "duration": 28.29999999998836
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 669199,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                624230
+              ],
+              [
+                "/accessibility.js",
+                18232
+              ],
+              [
+                "/collaboration-intelligence.js",
+                12778
+              ],
+              [
+                "/v2-data.js",
+                6430
+              ],
+              [
+                "/cv.html",
+                2163
+              ],
+              [
+                "/annual-report-ui.js",
+                1082
+              ],
+              [
+                "/data.js",
+                1081
+              ],
+              [
+                "/owner-emphasis.js",
+                1072
+              ],
+              [
+                "/annual-report-data.js",
+                1066
+              ],
+              [
+                "/scholarly-service-intelligence.js",
+                1065
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/data.js",
+                "sourceBytes": 115713,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/extra-data.js",
+                "sourceBytes": 22504,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/coursework-data.js",
+                "sourceBytes": 16536,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-data.js",
+                "sourceBytes": 221382,
+                "functions": 23,
+                "ranges": 98,
+                "executedRanges": 34
+              },
+              {
+                "path": "/cv.html",
+                "sourceBytes": 8497,
+                "functions": 28,
+                "ranges": 115,
+                "executedRanges": 51
+              },
+              {
+                "path": "/application-centre.js",
+                "sourceBytes": 3518,
+                "functions": 7,
+                "ranges": 14,
+                "executedRanges": 9
+              },
+              {
+                "path": "/accessibility.js",
+                "sourceBytes": 11765,
+                "functions": 34,
+                "ranges": 49,
+                "executedRanges": 16
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 58,
+                "ranges": 128,
+                "executedRanges": 78
+              },
+              {
+                "path": "/scholarly-service-intelligence.js",
+                "sourceBytes": 11306,
+                "functions": 43,
+                "ranges": 72,
+                "executedRanges": 33
+              },
+              {
+                "path": "/annual-report-data.js",
+                "sourceBytes": 5365,
+                "functions": 39,
+                "ranges": 61,
+                "executedRanges": 49
+              },
+              {
+                "path": "/annual-report-ui.js",
+                "sourceBytes": 4470,
+                "functions": 17,
+                "ranges": 23,
+                "executedRanges": 6
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 8,
+                "ranges": 27,
+                "executedRanges": 15
+              }
+            ]
+          }
+        },
+        {
+          "route": "research.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.029077,
+            "TaskDuration": 0.119825,
+            "LayoutDuration": 0.032772,
+            "RecalcStyleDuration": 0.014225,
+            "JSHeapUsedSize": 2932156,
+            "Nodes": 1404,
+            "JSEventListeners": 95
+          },
+          "medianDomElements": 688,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-app.js",
+              "initiator": "script",
+              "transfer": 97942,
+              "encoded": 97642,
+              "decoded": 395808,
+              "start": 12.299999999988358,
+              "duration": 17.60000000000582
+            },
+            {
+              "path": "/v2-data.js",
+              "initiator": "script",
+              "transfer": 57977,
+              "encoded": 57677,
+              "decoded": 221382,
+              "start": 12.19999999999709,
+              "duration": 15.80000000000291
+            },
+            {
+              "path": "/data.js",
+              "initiator": "script",
+              "transfer": 22839,
+              "encoded": 22539,
+              "decoded": 115713,
+              "start": 12,
+              "duration": 12.5
+            },
+            {
+              "path": "/extra-data.js",
+              "initiator": "script",
+              "transfer": 7134,
+              "encoded": 6834,
+              "decoded": 22504,
+              "start": 12,
+              "duration": 12
+            },
+            {
+              "path": "/coursework-data.js",
+              "initiator": "script",
+              "transfer": 4990,
+              "encoded": 4690,
+              "decoded": 16536,
+              "start": 12.19999999999709,
+              "duration": 11.89999999999418
+            },
+            {
+              "path": "/research-evidence-explorer.js",
+              "initiator": "script",
+              "transfer": 4033,
+              "encoded": 3733,
+              "decoded": 9426,
+              "start": 12.69999999999709,
+              "duration": 16.39999999999418
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 12.69999999999709,
+              "duration": 15
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 684589,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                619545
+              ],
+              [
+                "/v2-app.js",
+                50325
+              ],
+              [
+                "/v2-data.js",
+                6396
+              ],
+              [
+                "/research-evidence-explorer.js",
+                5099
+              ],
+              [
+                "/owner-emphasis.js",
+                2156
+              ],
+              [
+                "/data.js",
+                1068
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/data.js",
+                "sourceBytes": 115713,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/extra-data.js",
+                "sourceBytes": 22504,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/coursework-data.js",
+                "sourceBytes": 16536,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-data.js",
+                "sourceBytes": 221382,
+                "functions": 23,
+                "ranges": 98,
+                "executedRanges": 34
+              },
+              {
+                "path": "/v2-app.js",
+                "sourceBytes": 395808,
+                "functions": 267,
+                "ranges": 437,
+                "executedRanges": 132
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 8,
+                "ranges": 27,
+                "executedRanges": 16
+              },
+              {
+                "path": "/research-evidence-explorer.js",
+                "sourceBytes": 9426,
+                "functions": 50,
+                "ranges": 101,
+                "executedRanges": 81
+              }
+            ]
+          }
+        },
+        {
+          "route": "ask-razu.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.02734,
+            "TaskDuration": 0.094613,
+            "LayoutDuration": 0.018447,
+            "RecalcStyleDuration": 0.010019,
+            "JSHeapUsedSize": 2549800,
+            "Nodes": 664,
+            "JSEventListeners": 95
+          },
+          "medianDomElements": 299,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-app.js",
+              "initiator": "script",
+              "transfer": 97942,
+              "encoded": 97642,
+              "decoded": 395808,
+              "start": 11,
+              "duration": 28.40000000000873
+            },
+            {
+              "path": "/v2-data.js",
+              "initiator": "script",
+              "transfer": 57977,
+              "encoded": 57677,
+              "decoded": 221382,
+              "start": 10.400000000008731,
+              "duration": 23.89999999999418
+            },
+            {
+              "path": "/data.js",
+              "initiator": "script",
+              "transfer": 22839,
+              "encoded": 22539,
+              "decoded": 115713,
+              "start": 10.200000000011642,
+              "duration": 17.09999999999127
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 10.60000000000582,
+              "duration": 22.80000000000291
+            },
+            {
+              "path": "/extra-data.js",
+              "initiator": "script",
+              "transfer": 7134,
+              "encoded": 6834,
+              "decoded": 22504,
+              "start": 10.200000000011642,
+              "duration": 17
+            },
+            {
+              "path": "/coursework-data.js",
+              "initiator": "script",
+              "transfer": 4990,
+              "encoded": 4690,
+              "decoded": 16536,
+              "start": 10.30000000000291,
+              "duration": 18.80000000000291
+            },
+            {
+              "path": "/ask-razu-ui.js",
+              "initiator": "script",
+              "transfer": 5325,
+              "encoded": 5025,
+              "decoded": 14916,
+              "start": 10.5,
+              "duration": 22
+            },
+            {
+              "path": "/research-intelligence.js",
+              "initiator": "script",
+              "transfer": 5514,
+              "encoded": 5214,
+              "decoded": 14271,
+              "start": 10.80000000000291,
+              "duration": 24.40000000000873
+            },
+            {
+              "path": "/scholarly-service-intelligence.js",
+              "initiator": "script",
+              "transfer": 4538,
+              "encoded": 4238,
+              "decoded": 11306,
+              "start": 10.700000000011642,
+              "duration": 23.19999999999709
+            },
+            {
+              "path": "/annual-report-data.js",
+              "initiator": "script",
+              "transfer": 2481,
+              "encoded": 2181,
+              "decoded": 5365,
+              "start": 10.80000000000291,
+              "duration": 23
+            },
+            {
+              "path": "/research-intelligence-ui.js",
+              "initiator": "script",
+              "transfer": 2005,
+              "encoded": 1705,
+              "decoded": 4171,
+              "start": 11,
+              "duration": 26.40000000000873
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 11.10000000000582,
+              "duration": 26.5
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 659592,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                608815
+              ],
+              [
+                "/v2-app.js",
+                32017
+              ],
+              [
+                "/collaboration-intelligence.js",
+                12875
+              ],
+              [
+                "/v2-data.js",
+                2127
+              ],
+              [
+                "/data.js",
+                1573
+              ],
+              [
+                "/owner-emphasis.js",
+                1106
+              ],
+              [
+                "/scholarly-service-intelligence.js",
+                1079
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/data.js",
+                "sourceBytes": 115713,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/extra-data.js",
+                "sourceBytes": 22504,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/coursework-data.js",
+                "sourceBytes": 16536,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-data.js",
+                "sourceBytes": 221382,
+                "functions": 23,
+                "ranges": 98,
+                "executedRanges": 34
+              },
+              {
+                "path": "/ask-razu-ui.js",
+                "sourceBytes": 14916,
+                "functions": 10,
+                "ranges": 13,
+                "executedRanges": 5
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 57,
+                "ranges": 125,
+                "executedRanges": 76
+              },
+              {
+                "path": "/scholarly-service-intelligence.js",
+                "sourceBytes": 11306,
+                "functions": 42,
+                "ranges": 66,
+                "executedRanges": 30
+              },
+              {
+                "path": "/annual-report-data.js",
+                "sourceBytes": 5365,
+                "functions": 7,
+                "ranges": 7,
+                "executedRanges": 2
+              },
+              {
+                "path": "/research-intelligence.js",
+                "sourceBytes": 14271,
+                "functions": 20,
+                "ranges": 20,
+                "executedRanges": 2
+              },
+              {
+                "path": "/v2-app.js",
+                "sourceBytes": 395808,
+                "functions": 240,
+                "ranges": 358,
+                "executedRanges": 84
+              },
+              {
+                "path": "/research-intelligence-ui.js",
+                "sourceBytes": 4171,
+                "functions": 20,
+                "ranges": 29,
+                "executedRanges": 7
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 6,
+                "ranges": 23,
+                "executedRanges": 13
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": "tablet-landscape",
+      "summary": [
+        {
+          "route": "index.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.042585,
+            "TaskDuration": 0.187906,
+            "LayoutDuration": 0.04384,
+            "RecalcStyleDuration": 0.018215,
+            "JSHeapUsedSize": 2855840,
+            "Nodes": 2708,
+            "JSEventListeners": 107
+          },
+          "medianDomElements": 1245,
+          "medianLongTaskMs": 53,
+          "scriptResources": [
+            {
+              "path": "/v2-home-data.optimized.js",
+              "initiator": "script",
+              "transfer": 57803,
+              "encoded": 57503,
+              "decoded": 225964,
+              "start": 16.70000000001164,
+              "duration": 10
+            },
+            {
+              "path": "/v2-app.home.optimized.js",
+              "initiator": "script",
+              "transfer": 24887,
+              "encoded": 24587,
+              "decoded": 82149,
+              "start": 16.800000000017462,
+              "duration": 13.299999999988358
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 17,
+              "duration": 20.400000000023283
+            },
+            {
+              "path": "/scholarly-service-intelligence.js",
+              "initiator": "script",
+              "transfer": 4538,
+              "encoded": 4238,
+              "decoded": 11306,
+              "start": 17,
+              "duration": 22.400000000023283
+            },
+            {
+              "path": "/collection-views.js",
+              "initiator": "script",
+              "transfer": 3276,
+              "encoded": 2976,
+              "decoded": 9577,
+              "start": 16.900000000023283,
+              "duration": 13.099999999976717
+            },
+            {
+              "path": "/annual-report-data.js",
+              "initiator": "script",
+              "transfer": 2481,
+              "encoded": 2181,
+              "decoded": 5365,
+              "start": 17,
+              "duration": 28
+            },
+            {
+              "path": "/annual-report-ui.js",
+              "initiator": "script",
+              "transfer": 2315,
+              "encoded": 2015,
+              "decoded": 4470,
+              "start": 17,
+              "duration": 28.60000000000582
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 16.900000000023283,
+              "duration": 19.39999999999418
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 698096,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                633218
+              ],
+              [
+                "/v2-app.home.optimized.js",
+                45476
+              ],
+              [
+                "/collaboration-intelligence.js",
+                10738
+              ],
+              [
+                "/owner-emphasis.js",
+                5479
+              ],
+              [
+                "/scholarly-service-intelligence.js",
+                1066
+              ],
+              [
+                "/v2-home-data.optimized.js",
+                1063
+              ],
+              [
+                "/annual-report-data.js",
+                1056
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/index.html",
+                "sourceBytes": 933,
+                "functions": 3,
+                "ranges": 11,
+                "executedRanges": 3
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 464,
+                "functions": 3,
+                "ranges": 6,
+                "executedRanges": 3
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 552,
+                "functions": 4,
+                "ranges": 6,
+                "executedRanges": 5
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 636,
+                "functions": 5,
+                "ranges": 9,
+                "executedRanges": 6
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 45,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-home-data.optimized.js",
+                "sourceBytes": 225964,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-app.home.optimized.js",
+                "sourceBytes": 82149,
+                "functions": 209,
+                "ranges": 511,
+                "executedRanges": 206
+              },
+              {
+                "path": "/collection-views.js",
+                "sourceBytes": 9577,
+                "functions": 19,
+                "ranges": 24,
+                "executedRanges": 4
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 9,
+                "ranges": 29,
+                "executedRanges": 20
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 58,
+                "ranges": 130,
+                "executedRanges": 78
+              },
+              {
+                "path": "/scholarly-service-intelligence.js",
+                "sourceBytes": 11306,
+                "functions": 43,
+                "ranges": 74,
+                "executedRanges": 33
+              },
+              {
+                "path": "/annual-report-data.js",
+                "sourceBytes": 5365,
+                "functions": 39,
+                "ranges": 61,
+                "executedRanges": 49
+              },
+              {
+                "path": "/annual-report-ui.js",
+                "sourceBytes": 4470,
+                "functions": 17,
+                "ranges": 24,
+                "executedRanges": 7
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              }
+            ]
+          }
+        },
+        {
+          "route": "publications.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.03444,
+            "TaskDuration": 0.134779,
+            "LayoutDuration": 0.024907,
+            "RecalcStyleDuration": 0.024077,
+            "JSHeapUsedSize": 2529836,
+            "Nodes": 2328,
+            "JSEventListeners": 103
+          },
+          "medianDomElements": 990,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-home-data.optimized.js",
+              "initiator": "script",
+              "transfer": 57803,
+              "encoded": 57503,
+              "decoded": 225964,
+              "start": 9.699999999982538,
+              "duration": 4.2000000000116415
+            },
+            {
+              "path": "/v2-app.publications.optimized.js",
+              "initiator": "script",
+              "transfer": 21954,
+              "encoded": 21654,
+              "decoded": 65675,
+              "start": 9.799999999988358,
+              "duration": 7.2999999999883585
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 10.099999999976717,
+              "duration": 12.800000000017462
+            },
+            {
+              "path": "/research-intelligence.js",
+              "initiator": "script",
+              "transfer": 5514,
+              "encoded": 5214,
+              "decoded": 14271,
+              "start": 9.89999999999418,
+              "duration": 12.89999999999418
+            },
+            {
+              "path": "/research-intelligence-ui.js",
+              "initiator": "script",
+              "transfer": 2005,
+              "encoded": 1705,
+              "decoded": 4171,
+              "start": 10,
+              "duration": 12
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 10.099999999976717,
+              "duration": 12.400000000023283
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 665623,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                589429
+              ],
+              [
+                "/v2-app.publications.optimized.js",
+                52185
+              ],
+              [
+                "/collaboration-intelligence.js",
+                15411
+              ],
+              [
+                "/owner-emphasis.js",
+                6455
+              ],
+              [
+                "/research-intelligence-ui.js",
+                1073
+              ],
+              [
+                "/publications.html",
+                1070
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/publications.html",
+                "sourceBytes": 933,
+                "functions": 3,
+                "ranges": 11,
+                "executedRanges": 3
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 552,
+                "functions": 4,
+                "ranges": 6,
+                "executedRanges": 5
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 635,
+                "functions": 5,
+                "ranges": 9,
+                "executedRanges": 6
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 464,
+                "functions": 3,
+                "ranges": 6,
+                "executedRanges": 3
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 49,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-home-data.optimized.js",
+                "sourceBytes": 225964,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-app.publications.optimized.js",
+                "sourceBytes": 65675,
+                "functions": 171,
+                "ranges": 288,
+                "executedRanges": 108
+              },
+              {
+                "path": "/research-intelligence.js",
+                "sourceBytes": 14271,
+                "functions": 27,
+                "ranges": 36,
+                "executedRanges": 11
+              },
+              {
+                "path": "/research-intelligence-ui.js",
+                "sourceBytes": 4171,
+                "functions": 22,
+                "ranges": 32,
+                "executedRanges": 13
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 9,
+                "ranges": 29,
+                "executedRanges": 19
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 58,
+                "ranges": 130,
+                "executedRanges": 78
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              }
+            ]
+          }
+        },
+        {
+          "route": "dashboard-live.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.037187,
+            "TaskDuration": 0.108396,
+            "LayoutDuration": 0.025063,
+            "RecalcStyleDuration": 0.01055,
+            "JSHeapUsedSize": 2598632,
+            "Nodes": 1541,
+            "JSEventListeners": 88
+          },
+          "medianDomElements": 752,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-home-data.optimized.js",
+              "initiator": "script",
+              "transfer": 57803,
+              "encoded": 57503,
+              "decoded": 225964,
+              "start": 8.5,
+              "duration": 3.3999999999941792
+            },
+            {
+              "path": "/v2-app.dashboard.optimized.js",
+              "initiator": "script",
+              "transfer": 19791,
+              "encoded": 19491,
+              "decoded": 57812,
+              "start": 8.60000000000582,
+              "duration": 5
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 8.89999999999418,
+              "duration": 14.299999999988358
+            },
+            {
+              "path": "/research-intelligence.js",
+              "initiator": "script",
+              "transfer": 5514,
+              "encoded": 5214,
+              "decoded": 14271,
+              "start": 8.699999999982538,
+              "duration": 9.400000000023283
+            },
+            {
+              "path": "/scholarly-service-intelligence.js",
+              "initiator": "script",
+              "transfer": 4538,
+              "encoded": 4238,
+              "decoded": 11306,
+              "start": 9,
+              "duration": 14.199999999982538
+            },
+            {
+              "path": "/annual-report-data.js",
+              "initiator": "script",
+              "transfer": 2481,
+              "encoded": 2181,
+              "decoded": 5365,
+              "start": 9,
+              "duration": 14
+            },
+            {
+              "path": "/annual-report-ui.js",
+              "initiator": "script",
+              "transfer": 2315,
+              "encoded": 2015,
+              "decoded": 4470,
+              "start": 9,
+              "duration": 18
+            },
+            {
+              "path": "/research-intelligence-ui.js",
+              "initiator": "script",
+              "transfer": 2005,
+              "encoded": 1705,
+              "decoded": 4171,
+              "start": 8.699999999982538,
+              "duration": 9.300000000017462
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 8.89999999999418,
+              "duration": 11.39999999999418
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 648464,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                599667
+              ],
+              [
+                "/v2-app.dashboard.optimized.js",
+                33055
+              ],
+              [
+                "/collaboration-intelligence.js",
+                8253
+              ],
+              [
+                "/owner-emphasis.js",
+                3216
+              ],
+              [
+                "/annual-report-ui.js",
+                2131
+              ],
+              [
+                "/dashboard-live.html",
+                1072
+              ],
+              [
+                "/scholarly-service-intelligence.js",
+                1070
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 933,
+                "functions": 3,
+                "ranges": 11,
+                "executedRanges": 3
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 552,
+                "functions": 4,
+                "ranges": 6,
+                "executedRanges": 5
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 636,
+                "functions": 5,
+                "ranges": 9,
+                "executedRanges": 6
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 464,
+                "functions": 3,
+                "ranges": 6,
+                "executedRanges": 3
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 49,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-home-data.optimized.js",
+                "sourceBytes": 225964,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-app.dashboard.optimized.js",
+                "sourceBytes": 57812,
+                "functions": 169,
+                "ranges": 336,
+                "executedRanges": 136
+              },
+              {
+                "path": "/research-intelligence.js",
+                "sourceBytes": 14271,
+                "functions": 20,
+                "ranges": 20,
+                "executedRanges": 2
+              },
+              {
+                "path": "/research-intelligence-ui.js",
+                "sourceBytes": 4171,
+                "functions": 20,
+                "ranges": 29,
+                "executedRanges": 7
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 9,
+                "ranges": 29,
+                "executedRanges": 19
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 58,
+                "ranges": 130,
+                "executedRanges": 78
+              },
+              {
+                "path": "/scholarly-service-intelligence.js",
+                "sourceBytes": 11306,
+                "functions": 43,
+                "ranges": 74,
+                "executedRanges": 33
+              },
+              {
+                "path": "/annual-report-data.js",
+                "sourceBytes": 5365,
+                "functions": 39,
+                "ranges": 61,
+                "executedRanges": 49
+              },
+              {
+                "path": "/annual-report-ui.js",
+                "sourceBytes": 4470,
+                "functions": 18,
+                "ranges": 35,
+                "executedRanges": 19
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              }
+            ]
+          }
+        },
+        {
+          "route": "network.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.033017,
+            "TaskDuration": 0.121977,
+            "LayoutDuration": 0.027165,
+            "RecalcStyleDuration": 0.011619,
+            "JSHeapUsedSize": 3122064,
+            "Nodes": 2493,
+            "JSEventListeners": 102
+          },
+          "medianDomElements": 950,
+          "medianLongTaskMs": 59,
+          "scriptResources": [
+            {
+              "path": "/v2-app.js",
+              "initiator": "script",
+              "transfer": 97942,
+              "encoded": 97642,
+              "decoded": 395808,
+              "start": 7.600000000005821,
+              "duration": 31.39999999999418
+            },
+            {
+              "path": "/v2-data.js",
+              "initiator": "script",
+              "transfer": 57977,
+              "encoded": 57677,
+              "decoded": 221382,
+              "start": 7.600000000005821,
+              "duration": 23.800000000017462
+            },
+            {
+              "path": "/data.js",
+              "initiator": "script",
+              "transfer": 22839,
+              "encoded": 22539,
+              "decoded": 115713,
+              "start": 7.400000000023283,
+              "duration": 33.09999999997672
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 7.7000000000116415,
+              "duration": 19
+            },
+            {
+              "path": "/extra-data.js",
+              "initiator": "script",
+              "transfer": 7134,
+              "encoded": 6834,
+              "decoded": 22504,
+              "start": 7.400000000023283,
+              "duration": 33.89999999999418
+            },
+            {
+              "path": "/coursework-data.js",
+              "initiator": "script",
+              "transfer": 4990,
+              "encoded": 4690,
+              "decoded": 16536,
+              "start": 7.5,
+              "duration": 16.60000000000582
+            },
+            {
+              "path": "/network-evidence-context.js",
+              "initiator": "script",
+              "transfer": 4205,
+              "encoded": 3905,
+              "decoded": 10097,
+              "start": 7.800000000017462,
+              "duration": 18.89999999999418
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 7.900000000023283,
+              "duration": 32.39999999999418
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 671124,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                619963
+              ],
+              [
+                "/v2-app.js",
+                42615
+              ],
+              [
+                "/collaboration-intelligence.js",
+                6413
+              ],
+              [
+                "/owner-emphasis.js",
+                2133
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/data.js",
+                "sourceBytes": 115713,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/extra-data.js",
+                "sourceBytes": 22504,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/coursework-data.js",
+                "sourceBytes": 16536,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-data.js",
+                "sourceBytes": 221382,
+                "functions": 23,
+                "ranges": 98,
+                "executedRanges": 34
+              },
+              {
+                "path": "/v2-app.js",
+                "sourceBytes": 395808,
+                "functions": 258,
+                "ranges": 424,
+                "executedRanges": 135
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 71,
+                "ranges": 171,
+                "executedRanges": 119
+              },
+              {
+                "path": "/network-evidence-context.js",
+                "sourceBytes": 10097,
+                "functions": 14,
+                "ranges": 23,
+                "executedRanges": 9
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 6,
+                "ranges": 23,
+                "executedRanges": 13
+              }
+            ]
+          }
+        },
+        {
+          "route": "search.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.022643,
+            "TaskDuration": 0.067734,
+            "LayoutDuration": 0.013259,
+            "RecalcStyleDuration": 0.005104,
+            "JSHeapUsedSize": 2835168,
+            "Nodes": 991,
+            "JSEventListeners": 42
+          },
+          "medianDomElements": 466,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-data.js",
+              "initiator": "script",
+              "transfer": 57977,
+              "encoded": 57677,
+              "decoded": 221382,
+              "start": 8.300000000017462,
+              "duration": 14.299999999988358
+            },
+            {
+              "path": "/data.js",
+              "initiator": "script",
+              "transfer": 22839,
+              "encoded": 22539,
+              "decoded": 115713,
+              "start": 8.200000000011642,
+              "duration": 9.60000000000582
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 8.400000000023283,
+              "duration": 12.89999999999418
+            },
+            {
+              "path": "/extra-data.js",
+              "initiator": "script",
+              "transfer": 7134,
+              "encoded": 6834,
+              "decoded": 22504,
+              "start": 8.300000000017462,
+              "duration": 10.299999999988358
+            },
+            {
+              "path": "/coursework-data.js",
+              "initiator": "script",
+              "transfer": 4990,
+              "encoded": 4690,
+              "decoded": 16536,
+              "start": 8.300000000017462,
+              "duration": 11
+            },
+            {
+              "path": "/research-intelligence.js",
+              "initiator": "script",
+              "transfer": 5514,
+              "encoded": 5214,
+              "decoded": 14271,
+              "start": 8.60000000000582,
+              "duration": 17.89999999999418
+            },
+            {
+              "path": "/accessibility.js",
+              "initiator": "script",
+              "transfer": 3857,
+              "encoded": 3557,
+              "decoded": 11765,
+              "start": 8.800000000017462,
+              "duration": 17.39999999999418
+            },
+            {
+              "path": "/scholarly-service-intelligence.js",
+              "initiator": "script",
+              "transfer": 4538,
+              "encoded": 4238,
+              "decoded": 11306,
+              "start": 8.400000000023283,
+              "duration": 13.39999999999418
+            },
+            {
+              "path": "/annual-report-data.js",
+              "initiator": "script",
+              "transfer": 2481,
+              "encoded": 2181,
+              "decoded": 5365,
+              "start": 8.60000000000582,
+              "duration": 17.20000000001164
+            },
+            {
+              "path": "/research-intelligence-ui.js",
+              "initiator": "script",
+              "transfer": 2005,
+              "encoded": 1705,
+              "decoded": 4171,
+              "start": 8.700000000011642,
+              "duration": 17.39999999999418
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 8.800000000017462,
+              "duration": 17.39999999999418
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 605115,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                578597
+              ],
+              [
+                "/collaboration-intelligence.js",
+                8806
+              ],
+              [
+                "/v2-data.js",
+                5400
+              ],
+              [
+                "/owner-emphasis.js",
+                3754
+              ],
+              [
+                "/accessibility.js",
+                3223
+              ],
+              [
+                "/research-intelligence.js",
+                3200
+              ],
+              [
+                "/scholarly-service-intelligence.js",
+                1070
+              ],
+              [
+                "/research-intelligence-ui.js",
+                1065
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/data.js",
+                "sourceBytes": 115713,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/extra-data.js",
+                "sourceBytes": 22504,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/coursework-data.js",
+                "sourceBytes": 16536,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-data.js",
+                "sourceBytes": 221382,
+                "functions": 23,
+                "ranges": 98,
+                "executedRanges": 34
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 57,
+                "ranges": 124,
+                "executedRanges": 76
+              },
+              {
+                "path": "/scholarly-service-intelligence.js",
+                "sourceBytes": 11306,
+                "functions": 42,
+                "ranges": 66,
+                "executedRanges": 30
+              },
+              {
+                "path": "/annual-report-data.js",
+                "sourceBytes": 5365,
+                "functions": 39,
+                "ranges": 61,
+                "executedRanges": 49
+              },
+              {
+                "path": "/research-intelligence.js",
+                "sourceBytes": 14271,
+                "functions": 60,
+                "ranges": 91,
+                "executedRanges": 63
+              },
+              {
+                "path": "/research-intelligence-ui.js",
+                "sourceBytes": 4171,
+                "functions": 22,
+                "ranges": 33,
+                "executedRanges": 14
+              },
+              {
+                "path": "/accessibility.js",
+                "sourceBytes": 11765,
+                "functions": 34,
+                "ranges": 49,
+                "executedRanges": 16
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 9,
+                "ranges": 28,
+                "executedRanges": 18
+              }
+            ]
+          }
+        },
+        {
+          "route": "cv.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.016575,
+            "TaskDuration": 0.086404,
+            "LayoutDuration": 0.022797,
+            "RecalcStyleDuration": 0.007769,
+            "JSHeapUsedSize": 2957968,
+            "Nodes": 1251,
+            "JSEventListeners": 40
+          },
+          "medianDomElements": 625,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-data.js",
+              "initiator": "script",
+              "transfer": 57977,
+              "encoded": 57677,
+              "decoded": 221382,
+              "start": 8.699999999982538,
+              "duration": 15.700000000011642
+            },
+            {
+              "path": "/data.js",
+              "initiator": "script",
+              "transfer": 22839,
+              "encoded": 22539,
+              "decoded": 115713,
+              "start": 8.5,
+              "duration": 11.699999999982538
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 9,
+              "duration": 14.799999999988358
+            },
+            {
+              "path": "/extra-data.js",
+              "initiator": "script",
+              "transfer": 7134,
+              "encoded": 6834,
+              "decoded": 22504,
+              "start": 8.599999999976717,
+              "duration": 11.300000000017462
+            },
+            {
+              "path": "/coursework-data.js",
+              "initiator": "script",
+              "transfer": 4990,
+              "encoded": 4690,
+              "decoded": 16536,
+              "start": 8.599999999976717,
+              "duration": 11.5
+            },
+            {
+              "path": "/accessibility.js",
+              "initiator": "script",
+              "transfer": 3857,
+              "encoded": 3557,
+              "decoded": 11765,
+              "start": 8.799999999988358,
+              "duration": 14.200000000011642
+            },
+            {
+              "path": "/scholarly-service-intelligence.js",
+              "initiator": "script",
+              "transfer": 4538,
+              "encoded": 4238,
+              "decoded": 11306,
+              "start": 9,
+              "duration": 15
+            },
+            {
+              "path": "/annual-report-data.js",
+              "initiator": "script",
+              "transfer": 2481,
+              "encoded": 2181,
+              "decoded": 5365,
+              "start": 9.099999999976717,
+              "duration": 14.200000000011642
+            },
+            {
+              "path": "/annual-report-ui.js",
+              "initiator": "script",
+              "transfer": 2315,
+              "encoded": 2015,
+              "decoded": 4470,
+              "start": 9.199999999982538,
+              "duration": 16.39999999999418
+            },
+            {
+              "path": "/application-centre.js",
+              "initiator": "script",
+              "transfer": 1917,
+              "encoded": 1617,
+              "decoded": 3518,
+              "start": 8.799999999988358,
+              "duration": 14.10000000000582
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 9,
+              "duration": 17.099999999976717
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 619235,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                585116
+              ],
+              [
+                "/accessibility.js",
+                13913
+              ],
+              [
+                "/v2-data.js",
+                6571
+              ],
+              [
+                "/collaboration-intelligence.js",
+                6360
+              ],
+              [
+                "/cv.html",
+                2923
+              ],
+              [
+                "/owner-emphasis.js",
+                2143
+              ],
+              [
+                "/application-centre.js",
+                1137
+              ],
+              [
+                "/annual-report-data.js",
+                1072
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/data.js",
+                "sourceBytes": 115713,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/extra-data.js",
+                "sourceBytes": 22504,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/coursework-data.js",
+                "sourceBytes": 16536,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-data.js",
+                "sourceBytes": 221382,
+                "functions": 23,
+                "ranges": 98,
+                "executedRanges": 34
+              },
+              {
+                "path": "/cv.html",
+                "sourceBytes": 8497,
+                "functions": 28,
+                "ranges": 115,
+                "executedRanges": 51
+              },
+              {
+                "path": "/application-centre.js",
+                "sourceBytes": 3518,
+                "functions": 7,
+                "ranges": 14,
+                "executedRanges": 9
+              },
+              {
+                "path": "/accessibility.js",
+                "sourceBytes": 11765,
+                "functions": 34,
+                "ranges": 49,
+                "executedRanges": 16
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 58,
+                "ranges": 128,
+                "executedRanges": 78
+              },
+              {
+                "path": "/scholarly-service-intelligence.js",
+                "sourceBytes": 11306,
+                "functions": 43,
+                "ranges": 72,
+                "executedRanges": 33
+              },
+              {
+                "path": "/annual-report-data.js",
+                "sourceBytes": 5365,
+                "functions": 39,
+                "ranges": 61,
+                "executedRanges": 49
+              },
+              {
+                "path": "/annual-report-ui.js",
+                "sourceBytes": 4470,
+                "functions": 17,
+                "ranges": 23,
+                "executedRanges": 6
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 8,
+                "ranges": 27,
+                "executedRanges": 15
+              }
+            ]
+          }
+        },
+        {
+          "route": "research.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.023723,
+            "TaskDuration": 0.107286,
+            "LayoutDuration": 0.028009,
+            "RecalcStyleDuration": 0.012543,
+            "JSHeapUsedSize": 2583704,
+            "Nodes": 1404,
+            "JSEventListeners": 95
+          },
+          "medianDomElements": 688,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-app.js",
+              "initiator": "script",
+              "transfer": 97942,
+              "encoded": 97642,
+              "decoded": 395808,
+              "start": 8.39999999999418,
+              "duration": 15.200000000011642
+            },
+            {
+              "path": "/v2-data.js",
+              "initiator": "script",
+              "transfer": 57977,
+              "encoded": 57677,
+              "decoded": 221382,
+              "start": 8.299999999988358,
+              "duration": 14.200000000011642
+            },
+            {
+              "path": "/data.js",
+              "initiator": "script",
+              "transfer": 22839,
+              "encoded": 22539,
+              "decoded": 115713,
+              "start": 8.10000000000582,
+              "duration": 10.799999999988358
+            },
+            {
+              "path": "/extra-data.js",
+              "initiator": "script",
+              "transfer": 7134,
+              "encoded": 6834,
+              "decoded": 22504,
+              "start": 8.299999999988358,
+              "duration": 9.800000000017462
+            },
+            {
+              "path": "/coursework-data.js",
+              "initiator": "script",
+              "transfer": 4990,
+              "encoded": 4690,
+              "decoded": 16536,
+              "start": 8.299999999988358,
+              "duration": 10.10000000000582
+            },
+            {
+              "path": "/research-evidence-explorer.js",
+              "initiator": "script",
+              "transfer": 4033,
+              "encoded": 3733,
+              "decoded": 9426,
+              "start": 8.5,
+              "duration": 13.60000000000582
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 8.5,
+              "duration": 13.39999999999418
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 640365,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                592065
+              ],
+              [
+                "/v2-app.js",
+                43690
+              ],
+              [
+                "/research-evidence-explorer.js",
+                2469
+              ],
+              [
+                "/owner-emphasis.js",
+                1082
+              ],
+              [
+                "/v2-data.js",
+                1059
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/data.js",
+                "sourceBytes": 115713,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/extra-data.js",
+                "sourceBytes": 22504,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/coursework-data.js",
+                "sourceBytes": 16536,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-data.js",
+                "sourceBytes": 221382,
+                "functions": 23,
+                "ranges": 98,
+                "executedRanges": 34
+              },
+              {
+                "path": "/v2-app.js",
+                "sourceBytes": 395808,
+                "functions": 267,
+                "ranges": 438,
+                "executedRanges": 132
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 8,
+                "ranges": 27,
+                "executedRanges": 16
+              },
+              {
+                "path": "/research-evidence-explorer.js",
+                "sourceBytes": 9426,
+                "functions": 50,
+                "ranges": 101,
+                "executedRanges": 81
+              }
+            ]
+          }
+        },
+        {
+          "route": "ask-razu.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.021247,
+            "TaskDuration": 0.083291,
+            "LayoutDuration": 0.017166,
+            "RecalcStyleDuration": 0.006703,
+            "JSHeapUsedSize": 2711284,
+            "Nodes": 664,
+            "JSEventListeners": 95
+          },
+          "medianDomElements": 299,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-app.js",
+              "initiator": "script",
+              "transfer": 97942,
+              "encoded": 97642,
+              "decoded": 395808,
+              "start": 10,
+              "duration": 28
+            },
+            {
+              "path": "/v2-data.js",
+              "initiator": "script",
+              "transfer": 57977,
+              "encoded": 57677,
+              "decoded": 221382,
+              "start": 9.599999999976717,
+              "duration": 19.5
+            },
+            {
+              "path": "/data.js",
+              "initiator": "script",
+              "transfer": 22839,
+              "encoded": 22539,
+              "decoded": 115713,
+              "start": 9.5,
+              "duration": 18.39999999999418
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 9.699999999982538,
+              "duration": 19.300000000017462
+            },
+            {
+              "path": "/extra-data.js",
+              "initiator": "script",
+              "transfer": 7134,
+              "encoded": 6834,
+              "decoded": 22504,
+              "start": 9.5,
+              "duration": 18
+            },
+            {
+              "path": "/coursework-data.js",
+              "initiator": "script",
+              "transfer": 4990,
+              "encoded": 4690,
+              "decoded": 16536,
+              "start": 9.599999999976717,
+              "duration": 18
+            },
+            {
+              "path": "/ask-razu-ui.js",
+              "initiator": "script",
+              "transfer": 5325,
+              "encoded": 5025,
+              "decoded": 14916,
+              "start": 9.699999999982538,
+              "duration": 19.20000000001164
+            },
+            {
+              "path": "/research-intelligence.js",
+              "initiator": "script",
+              "transfer": 5514,
+              "encoded": 5214,
+              "decoded": 14271,
+              "start": 9.89999999999418,
+              "duration": 27.29999999998836
+            },
+            {
+              "path": "/scholarly-service-intelligence.js",
+              "initiator": "script",
+              "transfer": 4538,
+              "encoded": 4238,
+              "decoded": 11306,
+              "start": 9.799999999988358,
+              "duration": 27.39999999999418
+            },
+            {
+              "path": "/annual-report-data.js",
+              "initiator": "script",
+              "transfer": 2481,
+              "encoded": 2181,
+              "decoded": 5365,
+              "start": 9.799999999988358,
+              "duration": 26.89999999999418
+            },
+            {
+              "path": "/research-intelligence-ui.js",
+              "initiator": "script",
+              "transfer": 2005,
+              "encoded": 1705,
+              "decoded": 4171,
+              "start": 10,
+              "duration": 26.89999999999418
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 10.099999999976717,
+              "duration": 26.800000000017462
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 625767,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                583037
+              ],
+              [
+                "/v2-app.js",
+                31025
+              ],
+              [
+                "/collaboration-intelligence.js",
+                8488
+              ],
+              [
+                "/owner-emphasis.js",
+                1085
+              ],
+              [
+                "/v2-data.js",
+                1070
+              ],
+              [
+                "/scholarly-service-intelligence.js",
+                1062
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/data.js",
+                "sourceBytes": 115713,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/extra-data.js",
+                "sourceBytes": 22504,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/coursework-data.js",
+                "sourceBytes": 16536,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-data.js",
+                "sourceBytes": 221382,
+                "functions": 23,
+                "ranges": 98,
+                "executedRanges": 34
+              },
+              {
+                "path": "/ask-razu-ui.js",
+                "sourceBytes": 14916,
+                "functions": 10,
+                "ranges": 13,
+                "executedRanges": 5
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 57,
+                "ranges": 125,
+                "executedRanges": 76
+              },
+              {
+                "path": "/scholarly-service-intelligence.js",
+                "sourceBytes": 11306,
+                "functions": 42,
+                "ranges": 66,
+                "executedRanges": 30
+              },
+              {
+                "path": "/annual-report-data.js",
+                "sourceBytes": 5365,
+                "functions": 7,
+                "ranges": 7,
+                "executedRanges": 2
+              },
+              {
+                "path": "/research-intelligence.js",
+                "sourceBytes": 14271,
+                "functions": 20,
+                "ranges": 20,
+                "executedRanges": 2
+              },
+              {
+                "path": "/v2-app.js",
+                "sourceBytes": 395808,
+                "functions": 240,
+                "ranges": 359,
+                "executedRanges": 84
+              },
+              {
+                "path": "/research-intelligence-ui.js",
+                "sourceBytes": 4171,
+                "functions": 20,
+                "ranges": 29,
+                "executedRanges": 7
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 6,
+                "ranges": 23,
+                "executedRanges": 13
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "summary": [
+        {
+          "route": "index.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.044151,
+            "TaskDuration": 0.16528,
+            "LayoutDuration": 0.057114,
+            "RecalcStyleDuration": 0.021676,
+            "JSHeapUsedSize": 3158444,
+            "Nodes": 2881,
+            "JSEventListeners": 119
+          },
+          "medianDomElements": 1313,
+          "medianLongTaskMs": 71,
+          "scriptResources": [
+            {
+              "path": "/v2-home-data.optimized.js",
+              "initiator": "script",
+              "transfer": 57803,
+              "encoded": 57503,
+              "decoded": 225964,
+              "start": 12.69999999999709,
+              "duration": 46.19999999999709
+            },
+            {
+              "path": "/v2-app.home.optimized.js",
+              "initiator": "script",
+              "transfer": 24887,
+              "encoded": 24587,
+              "decoded": 82149,
+              "start": 12.80000000000291,
+              "duration": 21.59999999999127
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 13,
+              "duration": 51.39999999999418
+            },
+            {
+              "path": "/scholarly-service-intelligence.js",
+              "initiator": "script",
+              "transfer": 4538,
+              "encoded": 4238,
+              "decoded": 11306,
+              "start": 13.10000000000582,
+              "duration": 51.59999999999127
+            },
+            {
+              "path": "/collection-views.js",
+              "initiator": "script",
+              "transfer": 3276,
+              "encoded": 2976,
+              "decoded": 9577,
+              "start": 12.89999999999418,
+              "duration": 43.90000000000873
+            },
+            {
+              "path": "/annual-report-data.js",
+              "initiator": "script",
+              "transfer": 2481,
+              "encoded": 2181,
+              "decoded": 5365,
+              "start": 13.19999999999709,
+              "duration": 51.30000000000291
+            },
+            {
+              "path": "/annual-report-ui.js",
+              "initiator": "script",
+              "transfer": 2315,
+              "encoded": 2015,
+              "decoded": 4470,
+              "start": 13.19999999999709,
+              "duration": 50.30000000000291
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 13,
+              "duration": 45.30000000000291
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 703718,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                622435
+              ],
+              [
+                "/v2-app.home.optimized.js",
+                69864
+              ],
+              [
+                "/collaboration-intelligence.js",
+                3219
+              ],
+              [
+                "/index.html",
+                2182
+              ],
+              [
+                "/owner-emphasis.js",
+                2151
+              ],
+              [
+                "/collection-views.js",
+                1722
+              ],
+              [
+                "/annual-report-data.js",
+                1078
+              ],
+              [
+                "/scholarly-service-intelligence.js",
+                1067
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/index.html",
+                "sourceBytes": 933,
+                "functions": 3,
+                "ranges": 11,
+                "executedRanges": 3
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 464,
+                "functions": 3,
+                "ranges": 5,
+                "executedRanges": 3
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 552,
+                "functions": 4,
+                "ranges": 6,
+                "executedRanges": 5
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 636,
+                "functions": 5,
+                "ranges": 10,
+                "executedRanges": 4
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 45,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-home-data.optimized.js",
+                "sourceBytes": 225964,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-app.home.optimized.js",
+                "sourceBytes": 82149,
+                "functions": 209,
+                "ranges": 510,
+                "executedRanges": 200
+              },
+              {
+                "path": "/collection-views.js",
+                "sourceBytes": 9577,
+                "functions": 25,
+                "ranges": 50,
+                "executedRanges": 22
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 8,
+                "ranges": 27,
+                "executedRanges": 16
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 58,
+                "ranges": 130,
+                "executedRanges": 78
+              },
+              {
+                "path": "/scholarly-service-intelligence.js",
+                "sourceBytes": 11306,
+                "functions": 43,
+                "ranges": 74,
+                "executedRanges": 33
+              },
+              {
+                "path": "/annual-report-data.js",
+                "sourceBytes": 5365,
+                "functions": 39,
+                "ranges": 61,
+                "executedRanges": 49
+              },
+              {
+                "path": "/annual-report-ui.js",
+                "sourceBytes": 4470,
+                "functions": 17,
+                "ranges": 24,
+                "executedRanges": 6
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/index.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              }
+            ]
+          }
+        },
+        {
+          "route": "publications.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.035364,
+            "TaskDuration": 0.166222,
+            "LayoutDuration": 0.030572,
+            "RecalcStyleDuration": 0.023046,
+            "JSHeapUsedSize": 2330608,
+            "Nodes": 2327,
+            "JSEventListeners": 102
+          },
+          "medianDomElements": 991,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-home-data.optimized.js",
+              "initiator": "script",
+              "transfer": 57803,
+              "encoded": 57503,
+              "decoded": 225964,
+              "start": 10.30000000000291,
+              "duration": 16.69999999999709
+            },
+            {
+              "path": "/v2-app.publications.optimized.js",
+              "initiator": "script",
+              "transfer": 21954,
+              "encoded": 21654,
+              "decoded": 65675,
+              "start": 10.30000000000291,
+              "duration": 9
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 10.69999999999709,
+              "duration": 22.30000000000291
+            },
+            {
+              "path": "/research-intelligence.js",
+              "initiator": "script",
+              "transfer": 5514,
+              "encoded": 5214,
+              "decoded": 14271,
+              "start": 10.5,
+              "duration": 21.89999999999418
+            },
+            {
+              "path": "/research-intelligence-ui.js",
+              "initiator": "script",
+              "transfer": 2005,
+              "encoded": 1705,
+              "decoded": 4171,
+              "start": 10.5,
+              "duration": 21.59999999999127
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 10.599999999991269,
+              "duration": 21.60000000000582
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 685469,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                607078
+              ],
+              [
+                "/v2-app.publications.optimized.js",
+                68417
+              ],
+              [
+                "/collaboration-intelligence.js",
+                4423
+              ],
+              [
+                "/owner-emphasis.js",
+                2285
+              ],
+              [
+                "/v2-home-data.optimized.js",
+                1121
+              ],
+              [
+                "/research-intelligence-ui.js",
+                1083
+              ],
+              [
+                "/publications.html",
+                1062
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/publications.html",
+                "sourceBytes": 933,
+                "functions": 3,
+                "ranges": 11,
+                "executedRanges": 3
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 552,
+                "functions": 4,
+                "ranges": 6,
+                "executedRanges": 5
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 635,
+                "functions": 5,
+                "ranges": 10,
+                "executedRanges": 4
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 464,
+                "functions": 3,
+                "ranges": 5,
+                "executedRanges": 3
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 49,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-home-data.optimized.js",
+                "sourceBytes": 225964,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-app.publications.optimized.js",
+                "sourceBytes": 65675,
+                "functions": 171,
+                "ranges": 290,
+                "executedRanges": 108
+              },
+              {
+                "path": "/research-intelligence.js",
+                "sourceBytes": 14271,
+                "functions": 27,
+                "ranges": 36,
+                "executedRanges": 11
+              },
+              {
+                "path": "/research-intelligence-ui.js",
+                "sourceBytes": 4171,
+                "functions": 22,
+                "ranges": 32,
+                "executedRanges": 12
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 8,
+                "ranges": 27,
+                "executedRanges": 16
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 58,
+                "ranges": 130,
+                "executedRanges": 78
+              },
+              {
+                "path": "/publications.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              }
+            ]
+          }
+        },
+        {
+          "route": "dashboard-live.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.031801,
+            "TaskDuration": 0.119216,
+            "LayoutDuration": 0.0276,
+            "RecalcStyleDuration": 0.014144,
+            "JSHeapUsedSize": 2694816,
+            "Nodes": 1544,
+            "JSEventListeners": 86
+          },
+          "medianDomElements": 764,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-home-data.optimized.js",
+              "initiator": "script",
+              "transfer": 57803,
+              "encoded": 57503,
+              "decoded": 225964,
+              "start": 7.2000000000116415,
+              "duration": 13.39999999999418
+            },
+            {
+              "path": "/v2-app.dashboard.optimized.js",
+              "initiator": "script",
+              "transfer": 19791,
+              "encoded": 19491,
+              "decoded": 57812,
+              "start": 7.2000000000116415,
+              "duration": 8.599999999991269
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 7.5,
+              "duration": 22.20000000001164
+            },
+            {
+              "path": "/research-intelligence.js",
+              "initiator": "script",
+              "transfer": 5514,
+              "encoded": 5214,
+              "decoded": 14271,
+              "start": 7.2000000000116415,
+              "duration": 16.69999999999709
+            },
+            {
+              "path": "/scholarly-service-intelligence.js",
+              "initiator": "script",
+              "transfer": 4538,
+              "encoded": 4238,
+              "decoded": 11306,
+              "start": 7.5,
+              "duration": 22.40000000000873
+            },
+            {
+              "path": "/annual-report-data.js",
+              "initiator": "script",
+              "transfer": 2481,
+              "encoded": 2181,
+              "decoded": 5365,
+              "start": 7.600000000005821,
+              "duration": 22
+            },
+            {
+              "path": "/annual-report-ui.js",
+              "initiator": "script",
+              "transfer": 2315,
+              "encoded": 2015,
+              "decoded": 4470,
+              "start": 7.600000000005821,
+              "duration": 22
+            },
+            {
+              "path": "/research-intelligence-ui.js",
+              "initiator": "script",
+              "transfer": 2005,
+              "encoded": 1705,
+              "decoded": 4171,
+              "start": 7.30000000000291,
+              "duration": 20.90000000000873
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 7.400000000008731,
+              "duration": 21.69999999999709
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 667870,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                612004
+              ],
+              [
+                "/v2-app.dashboard.optimized.js",
+                43870
+              ],
+              [
+                "/owner-emphasis.js",
+                3228
+              ],
+              [
+                "/collaboration-intelligence.js",
+                3205
+              ],
+              [
+                "/scholarly-service-intelligence.js",
+                1308
+              ],
+              [
+                "/annual-report-ui.js",
+                1082
+              ],
+              [
+                "/research-intelligence-ui.js",
+                1070
+              ],
+              [
+                "/dashboard-live.html",
+                1061
+              ],
+              [
+                "/v2-home-data.optimized.js",
+                1042
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 933,
+                "functions": 3,
+                "ranges": 11,
+                "executedRanges": 3
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 552,
+                "functions": 4,
+                "ranges": 6,
+                "executedRanges": 5
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 636,
+                "functions": 5,
+                "ranges": 10,
+                "executedRanges": 4
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 51,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 464,
+                "functions": 3,
+                "ranges": 5,
+                "executedRanges": 3
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 49,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-home-data.optimized.js",
+                "sourceBytes": 225964,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-app.dashboard.optimized.js",
+                "sourceBytes": 57812,
+                "functions": 169,
+                "ranges": 338,
+                "executedRanges": 136
+              },
+              {
+                "path": "/research-intelligence.js",
+                "sourceBytes": 14271,
+                "functions": 20,
+                "ranges": 20,
+                "executedRanges": 2
+              },
+              {
+                "path": "/research-intelligence-ui.js",
+                "sourceBytes": 4171,
+                "functions": 20,
+                "ranges": 29,
+                "executedRanges": 7
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 9,
+                "ranges": 29,
+                "executedRanges": 19
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 58,
+                "ranges": 130,
+                "executedRanges": 78
+              },
+              {
+                "path": "/scholarly-service-intelligence.js",
+                "sourceBytes": 11306,
+                "functions": 43,
+                "ranges": 74,
+                "executedRanges": 33
+              },
+              {
+                "path": "/annual-report-data.js",
+                "sourceBytes": 5365,
+                "functions": 39,
+                "ranges": 61,
+                "executedRanges": 49
+              },
+              {
+                "path": "/annual-report-ui.js",
+                "sourceBytes": 4470,
+                "functions": 18,
+                "ranges": 35,
+                "executedRanges": 18
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/dashboard-live.html",
+                "sourceBytes": 16,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              }
+            ]
+          }
+        },
+        {
+          "route": "network.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.031943,
+            "TaskDuration": 0.131797,
+            "LayoutDuration": 0.030092,
+            "RecalcStyleDuration": 0.011891,
+            "JSHeapUsedSize": 2606820,
+            "Nodes": 2495,
+            "JSEventListeners": 102
+          },
+          "medianDomElements": 950,
+          "medianLongTaskMs": 62,
+          "scriptResources": [
+            {
+              "path": "/v2-app.js",
+              "initiator": "script",
+              "transfer": 97942,
+              "encoded": 97642,
+              "decoded": 395808,
+              "start": 6.69999999999709,
+              "duration": 34.5
+            },
+            {
+              "path": "/v2-data.js",
+              "initiator": "script",
+              "transfer": 57977,
+              "encoded": 57677,
+              "decoded": 221382,
+              "start": 6.600000000005821,
+              "duration": 24.09999999999127
+            },
+            {
+              "path": "/data.js",
+              "initiator": "script",
+              "transfer": 22839,
+              "encoded": 22539,
+              "decoded": 115713,
+              "start": 5.899999999994179,
+              "duration": 20
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 6.80000000000291,
+              "duration": 31.30000000000291
+            },
+            {
+              "path": "/extra-data.js",
+              "initiator": "script",
+              "transfer": 7134,
+              "encoded": 6834,
+              "decoded": 22504,
+              "start": 6,
+              "duration": 35.69999999999709
+            },
+            {
+              "path": "/coursework-data.js",
+              "initiator": "script",
+              "transfer": 4990,
+              "encoded": 4690,
+              "decoded": 16536,
+              "start": 6.5,
+              "duration": 17.10000000000582
+            },
+            {
+              "path": "/network-evidence-context.js",
+              "initiator": "script",
+              "transfer": 4205,
+              "encoded": 3905,
+              "decoded": 10097,
+              "start": 6.899999999994179,
+              "duration": 34.5
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 7,
+              "duration": 34.39999999999418
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 687993,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                631375
+              ],
+              [
+                "/v2-app.js",
+                44799
+              ],
+              [
+                "/collaboration-intelligence.js",
+                6388
+              ],
+              [
+                "/v2-data.js",
+                2130
+              ],
+              [
+                "/owner-emphasis.js",
+                2122
+              ],
+              [
+                "/network-evidence-context.js",
+                1065
+              ],
+              [
+                "/data.js",
+                114
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/data.js",
+                "sourceBytes": 115713,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/extra-data.js",
+                "sourceBytes": 22504,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/coursework-data.js",
+                "sourceBytes": 16536,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-data.js",
+                "sourceBytes": 221382,
+                "functions": 23,
+                "ranges": 98,
+                "executedRanges": 34
+              },
+              {
+                "path": "/v2-app.js",
+                "sourceBytes": 395808,
+                "functions": 258,
+                "ranges": 424,
+                "executedRanges": 135
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 71,
+                "ranges": 171,
+                "executedRanges": 119
+              },
+              {
+                "path": "/network-evidence-context.js",
+                "sourceBytes": 10097,
+                "functions": 14,
+                "ranges": 23,
+                "executedRanges": 9
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 6,
+                "ranges": 23,
+                "executedRanges": 13
+              }
+            ]
+          }
+        },
+        {
+          "route": "search.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.023203,
+            "TaskDuration": 0.071384,
+            "LayoutDuration": 0.016129,
+            "RecalcStyleDuration": 0.005417,
+            "JSHeapUsedSize": 2812604,
+            "Nodes": 991,
+            "JSEventListeners": 42
+          },
+          "medianDomElements": 466,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-data.js",
+              "initiator": "script",
+              "transfer": 57977,
+              "encoded": 57677,
+              "decoded": 221382,
+              "start": 6.19999999999709,
+              "duration": 17.80000000000291
+            },
+            {
+              "path": "/data.js",
+              "initiator": "script",
+              "transfer": 22839,
+              "encoded": 22539,
+              "decoded": 115713,
+              "start": 6.099999999991269,
+              "duration": 11.900000000008731
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 6.19999999999709,
+              "duration": 17
+            },
+            {
+              "path": "/extra-data.js",
+              "initiator": "script",
+              "transfer": 7134,
+              "encoded": 6834,
+              "decoded": 22504,
+              "start": 6.099999999991269,
+              "duration": 16.69999999999709
+            },
+            {
+              "path": "/coursework-data.js",
+              "initiator": "script",
+              "transfer": 4990,
+              "encoded": 4690,
+              "decoded": 16536,
+              "start": 6.19999999999709,
+              "duration": 16.59999999999127
+            },
+            {
+              "path": "/research-intelligence.js",
+              "initiator": "script",
+              "transfer": 5514,
+              "encoded": 5214,
+              "decoded": 14271,
+              "start": 6.5,
+              "duration": 18.59999999999127
+            },
+            {
+              "path": "/accessibility.js",
+              "initiator": "script",
+              "transfer": 3857,
+              "encoded": 3557,
+              "decoded": 11765,
+              "start": 6.599999999991269,
+              "duration": 19
+            },
+            {
+              "path": "/scholarly-service-intelligence.js",
+              "initiator": "script",
+              "transfer": 4538,
+              "encoded": 4238,
+              "decoded": 11306,
+              "start": 6.2999999999883585,
+              "duration": 17
+            },
+            {
+              "path": "/annual-report-data.js",
+              "initiator": "script",
+              "transfer": 2481,
+              "encoded": 2181,
+              "decoded": 5365,
+              "start": 6.399999999994179,
+              "duration": 16.30000000000291
+            },
+            {
+              "path": "/research-intelligence-ui.js",
+              "initiator": "script",
+              "transfer": 2005,
+              "encoded": 1705,
+              "decoded": 4171,
+              "start": 6.5,
+              "duration": 18.09999999999127
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 6.69999999999709,
+              "duration": 19.19999999999709
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 614001,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                580433
+              ],
+              [
+                "/collaboration-intelligence.js",
+                10394
+              ],
+              [
+                "/research-intelligence.js",
+                7474
+              ],
+              [
+                "/accessibility.js",
+                5715
+              ],
+              [
+                "/v2-data.js",
+                5563
+              ],
+              [
+                "/owner-emphasis.js",
+                2279
+              ],
+              [
+                "/research-intelligence-ui.js",
+                1072
+              ],
+              [
+                "/scholarly-service-intelligence.js",
+                1071
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/data.js",
+                "sourceBytes": 115713,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/extra-data.js",
+                "sourceBytes": 22504,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/coursework-data.js",
+                "sourceBytes": 16536,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-data.js",
+                "sourceBytes": 221382,
+                "functions": 23,
+                "ranges": 98,
+                "executedRanges": 34
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 57,
+                "ranges": 124,
+                "executedRanges": 76
+              },
+              {
+                "path": "/scholarly-service-intelligence.js",
+                "sourceBytes": 11306,
+                "functions": 42,
+                "ranges": 66,
+                "executedRanges": 30
+              },
+              {
+                "path": "/annual-report-data.js",
+                "sourceBytes": 5365,
+                "functions": 39,
+                "ranges": 61,
+                "executedRanges": 49
+              },
+              {
+                "path": "/research-intelligence.js",
+                "sourceBytes": 14271,
+                "functions": 60,
+                "ranges": 91,
+                "executedRanges": 63
+              },
+              {
+                "path": "/research-intelligence-ui.js",
+                "sourceBytes": 4171,
+                "functions": 22,
+                "ranges": 33,
+                "executedRanges": 14
+              },
+              {
+                "path": "/accessibility.js",
+                "sourceBytes": 11765,
+                "functions": 34,
+                "ranges": 49,
+                "executedRanges": 16
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 9,
+                "ranges": 28,
+                "executedRanges": 18
+              }
+            ]
+          }
+        },
+        {
+          "route": "cv.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.02045,
+            "TaskDuration": 0.111584,
+            "LayoutDuration": 0.022885,
+            "RecalcStyleDuration": 0.01306,
+            "JSHeapUsedSize": 2916132,
+            "Nodes": 1251,
+            "JSEventListeners": 40
+          },
+          "medianDomElements": 625,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-data.js",
+              "initiator": "script",
+              "transfer": 57977,
+              "encoded": 57677,
+              "decoded": 221382,
+              "start": 6.69999999999709,
+              "duration": 19.10000000000582
+            },
+            {
+              "path": "/data.js",
+              "initiator": "script",
+              "transfer": 22839,
+              "encoded": 22539,
+              "decoded": 115713,
+              "start": 6.599999999991269,
+              "duration": 17
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 7,
+              "duration": 20.69999999999709
+            },
+            {
+              "path": "/extra-data.js",
+              "initiator": "script",
+              "transfer": 7134,
+              "encoded": 6834,
+              "decoded": 22504,
+              "start": 6.599999999991269,
+              "duration": 16.80000000000291
+            },
+            {
+              "path": "/coursework-data.js",
+              "initiator": "script",
+              "transfer": 4990,
+              "encoded": 4690,
+              "decoded": 16536,
+              "start": 6.599999999991269,
+              "duration": 16.80000000000291
+            },
+            {
+              "path": "/accessibility.js",
+              "initiator": "script",
+              "transfer": 3857,
+              "encoded": 3557,
+              "decoded": 11765,
+              "start": 6.899999999994179,
+              "duration": 17.80000000000291
+            },
+            {
+              "path": "/scholarly-service-intelligence.js",
+              "initiator": "script",
+              "transfer": 4538,
+              "encoded": 4238,
+              "decoded": 11306,
+              "start": 7.099999999991269,
+              "duration": 20.60000000000582
+            },
+            {
+              "path": "/annual-report-data.js",
+              "initiator": "script",
+              "transfer": 2481,
+              "encoded": 2181,
+              "decoded": 5365,
+              "start": 7.19999999999709,
+              "duration": 20.10000000000582
+            },
+            {
+              "path": "/annual-report-ui.js",
+              "initiator": "script",
+              "transfer": 2315,
+              "encoded": 2015,
+              "decoded": 4470,
+              "start": 7.19999999999709,
+              "duration": 20.30000000000291
+            },
+            {
+              "path": "/application-centre.js",
+              "initiator": "script",
+              "transfer": 1917,
+              "encoded": 1617,
+              "decoded": 3518,
+              "start": 6.899999999994179,
+              "duration": 16
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 6.899999999994179,
+              "duration": 22
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 647296,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                621095
+              ],
+              [
+                "/accessibility.js",
+                11856
+              ],
+              [
+                "/collaboration-intelligence.js",
+                6060
+              ],
+              [
+                "/owner-emphasis.js",
+                2931
+              ],
+              [
+                "/cv.html",
+                2145
+              ],
+              [
+                "/v2-data.js",
+                1071
+              ],
+              [
+                "/scholarly-service-intelligence.js",
+                1071
+              ],
+              [
+                "/annual-report-data.js",
+                1067
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/data.js",
+                "sourceBytes": 115713,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/extra-data.js",
+                "sourceBytes": 22504,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/coursework-data.js",
+                "sourceBytes": 16536,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-data.js",
+                "sourceBytes": 221382,
+                "functions": 23,
+                "ranges": 98,
+                "executedRanges": 34
+              },
+              {
+                "path": "/cv.html",
+                "sourceBytes": 8497,
+                "functions": 28,
+                "ranges": 115,
+                "executedRanges": 51
+              },
+              {
+                "path": "/application-centre.js",
+                "sourceBytes": 3518,
+                "functions": 7,
+                "ranges": 14,
+                "executedRanges": 9
+              },
+              {
+                "path": "/accessibility.js",
+                "sourceBytes": 11765,
+                "functions": 34,
+                "ranges": 49,
+                "executedRanges": 16
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 58,
+                "ranges": 128,
+                "executedRanges": 78
+              },
+              {
+                "path": "/scholarly-service-intelligence.js",
+                "sourceBytes": 11306,
+                "functions": 43,
+                "ranges": 72,
+                "executedRanges": 33
+              },
+              {
+                "path": "/annual-report-data.js",
+                "sourceBytes": 5365,
+                "functions": 39,
+                "ranges": 61,
+                "executedRanges": 49
+              },
+              {
+                "path": "/annual-report-ui.js",
+                "sourceBytes": 4470,
+                "functions": 17,
+                "ranges": 23,
+                "executedRanges": 6
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 8,
+                "ranges": 27,
+                "executedRanges": 15
+              }
+            ]
+          }
+        },
+        {
+          "route": "research.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.02331,
+            "TaskDuration": 0.114618,
+            "LayoutDuration": 0.032572,
+            "RecalcStyleDuration": 0.010931,
+            "JSHeapUsedSize": 2520316,
+            "Nodes": 1406,
+            "JSEventListeners": 95
+          },
+          "medianDomElements": 688,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-app.js",
+              "initiator": "script",
+              "transfer": 97942,
+              "encoded": 97642,
+              "decoded": 395808,
+              "start": 5.599999999991269,
+              "duration": 18.60000000000582
+            },
+            {
+              "path": "/v2-data.js",
+              "initiator": "script",
+              "transfer": 57977,
+              "encoded": 57677,
+              "decoded": 221382,
+              "start": 5.599999999991269,
+              "duration": 16.40000000000873
+            },
+            {
+              "path": "/data.js",
+              "initiator": "script",
+              "transfer": 22839,
+              "encoded": 22539,
+              "decoded": 115713,
+              "start": 5.5,
+              "duration": 11.5
+            },
+            {
+              "path": "/extra-data.js",
+              "initiator": "script",
+              "transfer": 7134,
+              "encoded": 6834,
+              "decoded": 22504,
+              "start": 5.5,
+              "duration": 13.69999999999709
+            },
+            {
+              "path": "/coursework-data.js",
+              "initiator": "script",
+              "transfer": 4990,
+              "encoded": 4690,
+              "decoded": 16536,
+              "start": 5.5,
+              "duration": 14.099999999991269
+            },
+            {
+              "path": "/research-evidence-explorer.js",
+              "initiator": "script",
+              "transfer": 4033,
+              "encoded": 3733,
+              "decoded": 9426,
+              "start": 5.899999999994179,
+              "duration": 17.80000000000291
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 5.899999999994179,
+              "duration": 15.10000000000582
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 664077,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                610696
+              ],
+              [
+                "/v2-app.js",
+                48033
+              ],
+              [
+                "/research-evidence-explorer.js",
+                2141
+              ],
+              [
+                "/owner-emphasis.js",
+                2137
+              ],
+              [
+                "/v2-data.js",
+                1070
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/data.js",
+                "sourceBytes": 115713,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/extra-data.js",
+                "sourceBytes": 22504,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/coursework-data.js",
+                "sourceBytes": 16536,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-data.js",
+                "sourceBytes": 221382,
+                "functions": 23,
+                "ranges": 98,
+                "executedRanges": 34
+              },
+              {
+                "path": "/v2-app.js",
+                "sourceBytes": 395808,
+                "functions": 267,
+                "ranges": 438,
+                "executedRanges": 132
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 8,
+                "ranges": 27,
+                "executedRanges": 16
+              },
+              {
+                "path": "/research-evidence-explorer.js",
+                "sourceBytes": 9426,
+                "functions": 50,
+                "ranges": 101,
+                "executedRanges": 81
+              }
+            ]
+          }
+        },
+        {
+          "route": "ask-razu.html",
+          "complete": true,
+          "medianMetrics": {
+            "ScriptDuration": 0.02039,
+            "TaskDuration": 0.102741,
+            "LayoutDuration": 0.019679,
+            "RecalcStyleDuration": 0.008417,
+            "JSHeapUsedSize": 2543656,
+            "Nodes": 666,
+            "JSEventListeners": 95
+          },
+          "medianDomElements": 299,
+          "medianLongTaskMs": 0,
+          "scriptResources": [
+            {
+              "path": "/v2-app.js",
+              "initiator": "script",
+              "transfer": 97942,
+              "encoded": 97642,
+              "decoded": 395808,
+              "start": 7.099999999991269,
+              "duration": 20.19999999999709
+            },
+            {
+              "path": "/v2-data.js",
+              "initiator": "script",
+              "transfer": 57977,
+              "encoded": 57677,
+              "decoded": 221382,
+              "start": 6.5,
+              "duration": 13.19999999999709
+            },
+            {
+              "path": "/data.js",
+              "initiator": "script",
+              "transfer": 22839,
+              "encoded": 22539,
+              "decoded": 115713,
+              "start": 5.899999999994179,
+              "duration": 13.30000000000291
+            },
+            {
+              "path": "/collaboration-intelligence.js",
+              "initiator": "script",
+              "transfer": 9236,
+              "encoded": 8936,
+              "decoded": 26200,
+              "start": 6.899999999994179,
+              "duration": 18.30000000000291
+            },
+            {
+              "path": "/extra-data.js",
+              "initiator": "script",
+              "transfer": 7134,
+              "encoded": 6834,
+              "decoded": 22504,
+              "start": 6.399999999994179,
+              "duration": 11.39999999999418
+            },
+            {
+              "path": "/coursework-data.js",
+              "initiator": "script",
+              "transfer": 4990,
+              "encoded": 4690,
+              "decoded": 16536,
+              "start": 6.5,
+              "duration": 11.799999999988358
+            },
+            {
+              "path": "/ask-razu-ui.js",
+              "initiator": "script",
+              "transfer": 5325,
+              "encoded": 5025,
+              "decoded": 14916,
+              "start": 6.599999999991269,
+              "duration": 12.5
+            },
+            {
+              "path": "/research-intelligence.js",
+              "initiator": "script",
+              "transfer": 5514,
+              "encoded": 5214,
+              "decoded": 14271,
+              "start": 7.099999999991269,
+              "duration": 18.80000000000291
+            },
+            {
+              "path": "/scholarly-service-intelligence.js",
+              "initiator": "script",
+              "transfer": 4538,
+              "encoded": 4238,
+              "decoded": 11306,
+              "start": 6.899999999994179,
+              "duration": 18.69999999999709
+            },
+            {
+              "path": "/annual-report-data.js",
+              "initiator": "script",
+              "transfer": 2481,
+              "encoded": 2181,
+              "decoded": 5365,
+              "start": 7,
+              "duration": 17.79999999998836
+            },
+            {
+              "path": "/research-intelligence-ui.js",
+              "initiator": "script",
+              "transfer": 2005,
+              "encoded": 1705,
+              "decoded": 4171,
+              "start": 7.099999999991269,
+              "duration": 18.19999999999709
+            },
+            {
+              "path": "/owner-emphasis.js",
+              "initiator": "script",
+              "transfer": 1548,
+              "encoded": 1248,
+              "decoded": 3185,
+              "start": 7.19999999999709,
+              "duration": 20.5
+            }
+          ],
+          "instrumented": {
+            "scope": "Separate instrumented observation; self-time samples attributed by sampled frame URL, not exact parsing/evaluation timing. Coverage counts V8 ranges, not a byte-coverage estimate.",
+            "sampledMicros": 644632,
+            "byUrl": [
+              [
+                "(browser/inline/other)",
+                600147
+              ],
+              [
+                "/v2-app.js",
+                29964
+              ],
+              [
+                "/collaboration-intelligence.js",
+                9564
+              ],
+              [
+                "/owner-emphasis.js",
+                2155
+              ],
+              [
+                "/v2-data.js",
+                1723
+              ],
+              [
+                "/research-intelligence-ui.js",
+                1079
+              ]
+            ],
+            "coverage": [
+              {
+                "path": "/data.js",
+                "sourceBytes": 115713,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/extra-data.js",
+                "sourceBytes": 22504,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/coursework-data.js",
+                "sourceBytes": 16536,
+                "functions": 1,
+                "ranges": 1,
+                "executedRanges": 1
+              },
+              {
+                "path": "/v2-data.js",
+                "sourceBytes": 221382,
+                "functions": 23,
+                "ranges": 98,
+                "executedRanges": 34
+              },
+              {
+                "path": "/ask-razu-ui.js",
+                "sourceBytes": 14916,
+                "functions": 10,
+                "ranges": 13,
+                "executedRanges": 5
+              },
+              {
+                "path": "/collaboration-intelligence.js",
+                "sourceBytes": 26200,
+                "functions": 57,
+                "ranges": 125,
+                "executedRanges": 76
+              },
+              {
+                "path": "/scholarly-service-intelligence.js",
+                "sourceBytes": 11306,
+                "functions": 42,
+                "ranges": 66,
+                "executedRanges": 30
+              },
+              {
+                "path": "/annual-report-data.js",
+                "sourceBytes": 5365,
+                "functions": 7,
+                "ranges": 7,
+                "executedRanges": 2
+              },
+              {
+                "path": "/research-intelligence.js",
+                "sourceBytes": 14271,
+                "functions": 20,
+                "ranges": 20,
+                "executedRanges": 2
+              },
+              {
+                "path": "/v2-app.js",
+                "sourceBytes": 395808,
+                "functions": 240,
+                "ranges": 359,
+                "executedRanges": 84
+              },
+              {
+                "path": "/research-intelligence-ui.js",
+                "sourceBytes": 4171,
+                "functions": 20,
+                "ranges": 29,
+                "executedRanges": 7
+              },
+              {
+                "path": "/owner-emphasis.js",
+                "sourceBytes": 3185,
+                "functions": 6,
+                "ranges": 23,
+                "executedRanges": 13
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "decision": "Resource duplicate transfers observed with interception/cache disabled; test explicit cache conditions and alternative selected-link delivery. JS/DOM diagnostic baseline passes; isolate Network renderer specialization experiment."
+}
