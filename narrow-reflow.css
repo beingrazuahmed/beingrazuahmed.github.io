@@ -1,0 +1,54 @@
+/* Phase 16.5: narrow-screen reflow; no global clipping or reduced text scale. */
+@media screen and (max-width:360px){
+  body[data-page="publications"] .publication-group-grid,
+  body[data-page="publications"] .publication-section-nav,
+  body[data-page="publications"] .ri-controls,
+  body[data-page="publications"] .citation-format,
+  body[data-page="publications"] .journal-identity-panel {
+    grid-template-columns:minmax(0,1fr);min-width:0;
+  }
+  body[data-page="publications"] .publication-group-grid > .output-card,
+  body[data-page="publications"] .output-card > *,
+  body[data-page="publications"] .publication-citation-block,
+  body[data-page="publications"] .dual-citation,
+  body[data-page="publications"] .publication-link-row,
+  body[data-page="publications"] .publication-author-details-content,
+  body[data-page="publications"] .ri-controls > label {
+    min-width:0;max-width:100%;overflow-wrap:anywhere;
+  }
+  body[data-page="publications"] .publication-link-row,
+  body[data-page="publications"] .publication-code-deposit,
+  body[data-page="publications"] .output-card .meta {flex-wrap:wrap}
+  body[data-page="publications"] .output-card .badge,
+  body[data-page="publications"] .publication-section-nav a,
+  body[data-page="publications"] .output-card .publication-code-deposit a,
+  body[data-page="publications"] .publication-citation-block p {
+    white-space:normal;min-width:0;overflow-wrap:anywhere;
+  }
+  body[data-page="publications"] .publication-brand-link::after {max-width:min(190px,70vw)}
+  body[data-reflow-page="cv"] > .topbar .nav-shell {
+    grid-template-columns:minmax(0,1fr);gap:6px;padding-block:8px;
+  }
+  body[data-reflow-page="cv"] > .topbar .nav-shell > div:empty {display:none}
+  body[data-reflow-page="cv"] > .topbar .nav-actions {
+    display:flex;flex-wrap:wrap;justify-content:flex-start;min-width:0;max-width:100%;gap:6px;
+  }
+  body[data-reflow-page="cv"] > .topbar .nav-actions > a {
+    white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere;
+  }
+  body[data-reflow-page="cv"] > .topbar #settingsBtn {flex:0 0 auto;min-width:44px;min-height:44px}
+  body[data-page="dashboard"] .grid-3,
+  body[data-page="dashboard"] .grid-4,
+  body[data-page="dashboard"] .dashboard-impact-provenance,
+  body[data-page="dashboard"] .identity-metrics-grid,
+  body[data-page="dashboard"] .ar-metrics,
+  body[data-page="dashboard"] .ssi-metrics,
+  body[data-page="dashboard"] .ssi-evidence-grid {grid-template-columns:minmax(0,1fr)}
+  body[data-page="dashboard"] .grid > *,
+  body[data-page="dashboard"] .identity-metrics-grid > *,
+  body[data-page="dashboard"] .ar-metrics > *,
+  body[data-page="dashboard"] .ssi-metrics > *,
+  body[data-page="dashboard"] .dashboard-impact-provenance > * {min-width:0;max-width:100%;overflow-wrap:anywhere}
+  body[data-page="dashboard"] .dashboard-source-date,
+  body[data-page="dashboard"] .dashboard-plumx-system-link {white-space:normal;overflow-wrap:anywhere}
+}

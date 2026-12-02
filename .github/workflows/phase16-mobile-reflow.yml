@@ -1,0 +1,46 @@
+name: Phase 16.5 mobile reflow acceptance
+on:
+  push:
+    branches: [phase-16-5-mobile-reflow]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      AUDIT_REVISION: ${{ github.sha }}
+      MOBILE_BASELINE: fa174d9f138ff33ebe4cd8bcb6f6ab62bc5222cf
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify source and syntax
+        run: |
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node --check scripts/phase16-mobile-reflow.cjs
+          git diff --check
+      - name: Install pinned Chromium
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Serve production-equivalent source
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/mobile-diagnostics.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+      - name: Verify all 64 reflow configurations and key controls
+        run: node scripts/phase16-mobile-reflow.cjs
+      - name: Verify tracked source unchanged
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase16-mobile-reflow
+          path: quality-artifacts/
