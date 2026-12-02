@@ -129,20 +129,24 @@ Verified 16.1–16.5 (5/101). Main 95d5f5f363744c37fd1f70d3f8eb1a6efee4a9db has 
 
 ### Phase 22 — Full automation, command center, operational intelligence and sustainability (8)
 
-22.1 Inventory automation/dependencies/owners/triggers and baseline eligible workflow coverage, user feedback and operational risks.
+22.1 Maintenance and automation inventory: assets/services/dependencies/owners/triggers, risk and technical-debt register, baseline eligible workflow coverage, feedback and operational health.
 22.2 Unified orchestration, event/plan/run/release contracts, authorized administration/Data Hub interface, dependency graph, guarded concurrency and scalable capacity engineering.
 22.3 Data Hub governance, update-once canonical record and derived artifact synchronization, DataOps, versioning, idempotency/conflict tests and portable exports.
 22.4 Approved knowledge/index/model synchronization, interoperable adapters, controlled MLOps/LLMOps registry and evaluated rollout.
-22.5 System observability, DevSecOps/AIOps/FinOps, security/rights/freshness monitoring, feedback triage, privacy-safe operational metrics, capacity/load limits and budgets.
+22.5 Intelligent System Maintenance Center: system observability, preventive/corrective/predictive/adaptive/perfective maintenance, DevSecOps/AIOps/FinOps, security/rights/freshness monitoring, feedback triage, privacy-safe operational metrics, capacity/load limits and budgets.
 22.6 Cyber resilience and independent backup/recovery center: 3-2-1 with offline/immutable copy where feasible, integrity checks, retention, versioned archives, digital preservation, portable exports, recovery drills, measured RPO/RTO and guarded rollback.
 22.7 Comprehensive end-to-end regression, visual/accessibility/load/automation and failure fixtures, comparative task/productivity and green-computing evaluation, technology migration drills and Innovation & Technology Evaluation Lab.
-22.8 Final production acceptance and operations documentation, approved command-center/Data Hub/backup integration where authorized, live parity, measured restore readiness, limitations and recurring maintenance policy.
+22.8 Final production acceptance, maintenance handover and ongoing service lifecycle: approved command-center/Data Hub/backup/maintenance integration where authorized, live parity, measured restore readiness, runbooks, ownership, recurring review and explicit limitations.
 
 Total: 19 + 14 + 36 + 8 + 8 + 8 + 8 = 101.
 
 ## Priority additions — Data Hub, backup and visual quality
 
 The [Data Hub, visual engineering and resilience annex](PORTFOLIO-4-DATA-VISUAL-RESILIENCE.md) is a binding planning reference for every affected subphase. It incorporates all ten final requirements: digital identity management, intelligent data governance, decision support, human-in-the-loop intelligence, responsible AI governance, system observability, scalability/load engineering, technology migration, data portability/vendor independence and digital accessibility intelligence. It also defines the Innovation & Technology Evaluation Lab, a system-wide visual quality standard, a central Data Hub and an independent backup/recovery center. Keep 101 numbered stages; no duplicated data source, artificial phase inflation or unapproved private services. Data preservation and visual quality are P0 safeguards: baseline the backup inventory and recovery gaps before major structural/data migrations, then implement and validate comprehensive independent backups under approved storage/access policy. Phase 22.6 consolidates and tests recovery; it must not be the first time recovery is considered. Current planning commit does not create backups, a private data hub, a new runtime or an operational SLA.
+
+## Continuous system maintenance
+
+The [Intelligent System Maintenance & Operations Plan](PORTFOLIO-4-SYSTEM-MAINTENANCE.md) defines preventive, corrective, predictive, adaptive, perfective, security, data, model, visual, infrastructure and documentation maintenance. It applies from the current phase onward, including operational inventory, service objectives, severity/incident handling, cadence, controlled automation, dependency and technology lifecycle, backup/restore, feedback and ongoing acceptance. Phase 22 consolidates and validates the maintenance center, not the start of maintenance. Retain 101 numbered subphases. No additional schedules or external services are authorized merely by this plan.
 
 ## Mandatory cross-cutting capability requirements
 
@@ -189,5 +193,6 @@ Each subphase: inspect current main and dependencies -> establish reproducible b
 - [Full lifecycle automation](PORTFOLIO-4-AUTOMATION.md)
 - [Advanced capability architecture](PORTFOLIO-4-ADVANCED-CAPABILITIES.md)
 - [Data Hub, visual engineering and resilience](PORTFOLIO-4-DATA-VISUAL-RESILIENCE.md)
+- [Intelligent System Maintenance & Operations Plan](PORTFOLIO-4-SYSTEM-MAINTENANCE.md)
 
 This file is the consolidated sequence, scope and priority register. Annexes supply detailed acceptance criteria; if older wording is ambiguous, the system-wide trust boundaries, explicit approval requirements and latest verified evidence govern. Current implementation status remains 5/101, not 101 completed. Future technology adoption is conditional and evidence-driven.

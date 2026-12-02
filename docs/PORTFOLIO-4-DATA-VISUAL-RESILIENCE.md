@@ -77,3 +77,7 @@ Keep 101 subphases. Phase 16.6 failed candidate remains immediate technical corr
 Proposed measurable goals: 100% tested canonical invariants and authorized export round trips, backup coverage denominator defined from eligible inventory, zero observed hash mismatches on verified snapshots, verified independent restore and recorded RPO/RTO, no unreviewed visual/academic regression, user task success and quality-matched time improvement, WCAG 2.2 AA target with explicit manual gaps, actual load limits and cost/latency budgets. No claim that all data has been backed up, that a restore succeeded, that visual quality or accessibility is certified, or that the Data Hub is live until evidence exists.
 
 Current status: documentation only; prior verified main and failed Phase 16.6 candidate remain unchanged. Reconcile this documentation branch with the next verified release.
+
+## Continuous system maintenance and operations
+
+Apply the [Intelligent System Maintenance & Operations Plan](PORTFOLIO-4-SYSTEM-MAINTENANCE.md) throughout development and production, including maintenance inventory, operational ownership, preventive/corrective/predictive/adaptive/perfective disciplines, approved cadence, incident triage, visual/data/model/security maintenance and recovery evidence. Integrate the proposed maintenance center with the authorized Command Center, Data Hub and backup functions rather than duplicating services. Phase 22 consolidates continuous maintenance, not its beginning. No new schedules or write permissions activated by this document.
