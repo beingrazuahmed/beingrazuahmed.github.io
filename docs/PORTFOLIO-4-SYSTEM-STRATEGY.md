@@ -97,3 +97,7 @@ Full automation is a mandatory system-wide design objective, applied to routine 
 ## Advanced capabilities and responsible innovation
 
 Apply the [Advanced Capability Architecture](PORTFOLIO-4-ADVANCED-CAPABILITIES.md) to the whole product, not just Ask Razu. Public voice/text navigation, opt-in vision/document tools, shared data mining and synchronization, transparent provenance/status, and consent-aware feedback are separate service capabilities with measurable value, data boundaries and fallback. Use modular adapters and progressive enhancement. No camera/microphone access by default, facial recognition or visitor fingerprinting. No direct feedback-to-training or feedback-to-release loop.
+
+## Consolidated implementation reference
+
+See the [final consolidated Portfolio 4.0 execution plan](PORTFOLIO-4-FINAL-PLAN.md) for all 101 subphases, cross-cutting capabilities, the optional private Digital Command Center, operational intelligence, independent comparative benchmarking, priority gates and release protocol. This annex retains detailed requirements; do not interpret planning as implementation or authorization to activate external services.

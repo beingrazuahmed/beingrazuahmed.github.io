@@ -1,0 +1,188 @@
+# Portfolio 4.0 — Final consolidated implementation plan
+
+## Mission and scope
+
+An integrated, internationally competitive digital academic ecosystem: professional scholarly identity and evidence, maximum practical productivity, full eligible routine automation, system-wide intelligent assistance, multimodal interaction, transparency, security and future-adaptable engineering. Super Intelligence (SI) is a system-wide design ambition for coordinated and measured intelligence, not an achieved artificial-superintelligence capability or a new branding claim. Ask Razu AI is a subsystem, not the platform identity. Retain the current academic identity, people-first Network hierarchy and validated records. Avoid novelty without demonstrable value.
+
+This is the consolidated execution plan for the remaining Portfolio 4.0 program (Phases 16–22, 101 numbered subphases). It incorporates the latest proposals without duplicating existing phases. Freeze the numbering unless a later explicit roadmap decision changes it; new capabilities are assigned acceptance requirements, not silently added phases. Implement one verified increment at a time. No new paid services, private data ingestion, microphone/camera capture, visitor tracking, privileged automation, external actions or global rebrand are authorized by this document. Separate authorizations apply.
+
+## Architecture and trust boundaries
+
+Public presentation and accessible interaction (web, voice/text, data and visual interfaces) -> shared capability services (search, canonical records, graph, analytics, recommendations, citations, metadata, multimodal adapters) -> typed intent and policy gateway -> task-appropriate deterministic, statistical, ML/DL/NLP/CV/RAG/LLM or bounded agent execution -> approved knowledge/evidence and versioned data -> verified outputs -> controlled update/release workflow -> monitoring, feedback and recovery.
+
+The public GitHub Pages frontend remains lightweight and usable without optional backend services. A separately authorized private Digital Command Center may unify record maintenance, workflow review, approved research productivity, operational health and feedback. Authentication and authorization are server-side; public data, private projects, logs, secrets and user inputs have separate data classes and storage/index boundaries. No browser secrets, public confidential manuscripts/reviews, private vector index leakage, unrestricted agents, self-modifying goals, unconsented recording, visitor fingerprinting or direct training on feedback.
+
+## Ordered execution baseline
+
+Verified 16.1–16.5 (5/101). Main 95d5f5f363744c37fd1f70d3f8eb1a6efee4a9db has successful Pages 46781073570, integrity 46781074855, author/citation 46781074841 and production quality 46781074779. Resource-priority candidate 5d258d91cd3dd008490f88745e78e8248b1bcacd run 46781281248 failed; 16.6 diagnostic run 46778751168 passed, but the optimization is not accepted. Next diagnose exact failure and repair or discard candidate; preserve performance/content parity. Do not start paid intelligence services or push unverified runtime changes while foundations remain incomplete. Planning branch remains separate; reconcile docs into next verified main release.
+
+### Phase 16 — Performance, display engineering and professional user experience (19)
+
+16.1 Comprehensive performance baseline — verified.
+16.2 Layout shift root-cause diagnostics — verified.
+16.3 Desktop rendering stability — verified.
+16.4 Laptop, notebook, cross-browser compatibility — verified.
+16.5 Tablet, smartphone and narrow reflow — verified within tested scope.
+16.6 Resource/image/font delivery — diagnose, paired compressed before/after; reject ineffective scheduling.
+16.7 JavaScript and DOM efficiency — parse/execution/data loading/DOM cost, shared code and lazy optional services.
+16.8 Navigation and interaction efficiency — keyboard/touch, task-oriented discovery, history/deep links, response latency.
+16.9 Cross-device/theme regression — preserve prior tests and performance budget.
+16.10 HD/HD+/FHD/QHD and 16:10.
+16.11 4K/5K/8K, effective CSS viewport and high resolution.
+16.12 Ultrawide/super-ultrawide, vertical, split view, foldable, TV-sized stress.
+16.13 HiDPI/Retina/DPR, zoom, scalable/responsive sources.
+16.14 Color, contrast, HDR/SDR, forced colors and capability-based compatibility; LCD/LED/IPS/OLED/AMOLED/QLED/Mini-LED/MicroLED/E-Ink hardware verification separately.
+16.15 Refresh-rate independence, motion and energy/resource efficiency.
+16.16 Scientific 2D SVG/Canvas, accessible data alternatives and exports.
+16.17 Scientifically justified optional 3D/GPU rendering, capability detection, 2D fallback.
+16.18 Display/input/browser/accessibility/degraded-network regression, HCI task baseline, documented manual gaps.
+16.19 Exact-revision deployment and live acceptance.
+
+### Phase 17 — Security, privacy, copyright and digital trust (14)
+
+17.1 Threat model and vulnerability/permission audit (including workflow write paths and current integrations).
+17.2 Headers/CSP and hosting security within actual host constraints.
+17.3 Dependency/third-party inventory, licensing and supply-chain checks.
+17.4 API security, authentication/authorization, credential isolation, rate limits, abuse/budget controls; design owner command-center trust boundary.
+17.5 Personal information and public/private data-classification audit; voice/vision/feedback risks.
+17.6 Privacy policy, consent, retention, export/deletion and clear visitor controls.
+17.7 Cookie/analytics/visitor feedback transparency, minimal telemetry and moderation design.
+17.8 Copyright and IP audit.
+17.9 Licensing and attribution notices.
+17.10 Article, dataset, figure and asset rights/provenance.
+17.11 Knowledge ingestion, training/retrieval permissions and confidential-data safeguards.
+17.12 Terms, disclaimers, transparency, correction and responsible disclosure.
+17.13 Automated vulnerability/secret/dependency monitoring and incident response policy (DevSecOps).
+17.14 Security regression, adversarial fixtures and production acceptance; no security certification claim.
+
+### Phase 18 — Shared multimodal intelligence and academic productivity (36)
+
+18.1 Audit existing assistant and baseline; shared capability registry.
+18.2 Canonical public-approved academic KB and service contracts.
+18.3 NLP preprocessing.
+18.4 English/Bengali/Banglish and multilingual understanding.
+18.5 Intent classification and typed command routing.
+18.6 Named entity recognition and resolution.
+18.7 Query expansion and reformulation.
+18.8 Rights-aware ingestion, chunking and provenance.
+18.9 Semantic embeddings and index.
+18.10 Hybrid lexical/dense retrieval.
+18.11 Reranking and context assembly.
+18.12 Secure backend and provider-neutral API/tool adapters.
+18.13 LLM integration subject to approval, versioned models/prompts.
+18.14 RAG and deterministic fallback.
+18.15 Research, publication, recommendation and collaboration intelligence.
+18.16 Multi-turn context and scoped memory.
+18.17 Citation validation, explainable evidence and abstention.
+18.18 Professional accessible conversational and system-wide command UI.
+18.19 Authorized synchronization and source freshness.
+18.20 Scientific NLP/ML/DL/RAG/LLM comparisons, held-out evaluations, model registry.
+18.21 Security, privacy, latency, cost, abuse and model/provider controls.
+18.22 Cross-device, accessibility, low bandwidth.
+18.23 Limited validated public-core deployment.
+18.24 Productivity/task workflow architecture.
+18.25 Bounded reasoning, planning and agent orchestration.
+18.26 Authorized tools, isolated computation and interoperable adapters.
+18.27 Optional private Digital Command Center/workspace foundation: identity, role-based least privilege, project scoping, audit, approved records and task control; no activation without separate authorization.
+18.28 Scholarly discovery, data mining, recommendations, evidence synthesis.
+18.29 Scientific computing/statistics, reproducibility, ML/DL, explainable/predictive analytics where real data justifies it.
+18.30 Manuscript/academic writing and communication workflows, reviewed artifacts.
+18.31 Research project operations, milestones, dependencies, authorized task scheduling.
+18.32 Career/collaboration intelligence, verified CV and opportunity discovery.
+18.33 Multimodal understanding, opt-in voice command/STT/TTS, computer vision, OCR/table/chart analysis, accessible fallbacks.
+18.34 Personalization, localization, provider/model portability, MLOps/LLMOps, reviewed experimental local/edge inference or privacy-preserving learning.
+18.35 Integrated productivity, comparative task trials, model/agent/adversarial evaluation, command-center permission checks.
+18.36 Final exact-revision intelligence acceptance, public/private separation and recovery.
+
+### Phase 19 — Intelligent research lifecycle and digital scholarly evidence (8)
+
+19.1 Canonical research lifecycle and schema architecture.
+19.2 Manuscript/record state transitions and source-backed editorial status.
+19.3 Research project/method/people/output linkage.
+19.4 Publication/dataset/code interoperability, citation and data export.
+19.5 Open science, reproducible computing, versioned methods/artifacts.
+19.6 Digital provenance, rights, identity and preservation metadata.
+19.7 Research impact/evolution, data mining, explainable trend analytics from real time series.
+19.8 Academic evidence consistency, independent regeneration and acceptance.
+
+### Phase 20 — Global digital discoverability and interoperability (8)
+
+20.1 Technical SEO and accessible discovery audit.
+20.2 Identity/identifier reconciliation (e.g., DOI/ORCID).
+20.3 Scholarly metadata and semantic web contracts.
+20.4 Evidence-backed knowledge graph and relationships.
+20.5 Crawler, sitemap and structured-public-data integrity.
+20.6 AI/semantic discovery, recommendations and public-approved API/export interoperability.
+20.7 Source freshness, visibility monitoring and international discoverability; no ranking guarantees.
+20.8 Discoverability, interoperability and provenance validation.
+
+### Phase 21 — Academic professionalism, career productivity and visitor experience (8)
+
+21.1 Professional positioning and HCI/visitor task baseline.
+21.2 Research identity and specialization presentation.
+21.3 Evidence-linked CV/resume, document generation and reviewed application workflow.
+21.4 PhD/research/career opportunity intelligence, authorized discovery and fit analysis.
+21.5 Expertise/method evidence and scientific computing presentation.
+21.6 Flagship research case studies and accessible scientific visuals.
+21.7 International professional presentation, multilingual/localized experience, voluntary visitor feedback and transparent corrections; optional user testing.
+21.8 Independent comparative academic-portfolio benchmark, real task usability and professional acceptance.
+
+### Phase 22 — Full automation, command center, operational intelligence and sustainability (8)
+
+22.1 Inventory automation/dependencies/owners/triggers and baseline eligible workflow coverage, user feedback and operational risks.
+22.2 Unified orchestration, event/plan/run/release contracts, authorized administration interface, dependency graph, guarded concurrency.
+22.3 Update-once canonical record and derived artifact synchronization, DataOps, idempotency/conflict tests.
+22.4 Approved knowledge/index/model synchronization, interoperable adapters, controlled MLOps/LLMOps registry and evaluated rollout.
+22.5 DevSecOps/AIOps/FinOps, security/rights/freshness monitoring, feedback triage, privacy-safe operational metrics and budgets.
+22.6 Cyber resilience, backup/restore drills, versioned archives, digital preservation, portable exports, recovery and rollback.
+22.7 Comprehensive end-to-end regression, automation and failure fixtures, comparative task/productivity and green-computing evaluation, controlled innovation review.
+22.8 Final production acceptance and operations documentation, approved command-center integration where authorized, live parity, limitations, recurring maintenance policy.
+
+Total: 19 + 14 + 36 + 8 + 8 + 8 + 8 = 101.
+
+## Mandatory cross-cutting capability requirements
+
+Apply across all phases rather than add duplicate feature tracks.
+- Voice commands and speech output: push-to-talk or explicit activation, editable transcript, no always-listening, permission/revocation, keyboard/text parity, local/remote disclosure, language/accent/noise evaluation. Voice never bypasses authorization.
+- CV/OCR/vision and multimodal intelligence: user-selected approved scientific media/document inputs, extraction validation, uncertainty, rights, file/resource limits, no surveillance or biometric identification.
+- Data mining, statistical/ML/DL/predictive intelligence: approved sources, real dated series, transparent baseline and held-out metrics; avoid unsupported prediction, causal inference and covert visitor profiling.
+- XAI: evidence provenance, interpretable rules or appropriate model explanations, uncertainty and limitations, no disclosure of private chain of thought or sensitive internal logs.
+- Feedback: optional accessible submissions, moderation, minimal consented data, retention, issue triage, reviewed improvement, never direct feedback-to-training/production; publish only safe aggregated status/corrections.
+- Transparency: verified source/date/definition, public capability/limitation and release/correction information, responsible disclosure and privacy/rights, actual health only if monitored.
+- Digital Command Center: unify approved content management, workflow state/review, synchronization, operational budget/health, feedback and recovery; do not duplicate existing tools or expose a private admin surface on public static hosting. Design 17.4; optional authorized foundation 18.27; integrate 22.2–22.8 if justified.
+- API/semantic web: stable canonical IDs, machine-readable schemas, versioned adapters and permissioned access; use standard formats where appropriate, no unapproved scraping or external writes.
+- Operational intelligence: DataOps, MLOps, LLMOps, DevSecOps, AIOps, FinOps with least privilege, deterministic checks before model diagnostics, auditability, measured resource/financial costs and recovery.
+- Digital preservation: retain authoritative originals, checksums, permitted archives, versioned schema/export and restore drills; enforce retention/rights/deletion.
+- Green computing: measure transferred bytes, execution, memory, model calls and compute cost as proxies; energy claims require actual methodology/evidence, no unsubstantiated carbon figures.
+- Future-ready research: feature-detected PWA/offline, local/edge inference, WebAssembly/WebGPU, interoperable agent protocols, federated learning/privacy-enhancing computation, immersive visualization/digital twins and quantum interfaces are feasibility candidates, not mandatory adoption. Evaluate only for real academic task, compatibility, rights, security, accessibility, compute/cost and baseline benefit. Avoid training or distributed learning without clear data/consent/compute justification. Reject unsupported or decorative features.
+
+## Independent benchmarking and prioritization
+
+P0: correctness, integrity, reliability, security/privacy/rights, accessibility and performance; finish 16 and 17 gates before advanced services. P1: canonical data synchronization, professional task efficiency, public evidence, search, research/career workflows, verified automation. P2: authorized voice/vision/ML/RAG/agents, private command center and productivity integrations, only after P0 trust and P1 data contracts. P3: experimental technologies when evidence of value and budget approval; may defer/reject. Phase numbering remains execution sequence; cross-cutting preparation may occur earlier without exposing unfinished services.
+
+Independent comparison: select a documented representative sample of established academic portfolios and research platforms with comparable tasks; use lawful public access, consistent device/network/test conditions, clear rubric and scope, record dates/versions and limitations. Compare discoverability, source quality, task completion/time, accessibility, performance, interoperability and publicly verifiable functionality. Do not infer competitors' private workflows or use unfair comparisons between different service scopes. Compare owner productivity against own verified baseline; independent evaluators/participants only when available and consented, no fabricated reviews. Publish defensible results and limitations; no claim "world's most advanced" without adequate evidence.
+
+## Provisional acceptance scorecard
+
+- Field CWV goals LCP <=2.5s, CLS <=0.1, INP <=200ms at p75 where sufficient field data; lab aspirations Lighthouse performance >=95, accessibility >=98, SEO 100; no confusion between lab and field.
+- WCAG 2.2 AA target with manual criteria and hardware/browser limitations documented.
+- 100% tested deterministic canonical invariants; no lost approved records/controls/links; no unexpected >2 CSS px document overflow in tested reflow cases.
+- >=90% representative visitor task success and >=25% median quality-matched time reduction for selected owner workflows (provisional, baseline first).
+- 200–300 public knowledge evaluation questions and 40–60 productivity tasks; >=95% exact public facts and supported-citation precision, >=90% reviewed bounded task success; report confidence and per-task errors.
+- Aspire to 100% verified automation of eligible routine operations: define denominator, exclude human approval and inherently manual/novel academic decisions. No unauthorized actions/disclosures observed in dedicated tests; finite testing does not guarantee security.
+- Voice, vision, data mining, ML/DL and multimodal task-specific metrics per ADV capability annex. Accessibility and privacy fallbacks mandatory.
+- Verified release/recovery, no failed critical gate promoted, idempotent no-op, exact revision evidence, guarded updates and live parity. Measure operating cost, maintenance burden and resource efficiency; set budgets before paid provider adoption.
+
+## Execution protocol
+
+Each subphase: inspect current main and dependencies -> establish reproducible baseline -> define task benefit, allowed scope and acceptance criteria -> implement isolated candidate -> run static, academic integrity, security, accessibility and applicable browser/performance/evaluation checks -> record failures and fix or reject -> review meaningful benefit and exact revision -> guarded promotion (no force push or stale overwrite) -> verify Pages/live release -> update ledger and known limitations -> proceed. No indefinite waiting or false completion; report actual CI states. Never mark a planned capability implemented merely because its roadmap exists.
+
+## Related detailed plans
+
+- [Detailed phase 16 and master roadmap](PORTFOLIO-4-ROADMAP.md)
+- [System strategy](PORTFOLIO-4-SYSTEM-STRATEGY.md)
+- [Phase 18 detailed intelligence roadmap](RAZU-SI-ROADMAP.md)
+- [Full lifecycle automation](PORTFOLIO-4-AUTOMATION.md)
+- [Advanced capability architecture](PORTFOLIO-4-ADVANCED-CAPABILITIES.md)
+
+This file is the consolidated sequence, scope and priority register. Annexes supply detailed acceptance criteria; if older wording is ambiguous, the system-wide trust boundaries, explicit approval requirements and latest verified evidence govern. Current implementation status remains 5/101, not 101 completed. Future technology adoption is conditional and evidence-driven.

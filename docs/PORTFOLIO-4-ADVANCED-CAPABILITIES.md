@@ -62,3 +62,7 @@ Evaluate emerging capabilities (on-device inference, WebAssembly, WebGPU, edge i
 ## Delivery status
 
 Documented proposal only. Current main 95d5f5f363744c37fd1f70d3f8eb1a6efee4a9db has successful Pages, production quality, integrity and author/citation workflows; Phase 16.6 resource candidate 46781281248 failed and needs diagnosis before release. No microphone/camera/visitor feedback collection, training or new syncing external accounts is enabled by this commit. Reconcile documentation into next verified release. Total numbered roadmap remains 101; advanced capability IDs are cross-phase acceptance requirements, not additional sequential subphases.
+
+## Consolidated implementation reference
+
+See the [final consolidated Portfolio 4.0 execution plan](PORTFOLIO-4-FINAL-PLAN.md) for all 101 subphases, cross-cutting capabilities, the optional private Digital Command Center, operational intelligence, independent comparative benchmarking, priority gates and release protocol. This annex retains detailed requirements; do not interpret planning as implementation or authorization to activate external services.

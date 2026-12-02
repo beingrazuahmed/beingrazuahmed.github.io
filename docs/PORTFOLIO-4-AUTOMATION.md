@@ -86,3 +86,7 @@ Preserve production and resolve failed Phase 16.6 candidate. During Phase 17 ins
 ## Feedback-driven and multimodal automation
 
 Integrate the [Advanced Capability Architecture](PORTFOLIO-4-ADVANCED-CAPABILITIES.md) into existing event/plan/run/release contracts. Feedback is an untrusted improvement proposal, not canonical truth or an execution command. Deduplicate, redact/minimize, moderate and classify before review; use only approved aggregates or curated de-identified evaluation fixtures. Voice, images, PDFs and other multimodal submissions require explicit scope and rights, separate permission and resource budgets. Sync conflicts, stale sources, model changes and feedback-derived changes require evidence, validation and guarded release. No autonomous retraining, privilege expansion or unattended publication of unverified content.
+
+## Consolidated implementation reference
+
+See the [final consolidated Portfolio 4.0 execution plan](PORTFOLIO-4-FINAL-PLAN.md) for all 101 subphases, cross-cutting capabilities, the optional private Digital Command Center, operational intelligence, independent comparative benchmarking, priority gates and release protocol. This annex retains detailed requirements; do not interpret planning as implementation or authorization to activate external services.
