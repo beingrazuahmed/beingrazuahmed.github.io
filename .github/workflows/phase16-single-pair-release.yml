@@ -1,4 +1,4 @@
-name: Phase 16.6 and 16.9 compact-route paint-first acquisition acceptance
+name: Phase 16.6 and 16.9 controlled full-route release acceptance
 on:
   push:
     branches: [phase-16-6-9-reconciled-delivery]
@@ -48,7 +48,7 @@ jobs:
   compare:
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -117,10 +117,11 @@ jobs:
           PORTFOLIO_CANDIDATE_ORIGIN: http://127.0.0.1:8765/
           PORTFOLIO_BASELINE_COMMIT: ${{ env.PHASE16_BASELINE }}
           PORTFOLIO_PROFILE: ${{ matrix.suite }}
+          PORTFOLIO_BENCHMARK_PROTOCOL: controlled-v1
         run: |
           status=0
           node scripts/paired-performance.cjs || status=1
-          node -e 'const r=require("./paired-quality-artifacts/paired-summary.json");const s=r.summary.map(x=>({route:x.route,before:x.sourceMedian,after:x.candidateMedian,paired:x.medianPairedChange,lcp:x.metrics?.["largest-contentful-paint"],fcp:x.metrics?.["first-contentful-paint"],cls:x.metrics?.["cumulative-layout-shift"]}));const bad=s.filter(x=>!x.lcp||!x.fcp||!x.cls||x.cls.candidateMedian>0.1||[x.lcp,x.fcp].some(m=>m.change>Math.max(250,m.sourceMedian*.1)));console.log("PHASE16_SINGLE_PAIR_PERFORMANCE "+JSON.stringify({profile:r.profile,summary:s,failures:bad}));if(bad.length)process.exit(1)' || status=1
+          node -e 'const r=require("./paired-quality-artifacts/paired-summary.json");const s=r.summary.map(x=>({route:x.route,before:x.sourceMedian,after:x.candidateMedian,paired:x.medianPairedChange,lcp:x.metrics?.["largest-contentful-paint"],fcp:x.metrics?.["first-contentful-paint"],cls:x.metrics?.["cumulative-layout-shift"]}));const bad=s.filter(x=>!x.lcp||!x.fcp||!x.cls||x.cls.candidateMedian>0.1||[x.lcp,x.fcp].some(m=>m.change>Math.max(250,m.sourceMedian*.1)));console.log("PHASE16_SINGLE_PAIR_PERFORMANCE "+JSON.stringify({profile:r.profile,summary:s,failures:bad}));if(bad.length||r.protocol!=="controlled-v1"||r.repetitions!==16||r.throttlingMethod!=="simulate"||!r.externalIsolation)process.exit(1)' || status=1
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -133,11 +134,11 @@ jobs:
   tablet-observed:
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        profile: [tablet-landscape, tablet-portrait]
+        profile: [mobile, tablet-landscape, tablet-portrait]
     env:
       PHASE16_BASELINE: 6b68fbb209249bb361c226a2862010330cb746b6
       PORTFOLIO_BASELINE_COMMIT: 6b68fbb209249bb361c226a2862010330cb746b6
@@ -145,6 +146,7 @@ jobs:
       PORTFOLIO_CANDIDATE_ORIGIN: http://127.0.0.1:8765/
       PORTFOLIO_PROFILE: ${{ matrix.profile }}
       PORTFOLIO_THROTTLING_METHOD: devtools
+      PORTFOLIO_BENCHMARK_PROTOCOL: controlled-v1
     steps:
       - uses: actions/checkout@v4
         with:
@@ -173,11 +175,11 @@ jobs:
             curl --retry 10 --retry-connrefused -fsS --compressed -D "/tmp/observed-$port.headers" "http://127.0.0.1:$port/" >/dev/null
             grep -qi '^content-encoding: gzip' "/tmp/observed-$port.headers"
           done
-      - name: Independently measure applied-throttling tablet paint
+      - name: Independently measure applied-throttling portable paint
         run: |
           status=0
           node scripts/paired-performance.cjs || status=1
-          node -e 'const r=require("./paired-quality-artifacts/paired-summary.json");const s=r.summary.map(x=>({route:x.route,fcp:x.metrics?.["first-contentful-paint"],lcp:x.metrics?.["largest-contentful-paint"],cls:x.metrics?.["cumulative-layout-shift"],observed:x.observedMetrics}));const bad=s.filter(x=>!x.fcp||!x.lcp||!x.cls||x.cls.candidateMedian>0.1||[x.fcp,x.lcp].some(m=>m.change>Math.max(250,m.sourceMedian*.1)));console.log("PHASE16_APPLIED_TABLET "+JSON.stringify({profile:r.profile,method:r.throttlingMethod,summary:s,failures:bad}));if(bad.length||r.throttlingMethod!=="devtools")process.exit(1)' || status=1
+          node -e 'const r=require("./paired-quality-artifacts/paired-summary.json");const s=r.summary.map(x=>({route:x.route,fcp:x.metrics?.["first-contentful-paint"],lcp:x.metrics?.["largest-contentful-paint"],cls:x.metrics?.["cumulative-layout-shift"],observed:x.observedMetrics}));const bad=s.filter(x=>!x.fcp||!x.lcp||!x.cls||x.cls.candidateMedian>0.1||[x.fcp,x.lcp].some(m=>m.change>Math.max(250,m.sourceMedian*.1)));console.log("PHASE16_APPLIED_TABLET "+JSON.stringify({profile:r.profile,method:r.throttlingMethod,summary:s,failures:bad}));if(bad.length||r.protocol!=="controlled-v1"||r.repetitions!==16||r.throttlingMethod!=="devtools"||!r.externalIsolation)process.exit(1)' || status=1
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
