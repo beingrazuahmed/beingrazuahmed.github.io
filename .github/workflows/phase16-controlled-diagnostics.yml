@@ -1,0 +1,71 @@
+name: Phase 16 controlled A-A and A-B performance diagnosis
+on:
+  push:
+    branches: [phase-16-controlled-performance-diagnostics]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phase16-controlled-diagnostics
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [mobile, tablet-portrait, tablet-landscape]
+        method: [simulate, devtools]
+    env:
+      PORTFOLIO_PROFILE: ${{ matrix.profile }}
+      PORTFOLIO_THROTTLING_METHOD: ${{ matrix.method }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: exact-css-candidate
+          run-id: 46870501061
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/frozen-candidate
+      - name: Materialize exact frozen candidate and canonical baseline
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 lighthouse@12.5.1 esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 jsdom@26.1.0
+          npx playwright install --with-deps chromium
+          node --check scripts/phase16-controlled-performance.cjs
+          git worktree add --detach /tmp/phase16-aa-base 6b68fbb209249bb361c226a2862010330cb746b6
+          git worktree add --detach /tmp/phase16-aa-candidate 901a576041a4402fefedc513f24850ff584fd072
+          ln -s "$GITHUB_WORKSPACE/node_modules" /tmp/phase16-aa-base/node_modules
+          cp scripts/benchmark-gzip-server.cjs /tmp/phase16-aa-base/scripts/benchmark-gzip-server.cjs
+          (cd /tmp/phase16-aa-base && bash scripts/regenerate-content-release.sh)
+          sha256sum "$RUNNER_TEMP/frozen-candidate/css-candidate.tgz"
+          tar -xzf "$RUNNER_TEMP/frozen-candidate/css-candidate.tgz" -C /tmp/phase16-aa-candidate
+          (cd /tmp/phase16-aa-candidate && node scripts/check-optimized-assets.cjs --required && node scripts/check-critical-css.cjs --required && node scripts/portfolio.mjs check && git diff --check)
+      - name: Serve identical origin pairs
+        run: |
+          set -euo pipefail
+          for port in 8766 8767; do
+            PORTFOLIO_GZIP_PORT="$port" node /tmp/phase16-aa-base/scripts/benchmark-gzip-server.cjs >"/tmp/aa-$port.log" 2>&1 &
+          done
+          for port in 8765 8768; do
+            PORTFOLIO_GZIP_PORT="$port" node /tmp/phase16-aa-candidate/scripts/benchmark-gzip-server.cjs >"/tmp/aa-$port.log" 2>&1 &
+          done
+          for port in 8765 8766 8767 8768; do
+            curl --retry 10 --retry-connrefused -fsS --compressed -D "/tmp/aa-$port.headers" "http://127.0.0.1:$port/" >/dev/null
+            grep -qi '^content-encoding: gzip' "/tmp/aa-$port.headers"
+          done
+      - name: Eight pre-specified balanced four-arm blocks
+        run: node scripts/phase16-controlled-performance.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: controlled-${{ matrix.profile }}-${{ matrix.method }}
+          path: controlled-performance-artifacts/
+          if-no-files-found: warn
