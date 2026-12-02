@@ -17,7 +17,7 @@ if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
   echo "Commit canonical edits before candidate preparation; tracked tree must be clean" >&2
   exit 1
 fi
-outputs=(index.html publications.html dashboard-live.html optimized-assets-manifest.json critical-css-manifest.json critical-home.css critical-publications.css critical-dashboard.css v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js v2-home-data.optimized.js v2.benchmark.optimized.css v2-extra.benchmark.optimized.css)
+outputs=(index.html publications.html dashboard-live.html network.html v2-app.network.optimized.js optimized-assets-manifest.json critical-css-manifest.json critical-home.css critical-publications.css critical-dashboard.css v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js v2-home-data.optimized.js v2.benchmark.optimized.css v2-extra.benchmark.optimized.css)
 bash scripts/regenerate-content-release.sh
 node scripts/check-owner-citations.cjs
 while IFS= read -r -d '' file; do

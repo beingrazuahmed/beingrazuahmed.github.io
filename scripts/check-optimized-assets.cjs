@@ -47,4 +47,11 @@ if(m.homeData){
  }
 
 }
+if(fs.existsSync(path.join(root,'scripts/prepare-network-renderer.cjs'))||m.networkRenderer){
+ const e=m.networkRenderer;assert(e,'Missing generated Network renderer manifest');assert.equal(e.route,'network.html');assert.equal(e.output,'v2-app.network.optimized.js');assert.equal(e.source,'v2-app.js');
+ assert.equal(m.sources['scripts/prepare-network-renderer.cjs'],hash('scripts/prepare-network-renderer.cjs'));assert.equal(hash(e.output),e.sha256,'Stale generated Network renderer');
+ assert.equal(fs.statSync(path.join(root,e.output)).size,e.outputBytes);assert.equal(fs.statSync(path.join(root,e.source)).size,e.sourceBytes);assert(e.outputBytes<e.sourceBytes*.7);
+ const zlib=require('node:zlib');assert.equal(zlib.gzipSync(fs.readFileSync(path.join(root,e.output))).length,e.gzipBytes);assert.equal(zlib.gzipSync(fs.readFileSync(path.join(root,e.source))).length,e.sourceGzipBytes);assert(e.gzipBytes<e.sourceGzipBytes*.8);
+ const html=read(e.route);assert.equal((html.match(/<script src="v2-app\.network\.optimized\.js\?v=[a-f0-9]{12}" defer blocking="render"><\/script>/g)||[]).length,1);assert(html.includes(e.output+'?v='+e.sha256.slice(0,12)));assert(!/<script src="v2-app\.js\?/.test(html),'Original Network renderer also delivered');
+}
 console.log('PASS: optimized asset hashes, source freshness, sizes and benchmark HTML references.');

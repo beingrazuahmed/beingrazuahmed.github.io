@@ -1,0 +1,102 @@
+name: Phase 16.7 Network renderer reproducible release candidate
+on:
+  push:
+    branches: [phase-16-7-network-renderer-release]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase16-network-release
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      PHASE16_BASELINE: f67d623617fb382fed494eb435bba02216a1b71e
+      PHASE16_EXPERIMENT: network
+      PORTFOLIO_RENDERER_CANDIDATE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned renderer and browser tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 playwright@1.51.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - name: Build and verify reproducible generated output
+        run: |
+          git merge-base --is-ancestor "$PHASE16_BASELINE" HEAD
+          node scripts/prepare-renderer-release.cjs
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node scripts/portfolio.mjs check
+          node scripts/portfolio-integrity.cjs
+          git diff --check
+          test "$(git diff --name-only | sort)" = "$(printf '%s\n' network.html optimized-assets-manifest.json | sort)"
+          test "$(git ls-files --others --exclude-standard | grep -F 'v2-app.network.optimized.js')" = v2-app.network.optimized.js
+          node -e 'const m=require("./optimized-assets-manifest.json");if(m.networkRenderer.sha256!=="eeb9ed40b4d83a947446a4f1a4c56d1ff729e5003045b777744555bc3b484a13")throw Error("Renderer bytes differ from accepted experiment")'
+          sha256sum network.html optimized-assets-manifest.json v2-app.network.optimized.js > "$RUNNER_TEMP/network.sha256"
+          node scripts/prepare-renderer-release.cjs
+          sha256sum -c "$RUNNER_TEMP/network.sha256"
+      - name: Serve baseline and generated candidate
+        run: |
+          git worktree add --detach /tmp/phase16-network-base "$PHASE16_BASELINE"
+          PORTFOLIO_GZIP_PORT=8766 node /tmp/phase16-network-base/scripts/benchmark-gzip-server.cjs > /tmp/source.log 2>&1 &
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs > /tmp/candidate.log 2>&1 &
+          for port in 8765 8766; do
+            curl --retry 10 --retry-connrefused -fsS --compressed -D "/tmp/gzip-$port.headers" "http://127.0.0.1:$port/network.html" >/dev/null
+            grep -qi '^content-encoding: gzip' "/tmp/gzip-$port.headers"
+          done
+      - name: Verify exact candidate paired visual and functional parity
+        run: |
+          node scripts/phase16-network-release-browser.cjs
+          node scripts/network-evidence-context-browser.cjs
+          PORTFOLIO_TEST_ORIGIN=http://127.0.0.1:8765/ node scripts/first-render-fallback.cjs
+          PORTFOLIO_TEST_ORIGIN=http://127.0.0.1:8765/ node scripts/first-render-stability.cjs
+      - name: Package only tested release outputs
+        run: |
+          sha256sum -c "$RUNNER_TEMP/network.sha256"
+          tar -czf "$RUNNER_TEMP/network-release.tgz" network.html optimized-assets-manifest.json v2-app.network.optimized.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase16-network-release-audit
+          path: quality-artifacts/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-network-release
+          path: ${{ runner.temp }}/network-release.tgz
+  stage:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/phase-16-7-network-renderer-release'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: exact-network-release
+          path: ${{ runner.temp }}/network-package
+      - name: Materialize exact verified assets on candidate branch only
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/phase-16-7-network-renderer-release | cut -f1)" = "$GITHUB_SHA"
+          tar -xzf "$RUNNER_TEMP/network-package/network-release.tgz"
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          git add -- network.html optimized-assets-manifest.json v2-app.network.optimized.js
+          git diff --cached --check
+          test "$(git diff --cached --name-only | sort)" = "$(printf '%s\n' network.html optimized-assets-manifest.json v2-app.network.optimized.js | sort)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Materialize verified Network renderer release"
+          git push origin HEAD:refs/heads/phase-16-7-network-renderer-release

@@ -158,6 +158,7 @@ async function main(){
   markup=markup.replace(re,'$1'+output+'?v='+entry.sha256.slice(0,12)+'$2');
   write(html,markup);
  }
+ await require('./prepare-network-renderer.cjs')(root,manifest);
  manifest.sources['v2-app.js']=hashFile('v2-app.js');
  manifest.sources['scripts/prepare-renderer-release.cjs']=hashFile('scripts/prepare-renderer-release.cjs');
  write('optimized-assets-manifest.json',JSON.stringify(manifest,null,2)+'\n');

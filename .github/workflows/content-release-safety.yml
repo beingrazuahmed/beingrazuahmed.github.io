@@ -47,7 +47,7 @@ jobs:
           cd "$RUNNER_TEMP/content-release"
           bash scripts/regenerate-content-release.sh
           node scripts/check-owner-citations.cjs
-          for file in index.html publications.html dashboard-live.html optimized-assets-manifest.json critical-css-manifest.json critical-home.css critical-publications.css critical-dashboard.css v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js v2-home-data.optimized.js v2.benchmark.optimized.css v2-extra.benchmark.optimized.css; do
+          for file in index.html publications.html dashboard-live.html network.html v2-app.network.optimized.js optimized-assets-manifest.json critical-css-manifest.json critical-home.css critical-publications.css critical-dashboard.css v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js v2-home-data.optimized.js v2.benchmark.optimized.css v2-extra.benchmark.optimized.css; do
             cmp "$GITHUB_WORKSPACE/$file" "$file"
             echo "REPRODUCIBLE $file"
           done
