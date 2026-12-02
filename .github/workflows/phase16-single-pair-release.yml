@@ -86,7 +86,7 @@ jobs:
             grep -qi '^content-encoding: gzip' "/tmp/gzip-$port.headers"
           done
           PORTFOLIO_GZIP_PORT=8765 node scripts/phase16-gzip-server-smoke.cjs
-          PORTFOLIO_GZIP_PORT=8766 node scripts/phase16-gzip-server-smoke.cjs
+          (cd /tmp/phase16-css-control && PORTFOLIO_GZIP_PORT=8766 node "$GITHUB_WORKSPACE/scripts/phase16-gzip-server-smoke.cjs")
       - name: Strict paired cache and academic link parity
         if: startsWith(matrix.suite, 'cache-')
         run: node scripts/phase16-single-pair-browser.cjs
