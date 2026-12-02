@@ -11,7 +11,9 @@ concurrency:
 jobs:
   static-contracts:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
+    outputs:
+      archive_sha: ${{ steps.bundle.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,13 +21,36 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: |
+      - name: Restrict source changes and rebuild canonical renderers
+        run: |
+          test "$(git diff --name-only 8ea1a145a761fdd9049d2b33b39c7fd7395ea906 HEAD -- '*.html' '*.js' '*.css' '*.json')" = v2-app.js
+          node --check v2-app.js
           node --check scripts/phase16-10-display.cjs
+          npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0
+          PORTFOLIO_RENDERER_CANDIDATE=1 node scripts/prepare-renderer-release.cjs
+          node <<'NODE'
+          const fs=require('node:fs'),cp=require('node:child_process'),crypto=require('node:crypto');
+          const rev=crypto.createHash('sha256').update(fs.readFileSync('v2-app.js')).digest('hex').slice(0,12);
+          for(const file of cp.execFileSync('git',['ls-files','-z','--','*.html']).toString().split('\0').filter(Boolean)){
+            const src=fs.readFileSync(file,'utf8'),out=src.replace(/(src=["'](?:\.\.?\/)*v2-app\.js)(?:\?[^"']*)?(["'])/g,'$1?v='+rev+'$2');
+            if(out!==src)fs.writeFileSync(file,out);
+          }
+          NODE
           node scripts/portfolio.mjs check
           node scripts/check-optimized-assets.cjs --required
           node scripts/check-critical-css.cjs --required
-          git diff --check 8ea1a145a761fdd9049d2b33b39c7fd7395ea906 HEAD
-          test -z "$(git diff --name-only 8ea1a145a761fdd9049d2b33b39c7fd7395ea906 HEAD -- '*.html' '*.js' '*.css' '*.json')"
+          git diff --check 8ea1a145a761fdd9049d2b33b39c7fd7395ea906
+          test -z "$(git diff --name-only HEAD -- '*.css')"
+      - name: Package exact validated generated files
+        id: bundle
+        run: |
+          git diff --name-only -z HEAD | tar --null -T - -czf /tmp/phase1610-candidate.tar.gz
+          echo "sha=$(sha256sum /tmp/phase1610-candidate.tar.gz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase1610-generated-candidate
+          path: /tmp/phase1610-candidate.tar.gz
+          if-no-files-found: error
   display:
     needs: static-contracts
     runs-on: ubuntu-24.04
@@ -44,6 +69,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase1610-generated-candidate
+          path: /tmp/phase1610-candidate
+      - name: Materialize exact validated renderer bytes
+        env:
+          EXPECTED_SHA: ${{ needs.static-contracts.outputs.archive_sha }}
+        run: |
+          echo "$EXPECTED_SHA  /tmp/phase1610-candidate/phase1610-candidate.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/phase1610-candidate/phase1610-candidate.tar.gz
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
       - name: Install pinned browser
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
