@@ -3,9 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'),base=process.env.PORTFOLIO_TEST_ORIGIN||'http://127.0.0.1:8766/';
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'optimized-assets-manifest.json'),'utf8'));
-const files=manifest.routeStyles;
-assert.equal(files.length,2);
-const css=files.map(f=>({canonical:fs.readFileSync(path.join(root,f.canonical),'utf8'),candidate:fs.readFileSync(path.join(root,f.output),'utf8')}));
+assert.equal(manifest.routeStyles.length,6);
 const screens=[['mobile',390,844],['tablet-portrait',768,1024],['tablet-landscape',1024,768],['compact-notebook',1280,720],['laptop',1366,768],['desktop',1440,900]];
 const routes=[['index.html','home'],['publications.html','publications'],['dashboard-live.html','dashboard']];
 async function main(){
@@ -16,6 +14,8 @@ async function main(){
    try{
     await context.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
     for(const [route,routeName] of routes){
+     const files=manifest.routeStyles.filter(f=>f.routes.includes(route));assert.equal(files.length,2);
+     const css=files.map(f=>({canonical:fs.readFileSync(path.join(root,f.canonical),'utf8'),candidate:fs.readFileSync(path.join(root,f.output),'utf8')}));
      const page=await context.newPage();
      await page.goto(new URL(route,base).href,{waitUntil:'load',timeout:30000});
      await page.waitForFunction(name=>window.__MRA_PAGE_RENDERED__===name,routeName,{timeout:20000});

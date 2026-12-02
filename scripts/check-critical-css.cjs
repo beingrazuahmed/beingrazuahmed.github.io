@@ -32,6 +32,8 @@ for(const e of m.entries){
  }
  assert(html.includes("var selector=mobile?'link[data-mra-mobile-css][data-mra-href]'"));
  assert(html.includes("requestAnimationFrame(function(){requestAnimationFrame(function(){load('animation-frame')})})"));
+ assert(html.includes("paintObserver.observe({type:'paint',buffered:true})")&&html.includes("load('first-contentful-paint')"),'Missing first-paint-aware scheduling');
+ assert(html.includes('if(paintObserver)paintObserver.disconnect()'),'Missing observer cleanup');
  assert(html.includes("deadline=setTimeout(function(){load('frame-deadline')},350)"));
  // Portable delivery fetches each self-contained stylesheet exactly once, then applies both in original order.
  const priority=e.route==='publications.html'?'low':'auto';

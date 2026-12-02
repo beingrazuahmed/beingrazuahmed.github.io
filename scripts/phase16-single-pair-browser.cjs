@@ -3,11 +3,14 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright'),{execFileSync}=require('node:child_process');
 const suite=process.env.PHASE16_EXPERIMENT,revision=process.env.GITHUB_SHA,baseline=process.env.PHASE16_BASELINE;
 assert.equal(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),revision);assert.deepEqual(execFileSync('git',['diff','--name-only',baseline,revision,'--','*.html','*.js','*.css'],{encoding:'utf8'}).trim().split('\n').sort(),['dashboard-live.html','index.html','publications.html']);
-const origins={source:'http://127.0.0.1:8766',candidate:'http://127.0.0.1:8765'},screens=[['desktop',1440,900,false],['laptop',1366,768,false],['notebook',1280,720,false],['tablet-landscape',1024,768,true],['tablet-portrait',768,1024,true],['mobile',390,844,true],['narrow',320,640,true]],styles=['/v2.benchmark.optimized.css','/v2-extra.benchmark.optimized.css'],routes=['index.html','publications.html','dashboard-live.html'],rows=[],pairs=[],failures=[];
+const origins={source:'http://127.0.0.1:8766',candidate:'http://127.0.0.1:8765'},screens=[['desktop',1440,900,false],['laptop',1366,768,false],['notebook',1280,720,false],['tablet-landscape',1024,768,true],['tablet-portrait',768,1024,true],['mobile',390,844,true],['narrow',320,640,true]],routes=['index.html','publications.html','dashboard-live.html'],rows=[],pairs=[],failures=[];
 const median=a=>[...a].sort((a,b)=>a-b)[Math.floor(a.length/2)];
 function cls(events){let max=0,sum=0,start=-Infinity,last=-Infinity;for(const e of events){if(e.time-last>=1000||e.time-start>=5000){start=e.time;sum=0;}sum+=e.value;last=e.time;max=Math.max(max,sum);}return max;}
 async function sample(b,arm,screen,route,scale,mode,rep){
- const origin=origins[arm],[profile,width,height,touch]=screen,c=await b.newContext({viewport:{width,height},deviceScaleFactor:touch?2:1,isMobile:touch,hasTouch:touch,colorScheme:mode,reducedMotion:'reduce',serviceWorkers:'block'});
+ const origin=origins[arm],[profile,width,height,touch]=screen;
+ const page={'index.html':'home','publications.html':'publications','dashboard-live.html':'dashboard'}[route];
+ const styles=['v2','v2-extra'].map(prefix=>'/'+prefix+(arm==='candidate'?'.'+page:'')+'.benchmark.optimized.css');
+ const c=await b.newContext({viewport:{width,height},deviceScaleFactor:touch?2:1,isMobile:touch,hasTouch:touch,colorScheme:mode,reducedMotion:'reduce',serviceWorkers:'block'});
  try{
   const p=await c.newPage(),cdp=await c.newCDPSession(p),errors=[],http=[],network=[];
   await cdp.send('Network.enable');await cdp.send('Network.setBlockedURLs',{urls:['https://*']});await cdp.send('Network.setCacheDisabled',{cacheDisabled:suite==='cache-disabled'});await cdp.send('Performance.enable');

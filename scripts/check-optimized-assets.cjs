@@ -17,12 +17,19 @@ for(const [p,route] of [['index.html','home'],['publications.html','publications
  assert(s.includes('v2-app.'+route+'.optimized.js'));
 }
 if(m.routeStyles){
- assert.equal(m.routeStyles.length,2);
+ assert.equal(m.routeStyles.length,6);
+ const expectedRoutes=['index.html','publications.html','dashboard-live.html'];
+ for(const route of expectedRoutes){const pair=m.routeStyles.filter(e=>e.routes.includes(route));assert.equal(pair.length,2);assert.deepEqual(pair.map(e=>e.canonical).sort(),['v2-extra.optimized.css','v2.optimized.css']);assert(pair.reduce((n,e)=>n+e.gzipBytes,0)<pair.reduce((n,e)=>n+e.sharedGzipBytes,0));}
  for(const e of m.routeStyles){
   assert.equal(hash(e.canonical),e.canonicalSha256);assert.equal(hash(e.output),e.sha256);
   assert.equal(fs.statSync(path.join(root,e.output)).size,e.outputBytes);
   assert(e.outputBytes<e.sourceBytes&&e.removedSelectors>0);
-  assert.deepEqual(e.routes,['index.html','publications.html','dashboard-live.html']);
+  assert.equal(e.routes.length,1);assert(expectedRoutes.includes(e.routes[0]));
+  const page={'index.html':'home','publications.html':'publications','dashboard-live.html':'dashboard'}[e.routes[0]];
+  assert.equal(e.output,e.canonical.replace('.optimized.css','.'+page+'.benchmark.optimized.css'));
+  const shared=e.canonical.replace('.optimized.css','.benchmark.optimized.css'),zlib=require('node:zlib');
+  assert.equal(e.sharedBytes,fs.statSync(path.join(root,shared)).size);assert.equal(e.sharedGzipBytes,zlib.gzipSync(fs.readFileSync(path.join(root,shared))).length);assert.equal(e.gzipBytes,zlib.gzipSync(fs.readFileSync(path.join(root,e.output))).length);
+  assert(!read(e.routes[0]).includes(shared+'?v='),'Old shared benchmark CSS still referenced');
   for(const route of e.routes)assert(!read(route).includes(e.canonical+'?v='),route+' duplicates original full stylesheet');
  }
 }

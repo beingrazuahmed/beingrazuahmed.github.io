@@ -72,35 +72,38 @@ async function main(){
  manifest.publicationsPrerender={route:publicationFile,sha256:hash(publicationMarkup),bytes:Buffer.byteLength(publicationMarkup),canonicalParity:true};
  console.log(JSON.stringify({sharedData:manifest.homeData},null,2));
 
- // A conservative shared full stylesheet pair for the benchmark routes. Only discard a selector
- // whose leading body[data-page=...] equality explicitly excludes every benchmark page.
- // Global, ambiguous, nested state, print and all relevant route selectors are retained.
- const postcss=require('postcss'),allowed=new Set(routes.map(r=>r[1]));
- const routeStyles=[];
- for(const canonical of ['v2.optimized.css','v2-extra.optimized.css']){
-  const output=canonical.replace('.optimized.css','.benchmark.optimized.css');
-  const original=read(canonical),ast=postcss.parse(original,{from:canonical});
-  let removedSelectors=0,removedRules=0;
-  ast.walkRules(rule=>{
-   const selectors=rule.selectors;
-   const keep=selectors.filter(selector=>{
-    const match=selector.trim().match(/^body\[data-page=(?:"([\w-]+)"|'([\w-]+)'|([\w-]+))\](?=$|[\s.:#\[>+~])/);
-    if(!match||allowed.has(match[1]||match[2]||match[3]))return true;
-    removedSelectors++;return false;
+ // Specialize the pair for each individual route using only explicit, mutually exclusive
+ // leading body[data-page=...] selectors. Preserve unscoped, ambiguous, state and print rules.
+ const postcss=require('postcss'),zlib=require('node:zlib'),routeStyles=[];
+ for(const [html,page] of routes){
+  for(const canonical of ['v2.optimized.css','v2-extra.optimized.css']){
+   const shared=canonical.replace('.optimized.css','.benchmark.optimized.css');
+   const output=canonical.replace('.optimized.css','.'+page+'.benchmark.optimized.css');
+   const original=read(canonical),ast=postcss.parse(original,{from:canonical});
+   let removedSelectors=0,removedRules=0;
+   ast.walkRules(rule=>{
+    const selectors=rule.selectors;
+    const keep=selectors.filter(selector=>{
+     const match=selector.trim().match(/^body\[data-page=(?:"([\w-]+)"|'([\w-]+)'|([\w-]+))\](?=$|[\s.:#\[>+~])/);
+     if(!match||(match[1]||match[2]||match[3])===page)return true;
+     removedSelectors++;return false;
+    });
+    if(!keep.length){rule.remove();removedRules++;}else if(keep.length!==selectors.length)rule.selectors=keep;
    });
-   if(!keep.length){rule.remove();removedRules++;}else if(keep.length!==selectors.length)rule.selectors=keep;
-  });
-  const css=ast.toString();assert(Buffer.byteLength(css)<Buffer.byteLength(original),'No scoped CSS reduction for '+canonical);
-  write(output,css);
-  const sha256=hash(css);
-  routeStyles.push({canonical,canonicalSha256:hash(original),output,sha256,sourceBytes:Buffer.byteLength(original),outputBytes:Buffer.byteLength(css),removedSelectors,removedRules,routes:routes.map(r=>r[0])});
-  const url=output+'?v='+sha256.slice(0,12);
-  for(const [html] of routes){
-   let markup=read(html);
-   const reference=new RegExp('(?:'+canonical.replace(/\./g,'\\.')+'|'+output.replace(/\./g,'\\.')+')\\?v=[a-f0-9]{12}','g');
-   const found=markup.match(reference)||[];assert.equal(found.length,2,'Expected single shared data-href and noscript reference: '+html+' '+canonical);
-   write(html,markup.replace(reference,()=>url));
+   const css=ast.toString(),sha256=hash(css),bytes=Buffer.byteLength(css),sharedBytes=Buffer.byteLength(read(shared)),gzipBytes=zlib.gzipSync(css).length,sharedGzipBytes=zlib.gzipSync(read(shared)).length;
+   assert(bytes<Buffer.byteLength(original)&&removedSelectors>0,'No route CSS reduction: '+output);
+   assert(bytes<=sharedBytes,'Route specialization expanded CSS: '+output);
+   write(output,css);
+   routeStyles.push({canonical,canonicalSha256:hash(original),output,sha256,sourceBytes:Buffer.byteLength(original),outputBytes:bytes,removedSelectors,removedRules,routes:[html],gzipBytes,sharedBytes,sharedGzipBytes});
+   const escaped=[canonical,shared,output].map(s=>s.replace(/\./g,'\\.'));
+   const reference=new RegExp('(?:'+escaped.join('|')+')\\?v=[a-f0-9]{12}','g');
+   const markup=read(html),found=markup.match(reference)||[];
+   assert.equal(found.length,2,'Expected one shared placeholder and one noscript reference: '+html+' '+canonical);
+   write(html,markup.replace(reference,()=>output+'?v='+sha256.slice(0,12)));
   }
+  const pair=routeStyles.filter(e=>e.routes.includes(html));
+  assert(pair.reduce((n,e)=>n+e.outputBytes,0)<pair.reduce((n,e)=>n+e.sharedBytes,0),'No per-route raw CSS savings: '+html);
+  assert(pair.reduce((n,e)=>n+e.gzipBytes,0)<pair.reduce((n,e)=>n+e.sharedGzipBytes,0),'No per-route compressed CSS savings: '+html);
  }
  manifest.routeStyles=routeStyles;
  console.log(JSON.stringify({routeStyles},null,2));

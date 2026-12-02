@@ -1,4 +1,4 @@
-name: Phase 16.6 and 16.9 atomic stylesheet delivery acceptance
+name: Phase 16.6 and 16.9 route-specific CSS and atomic delivery acceptance
 on:
   push:
     branches: [phase-16-6-9-reconciled-delivery]
@@ -31,6 +31,7 @@ jobs:
           node scripts/check-critical-css.cjs --required
           bash scripts/regenerate-content-release.sh
           node scripts/check-owner-citations.cjs
+          git add -N -- v2.home.benchmark.optimized.css v2-extra.home.benchmark.optimized.css v2.publications.benchmark.optimized.css v2-extra.publications.benchmark.optimized.css v2.dashboard.benchmark.optimized.css v2-extra.dashboard.benchmark.optimized.css
           git diff --check
           git diff --name-only -z > "$RUNNER_TEMP/candidate-paths"
           tar -czf "$RUNNER_TEMP/css-candidate.tgz" --null -T "$RUNNER_TEMP/candidate-paths"
