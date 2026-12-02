@@ -1,0 +1,59 @@
+name: Phase 16.10 HD to QHD display acceptance
+on:
+  push:
+    branches: [phase-16-10-display-engineering]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase1610-display
+  cancel-in-progress: false
+jobs:
+  static-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check scripts/phase16-10-display.cjs
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          git diff --check HEAD^ HEAD
+  display:
+    needs: static-contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+        profile: [hd, hdplus, fhd, qhd, wuxga, fhd-125, qhd-125, qhd-150, wuxga-150]
+    env:
+      PHASE1610_ENGINE: ${{ matrix.engine }}
+      PHASE1610_PROFILE: ${{ matrix.profile }}
+      PORTFOLIO_TEST_ORIGIN: http://127.0.0.1:8765/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps "$PHASE1610_ENGINE"
+      - name: Serve exact candidate
+        run: |
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >/tmp/phase1610-server.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS --compressed http://127.0.0.1:8765/ >/dev/null
+      - name: Verify native and scaled desktop geometry and interactions
+        run: node scripts/phase16-10-display.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: display-${{ matrix.engine }}-${{ matrix.profile }}
+          path: quality-artifacts/
+          if-no-files-found: warn

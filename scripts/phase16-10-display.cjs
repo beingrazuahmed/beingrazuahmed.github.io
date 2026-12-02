@@ -1,0 +1,74 @@
+#!/usr/bin/env node
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{chromium,firefox,webkit}=require('playwright');
+const profiles={
+ hd:[1280,720,1,1280,720],hdplus:[1600,900,1,1600,900],fhd:[1920,1080,1,1920,1080],qhd:[2560,1440,1,2560,1440],wuxga:[1920,1200,1,1920,1200],
+ 'fhd-125':[1536,864,1.25,1920,1080],'qhd-125':[2048,1152,1.25,2560,1440],'qhd-150':[1707,960,1.5,2560,1440],'wuxga-150':[1280,800,1.5,1920,1200]
+};
+const engines={chromium,firefox,webkit},engine=process.env.PHASE1610_ENGINE,profile=process.env.PHASE1610_PROFILE;
+assert(Object.hasOwn(profiles,profile)&&Object.hasOwn(engines,engine));
+const [width,height,dpr,physicalWidth,physicalHeight]=profiles[profile],origin=process.env.PORTFOLIO_TEST_ORIGIN||'http://127.0.0.1:8765/';
+assert.equal(new URL(origin).hostname,'127.0.0.1');
+const routes=['index.html','publications.html','dashboard-live.html','network.html','academic.html','experience.html','projects.html','resources.html','notes.html','ask-razu.html','cv.html','search.html','bazarbondhu-ai/'];
+const rendered={'index.html':'home','publications.html':'publications','dashboard-live.html':'dashboard'};
+const variants=[{theme:'scientific',mode:'light',scale:100},{theme:'scientific',mode:'dark',scale:120}];
+const rows=[],failures=[],interactions=[],signatures=new Map(),out=path.resolve('quality-artifacts');fs.mkdirSync(out,{recursive:true});
+async function ready(p,route){
+ const response=await p.goto(new URL(route,origin).href,{waitUntil:'load',timeout:30000});assert.equal(response.status(),200);
+ if(rendered[route]){await p.waitForFunction(name=>window.__MRA_PAGE_RENDERED__===name,rendered[route],{timeout:20000});await p.locator('main .ci-shortcut').waitFor({state:'attached',timeout:12000});}
+ if(route==='network.html')await p.locator('.network-chapter-nav[data-context-ready="true"]').waitFor({timeout:12000});
+ await p.waitForFunction(()=>!document.querySelector('link[data-mra-full-css][data-mra-href]')||window.__MRA_FULL_STYLES_READY__===true,null,{timeout:18000});
+ await p.locator('main h1').first().waitFor({state:'visible',timeout:12000});
+ await p.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
+}
+async function geometry(p){return p.evaluate(()=>{
+ const root=document.documentElement,main=document.querySelector('main'),heading=main.querySelector('h1'),rect=e=>{if(!e)return null;const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom};};
+ const visible=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden';};
+ const overflow=Math.max(0,root.scrollWidth-root.clientWidth),offenders=[];
+ if(overflow>2){for(const e of document.querySelectorAll('body *')){if(!(e instanceof HTMLElement)||!visible(e))continue;const r=e.getBoundingClientRect();if(r.right<=root.clientWidth+2&&r.x>=-2)continue;let clipped=false;for(let a=e.parentElement;a&&a!==document.body;a=a.parentElement){if(/^(auto|scroll|hidden|clip)$/.test(getComputedStyle(a).overflowX)){clipped=true;break;}}if(!clipped)offenders.push({node:e.tagName,id:e.id,cls:String(e.className).slice(0,120),rect:rect(e),overflowX:getComputedStyle(e).overflowX});if(offenders.length>=16)break;}}
+ const nav=document.querySelector('#primaryNav'),items=nav?[...nav.querySelectorAll('a')].filter(visible).map(a=>({text:a.innerText,rect:rect(a)})):[];
+ const image=document.querySelector('img.hero-portrait');
+ return{viewport:{width:root.clientWidth,height:innerHeight,dpr:devicePixelRatio},overflow,offenders,heading:heading.innerText,headingRect:rect(heading),mainRect:rect(main),heroRect:rect(main.querySelector('.hero')),theme:root.dataset.theme||null,mode:root.dataset.mode||null,scale:root.dataset.textScale||null,nav:nav?{visible:visible(nav),rect:rect(nav),items}:null,portrait:image?{rect:rect(image),naturalWidth:image.naturalWidth,naturalHeight:image.naturalHeight,source:image.getAttribute('src')}:null,links:[...main.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).sort(),profiles:document.querySelectorAll('.network-person-card').length};
+ });}
+function validate(d,route,v){
+ assert.equal(d.viewport.width,width);assert.equal(d.viewport.height,height);assert(Math.abs(d.viewport.dpr-dpr)<.02,'DPR mismatch '+JSON.stringify(d.viewport));
+ assert(d.overflow<=2,'Horizontal document overflow '+d.overflow+'px: '+JSON.stringify(d.offenders));
+ assert(d.heading.trim()&&d.headingRect.w>0&&d.headingRect.h>0,'Missing visible heading');
+ assert(d.headingRect.x>=-2&&d.headingRect.right<=width+2,'Heading outside viewport '+JSON.stringify(d.headingRect));
+ if(route!=='bazarbondhu-ai/'){assert.equal(d.theme,v.theme);assert.equal(d.mode,v.mode);assert.equal(d.scale,String(v.scale));}
+ if(d.nav){assert(d.nav.visible,'Desktop primary navigation is hidden');for(const item of d.nav.items)assert(item.rect.x>=-2&&item.rect.right<=width+2,'Navigation link outside viewport '+JSON.stringify(item));}
+ if(route==='network.html')assert.equal(d.profiles,16);
+ if(route==='index.html'){assert(d.portrait?.naturalWidth>0&&d.portrait.naturalHeight>0,'Portrait did not decode');assert(d.portrait.rect.w>0&&d.portrait.rect.h>0);}
+}
+(async()=>{const browser=await engines[engine].launch();try{
+ for(const v of variants){
+  const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,colorScheme:v.mode,reducedMotion:'reduce',hasTouch:false,isMobile:false,serviceWorkers:'block'});
+  await c.route('**/*',r=>new URL(r.request().url()).origin===new URL(origin).origin?r.continue():r.abort());
+  await c.addInitScript(v=>{if(!sessionStorage.getItem('phase1610-seeded')){localStorage.setItem('mra-theme',v.theme);localStorage.setItem('mra-mode',v.mode);localStorage.setItem('mra-text-scale',String(v.scale));localStorage.setItem('mra-motion','reduced');sessionStorage.setItem('phase1610-seeded','1');}},v);
+  try{for(const route of routes){
+   const p=await c.newPage(),errors=[],http=[];let d;
+   p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(new URL(r.url()).origin===new URL(origin).origin&&r.status()>=400)http.push({url:r.url(),status:r.status()});});
+   try{
+    await ready(p,route);if(route==='index.html')await p.locator('img.hero-portrait').evaluate(i=>i.decode());
+    d=await geometry(p);validate(d,route,v);assert.deepEqual(errors,[]);assert.deepEqual(http,[]);
+    if(['index.html','publications.html','dashboard-live.html','network.html'].includes(route)){
+     const signature={heading:d.heading,links:d.links,profiles:d.profiles};if(signatures.has(route))assert.deepEqual(signature,signatures.get(route),'Appearance altered core academic content');else signatures.set(route,signature);
+     await p.screenshot({path:path.join(out,profile+'-'+v.mode+'-'+route.replace('.html','')+'.png'),fullPage:false,scale:'css',timeout:20000});
+    }
+    rows.push({route,variant:v,geometry:d,passed:true});
+   }catch(e){failures.push({route,variant:v,error:e.message.slice(0,2500),geometry:d??null,errors,http});}
+   finally{await p.close();}
+  }}finally{await c.close();}
+ }
+ const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,colorScheme:'light',reducedMotion:'reduce',serviceWorkers:'block'});
+ await c.route('**/*',r=>new URL(r.request().url()).origin===new URL(origin).origin?r.continue():r.abort());
+ const p=await c.newPage();
+ const test=async(name,fn)=>{try{await fn();interactions.push({name,passed:true});}catch(e){failures.push({interaction:name,error:e.message.slice(0,2000)});}};
+ try{
+  await test('Desktop keyboard appearance and text-size control',async()=>{await ready(p,'index.html');const settings=p.locator('#settingsBtn');await settings.focus();await p.keyboard.press('Enter');await p.locator('#themeSel').waitFor({state:'visible'});await p.locator('.text-size-option[data-text-scale="120"]').click();await p.waitForFunction(()=>document.documentElement.dataset.textScale==='120');await p.locator('.text-size-option[data-text-scale="100"]').click();await p.waitForFunction(()=>document.documentElement.dataset.textScale==='100');await p.locator('#appearanceClose').click();assert.equal(await settings.getAttribute('aria-expanded'),'false');});
+  await test('Desktop primary navigation and active state',async()=>{await ready(p,'index.html');await p.locator('#primaryNav a[href="publications.html"]').first().click();await p.waitForURL('**/publications.html');await p.locator('#primaryNav a[aria-current="page"]').waitFor({state:'attached'});});
+  await test('Resize desktop without reload, preserve heading and route',async()=>{await ready(p,'index.html');const url=p.url(),heading=await p.locator('main h1').first().innerText();await p.evaluate(()=>{window.__phase1610ResizeSentinel=1;});for(const [w,h] of [[1280,720],[2560,1440],[width,height]]){await p.setViewportSize({width:w,height:h});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const g=await geometry(p);assert.equal(g.viewport.width,w);assert(g.overflow<=2,'Resize overflow '+JSON.stringify(g.offenders));assert.equal(g.heading,heading);assert.equal(p.url(),url);assert.equal(await p.evaluate(()=>window.__phase1610ResizeSentinel),1);assert(g.nav?.visible);}});
+ }finally{await c.close();}
+}finally{await browser.close();const report={revision:process.env.GITHUB_SHA||null,engine,profile,viewport:{width,height,dpr,referencePhysicalWidth:physicalWidth,referencePhysicalHeight:physicalHeight},expected:routes.length*variants.length,passed:rows.length,expectedInteractions:3,interactions,failures,scope:'Desktop browser viewport/DPR emulation; scaled profiles approximate effective CSS sizes, not actual OS scaling or hardware certification. Site appearance is tested where supported; BazarBondhu is a standalone application. Third-party requests excluded. No field-performance or WCAG certification claim.',rows};fs.writeFileSync(path.join(out,'phase1610-report.json'),JSON.stringify(report,null,2)+'\n');console.log('PHASE1610_DISPLAY '+JSON.stringify({...report,rows:undefined}));}
+assert.equal(rows.length,routes.length*variants.length);assert.equal(interactions.length,3);assert.deepEqual(failures,[]);
+})().catch(e=>{console.error(e);process.exitCode=1;});
