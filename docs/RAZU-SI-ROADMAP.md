@@ -1,5 +1,9 @@
 # Razu SI — Scholarly Intelligence and Academic Productivity
 
+## System-wide context
+
+This document governs one subsystem only: the Phase 18 assistant and authorized academic workflow capabilities. It does not define the portfolio's overall identity or limit intelligence, productivity or innovation to a chatbot. The [system-wide product and intelligence strategy](PORTFOLIO-4-SYSTEM-STRATEGY.md) governs all pages, data, interfaces, workflows, infrastructure and phases. Keep Ask Razu as the public assistant unless the owner separately approves a change. The Razu SI label is a working concept, not the name of the whole portfolio.
+
 ## Purpose and naming
 
 Extend the existing Ask Razu AI roadmap into an integrated academic intelligence platform. Razu SI (Scholarly Intelligence) is a proposed working name; Super Intelligence is the user's long-term design ambition, not a claim of artificial superintelligence, general human-superior intelligence, consciousness or guaranteed autonomous scientific discovery. Final branding is subject to user approval. Existing Ask Razu public route remains backwards compatible. No runtime feature, provider account, backend or paid subscription is created by this plan.

@@ -1,6 +1,10 @@
 # Portfolio 4.0 — Future-ready engineering roadmap
 
-Approved direction: comprehensive, evidence-driven improvements, not indiscriminate feature addition. Extend Phase 16 to 19 subphases; retain Phase 17–22 numbering and expand Phase 18 from 24 to 36 subphases. Total 101 subphases; verified 16.1–16.5 (5/101) as of the initial plan. Phase 16.6 candidate 5d258d91cd3dd008490f88745e78e8248b1bcacd, run 46781281248, remains under validation. This document changes no runtime. Reconcile it into the next verified release without overwriting independent changes.
+Approved direction: comprehensive, evidence-driven improvements, not indiscriminate feature addition. Extend Phase 16 to 19 subphases; retain Phase 17–22 numbering and expand Phase 18 from 24 to 36 subphases. Total 101 subphases; verified 16.1–16.5 (5/101) as of the initial plan. Phase 16.6 candidate 5d258d91cd3dd008490f88745e78e8248b1bcacd, run 46781281248, completed with failure; investigate and correct before promoting the resource candidate. Verified 16.1–16.5 remain unaffected. This document changes no runtime. Reconcile it into the next verified release without overwriting independent changes.
+
+## System-wide product vision (applies to every phase)
+
+Portfolio 4.0 is an integrated, professional digital academic ecosystem. Productivity, professionalism, digital transformation, intelligence and useful technological innovation are cross-cutting requirements, not features exclusive to Ask Razu AI or Phase 18. See the [system-wide product and intelligence strategy](PORTFOLIO-4-SYSTEM-STRATEGY.md), including module responsibilities, architecture, workflow integration, acceptance criteria and innovation governance. Preserve the portfolio's academic identity and people-first design; no global rebranding is authorized. Super Intelligence describes an ambition for coordinated intelligent capabilities and measurable productivity, not a claim of artificial superintelligence. The 101 numbered subphases are retained; apply the strategy within them rather than inflate phase counts. The private/public trust boundary and separate approval requirements remain mandatory.
 
 ## Phase 16 — Performance, visual stability and display engineering
 
