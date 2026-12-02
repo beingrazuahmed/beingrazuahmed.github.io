@@ -52,3 +52,27 @@
   body[data-page="dashboard"] .dashboard-source-date,
   body[data-page="dashboard"] .dashboard-plumx-system-link {white-space:normal;overflow-wrap:anywhere}
 }
+
+/* At enlarged text, allow text fragments and nested intrinsic tracks to reflow.
+   Keep native disclosures, scrollable tables and focus indicators intact. */
+@media screen and (max-width:360px){
+  :is(body[data-page="publications"],body[data-page="dashboard"],body[data-reflow-page="cv"]) :is(main,footer,.container,.section-head,.section-head>*,.grid,.grid>*,.card,.hero .eyebrow,.cta-row,.ci-shortcut,.ci-shortcut>*) {
+    min-width:0;max-width:100%;overflow-wrap:anywhere;
+  }
+  :is(body[data-page="publications"],body[data-page="dashboard"],body[data-reflow-page="cv"]) :is(.btn,.section-text-link,.eyebrow>span,.clock,.badge,.section-kicker,.card h3,.card h4,.card p,.card li,.card a,.footer a) {
+    min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;
+  }
+  body[data-page="publications"] :is(.publication-authorship,.publication-author-details,.publication-author-details-content,.publication-affiliation-list,.publication-affiliation-list li,.publication-author-details summary,.citation-format p,.publication-code-deposit) {
+    min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;
+  }
+  body[data-page="publications"] .publication-affiliation-list {padding-inline-start:16px}
+  body[data-reflow-page="cv"] :is(.application-profile,.cv-experience-list,.grid-2,.grid-3,.footer-grid,.ar-hero,.ar-metrics,.ssi-metrics,.ssi-evidence-grid) {
+    grid-template-columns:minmax(0,1fr);min-width:0;
+  }
+  body[data-reflow-page="cv"] :is(.application-profile>div,.application-file,.application-bundle,.cv-document-card,.cv-profile-links,.application-file-links,.cv-experience-list>*,.ar-hero>*,.ar-metrics>*,.ssi-metrics>*) {
+    min-width:0;max-width:100%;overflow-wrap:anywhere;
+  }
+  body[data-page="dashboard"] :is(.ar-hero,.footer-grid,.ri-controls,.ri-results) {grid-template-columns:minmax(0,1fr);min-width:0}
+  body[data-page="dashboard"] :is(.dashboard-impact-links,.dashboard-source-link,.dashboard-plumx-detail,.ar-hero>*,.ssi-journal>div:first-child) {min-width:0;max-width:100%;flex-wrap:wrap;overflow-wrap:anywhere}
+  :is(body[data-page="dashboard"],body[data-reflow-page="cv"]) :is(.ar-section,.ar-section>*,.ssi-section,.ssi-section>*,.ssi-journal,.ar-hero) {min-width:0;max-width:100%;overflow-wrap:anywhere}
+}
