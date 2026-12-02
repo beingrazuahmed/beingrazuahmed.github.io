@@ -32,15 +32,24 @@ for(const e of m.entries){
  }
  assert(html.includes("var selector=mobile?'link[data-mra-mobile-css][data-mra-href]'"));
  assert(html.includes("requestAnimationFrame(function(){requestAnimationFrame(function(){load('animation-frame')})})"));
- assert(html.includes("setTimeout(function(){load('frame-deadline')},350)"));
- // Preserve the released route-specific resource scheduling contract, not one global priority.
+ assert(html.includes("deadline=setTimeout(function(){load('frame-deadline')},350)"));
+ // Portable delivery fetches each self-contained stylesheet exactly once, then applies both in original order.
  const priority=e.route==='publications.html'?'low':'auto';
  const scheduler=html.match(/<script>\(function\(\)\{if\(window\.__MRA_CRITICAL_EXTRACTION__\)[\s\S]*?<\/script>/);
  assert(scheduler,'Missing resource scheduler: '+e.route);
- assert(scheduler[0].includes("link.media='print';link.setAttribute('fetchpriority','"+priority+"')"),'Incorrect resource priority: '+e.route);
- assert.equal((scheduler[0].match(/link\.setAttribute\('fetchpriority',/g)||[]).length,1,'Unexpected duplicate priority assignment: '+e.route);
- assert(scheduler[0].includes("if(!link.hasAttribute('href'))"),'Missing one-time href guard: '+e.route);
- assert(html.includes("a.forEach(function(x){x.media='all'})"));
+ const code=scheduler[0];
+ assert(code.includes("priority:'"+priority+"'"),'Incorrect portable resource priority: '+e.route);
+ assert(code.includes("link.setAttribute('fetchpriority','"+priority+"')"),'Incorrect native resource priority: '+e.route);
+ assert(code.includes("if(!link.hasAttribute('href'))")&&code.includes('if(started)return;started=true'),'Missing single-start guard: '+e.route);
+ assert(code.includes("link.setAttribute('blocking','render')"),'Missing desktop render protection');
+ assert(code.includes('Promise.all(links.map')&&code.includes('url.origin!==location.origin')&&code.includes("credentials:'same-origin'"));
+ assert(code.includes("style.textContent=css[i]")&&code.includes("link.parentNode.insertBefore(style,link)")&&code.includes("style.sheet.cssRules.length"));
+ assert(code.includes("link.dataset.mraLoadedVia='fetch'")&&code.includes("nativeLoad('native-fallback')")&&code.includes('controller.abort()'));
+ assert(!code.includes("link.media=")&&!html.includes("a.forEach(function(x){x.media='all'})"),'Media switching can cause repeated downloads');
+ for(const s of m.fullStyles){
+  const routeStyle=optimized.routeStyles?.find(x=>x.canonical===s.file&&x.routes.includes(e.route));
+  assert(!/@import\b|url\s*\(/i.test(read(routeStyle?routeStyle.output:s.file)),'Fetch-applied CSS must be self-contained: '+s.file);
+ }
  assert(html.includes("if(!window.__MRA_FULL_STYLES_READY__&&a.length===2"));
  assert(html.includes('window.__MRA_FULL_STYLES_READY__=true'));
  assert(html.includes("document.dispatchEvent(new Event('mra:fullstylesready'))"));

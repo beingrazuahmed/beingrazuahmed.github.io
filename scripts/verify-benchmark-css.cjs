@@ -25,7 +25,7 @@ async function main(){
      // participated in a paint. Wait for the live cascade to be applied before testing.
      await page.waitForFunction(()=>getComputedStyle(document.body).margin==='0px'&&getComputedStyle(document.body).position==='relative'&&getComputedStyle(document.body).fontFamily.includes('sans-serif'),null,{timeout:10000});
      const result=await page.evaluate(async({files,css})=>{
-      const links=files.map(f=>Array.from(document.querySelectorAll('link[data-mra-href]')).find(l=>l.dataset.mraHref.startsWith(f.output+'?')&&l.media==='all'&&l.sheet));
+      const links=files.map(f=>Array.from(document.querySelectorAll('link[data-mra-href],style[data-mra-delivered-css]')).find(l=>(l.dataset.mraHref||l.dataset.mraDeliveredCss||'').startsWith(f.output+'?')&&l.sheet&&(l.tagName==='STYLE'||l.media==='all')));
       if(links.some(l=>!l?.sheet))throw Error('Benchmark full stylesheet inactive');
       const settle=async()=>{
        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
@@ -40,7 +40,7 @@ async function main(){
       const restoreMode=document.documentElement.dataset.mode,restoreScheme=document.documentElement.style.colorScheme;
       // Use the identical inline stylesheet nodes for both variants; replacing text in place
       // avoids the asynchronous link-media activation race and preserves cascade order.
-      const styles=links.map((link,i)=>{const st=document.createElement('style');st.textContent=css[i].candidate;link.replaceWith(st);return st;});
+      const styles=links.map((link,i)=>{if(link.tagName==='STYLE'){link.textContent=css[i].candidate;return link;}const st=document.createElement('style');st.textContent=css[i].candidate;link.replaceWith(st);return st;});
       const apply=async variant=>{styles.forEach((st,i)=>{st.textContent=css[i][variant];});await settle();};
       const out=[];
       for(const mode of ['light','dark']){

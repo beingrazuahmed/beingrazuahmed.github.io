@@ -1,4 +1,4 @@
-name: Phase 16.6 and 16.9 reconciled exact-candidate acceptance
+name: Phase 16.6 and 16.9 atomic stylesheet delivery acceptance
 on:
   push:
     branches: [phase-16-6-9-reconciled-delivery]
@@ -99,6 +99,8 @@ jobs:
           node scripts/phase16-lifecycle-browser.cjs
           node scripts/first-render-fallback.cjs
           node scripts/first-render-stability.cjs
+          node scripts/verify-benchmark-css.cjs
+          node scripts/phase16-atomic-css-fallback.cjs
           node scripts/production-browser.cjs
       - name: Paired compressed performance, strict first-paint gates
         if: "!startsWith(matrix.suite, 'cache-')"
