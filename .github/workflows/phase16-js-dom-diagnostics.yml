@@ -36,6 +36,8 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
           npx playwright install --with-deps chromium
+      - name: Exercise corrected source guard before browser diagnostics
+        run: node scripts/phase16-js-dom-diagnostics.cjs --check-guard
       - name: Serve compressed baseline
         run: |
           PORTFOLIO_GZIP_PORT=8766 node scripts/benchmark-gzip-server.cjs > /tmp/phase16-gzip.log 2>&1 &

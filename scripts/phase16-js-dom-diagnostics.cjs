@@ -3,7 +3,13 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process'),{chromium}=require('playwright');
 const revision=process.env.GITHUB_SHA,baseline=process.env.PHASE16_BASELINE,suite=process.env.PHASE16_SUITE,origin='http://127.0.0.1:8766',out='quality-artifacts';
 assert.equal(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),revision);
-assert.equal(execFileSync('git',['diff','--name-only',baseline,revision,'--','*.html','*.js','*.css'],{encoding:'utf8'}).trim(),'Audit must preserve runtime');
+function assertUnchangedRuntime(diff){assert.equal(diff.trim(),'','Audit must preserve runtime');}
+assertUnchangedRuntime(execFileSync('git',['diff','--name-only',baseline,revision,'--','*.html','*.js','*.css'],{encoding:'utf8'}));
+// Positive and negative fixtures guard the source-integrity assertion itself.
+assert.doesNotThrow(()=>assertUnchangedRuntime(''));
+assert.doesNotThrow(()=>assertUnchangedRuntime(' \n'));
+assert.throws(()=>assertUnchangedRuntime('index.html\n'),{code:'ERR_ASSERTION'});
+if(process.argv.includes('--check-guard')){console.log('PASS: exact revision, unchanged runtime, clean and modified diff fixtures');process.exit(0);}
 const screens=[['desktop',1440,900,false],['laptop',1366,768,false],['notebook',1280,720,false],['tablet-landscape',1024,768,true],['tablet-portrait',768,1024,true],['mobile',390,844,true],['narrow',320,640,true]];
 const core=['index.html','publications.html','dashboard-live.html'],routes=[...core,'network.html','search.html','cv.html','research.html','ask-razu.html'];
 const styles=['/v2.benchmark.optimized.css','/v2-extra.benchmark.optimized.css'];
