@@ -15,6 +15,7 @@ on:
       - 'critical-css-manifest.json'
       - '.github/workflows/content-release-safety.yml'
       - 'scripts/regenerate-content-release.sh'
+      - 'scripts/check-owner-citations.cjs'
   workflow_dispatch:
 permissions:
   contents: read

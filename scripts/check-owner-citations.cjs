@@ -18,12 +18,14 @@ function htmlFiles(){
 
 // Validate the actual route renderer, including the content-hashed optimized release.
 const manifest=fs.existsSync('optimized-assets-manifest.json')?JSON.parse(text('optimized-assets-manifest.json')):null;
+const rendererEntries=[...(manifest?.entries||[]),...(manifest?.networkRenderer?[manifest.networkRenderer]:[])].filter(e=>e.route&&e.source==='v2-app.js');
+assert.equal(new Set(rendererEntries.map(e=>e.route)).size,rendererEntries.length,'Duplicate optimized renderer manifest routes');
 function assertVersionedRenderer(file,markup=text(file),required=true){
   const scripts=[...markup.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1]);
   const renderers=scripts.filter(src=>/(?:^|\/)v2-app(?:\.[\w-]+\.optimized)?\.js(?:\?|$)/.test(src));
   if(!required&&!renderers.length)return;
   assert.equal(renderers.length,1,file+' must load exactly one portfolio renderer');
-  const entry=manifest?.entries.find(e=>e.route===file&&e.source==='v2-app.js');
+  const entry=rendererEntries.find(e=>e.route===file);
   if(entry){
     assert.equal(renderers[0],entry.output+'?v='+entry.sha256.slice(0,12),file+' must load its current content-hashed optimized renderer');
     assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(entry.output)).digest('hex'),entry.sha256,file+' optimized renderer hash mismatch');
@@ -43,7 +45,19 @@ async function main(){
     const tag=`src="${relative}owner-emphasis.js?v=${version}"`;
     assert(markup.includes(tag),`Global name emphasis not linked by ${file}`);
     assert.equal(markup.split('owner-emphasis.js').length-1,1,`Duplicate owner script in ${file}`);
-    assertVersionedRenderer(file,markup,Boolean(manifest?.entries.some(e=>e.route===file)));
+    assertVersionedRenderer(file,markup,rendererEntries.some(e=>e.route===file));
+  }
+
+  // Guard the actual optimized Network delivery contract, including negative fixtures.
+  if(manifest?.networkRenderer){
+    const e=manifest.networkRenderer,markup=text(e.route),current=e.output+'?v='+e.sha256.slice(0,12),tag='<script src="'+current+'"></script>';
+    assert.equal(assertVersionedRenderer(e.route,markup),e.output);
+    assert.throws(()=>assertVersionedRenderer(e.route,'<main></main>'),/exactly one portfolio renderer/);
+    assert.throws(()=>assertVersionedRenderer(e.route,tag+tag),/exactly one portfolio renderer/);
+    assert.throws(()=>assertVersionedRenderer(e.route,'<script src="v2-app.js?v=old"></script>'),/current content-hashed optimized renderer/);
+    const stale=(e.sha256[0]==='0'?'1':'0')+e.sha256.slice(1,12);
+    assert.throws(()=>assertVersionedRenderer(e.route,tag.replace(current,e.output+'?v='+stale)),/current content-hashed optimized renderer/);
+    console.log('PASS: optimized Network renderer delivery and four negative fixtures');
   }
 
   const source=text('owner-emphasis.js');
