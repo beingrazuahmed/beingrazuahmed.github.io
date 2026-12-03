@@ -1,0 +1,30 @@
+name: Phase 18.27 disabled workspace foundation
+on:
+  push:
+    branches: [main, phase-18-27-workspace-foundation]
+    paths:
+      - '.github/workflows/phase18-27-workspace-foundation.yml'
+      - 'docs/PHASE18-27-WORKSPACE-FOUNDATION.md'
+      - 'docs/phase18-27-workspace-policy.json'
+      - 'docs/PHASE17-4-PUBLIC-PRIVATE-BOUNDARY.md'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'scripts/check-ask-source-policy.py'
+      - 'scripts/check-public-boundary.py'
+      - 'scripts/phase18-27-workspace-foundation.py'
+      - 'quality-artifacts/phase18-27-workspace-foundation.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Verify offline roles and the public-private boundary
+        run: |
+          python3 scripts/check-ask-source-policy.py
+          python3 scripts/check-public-boundary.py
+          python3 scripts/phase18-27-workspace-foundation.py --check

@@ -1,0 +1,194 @@
+{
+  "auditOutcomeCounts": {
+    "declined": 1,
+    "denied": 12,
+    "drafted": 3,
+    "invalid": 2,
+    "not-available": 6,
+    "offline": 2,
+    "ok": 4,
+    "review-state-recorded": 1,
+    "reviewed-draft": 1,
+    "stale": 5
+  },
+  "chargedCents": 0,
+  "checks": [
+    {
+      "id": "default-off",
+      "result": "offline"
+    },
+    {
+      "id": "viewer-summary-scoped",
+      "result": "ok"
+    },
+    {
+      "id": "viewer-record-projection",
+      "result": "ok"
+    },
+    {
+      "id": "denied-cross-project-grant",
+      "result": "denied"
+    },
+    {
+      "id": "cross-project-record-hidden",
+      "result": "not-available"
+    },
+    {
+      "id": "unapproved-record-hidden",
+      "result": "not-available"
+    },
+    {
+      "id": "nonexistent-record-equivalent",
+      "result": "not-available"
+    },
+    {
+      "id": "anonymous-denied",
+      "result": "denied"
+    },
+    {
+      "id": "shaped-grant-not-identity",
+      "result": "denied"
+    },
+    {
+      "id": "expired-at-boundary",
+      "result": "denied"
+    },
+    {
+      "id": "invalid-clock",
+      "result": "denied"
+    },
+    {
+      "id": "caller-role-ignored",
+      "result": "invalid"
+    },
+    {
+      "id": "no-privileged-activation",
+      "result": "denied"
+    },
+    {
+      "id": "no-publishing-permission",
+      "result": "denied"
+    },
+    {
+      "id": "no-network-sync",
+      "result": "denied"
+    },
+    {
+      "id": "viewer-cannot-draft",
+      "result": "denied"
+    },
+    {
+      "id": "draft-not-freeform",
+      "result": "invalid"
+    },
+    {
+      "id": "stale-input-revision",
+      "result": "stale"
+    },
+    {
+      "id": "draft-uses-approved-record",
+      "result": "drafted"
+    },
+    {
+      "id": "requester-sees-task",
+      "result": "ok"
+    },
+    {
+      "id": "other-drafter-cannot-read",
+      "result": "not-available"
+    },
+    {
+      "id": "other-project-review-hidden",
+      "result": "not-available"
+    },
+    {
+      "id": "reviewer-sees-assigned-project",
+      "result": "ok"
+    },
+    {
+      "id": "same-identity-two-roles-cannot-self-approve",
+      "result": "denied"
+    },
+    {
+      "id": "human-review-records-draft-only",
+      "result": "reviewed-draft"
+    },
+    {
+      "id": "review-cannot-repeat",
+      "result": "stale"
+    },
+    {
+      "id": "draft-for-independent-decline",
+      "result": "drafted"
+    },
+    {
+      "id": "reviewer-may-decline",
+      "result": "declined"
+    },
+    {
+      "id": "declined-task-cannot-be-approved",
+      "result": "stale"
+    },
+    {
+      "id": "steward-marks-private-review-state",
+      "result": "review-state-recorded"
+    },
+    {
+      "id": "reviewer-cannot-administer-metadata",
+      "result": "denied"
+    },
+    {
+      "id": "draft-before-record-change",
+      "result": "drafted"
+    },
+    {
+      "id": "record-change-blocks-review",
+      "result": "stale"
+    },
+    {
+      "id": "restoring-evidence-does-not-revive-review",
+      "result": "stale"
+    },
+    {
+      "id": "withdrawn-record-unreadable",
+      "result": "not-available"
+    },
+    {
+      "id": "revoked-grant-denied",
+      "result": "denied"
+    },
+    {
+      "id": "emergency-disable-clears-capabilities",
+      "result": "offline"
+    },
+    {
+      "id": "blocked-policy:liveEnabled",
+      "result": "denied"
+    },
+    {
+      "id": "blocked-policy:privateDataConnection",
+      "result": "denied"
+    },
+    {
+      "id": "blocked-policy:realIdentityProvider",
+      "result": "denied"
+    },
+    {
+      "id": "blocked-policy:publicRoutes",
+      "result": "denied"
+    },
+    {
+      "id": "blocked-policy:chargedCents",
+      "result": "denied"
+    },
+    {
+      "id": "blocked-policy:scheduledWork",
+      "result": "denied"
+    }
+  ],
+  "live": false,
+  "policySha256": "de00fbeb7a0b1ff78ab8a2675377357943d89643b7e03f8f82cf0b9c9c8d4cda",
+  "realRecordsConnected": false,
+  "schemaVersion": 1,
+  "scope": "synthetic-workspace-fixture"
+}

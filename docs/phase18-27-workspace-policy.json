@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "mode": "synthetic-workspace-fixture",
+  "liveEnabled": false,
+  "publicRoutes": false,
+  "realIdentityProvider": false,
+  "privateDataConnection": false,
+  "networkIntegrations": false,
+  "scheduledWork": false,
+  "chargedCents": 0,
+  "futureInitialRelease": "owner-only-requires-separate-approval",
+  "roles": {
+    "viewer": ["project.summary", "record.read"],
+    "drafter": ["project.summary", "record.read", "task.draft", "task.read-own"],
+    "reviewer": ["project.summary", "record.read", "task.read-review", "task.review"],
+    "steward": ["project.summary", "record.read", "record.review-state"]
+  }
+}
