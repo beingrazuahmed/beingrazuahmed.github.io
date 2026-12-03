@@ -1,0 +1,41 @@
+name: Phase 17.9 licensing and attribution notices
+on:
+  push:
+    branches: [main, phase-17-9-attribution]
+    paths:
+      - 'projects.html'
+      - 'copyright.html'
+      - 'dib-project.js'
+      - 'dengue-bmc-project.js'
+      - 'scientific-figures/**'
+      - 'scripts/phase17-9-attribution.cjs'
+      - '.github/workflows/phase17-9-attribution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  attribution:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Check source, figure consistency and install test browser
+        run: |
+          node scripts/portfolio.mjs check
+          PHASE1616_STATIC=1 node scripts/phase16-16-scientific-graphics.cjs
+          node scripts/phase17-7-analytics.cjs --static
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Check notices, credit links and downloads
+        run: |
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"${RUNNER_TEMP}/phase179-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/projects.html >/dev/null
+          node scripts/phase17-9-attribution.cjs
+          node scripts/phase17-8-rights.cjs

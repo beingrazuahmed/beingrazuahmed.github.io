@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="315" viewBox="0 0 640 315" role="img" aria-labelledby="title desc">
+<metadata>Source: Haque et al. (2026), BMC Public Health, https://doi.org/10.1186/s12889-026-30204-3. Portfolio redraw of reported aggregate national wMAPE results; not an original publisher figure.</metadata>
 <title id="title">National dengue forecast error in 2025</title><desc id="desc">Four models on a zero-based weighted mean absolute percentage error scale. Lower values mean lower point error. Values range from 12.10 percent to 18.67 percent.</desc>
 <rect width="640" height="315" fill="#fff"/>
 <g font-family="system-ui,sans-serif" fill="#15283e"><text x="20" y="28" font-size="19" font-weight="700">National forecast error</text><text x="20" y="49" font-size="13">2025 evaluation · wMAPE (%) · lower is better</text>

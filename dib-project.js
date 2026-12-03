@@ -1,5 +1,5 @@
 /* Publication-connected PUST Cafeteria Food Image Dataset project.
-   All seven figure assets are served locally from the CC BY research article.
+   Figure assets are WebP copies of the published article figures; reuse depends on source credits.
    Canonical dataset remains at Mendeley Data Version 2 (not mirrored here). */
 (() => {
   'use strict';
@@ -46,7 +46,7 @@
       <article class="dib-case" aria-label="Published PUST cafeteria food image dataset research project">
         <div class="dib-hero" id="dib-project-overview">
           <div class="dib-lead-copy">
-            <div class="dib-meta-pills"><span>Elsevier · Open access</span><span>Mendeley Data · Version 2</span><span>CC BY 4.0</span><span>Computer vision</span></div>
+            <div class="dib-meta-pills"><span>Elsevier · Open access</span><span>Mendeley Data · Version 2</span><span>Dataset license · CC BY 4.0</span><span>Computer vision</span></div>
             <h3>Making authentic Bangladeshi meal scenes accessible to object detection and instance segmentation research</h3>
             <p>Photographed under everyday cafeteria conditions at Pabna University of Science and Technology, the dataset covers single-item and mixed meal platters with real variation in lighting, viewpoints, overlapping food and partial occlusion.</p>
             <p>Every distinguishable food instance was labelled in <strong>Roboflow</strong> with a bounding box and a polygon mask. The same final image collection is distributed in <strong>YOLO detection, YOLO segmentation and COCO</strong> formats—suitable for research benchmarking, transfer learning and regional food-image analysis.</p>
@@ -118,7 +118,7 @@
           </div>
           <div class="dib-featured-figures">${figures.filter(x=>x.featured).map(galleryFigure).join('')}</div>
           <div class="dib-figure-grid">${figures.filter(x=>!x.featured).map(galleryFigure).join('')}</div>
-          <p class="dib-license-note"><strong>Figure provenance:</strong> Figures 1–7 reproduced in optimized web format from Yeasmin et al. (2026), <em>Data in Brief</em>, DOI <a href="${PAPER}" target="_blank" rel="noopener noreferrer">10.1016/j.dib.2026.113262</a> (CC BY; transformation: image optimization). Source images are attributed to the published authors; the original data archive is maintained independently at Mendeley Data V2.</p>
+          <p class="dib-license-note" id="dib-figure-attribution"><strong>Article and figure attribution:</strong> Yeasmin et al. (2026), <em>Data in Brief</em>, <a href="${SOURCE}">article DOI 10.1016/j.dib.2026.113262</a>. The article carries <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Figures 1–7 are WebP conversions; credit the authors, note the change, and check each figure’s caption for separate credits. The dataset archive has a separate license notice below. <a href="copyright.html#cafeteria-article">Reuse details</a>.</p>
         </div>
 
         <div class="dib-reuse-area" id="dib-data-reuse">
@@ -137,7 +137,7 @@
             <h3>What the release enables—and what it does not</h3>
             <p><strong>Designed for:</strong> Bangladeshi food recognition, instance counting, object detection, segmentation, model comparison, transfer learning and domain adaptation.</p>
             <p><strong>Limitations:</strong> One cafeteria and two smartphone cameras; uneven class frequencies; augmented images cannot replace independently sampled scenes. The dataset does not contain verified food mass, nutrition, calories or billing prices.</p>
-            <p><strong>Access:</strong> Open data under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0</a>. Cite the dataset and <a href="${PAPER}" target="_blank" rel="noopener noreferrer">associated article</a> when reusing the resource.</p>
+            <p id="dib-dataset-license"><strong>Dataset V2 license:</strong> <a href="${DATA}">Mendeley Data V2</a> lists <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> for DOI 10.17632/fn6yhzjz83.2. Use the contributor citation and version above. This is separate from the journal article and does not license software. <a href="copyright.html#cafeteria-data-v2">Reuse details</a>.</p>
           </div>
         </div>
         <section class="published-project-citation dib-article-citation" aria-label="Cite the published Data in Brief data article">
