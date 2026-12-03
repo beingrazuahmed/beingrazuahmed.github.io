@@ -1,0 +1,78 @@
+{
+  "checks": [
+    "output-fastica: published card",
+    "output-fastica: expected record kind",
+    "output-fastica: exact local DOI reference",
+    "output-ckd: published card",
+    "output-ckd: expected record kind",
+    "output-ckd: exact local DOI reference",
+    "output-pust-cafeteria-dataset: published card",
+    "output-pust-cafeteria-dataset: expected record kind",
+    "output-pust-cafeteria-dataset: exact local DOI reference",
+    "signal: sign, offset, scale and order invariance",
+    "signal: duplicate estimate cannot match both sources",
+    "signal: mixed inputs score below separation fixture",
+    "signal: reject constant output",
+    "signal: reject truncated output",
+    "signal: reject nonfinite output",
+    "classification: repeated groups within a partition permitted",
+    "classification: reject overlapping groups",
+    "classification: reject empty holdout",
+    "classification: train-only median unaffected by holdout outlier",
+    "classification: reject absent training values",
+    "classification: compare Brier score to an illustrative prevalence reference",
+    "classification: calibration gap has the expected sign",
+    "classification: reject out-of-range probability",
+    "classification: reject invalid label",
+    "classification: reject unequal inputs",
+    "annotations: valid image and family counts",
+    "annotations: reject related images across splits",
+    "annotations: reject duplicate image IDs",
+    "annotations: reject unknown labels",
+    "annotations: reject coordinates outside image",
+    "annotations: reject degenerate boxes",
+    "annotations: reject missing test split"
+  ],
+  "checks_passed": 32,
+  "clinical_or_operational_use": false,
+  "data": "invented fixtures only",
+  "network_calls": 0,
+  "phase": "18.29",
+  "publication_replication": false,
+  "script_sha256": "afd0ff4f45b7c736f63b5b04d29b7c6ecc284911bc0ead6c56783d2eace17028",
+  "sources": [
+    {
+      "doi": "10.1002/eng2.70575",
+      "kind": "journal article",
+      "portfolio_anchor": "publications.html#output-fastica",
+      "use": "topic pointer only; no source data used"
+    },
+    {
+      "doi": "10.3329/ijss.v25i2.85732",
+      "kind": "journal article",
+      "portfolio_anchor": "publications.html#output-ckd",
+      "use": "topic pointer only; no source data used"
+    },
+    {
+      "doi": "10.17632/fn6yhzjz83.2",
+      "kind": "dataset",
+      "portfolio_anchor": "publications.html#output-pust-cafeteria-dataset",
+      "use": "topic pointer only; no source data used"
+    }
+  ],
+  "synthetic_outputs": {
+    "annotation_qa": {
+      "image_families": 2,
+      "images": 3
+    },
+    "classification": {
+      "brier": 0.025,
+      "mean_prediction_minus_prevalence": 0.0,
+      "prevalence_baseline_brier": 0.25
+    },
+    "two_signal_absolute_correlations": [
+      1.0,
+      1.0
+    ]
+  }
+}
