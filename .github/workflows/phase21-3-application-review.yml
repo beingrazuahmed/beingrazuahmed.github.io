@@ -1,0 +1,45 @@
+name: Phase 21.3 CV and application review
+on:
+  push:
+    branches: [main, phase-21-3-application-review]
+    paths:
+      - 'cv.html'
+      - 'ats-resume.html'
+      - 'application-centre.js'
+      - 'documents/application-2026-12-03/**'
+      - 'scripts/phase21-3-*'
+      - '.github/workflows/phase21-3-application-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  application_review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Verify portfolio and evidence-linked downloads
+        run: |
+          node scripts/portfolio.mjs check
+          node scripts/portfolio-integrity.cjs
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          python3 -m venv "$RUNNER_TEMP/application-verify"
+          "$RUNNER_TEMP/application-verify/bin/pip" install pypdf==6.21.4
+          "$RUNNER_TEMP/application-verify/bin/python" -I scripts/phase21-3-check-application.py
+          node scripts/phase21-3-ats-page.cjs --check
+      - name: Test current downloads, manual review, and archive labels
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsdom@26.1.0
+          node scripts/check-owner-citations.cjs
+          npx playwright install --with-deps --only-shell chromium
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"$RUNNER_TEMP/phase213-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/cv.html >/dev/null
+          node scripts/phase21-3-application-browser.cjs
