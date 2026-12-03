@@ -1,0 +1,48 @@
+name: Phase 21.1 portfolio visual and visitor baseline
+on:
+  push:
+    branches: [main, phase-21-1-visitor-baseline]
+    paths:
+      - '.github/workflows/phase21-1-visitor-baseline.yml'
+      - 'scripts/phase21-1-visitor-baseline.cjs'
+      - 'quality-artifacts/phase21-1-visitor-baseline.json'
+      - 'index.html'
+      - 'network.html'
+      - 'network-evidence-context.css'
+      - 'resources.html'
+      - 'resources-research-shortcut.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visitor_baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Verify portfolio, evidence exports and delivery
+        run: |
+          node scripts/portfolio.mjs check
+          node scripts/portfolio-integrity.cjs
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          node scripts/check-optimized-assets.cjs
+          node scripts/check-critical-css.cjs
+          node scripts/phase20-8-acceptance.cjs --check
+      - name: Check route layouts and visitor tasks
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsdom@26.1.0
+          node scripts/check-owner-citations.cjs
+          npx playwright install --with-deps --only-shell chromium
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"$RUNNER_TEMP/phase211-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          PHASE211_REPORT="$RUNNER_TEMP/phase211.json" node scripts/phase21-1-visitor-baseline.cjs
+          cmp "$RUNNER_TEMP/phase211.json" quality-artifacts/phase21-1-visitor-baseline.json
+          node scripts/first-render-fallback.cjs

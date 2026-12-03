@@ -13,6 +13,8 @@ body[data-page="network"] .network-research-context{margin-top:18px;padding:0 12
 /* Five canonical chapters; keep primary profiles ahead of optional context. */
 body[data-page="network"] .network-chapter-nav[data-context-ready="true"]{grid-template-columns:repeat(5,minmax(0,1fr))}
 body[data-page="network"] .network-chapter-nav[data-context-ready="true"] a{min-height:44px;min-width:0;overflow-wrap:anywhere;align-items:center}
+body[data-page="network"] .network-chapter-nav[data-context-ready="true"] small{flex:0 0 2ch;white-space:nowrap;overflow-wrap:normal}
+body[data-page="network"] .network-chapter-nav[data-context-ready="true"] a span{min-width:0}
 body[data-page="network"] .network-chapter-nav[data-context-ready="true"] a:focus-visible,.network-research-context>summary:focus-visible{outline:3px solid var(--accent-2);outline-offset:-3px}
 .network-research-context>summary{min-width:0;min-height:44px;color:var(--text);overflow-wrap:anywhere}
 .network-research-context .network-context-section{min-width:0}

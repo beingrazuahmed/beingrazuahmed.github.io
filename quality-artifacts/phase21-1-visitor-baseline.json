@@ -1,0 +1,69 @@
+{
+  "scope": "Local Chromium lab, static sitemap routes and scripted visitor tasks; not field user testing.",
+  "profiles": [
+    {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "tested": 49,
+      "noH1": 1,
+      "multiH1": 16,
+      "maxOverflow": 0,
+      "taskActions": {
+        "find-cv": 1,
+        "reach-scholarly-contact": 2,
+        "find-exact-dataset-doi": 1,
+        "locate-primary-mentor-profile": 1,
+        "find-cafeteria-data-from-resources": 3
+      }
+    },
+    {
+      "id": "tablet",
+      "width": 768,
+      "height": 1024,
+      "tested": 49,
+      "noH1": 1,
+      "multiH1": 16,
+      "maxOverflow": 0,
+      "taskActions": {
+        "find-cv": 1,
+        "reach-scholarly-contact": 2,
+        "find-exact-dataset-doi": 1,
+        "locate-primary-mentor-profile": 1,
+        "find-cafeteria-data-from-resources": 3
+      }
+    },
+    {
+      "id": "notebook",
+      "width": 1280,
+      "height": 720,
+      "tested": 49,
+      "noH1": 1,
+      "multiH1": 16,
+      "maxOverflow": 0,
+      "taskActions": {
+        "find-cv": 1,
+        "reach-scholarly-contact": 2,
+        "find-exact-dataset-doi": 1,
+        "locate-primary-mentor-profile": 1,
+        "find-cafeteria-data-from-resources": 3
+      }
+    },
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 900,
+      "tested": 49,
+      "noH1": 1,
+      "multiH1": 16,
+      "maxOverflow": 0,
+      "taskActions": {
+        "find-cv": 1,
+        "reach-scholarly-contact": 2,
+        "find-exact-dataset-doi": 1,
+        "locate-primary-mentor-profile": 1,
+        "find-cafeteria-data-from-resources": 3
+      }
+    }
+  ]
+}
