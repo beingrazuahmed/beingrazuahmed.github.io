@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "note": "Dated observations previously recorded in the portfolio; not a current platform scan, growth-rate prediction or cross-platform comparison.",
+  "researchInterest": {
+    "source": "ResearchGate",
+    "unit": "score points (not citations)",
+    "points": [
+      {
+        "date": "2026-09-23",
+        "value": 9.8,
+        "revision": "f2135f4921ffc7a1132b5154e87b72765e69d133"
+      },
+      {
+        "date": "2026-10-05",
+        "value": 10,
+        "revision": "c93d4d70cb6cb77b1aed429ad20e3d1c241968b0"
+      },
+      {
+        "date": "2026-10-26",
+        "value": 10.1,
+        "revision": "0c0e86c95fbead4509cab7a2fccace59da5395cd"
+      },
+      {
+        "date": "2026-10-30",
+        "value": 10.6,
+        "revision": "70d235b960485efc619d592039f6427468e87c80"
+      },
+      {
+        "date": "2026-11-03",
+        "value": 10.7,
+        "revision": "4e0d3b26b6e9355eddde04c5e36326a5a1cc7487"
+      },
+      {
+        "date": "2026-11-13",
+        "value": 11.4,
+        "revision": "58cfa9f199c004bd3ec799e782bf264fdfc17595"
+      },
+      {
+        "date": "2026-11-14",
+        "value": 11.5,
+        "revision": "162c32c42c0f42cc45a8ce10f0188e0eedc37bf0"
+      },
+      {
+        "date": "2026-11-15",
+        "value": 11.8,
+        "revision": "29a7d0b05a761b9cebc501d11fabafdab928905b"
+      },
+      {
+        "date": "2026-11-18",
+        "value": 14.2,
+        "revision": "55b8601723a3f807870b6943b74ae0c824702a76"
+      },
+      {
+        "date": "2026-11-21",
+        "value": 14.8,
+        "revision": "2a78f1491ac238ce4347829e504408a0863ec4c8"
+      },
+      {
+        "date": "2026-11-22",
+        "value": 15.3,
+        "revision": "c05008078b25d7c896c9c2ef2b5329c773cf2a30"
+      },
+      {
+        "date": "2026-11-25",
+        "value": 15.6,
+        "revision": "9e3a1f96fc4be7ced87029be73982ab8292245bf"
+      },
+      {
+        "date": "2026-12-01",
+        "value": 15.7,
+        "revision": "8ed347b05796e7c7f30572204394e51d9da9a782"
+      },
+      {
+        "date": "2026-12-03",
+        "value": 15.9,
+        "revision": "c6239d965375ad0d4d65c403e2a485472bd5ac1f"
+      }
+    ],
+    "sameDateSuperseded": [
+      {
+        "date": "2026-10-30",
+        "earlier": 10.3,
+        "retained": 10.6,
+        "earlierRevision": "4ff38e09b7b22926a473259308022a3fb05ef115",
+        "newerRevision": "70d235b960485efc619d592039f6427468e87c80"
+      },
+      {
+        "date": "2026-11-18",
+        "earlier": 13.4,
+        "retained": 14.2,
+        "earlierRevision": "9ba0b616b7b72fe142b541ca719ce06149dd56aa",
+        "newerRevision": "55b8601723a3f807870b6943b74ae0c824702a76"
+      }
+    ]
+  },
+  "cafeteriaUsage": {
+    "source": "Mendeley Data, as recorded in the portfolio",
+    "doi": "10.17632/fn6yhzjz83.2",
+    "version": "2",
+    "unit": "events, not unique visitors",
+    "points": [
+      {
+        "date": "2026-09-23",
+        "total": 184,
+        "views": 106,
+        "downloads": 78,
+        "revision": "d771d17760c9656a1b96a37cb221e0bf2aa45f69"
+      },
+      {
+        "date": "2026-10-09",
+        "total": 260,
+        "views": 143,
+        "downloads": 117,
+        "revision": "dacf072411f069874d7435b9823897a4270a0453"
+      },
+      {
+        "date": "2026-10-13",
+        "total": 321,
+        "views": 168,
+        "downloads": 153,
+        "revision": "9bbf4a95b7801e8c457354f8af850ddfb872ba16"
+      },
+      {
+        "date": "2026-10-26",
+        "total": 441,
+        "views": 197,
+        "downloads": 244,
+        "revision": "0c0e86c95fbead4509cab7a2fccace59da5395cd"
+      },
+      {
+        "date": "2026-12-03",
+        "total": 1269,
+        "views": 385,
+        "downloads": 884,
+        "revision": "25a7e2be9a6f91ceeee811f9ec68508f3e7366ea"
+      }
+    ],
+    "latestReportingChannel": "PlumX Metrics, reporting Mendeley Data activity"
+  },
+  "peerReview": {
+    "source": "2026 dated public academic reports",
+    "unit": "completed review assignments year-to-date",
+    "points": [
+      {
+        "date": "2026-11-30",
+        "value": 55,
+        "revision": "8c80c4a3dbdf8fe559cf728bd8a6eb97489c5c40",
+        "path": "documents/annual-report-2026-11-30/report-data.json"
+      },
+      {
+        "date": "2026-12-03",
+        "value": 58,
+        "revision": "3b3a4f4d297899923baa22a4b297d062e11a6060",
+        "path": "documents/annual-report-2026-12-03/report-data.json"
+      }
+    ]
+  }
+}

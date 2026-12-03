@@ -1,0 +1,46 @@
+name: Phase 19.7 public impact trends
+on:
+  push:
+    branches: [main, phase-19-7-impact-trends]
+    paths:
+      - '.github/workflows/phase19-7-impact-trends.yml'
+      - 'docs/PHASE19-7-IMPACT-TRENDS.md'
+      - 'research-impact-trends.*'
+      - 'research-catalogue.html'
+      - 'research-catalogue.css'
+      - 'documents/research-impact-series-v1.json'
+      - 'documents/annual-report-*/report-data.json'
+      - 'extra-data.js'
+      - 'scripts/phase19-1-research-catalogue.cjs'
+      - 'scripts/phase19-7-impact-trends*.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dated-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Rebuild from dated source records and check the public boundary
+        run: |
+          node scripts/portfolio.mjs check
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          node scripts/phase19-1-research-catalogue.cjs --check
+          node scripts/phase19-7-impact-trends.cjs --check
+      - name: Verify accessible tables and download without JavaScript
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps --only-shell chromium
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"$RUNNER_TEMP/phase197-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/research-impact-trends.html >/dev/null
+          node scripts/phase19-7-impact-trends-browser.cjs

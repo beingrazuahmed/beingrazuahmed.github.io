@@ -1,0 +1,12 @@
+.trend-section{border-block-start:1px solid var(--line);padding-block:1.35rem;margin-block:1rem}
+.trend-chart{max-width:42rem;margin:1rem 0;color:var(--link)}
+.trend-chart svg{display:block;width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:.4rem}
+.trend-chart svg line,.trend-chart svg polyline{stroke:currentColor;stroke-width:2;fill:none}
+.trend-chart svg circle{fill:currentColor}
+.trend-chart svg text{font:16px system-ui,sans-serif;fill:var(--ink)}
+.trend-chart figcaption{color:var(--quiet);font-size:.9rem;margin-top:.35rem}
+.trend-table{max-width:100%;overflow:auto;padding:.25rem 0}
+.trend-table table{border-collapse:collapse;width:100%;min-width:26rem}
+.trend-table caption{text-align:left;font-weight:700;margin-block:.35rem}
+.trend-table :is(th,td){text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line)}
+.trend-table tbody tr:nth-child(odd){background:var(--card)}
