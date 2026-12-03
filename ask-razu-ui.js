@@ -4,14 +4,57 @@
   // already be in the initial request; remove it from this entry, not server logs.
   const address = new URL(window.location.href);
   const legacyQuestion = address.searchParams.get('ask');
+  const publicCommands = Object.freeze({
+    '#command=datasets': '/count datasets',
+    '#command=bibtex': '/cite bibtex',
+    '#command=dengue': '/search dengue'
+  });
   const publicQuestion = address.hash === '#topic=shap' || legacyQuestion === 'Which studies used SHAP?'
-    ? 'Which studies used SHAP?' : '';
+    ? 'Which studies used SHAP?' : (Object.hasOwn(publicCommands,address.hash) ? publicCommands[address.hash] : '');
   if (address.searchParams.has('ask')) {
     address.searchParams.delete('ask');
     try { window.history.replaceState(window.history.state, '', address.pathname + address.search + address.hash); }
     catch (_) { /* Browser history can be unavailable; never restore the raw question. */ }
   }
-  const markup = "<section class=\"section ask-ui-section\" aria-labelledby=\"ask-ui-heading\">\n  <div class=\"container\">\n    <header class=\"ask-ui-head\"><div><p class=\"ask-ui-eyebrow\"><span aria-hidden=\"true\"></span> RESEARCH PORTFOLIO GUIDE</p><h2 id=\"ask-ui-heading\">Explore the academic record, one question at a time.</h2><p>Ask about research methods, projects, publications or academic experience. This is a guided, browser-based assistant using curated public information—not a generative AI service.</p></div><a class=\"ask-ui-back\" href=\"projects.html#ask-razu-ai-project\">About this project <span aria-hidden=\"true\">↗</span></a></header>\n    <div class=\"ask-ui-shell\">\n      <div class=\"ask-ui-main\">\n        <div class=\"ask-ui-panel-top\"><div class=\"ask-ui-brand\"><span class=\"ask-ui-logo\" aria-hidden=\"true\">A</span><div><strong>Ask Razu AI</strong><small>Guided academic portfolio assistant</small></div></div><span class=\"ask-ui-engine\"><span aria-hidden=\"true\"></span> Local portfolio retrieval</span></div>\n        <div class=\"ask-ui-content\">\n          <div class=\"ask-ui-welcome\"><span class=\"ask-ui-welcome-label\">WELCOME</span><h3>What would you like to explore?</h3><p>Use a suggested question or write your own. Supported English, Bangla and Banglish phrases return brief answers with links to public records.</p></div>\n          <form id=\"askForm\" class=\"ask-ui-form\" aria-label=\"Ask a portfolio question\">\n            <label for=\"askInput\">Your question</label>\n            <div class=\"ask-ui-input-row\"><input id=\"askInput\" type=\"search\" maxlength=\"240\" autocomplete=\"off\" spellcheck=\"true\" placeholder=\"e.g., Which studies used SHAP?\" required><button type=\"submit\" id=\"askSend\" disabled>Get answer <span aria-hidden=\"true\">↗</span></button></div>\n            <p>Ask a question or try <code>/count datasets</code>, <code>/cite bibtex</code>, or <code>/search dengue</code>. You can also enter a name, journal abbreviation, DOI, or a question in your own words. All lookups are read-only.</p>\n          </form>\n          <div class=\"ask-ui-answer-panel\" id=\"askAnswerPanel\" aria-label=\"Assistant answer\" aria-live=\"polite\" aria-atomic=\"true\">\n            <div class=\"ask-ui-answer-header\" id=\"topic=shap\"><span class=\"ask-ui-answer-icon\" aria-hidden=\"true\">A</span><div><strong>Portfolio answer</strong><small id=\"askAnswerBadge\">Ready for a question</small></div></div>\n            <p id=\"askAnswer\">Try “Which studies used SHAP?”, “Show first-author papers”, or one of the guided topics.</p>\n            <a id=\"askAnswerSource\" class=\"ask-ui-source\" href=\"research.html\" hidden>Explore related public record <span aria-hidden=\"true\">↗</span></a>\n          </div>\n          <div class=\"ask-ui-example-wrap\"><p class=\"ask-ui-section-label\">SUGGESTED QUESTIONS</p><div class=\"ask-ui-examples\"><button type=\"button\" class=\"ask-ui-example\" data-ask-query=\"Which studies used SHAP?\">Which studies used SHAP? <span aria-hidden=\"true\">↗</span></button><button type=\"button\" class=\"ask-ui-example\" data-ask-query=\"Show first-author papers\">Show first-author papers <span aria-hidden=\"true\">↗</span></button><button type=\"button\" class=\"ask-ui-example\" data-ask-query=\"What machine-learning coursework did Razu take?\">Machine-learning coursework <span aria-hidden=\"true\">↗</span></button><button type=\"button\" class=\"ask-ui-example\" data-ask-query=\"Who collaborated on dengue?\">Dengue collaborations <span aria-hidden=\"true\">↗</span></button><button type=\"button\" lang=\"bn\" class=\"ask-ui-example\" data-ask-query=\"রাজু কতটি পিয়ার রিভিউ করেছেন?\">রাজু কতটি পিয়ার রিভিউ করেছেন? <span aria-hidden=\"true\">↗</span></button><button type=\"button\" class=\"ask-ui-example\" data-ask-query=\"Ami publication dekhte chai\">Ami publication dekhte chai <span aria-hidden=\"true\">↗</span></button></div></div>\n        </div>\n      </div>\n      <aside class=\"ask-ui-aside\" aria-label=\"Guided topics and system scope\">\n        <section><p class=\"ask-ui-section-label\">EXPLORE BY TOPIC</p><h3>Nine starting points</h3><div class=\"ask-ui-topics\"><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Research\">Research</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Publications\">Publications</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Methods\">Methods</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Experience\">Experience</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Collaborators\">Collaborators</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Metrics\">Metrics</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Coursework\">Coursework</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Conferences\">Conferences</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Training\">Training</button></div></section>\n        <section class=\"ask-ui-aside-divider\"><p class=\"ask-ui-section-label\">RESPONSE WORKFLOW</p><ol class=\"ask-ui-how\"><li><span>01</span><div><strong>Question</strong><p>Enter a question or guided subject</p></div></li><li><span>02</span><div><strong>Keyword matching</strong><p>Rank matching public records</p></div></li><li><span>03</span><div><strong>Evidence-linked response</strong><p>Read record extracts and supporting links</p></div></li></ol></section>\n        <section class=\"ask-ui-scope\"><p class=\"ask-ui-section-label\">IMPORTANT LIMITATION</p><p>This version matches public portfolio records in your browser. It does not search the live web, send your question to an AI provider, or access private research. Please do not enter confidential information. See <a href=\"privacy.html\">Privacy</a> and <a href=\"copyright.html#portfolio-copyright\">Copyright &amp; Reuse</a>.</p></section>\n      </aside>\n    </div>\n  </div>\n</section>";
+  const markup = `<section class="section ask-ui-section" aria-labelledby="ask-ui-heading">
+  <div class="container">
+    <header class="ask-ui-head"><div><p class="ask-ui-eyebrow"><span aria-hidden="true"></span> RESEARCH PORTFOLIO GUIDE</p><h2 id="ask-ui-heading">Explore the academic record, one question at a time.</h2><p>Ask about research methods, projects, publications or academic experience. This is a guided, browser-based assistant using curated public information—not a generative AI service.</p></div><a class="ask-ui-back" href="projects.html#ask-razu-ai-project">About this project <span aria-hidden="true">↗</span></a></header>
+    <div class="ask-ui-shell">
+      <div class="ask-ui-main">
+        <div class="ask-ui-panel-top"><div class="ask-ui-brand"><span class="ask-ui-logo" aria-hidden="true">A</span><div><strong>Ask Razu AI</strong><small>Guided academic portfolio assistant</small></div></div><span class="ask-ui-engine"><span aria-hidden="true"></span> Local portfolio retrieval</span></div>
+        <div class="ask-ui-content">
+          <div class="ask-ui-welcome"><span class="ask-ui-welcome-label">WELCOME</span><h3>What would you like to explore?</h3><p>Use a suggested question or write your own. Supported English, Bangla and Banglish phrases return brief answers with links to public records.</p></div>
+          <form id="askForm" class="ask-ui-form" aria-label="Ask a portfolio question">
+            <label for="askInput">Your question</label>
+            <div class="ask-ui-input-row"><input id="askInput" type="search" maxlength="240" autocomplete="off" spellcheck="true" placeholder="e.g., Which studies used SHAP?" aria-describedby="askInputHelp" required><button type="submit" id="askSend" disabled>Get answer <span aria-hidden="true">↗</span></button></div>
+            <p id="askInputHelp">Enter a name, journal abbreviation, DOI, or a question in your own words. Lookups are read-only and run in your browser.</p>
+          </form>
+          <section class="ask-ui-command-section" aria-labelledby="askCommandHeading">
+            <h3 id="askCommandHeading">Quick commands</h3>
+            <div class="ask-ui-command-list">
+              <button class="ask-ui-command" type="button" data-ask-query="/count datasets">Count datasets <code>/count datasets</code></button>
+              <button class="ask-ui-command" type="button" data-ask-query="/cite bibtex">Find BibTeX export <code>/cite bibtex</code></button>
+              <button class="ask-ui-command" type="button" data-ask-query="/search dengue">Search dengue records <code>/search dengue</code></button>
+            </div>
+          </section>
+          <div class="ask-ui-answer-panel" id="askAnswerPanel" role="region" tabindex="-1" aria-labelledby="askAnswerHeading" aria-describedby="askAnswerBadge askAnswer">
+            <div class="ask-ui-answer-header" id="topic=shap"><span class="ask-ui-answer-icon" aria-hidden="true">A</span><div><strong id="askAnswerHeading">Portfolio answer</strong><small id="askAnswerBadge">Ready for a question</small></div></div>
+            <p id="askAnswer">Try “Which studies used SHAP?”, “Show first-author papers”, or one of the guided topics.</p>
+            <a id="askAnswerSource" class="ask-ui-source" href="research.html" hidden>Explore related public record <span aria-hidden="true">↗</span></a>
+            <ul id="askRetrievedSources" class="ri-source-list" aria-label="Supporting public records" hidden></ul>
+            <button type="button" id="askAgain" class="ask-ui-again" hidden>Ask another question</button>
+          </div>
+          <div class="ask-ui-example-wrap"><p class="ask-ui-section-label">SUGGESTED QUESTIONS</p><div class="ask-ui-examples"><button type="button" class="ask-ui-example" data-ask-query="Which studies used SHAP?">Which studies used SHAP? <span aria-hidden="true">↗</span></button><button type="button" class="ask-ui-example" data-ask-query="Show first-author papers">Show first-author papers <span aria-hidden="true">↗</span></button><button type="button" class="ask-ui-example" data-ask-query="What machine-learning coursework did Razu take?">Machine-learning coursework <span aria-hidden="true">↗</span></button><button type="button" class="ask-ui-example" data-ask-query="Who collaborated on dengue?">Dengue collaborations <span aria-hidden="true">↗</span></button><button type="button" lang="bn" class="ask-ui-example" data-ask-query="রাজু কতটি পিয়ার রিভিউ করেছেন?">রাজু কতটি পিয়ার রিভিউ করেছেন? <span aria-hidden="true">↗</span></button><button type="button" class="ask-ui-example" data-ask-query="Ami publication dekhte chai">Ami publication dekhte chai <span aria-hidden="true">↗</span></button></div></div>
+        </div>
+      </div>
+      <aside class="ask-ui-aside" aria-label="Guided topics and system scope">
+        <section><p class="ask-ui-section-label">EXPLORE BY TOPIC</p><h3>Nine starting points</h3><div class="ask-ui-topics"><button type="button" class="ask-ui-topic" data-ask-query="Research">Research</button><button type="button" class="ask-ui-topic" data-ask-query="Publications">Publications</button><button type="button" class="ask-ui-topic" data-ask-query="Methods">Methods</button><button type="button" class="ask-ui-topic" data-ask-query="Experience">Experience</button><button type="button" class="ask-ui-topic" data-ask-query="Collaborators">Collaborators</button><button type="button" class="ask-ui-topic" data-ask-query="Metrics">Metrics</button><button type="button" class="ask-ui-topic" data-ask-query="Coursework">Coursework</button><button type="button" class="ask-ui-topic" data-ask-query="Conferences">Conferences</button><button type="button" class="ask-ui-topic" data-ask-query="Training">Training</button></div></section>
+        <section class="ask-ui-aside-divider"><p class="ask-ui-section-label">RESPONSE WORKFLOW</p><ol class="ask-ui-how"><li><span>01</span><div><strong>Question</strong><p>Enter a question or guided subject</p></div></li><li><span>02</span><div><strong>Keyword matching</strong><p>Rank matching public records</p></div></li><li><span>03</span><div><strong>Evidence-linked response</strong><p>Read record extracts and supporting links</p></div></li></ol></section>
+        <section class="ask-ui-scope"><p class="ask-ui-section-label">IMPORTANT LIMITATION</p><p>This version matches public portfolio records in your browser. It does not search the live web, send your question to an AI provider, or access private research. Please do not enter confidential information. See <a href="privacy.html">Privacy</a> and <a href="copyright.html#portfolio-copyright">Copyright &amp; Reuse</a>.</p></section>
+      </aside>
+    </div>
+  </div>
+</section>`;
   window.MRA_ASK_APP = () => markup;
 
   const items = [
@@ -219,10 +262,15 @@
     const badge = document.getElementById('askAnswerBadge');
     const source = document.getElementById('askAnswerSource');
     const panel = document.getElementById('askAnswerPanel');
-    if (!form || !input || !answer || !badge || !source || !panel || form.dataset.ready === 'true') return;
+    const list = document.getElementById('askRetrievedSources');
+    const again = document.getElementById('askAgain');
+    if (!form || !input || !answer || !badge || !source || !panel || !list || !again || form.dataset.ready === 'true') return;
     form.dataset.ready = 'true';
 
-    const reply = value => {
+    const initial = answer.textContent;
+    const choices = [...document.querySelectorAll('[data-ask-query]')];
+    const mark = picked => choices.forEach(entry => entry.classList.toggle('is-picked', entry === picked));
+    const reply = (value, focus = false) => {
       const q = typeof value === 'string' ? value : '';
       const outcome = choose(q);
       // Only a suggested/public prompt replaces the input; never write its
@@ -233,25 +281,67 @@
       else delete panel.dataset.matchRule;
       answer.lang = source.lang = outcome.lang || 'en';
       badge.textContent = outcome.kind === 'retrieved' ? 'Retrieved public records' : outcome.kind === 'curated' ? 'Curated topic response' : outcome.kind === 'ambiguous' ? 'Multiple public matches' : 'Topic guidance';
-      let list=document.getElementById('askRetrievedSources');if(!list){list=document.createElement('ul');list.id='askRetrievedSources';list.className='ri-source-list';source.after(list);}list.replaceChildren();(outcome.sources||[]).forEach(item=>{const li=document.createElement('li'),a=document.createElement('a');a.href=item.href;a.textContent=item.title;li.append(a);list.append(li);});
+      list.replaceChildren();
+      (outcome.sources || []).forEach(item => {
+        const entry = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = item.href;
+        link.textContent = item.title;
+        entry.append(link);
+        list.append(entry);
+      });
+      list.hidden = !list.children.length;
       source.href = outcome.page;
       source.firstChild.textContent = outcome.label + ' ';
       source.hidden = false;
       panel.classList.add('has-answer');
+      again.hidden = false;
+      if (focus) panel.focus();
     };
 
     form.addEventListener('submit', event => {
       event.preventDefault();
-      reply(input.value);
+      if (!input.value.trim()) {
+        input.setCustomValidity('Enter a portfolio question or choose a quick command.');
+        input.reportValidity();
+        return;
+      }
+      mark(null);
+      reply(input.value, true);
     });
-    document.querySelectorAll('[data-ask-query]').forEach(button => {
+    choices.forEach(button => {
       button.addEventListener('click', () => {
-        reply(button.getAttribute('data-ask-query'));
-        document.querySelectorAll('[data-ask-query]').forEach(entry => entry.classList.toggle('is-picked', entry === button));
+        input.setCustomValidity('');
+        mark(button);
+        reply(button.getAttribute('data-ask-query'), true);
       });
     });
     input.addEventListener('input', () => {
-      document.querySelectorAll('[data-ask-query]').forEach(button => button.classList.remove('is-picked'));
+      input.setCustomValidity('');
+      mark(null);
+    });
+    panel.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && panel.classList.contains('has-answer')) {
+        event.preventDefault();
+        event.stopPropagation();
+        input.focus();
+      }
+    });
+    again.addEventListener('click', () => {
+      form.reset();
+      input.setCustomValidity('');
+      mark(null);
+      answer.textContent = initial;
+      answer.lang = source.lang = 'en';
+      badge.textContent = 'Ready for a question';
+      delete panel.dataset.matchRule;
+      source.hidden = true;
+      source.href = 'research.html';
+      list.replaceChildren();
+      list.hidden = true;
+      again.hidden = true;
+      panel.classList.remove('has-answer');
+      input.focus();
     });
 
     const submit = document.getElementById('askSend');
