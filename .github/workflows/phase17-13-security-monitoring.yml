@@ -1,0 +1,39 @@
+name: Phase 17.13 security monitoring
+on:
+  push:
+    branches: [main, phase-17-13-security-monitoring]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Verify secret, dependency and reporting checks
+        run: |
+          python3 scripts/check-public-boundary.py
+          python3 scripts/phase17-3-dependency-inventory.py --check
+          python3 scripts/check-portfolio-reporting.py
+          git diff --check
+      - name: Query public advisories for exact CI package versions
+        run: |
+          python3 scripts/check-workflow-advisories.py --live --output security-advisory-report.json
+          python3 - <<'PY'
+          import json
+          with open("security-advisory-report.json", encoding="utf-8") as file:
+              report = json.load(file)
+          if report["status"] == "findings":
+              count = sum(bool(item.get("advisory_ids")) for item in report["packages"])
+              print(f"::warning::{count} exact package versions matched OSV advisory records. Review the report; no automatic upgrades were applied.")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: phase17-13-security-advisories
+          path: security-advisory-report.json
+          if-no-files-found: ignore
+          retention-days: 14
