@@ -1,7 +1,7 @@
 name: Phase 20.4 research evidence graph
 on:
   push:
-    branches: [main, phase-20-4-evidence-graph]
+    branches: [main, phase-20-4-evidence-graph, phase-20-4-owner-emphasis]
     paths:
       - 'research-evidence-graph.html'
       - 'research-relationships.html'
@@ -42,7 +42,8 @@ jobs:
           node scripts/phase20-4-evidence-graph.cjs --check
       - name: Test entry links, evidence, and the graph download
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsdom@26.1.0
+          node scripts/check-owner-citations.cjs
           npx playwright install --with-deps --only-shell chromium
           PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"$RUNNER_TEMP/phase204-server.log" 2>&1 &
           server=$!
