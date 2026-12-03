@@ -9,7 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
-TEXT = frozenset(".html .htm .js .mjs .cjs .ts .css .json .map .xml .svg .txt .md .yml .yaml .ini .toml .cfg .csv .tsv .py .sh .webmanifest".split())
+TEXT = frozenset(".html .htm .js .mjs .cjs .ts .css .json .map .xml .svg .txt .md .yml .yaml .jsonld .ini .toml .cfg .csv .tsv .py .sh .webmanifest".split())
 PRIVATE_DIRS = {"private", "owner-only", "command-center-private", "data-hub-private", ".secrets"}
 KEY_SUFF = {".p12", ".pfx", ".jks", ".pkcs12", ".key"}
 SENSITIVE_BASE = {"credentials.json", "service-account.json", "secrets.json", "id_rsa", "id_ed25519", ".npmrc", ".netrc"}

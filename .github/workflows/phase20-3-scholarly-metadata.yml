@@ -1,0 +1,50 @@
+name: Phase 20.3 scholarly metadata contract
+on:
+  push:
+    branches: [main, phase-20-3-scholarly-metadata]
+    paths:
+      - 'data.js'
+      - 'v2-data.js'
+      - 'publications.html'
+      - 'research-catalogue.html'
+      - 'documents/data-hub-v1.json'
+      - 'documents/scholarly-metadata-v1.jsonld'
+      - 'quality-artifacts/phase20-2-identifier-receipt.json'
+      - 'scripts/check-public-boundary.py'
+      - 'scripts/phase19-1-research-catalogue.cjs'
+      - 'scripts/phase20-3-*.cjs'
+      - '.github/workflows/phase20-3-scholarly-metadata.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Validate metadata and prior citation exports
+        run: |
+          node scripts/portfolio.mjs check
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          node scripts/phase20-2-identifiers.cjs
+          node scripts/phase20-3-scholarly-metadata.cjs --check
+          node scripts/phase19-1-research-catalogue.cjs --check
+          node scripts/phase19-4-citation-exports.cjs --check
+          node scripts/phase19-6-preservation.cjs --check
+      - name: Expand and verify downloads
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsonld@8.3.3
+          npx playwright install --with-deps --only-shell chromium
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"$RUNNER_TEMP/phase203-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/research-catalogue.html >/dev/null
+          node scripts/phase20-3-metadata-browser.cjs
+          node scripts/phase19-4-citation-exports-browser.cjs

@@ -153,6 +153,7 @@ ${catalogue.records.map(card).join('\n')}
       <li><a href="documents/research-citations.bib" download>BibTeX citations (.bib)</a></li>
       <li><a href="documents/research-citations.csl.json" download>CSL-JSON citations (.json)</a></li>
       <li><a href="documents/research-catalogue.csv" download>Catalogue metadata (.csv)</a></li>
+      <li><a href="documents/scholarly-metadata-v1.jsonld" download>Published research metadata (.jsonld)</a>: four articles, one dataset, and one code release.</li>
     </ul>
     <p>The code deposit's creator list is not included in the approved local metadata. Check its DOI record for the preferred citation.</p>
   </section>

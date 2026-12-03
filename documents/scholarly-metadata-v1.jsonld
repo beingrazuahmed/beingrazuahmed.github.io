@@ -1,0 +1,260 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": "https://schema.org/",
+    "url": {
+      "@type": "@id"
+    },
+    "sameAs": {
+      "@type": "@id"
+    },
+    "license": {
+      "@type": "@id"
+    },
+    "mainEntityOfPage": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://beingrazuahmed.github.io/#person",
+      "@type": "Person",
+      "name": "Md. Razu Ahmed",
+      "url": "https://beingrazuahmed.github.io/",
+      "sameAs": "https://orcid.org/0009-0001-8646-1881"
+    },
+    {
+      "@id": "https://doi.org/10.1002/eng2.70575",
+      "@type": "ScholarlyArticle",
+      "name": "Sophisticated Audio Source Separation: A Statistical Exploration of Clarity and Precision With FastICA",
+      "url": "https://doi.org/10.1002/eng2.70575",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.1002/eng2.70575"
+      },
+      "datePublished": "2025-12-29",
+      "mainEntityOfPage": "https://beingrazuahmed.github.io/publications.html#output-fastica",
+      "author": [
+        {
+          "@id": "https://beingrazuahmed.github.io/#person"
+        },
+        {
+          "@id": "https://orcid.org/0009-0005-7294-1306",
+          "@type": "Person",
+          "name": "Jannatul Mauya"
+        },
+        {
+          "@id": "https://orcid.org/0000-0002-3699-0494",
+          "@type": "Person",
+          "name": "Md. Shamim Reza"
+        },
+        {
+          "@id": "https://orcid.org/0000-0002-1145-3385",
+          "@type": "Person",
+          "name": "Ruhul Amin"
+        }
+      ],
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Engineering Reports"
+      }
+    },
+    {
+      "@id": "https://doi.org/10.3329/ijss.v25i2.85732",
+      "@type": "ScholarlyArticle",
+      "name": "Identification of Predisposing Risk Factors for Chronic Kidney Disease and Optimizing Disease Prediction Using a Stacking Machine Learning Algorithm",
+      "url": "https://doi.org/10.3329/ijss.v25i2.85732",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.3329/ijss.v25i2.85732"
+      },
+      "datePublished": "2025-12-17",
+      "mainEntityOfPage": "https://beingrazuahmed.github.io/publications.html#output-ckd",
+      "author": [
+        {
+          "@id": "https://beingrazuahmed.github.io/#person"
+        },
+        {
+          "@id": "https://orcid.org/0009-0000-7625-0442",
+          "@type": "Person",
+          "name": "Md. Abdur Rakib"
+        },
+        {
+          "@id": "https://orcid.org/0009-0008-2799-9404",
+          "@type": "Person",
+          "name": "Abu Bakar Shiddik"
+        },
+        {
+          "@id": "https://orcid.org/0000-0002-3699-0494",
+          "@type": "Person",
+          "name": "Md. Shamim Reza"
+        }
+      ],
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "International Journal of Statistical Sciences"
+      }
+    },
+    {
+      "@id": "https://doi.org/10.1016/j.dib.2026.113262",
+      "@type": "ScholarlyArticle",
+      "name": "PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations",
+      "url": "https://doi.org/10.1016/j.dib.2026.113262",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.1016/j.dib.2026.113262"
+      },
+      "datePublished": "2026-08",
+      "mainEntityOfPage": "https://beingrazuahmed.github.io/publications.html#output-dib",
+      "author": [
+        {
+          "@id": "https://orcid.org/0009-0001-4685-1033",
+          "@type": "Person",
+          "name": "Marufa Yeasmin"
+        },
+        {
+          "@id": "https://beingrazuahmed.github.io/#person"
+        },
+        {
+          "@id": "https://orcid.org/0009-0000-0463-1107",
+          "@type": "Person",
+          "name": "Protiva Rani Kundu"
+        },
+        {
+          "@id": "https://orcid.org/0009-0005-7294-1306",
+          "@type": "Person",
+          "name": "Jannatul Mauya"
+        },
+        {
+          "@id": "https://orcid.org/0000-0002-3699-0494",
+          "@type": "Person",
+          "name": "Md. Shamim Reza"
+        }
+      ],
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Data in Brief"
+      }
+    },
+    {
+      "@id": "https://doi.org/10.1186/s12889-026-30204-3",
+      "@type": "ScholarlyArticle",
+      "name": "Nationwide Evaluation of District-Informed Bottom-Up and Direct National Approaches for One-Week-Ahead Forecasting of Dengue Hospital Admissions in Bangladesh",
+      "url": "https://doi.org/10.1186/s12889-026-30204-3",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.1186/s12889-026-30204-3"
+      },
+      "datePublished": "2026-11-09",
+      "mainEntityOfPage": "https://beingrazuahmed.github.io/publications.html#output-dengue-forecast",
+      "author": [
+        {
+          "@id": "https://orcid.org/0009-0005-2588-1777",
+          "@type": "Person",
+          "name": "Muhammad Ziaul Haque"
+        },
+        {
+          "@id": "https://beingrazuahmed.github.io/#person"
+        },
+        {
+          "@id": "https://orcid.org/0009-0009-6929-6667",
+          "@type": "Person",
+          "name": "Mimosa Saha"
+        },
+        {
+          "@id": "https://orcid.org/0000-0003-2764-9371",
+          "@type": "Person",
+          "name": "Md. Feroz Ali"
+        },
+        {
+          "@id": "https://orcid.org/0009-0006-9699-264X",
+          "@type": "Person",
+          "name": "Diganto Biswas"
+        },
+        {
+          "@id": "https://orcid.org/0000-0002-8505-8011",
+          "@type": "Person",
+          "name": "Md Shafiul Alam"
+        },
+        {
+          "@id": "https://orcid.org/0000-0001-7849-1979",
+          "@type": "Person",
+          "name": "S M Shakil"
+        },
+        {
+          "@id": "https://orcid.org/0000-0002-8613-2324",
+          "@type": "Person",
+          "name": "Obaidullah Obaidi"
+        }
+      ],
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "BMC Public Health"
+      }
+    },
+    {
+      "@id": "https://doi.org/10.17632/fn6yhzjz83.2",
+      "@type": "Dataset",
+      "name": "PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations",
+      "url": "https://doi.org/10.17632/fn6yhzjz83.2",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.17632/fn6yhzjz83.2"
+      },
+      "datePublished": "2026-08-28",
+      "mainEntityOfPage": "https://beingrazuahmed.github.io/publications.html#output-pust-cafeteria-dataset",
+      "creator": [
+        {
+          "@id": "https://orcid.org/0009-0001-4685-1033",
+          "@type": "Person",
+          "name": "Marufa Yeasmin"
+        },
+        {
+          "@id": "https://beingrazuahmed.github.io/#person"
+        },
+        {
+          "@id": "https://orcid.org/0009-0000-0463-1107",
+          "@type": "Person",
+          "name": "Protiva Rani Kundu"
+        },
+        {
+          "@id": "https://orcid.org/0009-0005-7294-1306",
+          "@type": "Person",
+          "name": "Jannatul Mauya"
+        },
+        {
+          "@id": "https://orcid.org/0000-0002-3699-0494",
+          "@type": "Person",
+          "name": "Md. Shamim Reza"
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mendeley Data"
+      },
+      "description": "Annotated food-image dataset for object detection and instance segmentation; Version 2.",
+      "version": "2",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.23928401",
+      "@type": "SoftwareSourceCode",
+      "name": "Code for: Nationwide Evaluation of District-Informed Bottom-Up and Direct National Approaches for One-Week-Ahead Forecasting of Dengue Hospital Admissions in Bangladesh",
+      "url": "https://doi.org/10.5281/zenodo.23928401",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.23928401"
+      },
+      "datePublished": "2026-11-04",
+      "mainEntityOfPage": "https://beingrazuahmed.github.io/resources.html#open-science",
+      "version": "1.0.0",
+      "license": "https://opensource.org/licenses/MIT"
+    }
+  ]
+}
