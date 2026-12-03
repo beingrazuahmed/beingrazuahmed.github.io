@@ -56,7 +56,21 @@ async function verifyNavReachability(p){
   assert(end?!before.rightDisabled:!before.leftDisabled,'Navigation control disabled before settled endpoint '+JSON.stringify(before));
   // A genuine user click must produce measurable directional movement before
   // the next settled sample can pass. No forced click or synthetic scrolling.
-  await control.click({timeout:5000});
+  if(highResolution&&engine==='webkit'&&profile==='8k'){
+   // Avoid locator auto-scroll on a button already visible and hit-testable.
+   // Use real mouse input and retain the same directional movement requirement.
+   const target=()=>control.evaluate(b=>{
+    const r=b.getBoundingClientRect(),a=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2),s=getComputedStyle(b);
+    return {x:r.left+r.width/2,y:r.top+r.height/2,inViewport:r.width>0&&r.height>0&&r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,hit:a===b||b.contains(a),enabled:!b.disabled&&b.getAttribute('aria-disabled')==='false'&&s.visibility==='visible'&&s.display!=='none'};
+   });
+   const point=await target();
+   assert(point.inViewport&&point.hit&&point.enabled,'Nav control not directly actionable: '+JSON.stringify({before,point}));
+   await p.mouse.move(point.x,point.y);
+   const hovered=await target(),atClick=await measure();
+   assert(hovered.inViewport&&hovered.hit&&hovered.enabled&&Math.abs(hovered.x-point.x)<.25&&Math.abs(hovered.y-point.y)<.25&&same(before,atClick),'Nav control changed before pointer click: '+JSON.stringify({before,hovered,atClick}));
+   await p.mouse.down();
+   await p.mouse.up();
+  }else await control.click({timeout:5000});
   const advanced=m=>end?m.left>before.left+1:m.left<before.left-1;
   const after=await settled(advanced,'Navigation click did not advance toward endpoint from '+JSON.stringify(before));
   if(atEnd(after,end))return after;
@@ -126,3 +140,4 @@ function validate(d,route,v){
 }finally{await browser.close();const report={revision:process.env.GITHUB_SHA||null,engine,profile,viewport:{width,height,dpr,referencePhysicalWidth:physicalWidth,referencePhysicalHeight:physicalHeight},expected:routes.length*variants.length,passed:rows.length,expectedInteractions:3,interactions,failures,scope:'Desktop browser viewport/DPR emulation; scaled profiles approximate effective CSS sizes, not actual OS scaling or hardware certification. Site appearance is tested where supported; BazarBondhu is a standalone application. Third-party requests excluded. No field-performance or WCAG certification claim.',rows};fs.writeFileSync(path.join(out,'phase'+phase+'-report.json'),JSON.stringify(report,null,2)+'\n');console.log('PHASE'+phase+'_DISPLAY '+JSON.stringify({...report,rows:undefined}));}
 assert.equal(rows.length,routes.length*variants.length);assert.equal(interactions.length,3);assert.deepEqual(failures,[]);
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
