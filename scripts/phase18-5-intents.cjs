@@ -6,7 +6,7 @@ const path = require('node:path');
 const {chromium} = require('playwright');
 const base = 'http://127.0.0.1:8765/';
 const ctx = vm.createContext({window:{}});
-for (const filename of ['ask-query.js','ask-intents.js']) {
+for (const filename of ['ask-query.js','ask-entities.js','ask-intents.js']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname,'..',filename),'utf8'),ctx);
 }
 const {classify,valid} = ctx.window.MRA_ASK_INTENTS;

@@ -29,6 +29,7 @@
       case 'count': return keys==='subject,type' && countSubjects.includes(request.subject);
       case 'citation': return keys==='format,type' && formats.includes(request.format);
       case 'topic': return keys==='id,type' && topics.includes(request.id);
+      case 'entity': return window.MRA_ASK_ENTITIES?.valid(request) === true;
       case 'lookup': return keys==='curated,key,type' && typeof request.curated==='boolean' &&
         typeof request.key==='string' && request.key.length > 0 && prep.prepare(request.key).key===request.key;
       default: return false;
@@ -63,6 +64,8 @@
       return guidance('unsupported-action');
     }
 
+    const entity = window.MRA_ASK_ENTITIES?.parse(raw);
+    if (entity && valid(entity)) return entity;
     const simple = key.replace(/^(?:please )/, '').replace(/ please$/, '');
     if (/^which (?:studies|papers) used shap$/.test(simple)) return topic('shap-studies');
     if (/^who (?:collaborated|worked) on (?:the )?dengue(?: forecasting(?: paper)?)?$/.test(simple)) return topic('dengue-authors');

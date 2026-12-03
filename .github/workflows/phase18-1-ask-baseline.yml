@@ -1,12 +1,13 @@
 name: Phase 18.1 Ask Razu baseline
 on:
   push:
-    branches: [main, phase-18-1-ask-baseline, phase-18-3-query, phase-18-4-languages, phase-18-5-intents]
+    branches: [main, phase-18-1-ask-baseline, phase-18-3-query, phase-18-4-languages, phase-18-5-intents, phase-18-6-entities]
     paths:
       - 'ask-razu.html'
       - 'ask-capabilities.js'
       - 'ask-query.js'
       - 'ask-intents.js'
+      - 'ask-entities.js'
       - 'ask-languages.js'
       - 'ask-razu-ui.js'
       - '*data.js'
@@ -16,6 +17,8 @@ on:
       - 'scripts/phase18-3-query.cjs'
       - 'scripts/phase18-4-languages.cjs'
       - 'scripts/phase18-5-intents.cjs'
+      - 'scripts/phase18-6-entities.cjs'
+      - 'docs/PHASE18-6-ENTITIES.md'
       - 'docs/PHASE18-5-INTENTS.md'
       - 'docs/PHASE18-4-LANGUAGES.md'
       - 'docs/PHASE18-3-QUERY.md'
@@ -53,4 +56,5 @@ jobs:
           node scripts/phase18-3-query.cjs
           node scripts/phase18-4-languages.cjs
           node scripts/phase18-5-intents.cjs
+          node scripts/phase18-6-entities.cjs
           node scripts/phase17-5-query-privacy.cjs

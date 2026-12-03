@@ -8,6 +8,7 @@
     ['portfolio.scope-guidance', 'active', 'none', 'none'],
     ['portfolio.multilingual', 'active', 'public-portfolio', 'read'],
     ['portfolio.intent-routing', 'active', 'public-portfolio', 'read'],
+    ['portfolio.entity-resolution', 'active', 'public-portfolio', 'read'],
     ['portfolio.semantic-retrieval', 'planned', 'none', 'none'],
     ['portfolio.model-generation', 'planned', 'none', 'none'],
     ['portfolio.private-workspace', 'disabled', 'none', 'none']

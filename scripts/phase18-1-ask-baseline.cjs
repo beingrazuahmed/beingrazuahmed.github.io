@@ -46,7 +46,7 @@ const unsupported = [
       assert.equal(registry.frozen, true);
       assert.equal(new Set(registry.entries.map(item => item.id)).size, registry.entries.length);
       assert.deepEqual(registry.entries.filter(item => item.status === 'active').map(item => item.id),
-        ['portfolio.public-keyword', 'portfolio.curated-topic', 'portfolio.scope-guidance', 'portfolio.multilingual', 'portfolio.intent-routing']);
+        ['portfolio.public-keyword', 'portfolio.curated-topic', 'portfolio.scope-guidance', 'portfolio.multilingual', 'portfolio.intent-routing', 'portfolio.entity-resolution']);
       for (const item of registry.entries) {
         assert.equal(item.network || item.persistence, false);
         if (item.status !== 'active') assert.deepEqual([item.dataScope, item.access, item.environment], ['none', 'none', 'none']);
