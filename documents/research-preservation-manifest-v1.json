@@ -21,7 +21,7 @@
     "scripts/data-hub-v1.cjs": "bbce136d218740e7d85da00b47c54b51178654d2d980ef5e728b2b0c54b60fbe",
     "scripts/phase18-29-scientific-computing.py": "afd0ff4f45b7c736f63b5b04d29b7c6ecc284911bc0ead6c56783d2eace17028",
     "scripts/phase19-4-citation-exports.cjs": "d066770036e83db175884d0993bc65be54df528ca3b3a7075546f084db071ed7",
-    "scripts/phase19-5-reproducibility.cjs": "573c40b9df3c4eec52104a75828ef57c947039a41fe714a00604f962c46a84ef",
+    "scripts/phase19-5-reproducibility.cjs": "2969b9f72fb5023a29072ec9c3146bb2f9a970757b80c569ae0bf1989c8534a8",
     "v2-data.js": "29dbad1a3987230bbdb42f31dda5069f9510f610664eaf82787645bfe93f6f0b"
   },
   "files": [

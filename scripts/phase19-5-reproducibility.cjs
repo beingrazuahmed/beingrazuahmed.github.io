@@ -131,6 +131,10 @@ const body=`<!doctype html>
 <title>Open Research &amp; Reproducibility | Md. Razu Ahmed</title>
 <meta name="description" content="Explore documented research code, dataset versions, access limits and reproducibility checks.">
 <link rel="canonical" href="https://beingrazuahmed.github.io/${head}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Open Research &amp; Reproducibility | Md. Razu Ahmed">
+<meta property="og:description" content="Explore documented research code, dataset versions, access limits and reproducibility checks.">
+<meta property="og:url" content="https://beingrazuahmed.github.io/${head}">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="research-catalogue.css?v=${sha('research-catalogue.css').slice(0,12)}">
 <script src="${esc(owner)}" defer></script>

@@ -134,6 +134,10 @@ const html = `<!doctype html>
 <title>Research Relationships | Md. Razu Ahmed</title>
 <meta name="description" content="Follow links between selected public research projects, methods, contributors and published results.">
 <link rel="canonical" href="https://beingrazuahmed.github.io/${entry}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research Relationships | Md. Razu Ahmed">
+<meta property="og:description" content="Follow links between selected public research projects, methods, contributors and published results.">
+<meta property="og:url" content="https://beingrazuahmed.github.io/${entry}">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="research-catalogue.css?v=${hash('research-catalogue.css')}">
 <script src="${esc(ownerScript)}" defer></script>

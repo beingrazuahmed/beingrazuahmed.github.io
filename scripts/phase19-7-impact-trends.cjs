@@ -177,6 +177,10 @@ const html=`<!doctype html>
 <title>Research Impact Over Time | Md. Razu Ahmed</title>
 <meta name="description" content="Dated, source-linked observations of research interest, dataset usage and peer-review service.">
 <link rel="canonical" href="${site+page}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research Impact Over Time | Md. Razu Ahmed">
+<meta property="og:description" content="Dated, source-linked observations of research interest, dataset usage and peer-review service.">
+<meta property="og:url" content="${site+page}">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="research-catalogue.css?v=${style('research-catalogue.css')}">
 <link rel="stylesheet" href="research-impact-trends.css?v=${style('research-impact-trends.css')}">

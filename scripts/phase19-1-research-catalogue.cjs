@@ -115,6 +115,10 @@ function render(catalogue) {
 <title>Research Data Hub | Md. Razu Ahmed</title>
 <meta name="description" content="Search reviewed public research metadata and trace each record to its source and reuse terms.">
 <link rel="canonical" href="${hubOrigin}/${entry}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research Data Hub | Md. Razu Ahmed">
+<meta property="og:description" content="Search reviewed public research metadata and trace each record to its source and reuse terms.">
+<meta property="og:url" content="${hubOrigin}/${entry}">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="research-catalogue.css?v=${hash('research-catalogue.css')}">
 <script src="research-catalogue.js?v=${hash('research-catalogue.js')}" defer></script>
