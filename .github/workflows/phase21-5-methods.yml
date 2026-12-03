@@ -1,0 +1,48 @@
+name: Phase 21.5 research methods evidence
+on:
+  push:
+    branches: [main, phase-21-5-methods-verified]
+    paths:
+      - '.github/workflows/phase21-5-methods.yml'
+      - 'research-methods.*'
+      - 'research-focus.html'
+      - 'sitemap.xml'
+      - 'scripts/phase21-5-*.cjs'
+      - 'scripts/check-search-ask-links.cjs'
+      - 'scripts/production-browser.cjs'
+      - 'documents/reproducibility-index-v1.json'
+      - 'quality-artifacts/phase18-29-scientific-computing.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  methods_evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Verify provenance, synthetic examples and public boundaries
+        run: |
+          node scripts/portfolio.mjs check
+          node scripts/portfolio-integrity.cjs
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          python3 -I scripts/phase20-5-crawler.py
+          python3 -I scripts/phase18-29-scientific-computing.py --check
+          node scripts/phase21-2-research-focus.cjs --check
+          node scripts/phase21-5-methods.cjs --check
+      - name: Verify methods entry, keyboard navigation and responsive layouts
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsdom@26.1.0
+          node scripts/check-owner-citations.cjs
+          npx playwright install --with-deps --only-shell chromium
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"$RUNNER_TEMP/phase215-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/research-methods.html >/dev/null
+          node scripts/phase21-5-methods-browser.cjs

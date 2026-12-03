@@ -2,6 +2,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
+const {verifySearchAskLinks}=require('./check-search-ask-links.cjs');
 const root=path.resolve(__dirname,'..'),base=process.env.PORTFOLIO_TEST_ORIGIN||'http://127.0.0.1:8765/',canonical='https://beingrazuahmed.github.io/';
 // Serve the test helper from a virtual same-origin URL; do not relax page CSP.
 const axeUrl=new URL('/__portfolio-test-only__/axe.min.js',base).href;
@@ -25,7 +26,7 @@ function fileFor(u){let p=decodeURIComponent(u.pathname).replace(/^\/+/,'');if(!
 async function main(){
  const browser=await chromium.launch({headless:true});
  try{
-  const observedByViewport=new Map();
+  const observedByViewport=new Map(),verifiedAskLinksByViewport=new Map();
   for(const screen of screens){
    const observed=new Map();observedByViewport.set(screen.name,observed);
    const context=await browser.newContext({viewport:{width:screen.width,height:screen.height},deviceScaleFactor:1,hasTouch:screen.touch,isMobile:screen.touch,reducedMotion:'reduce'});
@@ -105,6 +106,7 @@ async function main(){
    });
    await test('Citation export',async()=>{await go('publications.html','#citationPreview');await page.locator('#citationRecord').selectOption('dengue-forecast');assert.match(await page.locator('#citationPreview').inputValue(),/10\.1186\/s12889-026-30204-3/);const dl=page.waitForEvent('download');await page.locator('#citationDownload').click();assert((await dl).suggestedFilename().length>0);});
    await test('Global search',async()=>{await go('search.html','#q');await page.locator('#q').fill('AI Navigator');assert.match(await page.locator('#results').innerText(),/AI Navigator/);await page.locator('#q').fill('zzzz-no-such-research-record');assert.match(await page.locator('#results').innerText(),/No matching public record/);});
+   await test('Search shortcuts open Ask Razu responses',async()=>{verifiedAskLinksByViewport.set(screen.name,await verifySearchAskLinks(page,base));});
    await test('Ask Razu retrieval',async()=>{await go('ask-razu.html','#askInput');await page.locator('#askInput').fill('How many peer reviews?');await page.locator('#askForm').evaluate(f=>f.requestSubmit());assert.match(await page.locator('#askAnswer').innerText(),/58 completed invited reviews/);});
    await test('BazarBondhu sidebar containment',async()=>{
     await go('bazarbondhu-ai/','#income');
@@ -119,7 +121,7 @@ async function main(){
    await context.close();
   }
   const missing=new Map();
-  for(const [viewport,observed] of observedByViewport)for(const [from,info] of observed)for(const value of info.anchors){try{const u=new URL(value);if(!isLocal(u)||!/^https?:/.test(u.protocol))continue;const f=fileFor(u);let reason='';if(!f||!fs.existsSync(f)||!fs.statSync(f).isFile())reason='missing file';else if(u.hash&&/\.html$/.test(f)){const key=u.pathname+u.search,target=observed.get(key)||(!u.search?observed.get(u.pathname):null);if(target&&!target.ids.has(decodeURIComponent(u.hash.slice(1))))reason='missing rendered anchor';}if(reason){const k=u.pathname+u.search+u.hash+'|'+reason;if(!missing.has(k))missing.set(k,{target:u.pathname+u.search+u.hash,reason,sources:[],viewports:[]});const r=missing.get(k);if(!r.sources.includes(from))r.sources.push(from);if(!r.viewports.includes(viewport))r.viewports.push(viewport);}}catch{}}
+  for(const [viewport,observed] of observedByViewport)for(const [from,info] of observed)for(const value of info.anchors){try{const u=new URL(value);if(!isLocal(u)||!/^https?:/.test(u.protocol))continue;const f=fileFor(u);let reason='';if(!f||!fs.existsSync(f)||!fs.statSync(f).isFile())reason='missing file';else if(u.hash&&/\.html$/.test(f)){const key=u.pathname+u.search,target=observed.get(key)||(!u.search?observed.get(u.pathname):null);if(target&&!target.ids.has(decodeURIComponent(u.hash.slice(1)))&&!(from==='/search.html'&&!u.search&&verifiedAskLinksByViewport.get(viewport)?.has(u.pathname+u.hash)))reason='missing rendered anchor';}if(reason){const k=u.pathname+u.search+u.hash+'|'+reason;if(!missing.has(k))missing.set(k,{target:u.pathname+u.search+u.hash,reason,sources:[],viewports:[]});const r=missing.get(k);if(!r.sources.includes(from))r.sources.push(from);if(!r.viewports.includes(viewport))r.viewports.push(viewport);}}catch{}}
   report.links=[...missing.values()];if(report.links.length)report.advisories.push(report.links.length+' distinct rendered local-link targets require review');
  }finally{await browser.close();fs.writeFileSync(path.join(output,'browser-report.json'),JSON.stringify(report,null,2)+'\n');}
  console.log(JSON.stringify({linkDetails:report.links,advisoryDetails:report.advisories,accessibility:report.pages.filter(p=>p.accessibility?.length).map(p=>({route:p.route,viewport:p.viewport,rules:p.accessibility.map(a=>({id:a.id,nodes:a.nodes.map(n=>n.target)}))}))},null,2));
