@@ -1,0 +1,31 @@
+name: Phase 18.16 offline scoped context
+on:
+  push:
+    branches: [main, phase-18-16-scoped-context]
+    paths:
+      - '.github/workflows/phase18-16-scoped-context.yml'
+      - 'docs/PHASE18-16-SCOPED-CONTEXT.md'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'documents/data-hub*'
+      - 'scripts/check-ask-source-policy.py'
+      - 'scripts/check-public-boundary.py'
+      - 'scripts/phase18-1[456]-*'
+      - 'quality-artifacts/phase18-1[456]-*.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Verify context isolation and prior source gates
+        run: |
+          python3 scripts/check-ask-source-policy.py
+          python3 scripts/check-public-boundary.py
+          python3 scripts/phase18-14-rag-fallback.py --check
+          node scripts/phase18-15-research-intelligence.cjs --check
+          node scripts/phase18-16-scoped-context.cjs --check
