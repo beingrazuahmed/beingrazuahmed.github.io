@@ -1,0 +1,115 @@
+{
+  "phase": "18.32",
+  "checks_passed": 33,
+  "checks": [
+    "CV loads the audited data files in order",
+    "fastica: exact title, status, role and kind corroborated",
+    "ckd: exact title, status, role and kind corroborated",
+    "pust-cafeteria-dataset: exact title, status, role and kind corroborated",
+    "ai-employment: exact title, status, role and kind corroborated",
+    "sentiment: exact title, status, role and kind corroborated",
+    "published work has exact DOI evidence",
+    "versioned dataset stays separate from articles and preserves contributor role",
+    "accepted and editorial work are never counted as published",
+    "reject inflated author role",
+    "reject altered title",
+    "reject wrong DOI",
+    "reject missing DOI",
+    "reject renamed identity",
+    "reject wrong output kind",
+    "reject dataset version drift",
+    "reject accepted item reclassified as published",
+    "zero-fee verified sample can yield explained topic fit",
+    "training sample can trace predictive modelling evidence",
+    "matching order does not depend on inputs",
+    "reject unreviewed source",
+    "reject closed listing",
+    "reject unsupported category",
+    "reject stale check",
+    "reject future check",
+    "reject invalid calendar date",
+    "reject deadline today with no time",
+    "reject fee unknown",
+    "reject fee nonzero",
+    "reject criteria missing",
+    "reject criteria repeated",
+    "reject unsupported topic",
+    "ineligible publication status cannot supply a topic"
+  ],
+  "scope": "repository consistency and fictional opportunities only",
+  "network_calls": 0,
+  "outreach": 0,
+  "applications": 0,
+  "publication_evidence": [
+    {
+      "id": "fastica",
+      "title": "Sophisticated Audio Source Separation: A Statistical Exploration of Clarity and Precision With FastICA",
+      "status": "Published",
+      "role": "First Author",
+      "bucket": "published",
+      "kind": "article",
+      "doi": "https://doi.org/10.1002/eng2.70575",
+      "version": null,
+      "link": "publications.html#output-fastica"
+    },
+    {
+      "id": "ckd",
+      "title": "Identification of Predisposing Risk Factors for Chronic Kidney Disease and Optimizing Disease Prediction Using a Stacking Machine Learning Algorithm",
+      "status": "Published",
+      "role": "First Author",
+      "bucket": "published",
+      "kind": "article",
+      "doi": "https://doi.org/10.3329/ijss.v25i2.85732",
+      "version": null,
+      "link": "publications.html#output-ckd"
+    },
+    {
+      "id": "pust-cafeteria-dataset",
+      "title": "PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations",
+      "status": "Published",
+      "role": "Second Contributor",
+      "bucket": "published",
+      "kind": "dataset",
+      "doi": "https://doi.org/10.17632/fn6yhzjz83.2",
+      "version": "2",
+      "link": "publications.html#output-pust-cafeteria-dataset"
+    },
+    {
+      "id": "ai-employment",
+      "title": "Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh",
+      "status": "Accepted — In Production",
+      "role": "First Author",
+      "bucket": "accepted",
+      "kind": "article",
+      "doi": null,
+      "version": null,
+      "link": "publications.html#output-ai-employment"
+    },
+    {
+      "id": "sentiment",
+      "title": "Recurrent Probability Fusion for Sentiment Classification: A Comparative Evaluation of Predictive Performance and Computational Trade-Offs",
+      "status": "Under Revision",
+      "role": "Second Author",
+      "bucket": "under-review",
+      "kind": "article",
+      "doi": null,
+      "version": null,
+      "link": "publications.html#output-sentiment"
+    }
+  ],
+  "fictional_match": {
+    "result": "topic match for manual review",
+    "matched": [
+      {
+        "topic": "image-annotation",
+        "record": "publications.html#output-pust-cafeteria-dataset"
+      },
+      {
+        "topic": "signal-processing",
+        "record": "publications.html#output-fastica"
+      }
+    ],
+    "label": "Fictional example; not an eligibility decision or confirmed opening"
+  },
+  "script_sha256": "def363ac1638b6644667b586fab493dbfc149c157c7b367ed170a1c6597dc979"
+}
