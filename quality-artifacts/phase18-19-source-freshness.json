@@ -1,0 +1,202 @@
+{
+  "approval": "manual-only",
+  "cases": [
+    {
+      "decision": "within-review-window",
+      "id": "bmc-dengue-article:local-no-drift"
+    },
+    {
+      "decision": "within-review-window",
+      "id": "bmc-dengue-article:day-before-due"
+    },
+    {
+      "decision": "review-due",
+      "id": "bmc-dengue-article:due"
+    },
+    {
+      "decision": "changed-review-required",
+      "id": "bmc-dengue-article:citation-changed"
+    },
+    {
+      "decision": "changed-review-required",
+      "id": "bmc-dengue-article:provenance-changed"
+    },
+    {
+      "decision": "source-withdrawn",
+      "id": "bmc-dengue-article:withdrawn"
+    },
+    {
+      "decision": "within-review-window",
+      "id": "cafeteria-dataset-v2:local-no-drift"
+    },
+    {
+      "decision": "within-review-window",
+      "id": "cafeteria-dataset-v2:day-before-due"
+    },
+    {
+      "decision": "review-due",
+      "id": "cafeteria-dataset-v2:due"
+    },
+    {
+      "decision": "changed-review-required",
+      "id": "cafeteria-dataset-v2:citation-changed"
+    },
+    {
+      "decision": "changed-review-required",
+      "id": "cafeteria-dataset-v2:provenance-changed"
+    },
+    {
+      "decision": "source-withdrawn",
+      "id": "cafeteria-dataset-v2:withdrawn"
+    },
+    {
+      "decision": "within-review-window",
+      "id": "cafeteria-public-article:local-no-drift"
+    },
+    {
+      "decision": "within-review-window",
+      "id": "cafeteria-public-article:day-before-due"
+    },
+    {
+      "decision": "review-due",
+      "id": "cafeteria-public-article:due"
+    },
+    {
+      "decision": "changed-review-required",
+      "id": "cafeteria-public-article:citation-changed"
+    },
+    {
+      "decision": "changed-review-required",
+      "id": "cafeteria-public-article:provenance-changed"
+    },
+    {
+      "decision": "source-withdrawn",
+      "id": "cafeteria-public-article:withdrawn"
+    },
+    {
+      "decision": "within-review-window",
+      "id": "dengue-code-deposit:local-no-drift"
+    },
+    {
+      "decision": "within-review-window",
+      "id": "dengue-code-deposit:day-before-due"
+    },
+    {
+      "decision": "review-due",
+      "id": "dengue-code-deposit:due"
+    },
+    {
+      "decision": "changed-review-required",
+      "id": "dengue-code-deposit:citation-changed"
+    },
+    {
+      "decision": "changed-review-required",
+      "id": "dengue-code-deposit:provenance-changed"
+    },
+    {
+      "decision": "source-withdrawn",
+      "id": "dengue-code-deposit:withdrawn"
+    },
+    {
+      "decision": "within-review-window",
+      "id": "portfolio-research:local-no-drift"
+    },
+    {
+      "decision": "within-review-window",
+      "id": "portfolio-research:day-before-due"
+    },
+    {
+      "decision": "review-due",
+      "id": "portfolio-research:due"
+    },
+    {
+      "decision": "changed-review-required",
+      "id": "portfolio-research:citation-changed"
+    },
+    {
+      "decision": "changed-review-required",
+      "id": "portfolio-research:provenance-changed"
+    },
+    {
+      "decision": "source-withdrawn",
+      "id": "portfolio-research:withdrawn"
+    },
+    {
+      "decision": "operation-denied",
+      "id": "deny-fetch"
+    },
+    {
+      "decision": "operation-denied",
+      "id": "deny-publish"
+    },
+    {
+      "decision": "operation-denied",
+      "id": "deny-refresh-external"
+    },
+    {
+      "decision": "operation-denied",
+      "id": "deny-schedule"
+    },
+    {
+      "decision": "source-or-use-denied",
+      "id": "deny-use-full_text"
+    },
+    {
+      "decision": "source-or-use-denied",
+      "id": "deny-use-training"
+    },
+    {
+      "decision": "source-or-use-denied",
+      "id": "deny-use-external_model"
+    },
+    {
+      "decision": "source-or-use-denied",
+      "id": "deny-use-embedding"
+    },
+    {
+      "decision": "source-or-use-denied",
+      "id": "deny-other-origin"
+    },
+    {
+      "decision": "source-or-use-denied",
+      "id": "deny-unknown-id"
+    },
+    {
+      "decision": "invalid",
+      "id": "no-payload-field"
+    },
+    {
+      "decision": "invalid",
+      "id": "invalid-digest"
+    },
+    {
+      "decision": "missing-baseline",
+      "id": "missing-baseline"
+    },
+    {
+      "decision": "uncertain-review-date",
+      "id": "check-before-review"
+    },
+    {
+      "decision": "uncertain-review-date",
+      "id": "invalid-date"
+    },
+    {
+      "decision": "uncertain-review-date",
+      "id": "local-review-date:missing"
+    },
+    {
+      "decision": "uncertain-review-date",
+      "id": "local-review-date:future"
+    }
+  ],
+  "externalRefresh": false,
+  "fixtureAsOf": "2026-12-03",
+  "live": false,
+  "reviewIntervalDays": 30,
+  "scheduled": false,
+  "schemaVersion": 1,
+  "scope": "offline-reference-metadata-only",
+  "sourceCount": 5,
+  "writes": false
+}
