@@ -55,7 +55,11 @@
     </div>
   </div>
 </section>`;
-  window.MRA_ASK_APP = () => markup;
+  let resumeFallbackFocus = false;
+  window.MRA_ASK_APP = () => {
+    resumeFallbackFocus = !!document.activeElement?.closest('#askLiteIntro a');
+    return markup;
+  };
 
   const items = [
     { topics: ["media", "press", "media coverage", "scienmag", "bioengineer"], answer: 'The media centre documents one Scienmag news report, its syndicated appearance on Bioengineer.org, an automated monitoring entry and a publisher-affiliated Springer Medizin listing. These are not scholarly citations.', page: 'resources.html#research-media', label: 'Explore media and press records' },
@@ -347,5 +351,9 @@
     const submit = document.getElementById('askSend');
     if (submit) submit.disabled = false;
     if (publicQuestion) reply(publicQuestion);
+    if (resumeFallbackFocus) {
+      resumeFallbackFocus = false;
+      input.focus({preventScroll:true});
+    }
   };
 })();

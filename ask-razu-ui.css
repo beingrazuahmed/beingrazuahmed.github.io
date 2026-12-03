@@ -75,3 +75,10 @@ body[data-page="ask-razu"] .ask-ui-answer-panel{scroll-margin-top:7rem;overflow-
 body[data-page="ask-razu"] .ask-ui-input-row input{font-size:1rem}
 body[data-page="ask-razu"] :is(.ask-ui-topic,.ask-ui-example){min-height:44px}
 @media(max-width:425px){body[data-page="ask-razu"] .ask-ui-panel-top{flex-wrap:wrap;gap:7px}}
+/* Static, low-bandwidth landing state, replaced when the assistant loads. */
+body[data-page="ask-razu"] .ask-lite-intro h1{font-size:clamp(1.7rem,5vw,2.4rem);color:var(--text);line-height:1.2;margin:8px 0 12px}
+body[data-page="ask-razu"] .ask-lite-intro p:not(.ask-ui-eyebrow){color:var(--muted);max-width:44rem}
+body[data-page="ask-razu"] .ask-lite-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+body[data-page="ask-razu"] .ask-lite-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);color:var(--accent-2);background:var(--surface-2);font-weight:650;overflow-wrap:anywhere}
+body[data-page="ask-razu"] .ask-lite-links a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(max-height:480px){body[data-page="ask-razu"] .ask-ui-answer-panel{scroll-margin-top:4rem}}

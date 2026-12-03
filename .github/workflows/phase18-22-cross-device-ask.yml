@@ -1,0 +1,55 @@
+name: Phase 18.22 cross-device and low-bandwidth Ask Razu
+on:
+  push:
+    branches: [main, phase-18-22-cross-device-ask]
+    paths:
+      - '.github/workflows/phase18-22-cross-device-ask.yml'
+      - 'docs/PHASE18-22-CROSS-DEVICE-ASK.md'
+      - 'ask-razu.html'
+      - 'ask-razu-ui.css'
+      - 'ask*.js'
+      - 'publications.html'
+      - 'v2*.css'
+      - 'v2-app.js'
+      - 'scripts/check-owner-citations.cjs'
+      - 'scripts/phase18-18-accessible-ask.cjs'
+      - 'scripts/phase18-22-cross-device-ask.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Verify page and source policy
+        run: |
+          node scripts/portfolio.mjs check
+          python3 scripts/check-ask-source-policy.py
+          python3 scripts/check-public-boundary.py
+      - name: Check responsive and constrained connections
+        env:
+          ASK_BROWSER: ${{ matrix.engine }}
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsdom@26.1.0
+          node scripts/check-owner-citations.cjs
+          npx playwright install --with-deps "$ASK_BROWSER"
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"${RUNNER_TEMP}/phase1822-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ask-razu.html >/dev/null
+          node scripts/phase18-22-cross-device-ask.cjs
+          if [ "$ASK_BROWSER" = chromium ]; then
+            node scripts/phase18-18-accessible-ask.cjs
+            node scripts/phase17-5-query-privacy.cjs
+          fi
