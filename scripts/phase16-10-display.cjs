@@ -1,11 +1,15 @@
 #!/usr/bin/env node
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{chromium,firefox,webkit}=require('playwright');
+const colorAudit=process.env.PHASE1614_COLOR==='1';
 const hidpi=process.env.PHASE1613_HIDPI==='1';
-const adaptive=hidpi||process.env.PHASE1612_ADAPTIVE==='1';
+const adaptive=colorAudit||hidpi||process.env.PHASE1612_ADAPTIVE==='1';
 const highResolution=adaptive||process.env.PHASE1611_HIGH_RES==='1';
-const phase=hidpi?'1613':adaptive?'1612':highResolution?'1611':'1610';
-const profiles=hidpi?{
+const phase=colorAudit?'1614':hidpi?'1613':adaptive?'1612':highResolution?'1611':'1610';
+const profiles=colorAudit?{
+ 'desktop-standard':[1440,900,1,1440,900],'desktop-forced':[1440,900,1,1440,900],
+ 'mobile-standard':[390,844,2,780,1688],'mobile-forced':[390,844,2,780,1688]
+}:hidpi?{
  'standard':[1440,900,1,1440,900],'desktop-150dpr':[1440,900,1.5,2160,1350],
  'desktop-2dpr':[1440,900,2,2880,1800],'desktop-3dpr':[1440,900,3,4320,2700],
  'zoom-125':[1152,720,1.25,1440,900],'zoom-150':[960,600,1.5,1440,900],
@@ -30,7 +34,8 @@ assert.equal(new URL(origin).hostname,'127.0.0.1');
 const routes=['index.html','publications.html','dashboard-live.html','network.html','academic.html','experience.html','projects.html','resources.html','notes.html','ask-razu.html','cv.html','search.html','bazarbondhu-ai/'];
 const rendered={'index.html':'home','publications.html':'publications','dashboard-live.html':'dashboard'};
 const variants=[{theme:'scientific',mode:'light',scale:100},{theme:'scientific',mode:'dark',scale:120}];
-const mobile=adaptive&&width<=1080,touch=adaptive&&['folded','unfolded','mobile-3dpr'].includes(profile);
+const mobile=adaptive&&width<=1080,touch=adaptive&&['folded','unfolded','mobile-3dpr','mobile-standard','mobile-forced'].includes(profile);
+const forcedColors=colorAudit&&profile.endsWith('-forced')?'active':'none';
 if(highResolution){
  assert(Math.abs(width*dpr-physicalWidth)<=1 && Math.abs(height*dpr-physicalHeight)<=1,'Invalid effective viewport');
 }
@@ -138,6 +143,28 @@ async function imageDiagnostics(p,route){
   return {responsive,hero:{source:requested.pathname,sourceWidth:native.naturalWidth,sourceHeight:native.naturalHeight,cssWidth:r.width,requiredPixels:required,meetsDpr:native.naturalWidth>=required,srcset:i.getAttribute('srcset'),sizes:i.getAttribute('sizes')}};
  },route);
 }
+async function colorDiagnostics(p){
+ return p.evaluate(()=>{
+  const media={forced:matchMedia('(forced-colors: active)').matches,highRange:matchMedia('(dynamic-range: high)').matches,p3:matchMedia('(color-gamut: p3)').matches,rec2020:matchMedia('(color-gamut: rec2020)').matches,moreContrast:matchMedia('(prefers-contrast: more)').matches};
+  const rgb=s=>{const m=s.match(/^rgba?\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)(?:\s*,\s*(\d+(?:\.\d+)?))?\s*\)$/);return m?{v:m.slice(1,4).map(Number),a:m[4]===undefined?1:Number(m[4])}:null;};
+  const luminance=v=>v.map(n=>{const x=n/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}).reduce((r,v,i)=>r+v*[.2126,.7152,.0722][i],0);
+  const sample=e=>{
+   const s=getComputedStyle(e),rect=e.getBoundingClientRect();
+   if(rect.width<=0||rect.height<=0||s.visibility!=='visible')return null;
+   const fg=rgb(s.color);let bg=null,reason='';
+   for(let n=e;n;n=n.parentElement){
+    const x=getComputedStyle(n),c=rgb(x.backgroundColor);
+    if(x.backgroundImage!=='none'||Number(x.opacity)!==1||x.mixBlendMode!=='normal'||x.filter!=='none'){reason='composited or image background';break;}
+    if(!c){reason='color space not measured';break;}
+    if(c.a===1){bg=c;break;}
+    if(c.a>0){reason='translucent background';break;}
+   }
+   return {role:e.getAttribute('role')||e.tagName,id:e.id||null,label:(e.getAttribute('aria-label')||e.textContent).trim().slice(0,80),foreground:s.color,background:s.backgroundColor,forcedColorAdjust:s.forcedColorAdjust,contrast:fg?.a===1&&bg?Number(((Math.max(luminance(fg.v),luminance(bg.v))+.05)/(Math.min(luminance(fg.v),luminance(bg.v))+.05)).toFixed(2)):null,unmeasured:reason||(!bg?'no known opaque background':null)};
+  };
+  const samples=[...document.querySelectorAll('main h1,main #ask-ui-heading,#settingsBtn,#menuBtn,#searchBtn,#primaryNav a[aria-current="page"],main a.btn,main button')].map(sample).filter(Boolean).slice(0,16);
+  return {media,samples};
+ });
+}
 function validate(d,route,v){
  assert.equal(d.viewport.width,width);assert.equal(d.viewport.height,height);assert(Math.abs(d.viewport.dpr-dpr)<.02,'DPR mismatch '+JSON.stringify(d.viewport));
  assert(d.overflow<=2,'Horizontal document overflow '+d.overflow+'px: '+JSON.stringify(d.offenders));
@@ -157,7 +184,7 @@ function validate(d,route,v){
 }
 (async()=>{const browser=await engines[engine].launch();try{
  for(const v of variants){
-  const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,colorScheme:v.mode,reducedMotion:'reduce',hasTouch:touch,isMobile:false,serviceWorkers:'block'});
+  const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,colorScheme:v.mode,...(colorAudit?{forcedColors}:{}),reducedMotion:'reduce',hasTouch:touch,isMobile:false,serviceWorkers:'block'});
   await c.route('**/*',r=>new URL(r.request().url()).origin===new URL(origin).origin?r.continue():r.abort());
   await c.addInitScript(v=>{if(!sessionStorage.getItem('phase1610-seeded')){localStorage.setItem('mra-theme',v.theme);localStorage.setItem('mra-mode',v.mode);localStorage.setItem('mra-text-scale',String(v.scale));localStorage.setItem('mra-motion','reduced');sessionStorage.setItem('phase1610-seeded','1');}},v);
   try{for(const route of routes){
@@ -165,7 +192,7 @@ function validate(d,route,v){
    p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(new URL(r.url()).origin===new URL(origin).origin&&r.status()>=400)http.push({url:r.url(),status:r.status()});});
    try{
     await ready(p,route);if(route==='index.html')await p.locator('img.hero-portrait').evaluate(i=>i.decode());
-    d=await geometry(p);validate(d,route,v);if(hidpi){d.imageDiagnostics=await imageDiagnostics(p,route);const h=d.imageDiagnostics.hero;if(h)assert(h.sourceWidth>=Math.floor(h.cssWidth)&&h.sourceHeight>0,'Featured portrait is below rendered CSS size: '+JSON.stringify(h));}d.navReachability=await verifyNavReachability(p);assert.deepEqual(errors,[]);assert.deepEqual(http,[]);
+    d=await geometry(p);validate(d,route,v);if(colorAudit){d.colorDiagnostics=await colorDiagnostics(p);assert.equal(d.colorDiagnostics.media.forced,forcedColors==='active','Forced-colors media emulation state mismatch');}if(hidpi){d.imageDiagnostics=await imageDiagnostics(p,route);const h=d.imageDiagnostics.hero;if(h)assert(h.sourceWidth>=Math.floor(h.cssWidth)&&h.sourceHeight>0,'Featured portrait is below rendered CSS size: '+JSON.stringify(h));}d.navReachability=await verifyNavReachability(p);assert.deepEqual(errors,[]);assert.deepEqual(http,[]);
     if(['index.html','publications.html','dashboard-live.html','network.html'].includes(route)){
      const signature={heading:d.heading.replace(/\s+/g,' ').trim(),links:d.links,profiles:d.profiles};if(signatures.has(route))assert.deepEqual(signature,signatures.get(route),'Appearance altered core academic content');else signatures.set(route,signature);
      // Keep screenshot capture bounded even at an 8K viewport. Full geometry is recorded separately.
@@ -177,7 +204,7 @@ function validate(d,route,v){
    finally{await p.close();}
   }}finally{await c.close();}
  }
- const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,colorScheme:'light',reducedMotion:'reduce',hasTouch:touch,serviceWorkers:'block'});
+ const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,colorScheme:'light',...(colorAudit?{forcedColors}:{}),reducedMotion:'reduce',hasTouch:touch,serviceWorkers:'block'});
  await c.route('**/*',r=>new URL(r.request().url()).origin===new URL(origin).origin?r.continue():r.abort());
  const p=await c.newPage();
  const test=async(name,fn)=>{try{await fn();interactions.push({name,passed:true});}catch(e){failures.push({interaction:name,error:e.message.slice(0,2000)});}};
@@ -186,6 +213,6 @@ function validate(d,route,v){
   await test('Desktop primary navigation and active state',async()=>{await ready(p,'index.html');if(mobile){const toggle=p.locator('#menuBtn');if(touch)await toggle.tap();else await toggle.click();const link=p.locator('#mobilePanel a[href="publications.html"]').first();if(touch)await link.tap();else await link.click();}else await p.locator('#primaryNav a[href="publications.html"]').first().click();await p.waitForURL('**/publications.html');await p.locator((mobile?'#mobilePanel':'#primaryNav')+' a[aria-current="page"]').waitFor({state:'attached'});});
   await test('Resize desktop without reload, preserve heading and route',async()=>{await ready(p,'index.html');const url=p.url(),heading=await p.locator('main h1').first().innerText();await p.evaluate(()=>{window.__phase1610ResizeSentinel=1;});for(const [w,h] of [[1280,720],[2560,1440],[width,height]]){await p.setViewportSize({width:w,height:h});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const g=await geometry(p);assert.equal(g.viewport.width,w);assert(g.overflow<=2,'Resize overflow '+JSON.stringify(g.offenders));assert.equal(g.heading.replace(/\s+/g,' ').trim(),heading.replace(/\s+/g,' ').trim());assert.equal(p.url(),url);assert.equal(await p.evaluate(()=>window.__phase1610ResizeSentinel),1);assert.equal(g.nav?.visible,!(adaptive&&w<=1080));}});
  }finally{await c.close();}
-}finally{await browser.close();const report={revision:process.env.GITHUB_SHA||null,engine,profile,viewport:{width,height,dpr,referencePhysicalWidth:physicalWidth,referencePhysicalHeight:physicalHeight},expected:routes.length*variants.length,passed:rows.length,expectedInteractions:3,interactions,failures,scope:hidpi?'CSS viewport and DPR emulation; zoom levels are approximations, not real browser zoom. Image source density is measured, not a hardware certification.':adaptive?'Adaptive CSS viewport/DPR and touch emulation, not hardware certification.':'Desktop browser viewport/DPR emulation; scaled profiles approximate effective CSS sizes, not actual OS scaling or hardware certification. Site appearance is tested where supported; BazarBondhu is a standalone application. Third-party requests excluded. No field-performance or WCAG certification claim.',rows};fs.writeFileSync(path.join(out,'phase'+phase+'-report.json'),JSON.stringify(report,null,2)+'\n');console.log('PHASE'+phase+'_DISPLAY '+JSON.stringify({...report,rows:undefined}));}
+}finally{await browser.close();const report={revision:process.env.GITHUB_SHA||null,engine,profile,viewport:{width,height,dpr,referencePhysicalWidth:physicalWidth,referencePhysicalHeight:physicalHeight},expected:routes.length*variants.length,passed:rows.length,expectedInteractions:3,interactions,failures,scope:colorAudit?'Browser color capabilities and forced-colors emulation; sampled opaque contrasts only. No physical HDR or accessibility certification.':hidpi?'CSS viewport and DPR emulation; zoom levels are approximations, not real browser zoom. Image source density is measured, not a hardware certification.':adaptive?'Adaptive CSS viewport/DPR and touch emulation, not hardware certification.':'Desktop browser viewport/DPR emulation; scaled profiles approximate effective CSS sizes, not actual OS scaling or hardware certification. Site appearance is tested where supported; BazarBondhu is a standalone application. Third-party requests excluded. No field-performance or WCAG certification claim.',rows};fs.writeFileSync(path.join(out,'phase'+phase+'-report.json'),JSON.stringify(report,null,2)+'\n');console.log('PHASE'+phase+'_DISPLAY '+JSON.stringify({...report,rows:undefined}));}
 assert.equal(rows.length,routes.length*variants.length);assert.equal(interactions.length,3);assert.deepEqual(failures,[]);
 })().catch(e=>{console.error(e);process.exitCode=1;});
