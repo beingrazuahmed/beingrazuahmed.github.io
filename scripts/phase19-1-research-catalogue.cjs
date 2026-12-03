@@ -125,10 +125,12 @@ function render(catalogue) {
 <link rel="stylesheet" href="research-catalogue.css?v=${hash('research-catalogue.css')}">
 <script src="research-catalogue.js?v=${hash('research-catalogue.js')}" defer></script>
 <script src="${esc(ownerAsset)}" defer></script>
+<link rel="stylesheet" href="research-skip.css?v=${hash('research-skip.css')}">
 </head>
 <body>
+<a class="research-skip" href="#research-main">Skip to research content</a>
 <header><nav aria-label="Portfolio"><a href="index.html">Md. Razu Ahmed</a> · <a href="resources.html#open-science">Open Science</a></nav></header>
-<main>
+<main id="research-main" tabindex="-1">
   <p class="eyebrow">Public research records</p>
   <h1>Research Data Hub</h1>
   <p class="lead">Browse ${catalogue.records.length} approved references. Search titles, record names, source domains, or DOI numbers, then open the source and its reuse terms.</p>

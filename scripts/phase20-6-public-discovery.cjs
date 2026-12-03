@@ -104,10 +104,12 @@ const html=`<!doctype html>
 <link rel="stylesheet" href="${asset('research-catalogue.css')}">
 <script src="${asset('research-discovery.js')}" defer></script>
 <script src="${escape(owner)}" defer></script>
+<link rel="stylesheet" href="${asset('research-skip.css')}">
 </head>
 <body>
+<a class="research-skip" href="#research-main">Skip to research content</a>
 <header><nav aria-label="Portfolio"><a href="research-catalogue.html">Research Data Hub</a> · <a href="research-evidence-graph.html">Research Evidence Graph</a></nav></header>
-<main>
+<main id="research-main" tabindex="-1">
 <p class="eyebrow">Five reviewed public references</p>
 <h1>Public Research Finder</h1>
 <p class="lead">Find an article, dataset or code deposit by topic or exact DOI. Search uses selected English, Bangla and Banglish terms in this browser. It does not generate answers or search the full portfolio.</p>

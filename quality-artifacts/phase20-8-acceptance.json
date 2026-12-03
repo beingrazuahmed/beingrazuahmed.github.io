@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "phase": "20.8",
+  "checkpoints": [
+    {
+      "id": "20.1",
+      "name": "Technical and accessible discovery",
+      "staticResult": "passed"
+    },
+    {
+      "id": "20.2",
+      "name": "Public DOI and ORCID reconciliation",
+      "staticResult": "passed"
+    },
+    {
+      "id": "20.3",
+      "name": "Scholarly metadata contract",
+      "staticResult": "passed"
+    },
+    {
+      "id": "20.4",
+      "name": "Evidence-backed research graph",
+      "staticResult": "passed"
+    },
+    {
+      "id": "20.5",
+      "name": "Crawler and public data integrity",
+      "staticResult": "passed"
+    },
+    {
+      "id": "20.6",
+      "name": "Explainable public research finder",
+      "staticResult": "passed"
+    },
+    {
+      "id": "20.7",
+      "name": "Dated source checks and language access",
+      "staticResult": "passed"
+    }
+  ],
+  "regeneratedFiles": 17,
+  "sha256ByFile": {
+    "documents/data-hub-intake-v1.json": "b5299e0871198624545c4e36a7ccddba63336fd4d35c62a13291d0224ad1fe09",
+    "documents/data-hub-v1.json": "a26730ece8e77bc248356a7e012ff861532c237e88cae4b32fc33724a9b1642d",
+    "documents/reproducibility-index-v1.json": "a47ee7e8b2607f54b1cd73dc4c5179bb440eaf6590f42b2735b0eedf9b5cfc11",
+    "documents/research-catalogue.csv": "306744e2e484ffd474b42d8e68ac2b6732fea27be4246a3a3303a46619e316b2",
+    "documents/research-citations.bib": "085b1dfe3a7dd2ec994c147e94ecd81530bd035322c115e601763653c50447f4",
+    "documents/research-citations.csl.json": "3e479c274acc9ae2a581b3f1ab136604c663c06ca6ff08d35df2c07f6cd30e88",
+    "documents/research-discovery-v1.json": "555d783a7cc9d60242260e3b1517da475d6ecbb8d31c46b9316d8351a7e7a295",
+    "documents/research-downloads-sha256.txt": "865e71ce73bd3dcf289c22af8c76e36d009a96a542d3eae7934b5f161ef22395",
+    "documents/research-evidence-graph-v1.json": "e502b35cf5fa78bf99e6bf5e28bc83ed1aa27cf2d1d5c0da520acbeda8f2c4f4",
+    "documents/research-preservation-manifest-v1.json": "2c51c553b1f95cc7072755dccd5dbdc9d019b065dba4505a152318a344122c44",
+    "documents/scholarly-metadata-v1.jsonld": "60dd04740335be1677964f47521fa083b1ce688aef4c3be18f50f3c4bb870470",
+    "open-reproducibility.html": "958016ca01661edc1717439bafe9120419a05f3c25bf66dadec83e21d0bed8be",
+    "research-catalogue.html": "f9f0df044df4357a61ab3178624d3cd1e1b981c6e87ce1e72be555cec542efbf",
+    "research-discovery.html": "b059718582fec853e1ceeb2cf0439c431f22a8564134d6119935c8893ca7322a",
+    "research-evidence-graph.html": "9ea09822458a83d2904b825e2b999c032a36e7515fab4c9b4f845c6e70198dec",
+    "research-relationships.html": "c32c0449abc8159d658e9436d69518433ab5ac25ad29a35148773949584c9b8f",
+    "research-source-checks.html": "61ff9a5296b18f6606ee27c85b9acd5258659b84f7da0475fa849fad4ad42b22"
+  },
+  "manualSourceObservationDate": "2026-12-03",
+  "approvedReferences": 5,
+  "scheduledChecksAdded": 0,
+  "sourceScopeChanged": false,
+  "scope": "Local byte regeneration and release browser checks. No index ranking, production model, or new source observations are asserted.",
+  "relatedFollowUp": "The shared legacy desktop navigation can start Tab inside the menu on the five routes documented in 20.1. The four standalone evidence routes have native skip targets."
+}

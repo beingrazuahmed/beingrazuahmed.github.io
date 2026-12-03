@@ -56,10 +56,12 @@ const html=`<!doctype html>
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="research-catalogue.css?v=${css}">
 <script src="${esc(owner)}" defer></script>
+<link rel="stylesheet" href="research-skip.css?v=${createHash('sha256').update(read('research-skip.css')).digest('hex').slice(0,12)}">
 </head>
 <body>
+<a class="research-skip" href="#research-main">Skip to research content</a>
 <header><nav aria-label="Portfolio"><a href="research-catalogue.html">Research Data Hub</a> · <a href="research-discovery.html">Public Research Finder</a></nav></header>
-<main>
+<main id="research-main" tabindex="-1">
 <p class="eyebrow">Manual source review</p>
 <h1>Research Source Checks</h1>
 <p class="lead">Checked <time datetime="${receipt.observedOn}">${esc(displayDate)}</time>. ${confirmed} sources were confirmed directly and one DOI was confirmed from a scholarly registry.</p>

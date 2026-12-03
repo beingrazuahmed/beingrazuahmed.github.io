@@ -132,10 +132,12 @@ got[page]=`<!doctype html>
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="research-catalogue.css?v=${hash}">
 <script src="${esc(ownerScript)}" defer></script>
+<link rel="stylesheet" href="research-skip.css?v=${createHash('sha256').update(read('research-skip.css')).digest('hex').slice(0,12)}">
 </head>
 <body>
+<a class="research-skip" href="#research-main">Skip to research content</a>
 <header><nav aria-label="Portfolio"><a href="research-relationships.html">Research Relationships</a> · <a href="research-catalogue.html">Research Data Hub</a></nav></header>
-<main>
+<main id="research-main" tabindex="-1">
 <p class="eyebrow">Four public cases</p>
 <h1>Research Evidence Graph</h1>
 <p class="lead">Trace a project to its method and published work. Every connection links to the evidence supporting it.</p>

@@ -1,0 +1,2 @@
+.research-skip{position:fixed;inset-block-start:1rem;inset-inline-start:1rem;z-index:10;padding:.65rem .9rem;background:var(--card);color:var(--link);border:2px solid currentColor;border-radius:.4rem;transform:translateY(calc(-100% - 2rem))}
+.research-skip:focus{transform:none}
