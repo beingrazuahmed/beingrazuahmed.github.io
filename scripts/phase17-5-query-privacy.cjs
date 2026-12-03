@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 const base = 'http://127.0.0.1:8765/';
 const legacy = 'Which studies used SHAP?';
-const typed = 'How many peer reviews? Phase175-local-fixture';
+const typed = '  How many peer re\u00ADviews？  ';
 const oldText = 'phase175-legacy-fixture';
 (async () => {
   const browser = await chromium.launch();
@@ -51,7 +51,8 @@ const oldText = 'phase175-legacy-fixture';
       await page.waitForFunction(() => /58/.test(document.querySelector('#askAnswer')?.textContent || ''));
       assert.equal(page.url(),current);
       assert.deepEqual(await readStorage(),before);
-      assert(!requests.slice(first).some(r => decodeURIComponent(r.url()).includes(typed) || (r.postData() || '').includes(typed)));
+      assert.equal(await input.inputValue(),typed);
+      assert.deepEqual(requests.slice(first),[],'Submitting a question should make no requests');
       assert.deepEqual(errors,[]);
       await context.close();
       console.log('PASS '+width+': public demo links, legacy handling, local answer and no query persistence');
