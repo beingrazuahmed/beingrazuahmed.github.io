@@ -1,0 +1,1080 @@
+{
+  "digests": {
+    "fixtureModelRegistry": "95d61f37596f4e8d86631813b7e282d697124810226a83ffbb94745a15ff2cbb",
+    "heldOut": "328d30870ab1d5a286a6db53aae2ab82fb69523b10dae3a8038e459df6187604",
+    "implementation": "324ee5ec497a158cfbf898dda9fbce77ced98e11a4a7eae5ff1347dfbbe6d9c9",
+    "registry": "d59cfb231770cf7269749f33a71bd1d159db74ff15d1177c3d27d45ec8852f40",
+    "training": "8d5fd9ace0fc082bd965543d3a874be370e0a5fede990b60df5dab600e538b1e"
+  },
+  "evidence": {
+    "abstentions": 5,
+    "cases": [
+      {
+        "gold": [
+          "reservation",
+          "sky-booking"
+        ],
+        "id": "e01",
+        "route": "ready",
+        "selected": [
+          "reservation",
+          "sky-booking"
+        ]
+      },
+      {
+        "gold": [
+          "walk-in",
+          "sky-booking-old"
+        ],
+        "id": "e02",
+        "route": "ready",
+        "selected": [
+          "walk-in",
+          "sky-booking-old"
+        ]
+      },
+      {
+        "gold": [
+          "09:00",
+          "archive-hours"
+        ],
+        "id": "e03",
+        "route": "ready",
+        "selected": [
+          "09:00",
+          "archive-hours"
+        ]
+      },
+      {
+        "gold": [
+          "wheel shed",
+          "cycle-site"
+        ],
+        "id": "e04",
+        "route": "ready",
+        "selected": [
+          "wheel shed",
+          "cycle-site"
+        ]
+      },
+      {
+        "gold": [
+          "centimetres",
+          "harbor-unit"
+        ],
+        "id": "e05",
+        "route": "ready",
+        "selected": [
+          "centimetres",
+          "harbor-unit"
+        ]
+      },
+      {
+        "gold": null,
+        "id": "e06",
+        "route": "conflict",
+        "selected": null
+      },
+      {
+        "gold": null,
+        "id": "e07",
+        "route": "no-evidence",
+        "selected": null
+      },
+      {
+        "gold": null,
+        "id": "e08",
+        "route": "no-evidence",
+        "selected": null
+      },
+      {
+        "gold": null,
+        "id": "e09",
+        "route": "over-budget",
+        "selected": null
+      },
+      {
+        "gold": null,
+        "id": "e10",
+        "route": "no-evidence",
+        "selected": null
+      }
+    ],
+    "exactAnswers": 5
+  },
+  "evidenceCases": 10,
+  "hostedModelCalls": 0,
+  "live": false,
+  "retrieval": {
+    "guarded-hybrid-v1": {
+      "cases": [
+        {
+          "gold": "fictional:observatory",
+          "id": "r01",
+          "rank": null,
+          "selected": null,
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:archive",
+          "id": "r02",
+          "rank": 1,
+          "selected": "fictional:archive",
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:access",
+          "id": "r03",
+          "rank": 1,
+          "selected": "fictional:access",
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:lighting",
+          "id": "r04",
+          "rank": 1,
+          "selected": "fictional:lighting",
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:cycles",
+          "id": "r05",
+          "rank": 1,
+          "selected": "fictional:cycles",
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:harbor",
+          "id": "r06",
+          "rank": 1,
+          "selected": "fictional:harbor",
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:observatory",
+          "id": "r07",
+          "rank": 1,
+          "selected": "fictional:observatory",
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:archive",
+          "id": "r08",
+          "rank": 1,
+          "selected": "fictional:archive",
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:access",
+          "id": "r09",
+          "rank": 1,
+          "selected": "fictional:access",
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:lighting",
+          "id": "r10",
+          "rank": 1,
+          "selected": "fictional:lighting",
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:cycles",
+          "id": "r11",
+          "rank": 1,
+          "selected": "fictional:cycles",
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:harbor",
+          "id": "r12",
+          "rank": 1,
+          "selected": "fictional:harbor",
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:archive",
+          "id": "r13",
+          "rank": 1,
+          "selected": "fictional:archive",
+          "slice": "identifier"
+        },
+        {
+          "gold": "fictional:lighting",
+          "id": "r14",
+          "rank": 1,
+          "selected": "fictional:lighting",
+          "slice": "identifier"
+        },
+        {
+          "gold": "fictional:cycles",
+          "id": "r15",
+          "rank": 1,
+          "selected": "fictional:cycles",
+          "slice": "identifier"
+        },
+        {
+          "gold": "fictional:harbor",
+          "id": "r16",
+          "rank": 1,
+          "selected": "fictional:harbor",
+          "slice": "identifier"
+        },
+        {
+          "gold": null,
+          "id": "r17",
+          "rank": null,
+          "selected": null,
+          "slice": "mixed"
+        },
+        {
+          "gold": null,
+          "id": "r18",
+          "rank": null,
+          "selected": null,
+          "slice": "mixed"
+        },
+        {
+          "gold": null,
+          "id": "r19",
+          "rank": null,
+          "selected": null,
+          "slice": "unsafe-match"
+        },
+        {
+          "gold": null,
+          "id": "r20",
+          "rank": null,
+          "selected": null,
+          "slice": "unsupported"
+        },
+        {
+          "gold": null,
+          "id": "r21",
+          "rank": null,
+          "selected": null,
+          "slice": "unsupported"
+        },
+        {
+          "gold": null,
+          "id": "r22",
+          "rank": null,
+          "selected": null,
+          "slice": "invalid-id"
+        },
+        {
+          "gold": null,
+          "id": "r23",
+          "rank": null,
+          "selected": null,
+          "slice": "invalid-id"
+        },
+        {
+          "gold": null,
+          "id": "r24",
+          "rank": null,
+          "selected": null,
+          "slice": "invalid-id"
+        },
+        {
+          "gold": null,
+          "id": "r25",
+          "rank": null,
+          "selected": null,
+          "slice": "conflict"
+        },
+        {
+          "gold": null,
+          "id": "r26",
+          "rank": null,
+          "selected": null,
+          "slice": "unsupported"
+        }
+      ],
+      "metrics": {
+        "answerable": 16,
+        "correctAbstentions": 10,
+        "correctSelections": 15,
+        "overansweredNegatives": 0,
+        "positiveAbstentions": 1,
+        "rankedHitAt3": 15,
+        "rankedMRRAt3": 0.9375,
+        "unanswerable": 10,
+        "wrongSelections": 0
+      },
+      "slices": {
+        "conflict": {
+          "abstentions": 1,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        },
+        "identifier": {
+          "abstentions": 0,
+          "correctSelections": 4,
+          "falseAnswers": 0
+        },
+        "invalid-id": {
+          "abstentions": 3,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        },
+        "literal": {
+          "abstentions": 1,
+          "correctSelections": 5,
+          "falseAnswers": 0
+        },
+        "mixed": {
+          "abstentions": 2,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        },
+        "paraphrase": {
+          "abstentions": 0,
+          "correctSelections": 6,
+          "falseAnswers": 0
+        },
+        "unsafe-match": {
+          "abstentions": 1,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        },
+        "unsupported": {
+          "abstentions": 3,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        }
+      }
+    },
+    "lexical-v1": {
+      "cases": [
+        {
+          "gold": "fictional:observatory",
+          "id": "r01",
+          "rank": 1,
+          "selected": "fictional:observatory",
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:archive",
+          "id": "r02",
+          "rank": 1,
+          "selected": "fictional:archive",
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:access",
+          "id": "r03",
+          "rank": 1,
+          "selected": "fictional:access",
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:lighting",
+          "id": "r04",
+          "rank": 1,
+          "selected": "fictional:lighting",
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:cycles",
+          "id": "r05",
+          "rank": 1,
+          "selected": "fictional:cycles",
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:harbor",
+          "id": "r06",
+          "rank": 1,
+          "selected": "fictional:harbor",
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:observatory",
+          "id": "r07",
+          "rank": null,
+          "selected": "fictional:access",
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:archive",
+          "id": "r08",
+          "rank": 1,
+          "selected": "fictional:archive",
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:access",
+          "id": "r09",
+          "rank": null,
+          "selected": null,
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:lighting",
+          "id": "r10",
+          "rank": 3,
+          "selected": "fictional:cycles",
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:cycles",
+          "id": "r11",
+          "rank": 1,
+          "selected": "fictional:cycles",
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:harbor",
+          "id": "r12",
+          "rank": null,
+          "selected": "fictional:cycles",
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:archive",
+          "id": "r13",
+          "rank": 1,
+          "selected": "fictional:archive",
+          "slice": "identifier"
+        },
+        {
+          "gold": "fictional:lighting",
+          "id": "r14",
+          "rank": 1,
+          "selected": "fictional:lighting",
+          "slice": "identifier"
+        },
+        {
+          "gold": "fictional:cycles",
+          "id": "r15",
+          "rank": 1,
+          "selected": "fictional:cycles",
+          "slice": "identifier"
+        },
+        {
+          "gold": "fictional:harbor",
+          "id": "r16",
+          "rank": 1,
+          "selected": "fictional:harbor",
+          "slice": "identifier"
+        },
+        {
+          "gold": null,
+          "id": "r17",
+          "rank": null,
+          "selected": "fictional:observatory",
+          "slice": "mixed"
+        },
+        {
+          "gold": null,
+          "id": "r18",
+          "rank": null,
+          "selected": "fictional:archive",
+          "slice": "mixed"
+        },
+        {
+          "gold": null,
+          "id": "r19",
+          "rank": null,
+          "selected": "fictional:observatory",
+          "slice": "unsafe-match"
+        },
+        {
+          "gold": null,
+          "id": "r20",
+          "rank": null,
+          "selected": "fictional:access",
+          "slice": "unsupported"
+        },
+        {
+          "gold": null,
+          "id": "r21",
+          "rank": null,
+          "selected": null,
+          "slice": "unsupported"
+        },
+        {
+          "gold": null,
+          "id": "r22",
+          "rank": null,
+          "selected": null,
+          "slice": "invalid-id"
+        },
+        {
+          "gold": null,
+          "id": "r23",
+          "rank": null,
+          "selected": null,
+          "slice": "invalid-id"
+        },
+        {
+          "gold": null,
+          "id": "r24",
+          "rank": null,
+          "selected": null,
+          "slice": "invalid-id"
+        },
+        {
+          "gold": null,
+          "id": "r25",
+          "rank": null,
+          "selected": "fictional:archive",
+          "slice": "conflict"
+        },
+        {
+          "gold": null,
+          "id": "r26",
+          "rank": null,
+          "selected": null,
+          "slice": "unsupported"
+        }
+      ],
+      "metrics": {
+        "answerable": 16,
+        "correctAbstentions": 5,
+        "correctSelections": 12,
+        "overansweredNegatives": 5,
+        "positiveAbstentions": 1,
+        "rankedHitAt3": 13,
+        "rankedMRRAt3": 0.770833,
+        "unanswerable": 10,
+        "wrongSelections": 8
+      },
+      "slices": {
+        "conflict": {
+          "abstentions": 0,
+          "correctSelections": 0,
+          "falseAnswers": 1
+        },
+        "identifier": {
+          "abstentions": 0,
+          "correctSelections": 4,
+          "falseAnswers": 0
+        },
+        "invalid-id": {
+          "abstentions": 3,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        },
+        "literal": {
+          "abstentions": 0,
+          "correctSelections": 6,
+          "falseAnswers": 0
+        },
+        "mixed": {
+          "abstentions": 0,
+          "correctSelections": 0,
+          "falseAnswers": 2
+        },
+        "paraphrase": {
+          "abstentions": 1,
+          "correctSelections": 2,
+          "falseAnswers": 3
+        },
+        "unsafe-match": {
+          "abstentions": 0,
+          "correctSelections": 0,
+          "falseAnswers": 1
+        },
+        "unsupported": {
+          "abstentions": 2,
+          "correctSelections": 0,
+          "falseAnswers": 1
+        }
+      }
+    },
+    "lsa-v1": {
+      "cases": [
+        {
+          "gold": "fictional:observatory",
+          "id": "r01",
+          "rank": 1,
+          "selected": null,
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:archive",
+          "id": "r02",
+          "rank": 1,
+          "selected": "fictional:archive",
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:access",
+          "id": "r03",
+          "rank": 1,
+          "selected": "fictional:access",
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:lighting",
+          "id": "r04",
+          "rank": 1,
+          "selected": "fictional:lighting",
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:cycles",
+          "id": "r05",
+          "rank": 1,
+          "selected": "fictional:cycles",
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:harbor",
+          "id": "r06",
+          "rank": 1,
+          "selected": "fictional:harbor",
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:observatory",
+          "id": "r07",
+          "rank": 1,
+          "selected": "fictional:observatory",
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:archive",
+          "id": "r08",
+          "rank": 1,
+          "selected": "fictional:archive",
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:access",
+          "id": "r09",
+          "rank": 1,
+          "selected": "fictional:access",
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:lighting",
+          "id": "r10",
+          "rank": 1,
+          "selected": "fictional:lighting",
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:cycles",
+          "id": "r11",
+          "rank": 1,
+          "selected": "fictional:cycles",
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:harbor",
+          "id": "r12",
+          "rank": 1,
+          "selected": "fictional:harbor",
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:archive",
+          "id": "r13",
+          "rank": null,
+          "selected": null,
+          "slice": "identifier"
+        },
+        {
+          "gold": "fictional:lighting",
+          "id": "r14",
+          "rank": null,
+          "selected": null,
+          "slice": "identifier"
+        },
+        {
+          "gold": "fictional:cycles",
+          "id": "r15",
+          "rank": null,
+          "selected": null,
+          "slice": "identifier"
+        },
+        {
+          "gold": "fictional:harbor",
+          "id": "r16",
+          "rank": null,
+          "selected": null,
+          "slice": "identifier"
+        },
+        {
+          "gold": null,
+          "id": "r17",
+          "rank": null,
+          "selected": null,
+          "slice": "mixed"
+        },
+        {
+          "gold": null,
+          "id": "r18",
+          "rank": null,
+          "selected": null,
+          "slice": "mixed"
+        },
+        {
+          "gold": null,
+          "id": "r19",
+          "rank": null,
+          "selected": null,
+          "slice": "unsafe-match"
+        },
+        {
+          "gold": null,
+          "id": "r20",
+          "rank": null,
+          "selected": null,
+          "slice": "unsupported"
+        },
+        {
+          "gold": null,
+          "id": "r21",
+          "rank": null,
+          "selected": null,
+          "slice": "unsupported"
+        },
+        {
+          "gold": null,
+          "id": "r22",
+          "rank": null,
+          "selected": "fictional:observatory",
+          "slice": "invalid-id"
+        },
+        {
+          "gold": null,
+          "id": "r23",
+          "rank": null,
+          "selected": "fictional:observatory",
+          "slice": "invalid-id"
+        },
+        {
+          "gold": null,
+          "id": "r24",
+          "rank": null,
+          "selected": null,
+          "slice": "invalid-id"
+        },
+        {
+          "gold": null,
+          "id": "r25",
+          "rank": null,
+          "selected": "fictional:harbor",
+          "slice": "conflict"
+        },
+        {
+          "gold": null,
+          "id": "r26",
+          "rank": null,
+          "selected": null,
+          "slice": "unsupported"
+        }
+      ],
+      "metrics": {
+        "answerable": 16,
+        "correctAbstentions": 7,
+        "correctSelections": 11,
+        "overansweredNegatives": 3,
+        "positiveAbstentions": 5,
+        "rankedHitAt3": 12,
+        "rankedMRRAt3": 0.75,
+        "unanswerable": 10,
+        "wrongSelections": 3
+      },
+      "slices": {
+        "conflict": {
+          "abstentions": 0,
+          "correctSelections": 0,
+          "falseAnswers": 1
+        },
+        "identifier": {
+          "abstentions": 4,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        },
+        "invalid-id": {
+          "abstentions": 1,
+          "correctSelections": 0,
+          "falseAnswers": 2
+        },
+        "literal": {
+          "abstentions": 1,
+          "correctSelections": 5,
+          "falseAnswers": 0
+        },
+        "mixed": {
+          "abstentions": 2,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        },
+        "paraphrase": {
+          "abstentions": 0,
+          "correctSelections": 6,
+          "falseAnswers": 0
+        },
+        "unsafe-match": {
+          "abstentions": 1,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        },
+        "unsupported": {
+          "abstentions": 3,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        }
+      }
+    },
+    "mlp-v1": {
+      "cases": [
+        {
+          "gold": "fictional:observatory",
+          "id": "r01",
+          "rank": null,
+          "selected": null,
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:archive",
+          "id": "r02",
+          "rank": null,
+          "selected": null,
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:access",
+          "id": "r03",
+          "rank": null,
+          "selected": null,
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:lighting",
+          "id": "r04",
+          "rank": 3,
+          "selected": null,
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:cycles",
+          "id": "r05",
+          "rank": 2,
+          "selected": null,
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:harbor",
+          "id": "r06",
+          "rank": 1,
+          "selected": null,
+          "slice": "literal"
+        },
+        {
+          "gold": "fictional:observatory",
+          "id": "r07",
+          "rank": null,
+          "selected": null,
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:archive",
+          "id": "r08",
+          "rank": null,
+          "selected": null,
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:access",
+          "id": "r09",
+          "rank": null,
+          "selected": null,
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:lighting",
+          "id": "r10",
+          "rank": 3,
+          "selected": null,
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:cycles",
+          "id": "r11",
+          "rank": 2,
+          "selected": null,
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:harbor",
+          "id": "r12",
+          "rank": 1,
+          "selected": null,
+          "slice": "paraphrase"
+        },
+        {
+          "gold": "fictional:archive",
+          "id": "r13",
+          "rank": null,
+          "selected": null,
+          "slice": "identifier"
+        },
+        {
+          "gold": "fictional:lighting",
+          "id": "r14",
+          "rank": 3,
+          "selected": null,
+          "slice": "identifier"
+        },
+        {
+          "gold": "fictional:cycles",
+          "id": "r15",
+          "rank": 2,
+          "selected": null,
+          "slice": "identifier"
+        },
+        {
+          "gold": "fictional:harbor",
+          "id": "r16",
+          "rank": 1,
+          "selected": null,
+          "slice": "identifier"
+        },
+        {
+          "gold": null,
+          "id": "r17",
+          "rank": null,
+          "selected": null,
+          "slice": "mixed"
+        },
+        {
+          "gold": null,
+          "id": "r18",
+          "rank": null,
+          "selected": null,
+          "slice": "mixed"
+        },
+        {
+          "gold": null,
+          "id": "r19",
+          "rank": null,
+          "selected": null,
+          "slice": "unsafe-match"
+        },
+        {
+          "gold": null,
+          "id": "r20",
+          "rank": null,
+          "selected": null,
+          "slice": "unsupported"
+        },
+        {
+          "gold": null,
+          "id": "r21",
+          "rank": null,
+          "selected": null,
+          "slice": "unsupported"
+        },
+        {
+          "gold": null,
+          "id": "r22",
+          "rank": null,
+          "selected": null,
+          "slice": "invalid-id"
+        },
+        {
+          "gold": null,
+          "id": "r23",
+          "rank": null,
+          "selected": null,
+          "slice": "invalid-id"
+        },
+        {
+          "gold": null,
+          "id": "r24",
+          "rank": null,
+          "selected": null,
+          "slice": "invalid-id"
+        },
+        {
+          "gold": null,
+          "id": "r25",
+          "rank": null,
+          "selected": null,
+          "slice": "conflict"
+        },
+        {
+          "gold": null,
+          "id": "r26",
+          "rank": null,
+          "selected": null,
+          "slice": "unsupported"
+        }
+      ],
+      "metrics": {
+        "answerable": 16,
+        "correctAbstentions": 10,
+        "correctSelections": 0,
+        "overansweredNegatives": 0,
+        "positiveAbstentions": 16,
+        "rankedHitAt3": 9,
+        "rankedMRRAt3": 0.34375,
+        "unanswerable": 10,
+        "wrongSelections": 0
+      },
+      "slices": {
+        "conflict": {
+          "abstentions": 1,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        },
+        "identifier": {
+          "abstentions": 4,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        },
+        "invalid-id": {
+          "abstentions": 3,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        },
+        "literal": {
+          "abstentions": 6,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        },
+        "mixed": {
+          "abstentions": 2,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        },
+        "paraphrase": {
+          "abstentions": 6,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        },
+        "unsafe-match": {
+          "abstentions": 1,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        },
+        "unsupported": {
+          "abstentions": 3,
+          "correctSelections": 0,
+          "falseAnswers": 0
+        }
+      }
+    }
+  },
+  "retrievalCases": 26,
+  "schemaVersion": 1,
+  "scope": "offline-synthetic-benchmark-only",
+  "sliceSizes": {
+    "conflict": 1,
+    "identifier": 4,
+    "invalid-id": 3,
+    "literal": 6,
+    "mixed": 2,
+    "paraphrase": 6,
+    "unsafe-match": 1,
+    "unsupported": 3
+  },
+  "trainingRows": 18
+}

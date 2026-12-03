@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-synthetic-benchmark-only",
+  "deploymentAllowed": false,
+  "models": [
+    {"id":"lexical-v1","family":"NLP bow cosine","track":"retrieval","status":"measured"},
+    {"id":"lsa-v1","family":"statistical ML latent semantic analysis","track":"retrieval","status":"measured"},
+    {"id":"mlp-v1","family":"tiny two-hidden-layer MLP","track":"retrieval","status":"measured"},
+    {"id":"guarded-hybrid-v1","family":"lexical plus LSA retrieval with identifier guard","track":"retrieval","status":"measured"},
+    {"id":"evidence-rag-v1","family":"retrieval-augmented deterministic composition","track":"typed-evidence","status":"measured"},
+    {"id":"fixture-answer-v2","family":"mock LLM contract; no language model","track":"adapter-contract","status":"fixture-only"},
+    {"id":"gpt-oss-20b","family":"hosted LLM; separate fictional pilot only","track":"none","status":"not-evaluated"},
+    {"id":"gemini-3.5-flash-lite","family":"hosted LLM option; not connected","track":"none","status":"not-evaluated"}
+  ],
+  "mlp": {"seed":37,"hiddenWidths":[12,8],"epochs":85,"stepSize":0.08,"scoreFloor":0.48,"scoreMargin":0.12,"minimumKnownCoverage":0.5}
+}
