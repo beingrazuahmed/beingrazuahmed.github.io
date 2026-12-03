@@ -11,7 +11,7 @@
     try { window.history.replaceState(window.history.state, '', address.pathname + address.search + address.hash); }
     catch (_) { /* Browser history can be unavailable; never restore the raw question. */ }
   }
-  const markup = "<section class=\"section ask-ui-section\" aria-labelledby=\"ask-ui-heading\">\n  <div class=\"container\">\n    <header class=\"ask-ui-head\"><div><p class=\"ask-ui-eyebrow\"><span aria-hidden=\"true\"></span> RESEARCH PORTFOLIO GUIDE</p><h2 id=\"ask-ui-heading\">Explore the academic record, one question at a time.</h2><p>Ask about research methods, projects, publications or academic experience. This is a guided, browser-based assistant using curated public information—not a generative AI service.</p></div><a class=\"ask-ui-back\" href=\"projects.html#ask-razu-ai-project\">About this project <span aria-hidden=\"true\">↗</span></a></header>\n    <div class=\"ask-ui-shell\">\n      <div class=\"ask-ui-main\">\n        <div class=\"ask-ui-panel-top\"><div class=\"ask-ui-brand\"><span class=\"ask-ui-logo\" aria-hidden=\"true\">A</span><div><strong>Ask Razu AI</strong><small>Guided academic portfolio assistant</small></div></div><span class=\"ask-ui-engine\"><span aria-hidden=\"true\"></span> Local portfolio retrieval</span></div>\n        <div class=\"ask-ui-content\">\n          <div class=\"ask-ui-welcome\"><span class=\"ask-ui-welcome-label\">WELCOME</span><h3>What would you like to explore?</h3><p>Use a suggested question or write your own. Supported English, Bangla and Banglish phrases return brief answers with links to public records.</p></div>\n          <form id=\"askForm\" class=\"ask-ui-form\" aria-label=\"Ask a portfolio question\">\n            <label for=\"askInput\">Your question</label>\n            <div class=\"ask-ui-input-row\"><input id=\"askInput\" type=\"search\" maxlength=\"240\" autocomplete=\"off\" spellcheck=\"true\" placeholder=\"e.g., Which studies used SHAP?\" required><button type=\"submit\" id=\"askSend\" disabled>Get answer <span aria-hidden=\"true\">↗</span></button></div>\n            <p>Ask a question or try <code>/count datasets</code>, <code>/cite bibtex</code>, or <code>/search dengue</code>. You can also enter a name, journal abbreviation, or DOI. All lookups are read-only.</p>\n          </form>\n          <div class=\"ask-ui-answer-panel\" id=\"askAnswerPanel\" aria-label=\"Assistant answer\" aria-live=\"polite\" aria-atomic=\"true\">\n            <div class=\"ask-ui-answer-header\" id=\"topic=shap\"><span class=\"ask-ui-answer-icon\" aria-hidden=\"true\">A</span><div><strong>Portfolio answer</strong><small id=\"askAnswerBadge\">Ready for a question</small></div></div>\n            <p id=\"askAnswer\">Try “Which studies used SHAP?”, “Show first-author papers”, or one of the guided topics.</p>\n            <a id=\"askAnswerSource\" class=\"ask-ui-source\" href=\"research.html\" hidden>Explore related public record <span aria-hidden=\"true\">↗</span></a>\n          </div>\n          <div class=\"ask-ui-example-wrap\"><p class=\"ask-ui-section-label\">SUGGESTED QUESTIONS</p><div class=\"ask-ui-examples\"><button type=\"button\" class=\"ask-ui-example\" data-ask-query=\"Which studies used SHAP?\">Which studies used SHAP? <span aria-hidden=\"true\">↗</span></button><button type=\"button\" class=\"ask-ui-example\" data-ask-query=\"Show first-author papers\">Show first-author papers <span aria-hidden=\"true\">↗</span></button><button type=\"button\" class=\"ask-ui-example\" data-ask-query=\"What machine-learning coursework did Razu take?\">Machine-learning coursework <span aria-hidden=\"true\">↗</span></button><button type=\"button\" class=\"ask-ui-example\" data-ask-query=\"Who collaborated on dengue?\">Dengue collaborations <span aria-hidden=\"true\">↗</span></button><button type=\"button\" lang=\"bn\" class=\"ask-ui-example\" data-ask-query=\"রাজু কতটি পিয়ার রিভিউ করেছেন?\">রাজু কতটি পিয়ার রিভিউ করেছেন? <span aria-hidden=\"true\">↗</span></button><button type=\"button\" class=\"ask-ui-example\" data-ask-query=\"Ami publication dekhte chai\">Ami publication dekhte chai <span aria-hidden=\"true\">↗</span></button></div></div>\n        </div>\n      </div>\n      <aside class=\"ask-ui-aside\" aria-label=\"Guided topics and system scope\">\n        <section><p class=\"ask-ui-section-label\">EXPLORE BY TOPIC</p><h3>Nine starting points</h3><div class=\"ask-ui-topics\"><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Research\">Research</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Publications\">Publications</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Methods\">Methods</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Experience\">Experience</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Collaborators\">Collaborators</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Metrics\">Metrics</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Coursework\">Coursework</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Conferences\">Conferences</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Training\">Training</button></div></section>\n        <section class=\"ask-ui-aside-divider\"><p class=\"ask-ui-section-label\">RESPONSE WORKFLOW</p><ol class=\"ask-ui-how\"><li><span>01</span><div><strong>Question</strong><p>Enter a question or guided subject</p></div></li><li><span>02</span><div><strong>Keyword matching</strong><p>Rank matching public records</p></div></li><li><span>03</span><div><strong>Evidence-linked response</strong><p>Read record extracts and supporting links</p></div></li></ol></section>\n        <section class=\"ask-ui-scope\"><p class=\"ask-ui-section-label\">IMPORTANT LIMITATION</p><p>This version matches public portfolio records in your browser. It does not search the live web, send your question to an AI provider, or access private research. Please do not enter confidential information. See <a href=\"privacy.html\">Privacy</a> and <a href=\"copyright.html#portfolio-copyright\">Copyright &amp; Reuse</a>.</p></section>\n      </aside>\n    </div>\n  </div>\n</section>";
+  const markup = "<section class=\"section ask-ui-section\" aria-labelledby=\"ask-ui-heading\">\n  <div class=\"container\">\n    <header class=\"ask-ui-head\"><div><p class=\"ask-ui-eyebrow\"><span aria-hidden=\"true\"></span> RESEARCH PORTFOLIO GUIDE</p><h2 id=\"ask-ui-heading\">Explore the academic record, one question at a time.</h2><p>Ask about research methods, projects, publications or academic experience. This is a guided, browser-based assistant using curated public information—not a generative AI service.</p></div><a class=\"ask-ui-back\" href=\"projects.html#ask-razu-ai-project\">About this project <span aria-hidden=\"true\">↗</span></a></header>\n    <div class=\"ask-ui-shell\">\n      <div class=\"ask-ui-main\">\n        <div class=\"ask-ui-panel-top\"><div class=\"ask-ui-brand\"><span class=\"ask-ui-logo\" aria-hidden=\"true\">A</span><div><strong>Ask Razu AI</strong><small>Guided academic portfolio assistant</small></div></div><span class=\"ask-ui-engine\"><span aria-hidden=\"true\"></span> Local portfolio retrieval</span></div>\n        <div class=\"ask-ui-content\">\n          <div class=\"ask-ui-welcome\"><span class=\"ask-ui-welcome-label\">WELCOME</span><h3>What would you like to explore?</h3><p>Use a suggested question or write your own. Supported English, Bangla and Banglish phrases return brief answers with links to public records.</p></div>\n          <form id=\"askForm\" class=\"ask-ui-form\" aria-label=\"Ask a portfolio question\">\n            <label for=\"askInput\">Your question</label>\n            <div class=\"ask-ui-input-row\"><input id=\"askInput\" type=\"search\" maxlength=\"240\" autocomplete=\"off\" spellcheck=\"true\" placeholder=\"e.g., Which studies used SHAP?\" required><button type=\"submit\" id=\"askSend\" disabled>Get answer <span aria-hidden=\"true\">↗</span></button></div>\n            <p>Ask a question or try <code>/count datasets</code>, <code>/cite bibtex</code>, or <code>/search dengue</code>. You can also enter a name, journal abbreviation, DOI, or a question in your own words. All lookups are read-only.</p>\n          </form>\n          <div class=\"ask-ui-answer-panel\" id=\"askAnswerPanel\" aria-label=\"Assistant answer\" aria-live=\"polite\" aria-atomic=\"true\">\n            <div class=\"ask-ui-answer-header\" id=\"topic=shap\"><span class=\"ask-ui-answer-icon\" aria-hidden=\"true\">A</span><div><strong>Portfolio answer</strong><small id=\"askAnswerBadge\">Ready for a question</small></div></div>\n            <p id=\"askAnswer\">Try “Which studies used SHAP?”, “Show first-author papers”, or one of the guided topics.</p>\n            <a id=\"askAnswerSource\" class=\"ask-ui-source\" href=\"research.html\" hidden>Explore related public record <span aria-hidden=\"true\">↗</span></a>\n          </div>\n          <div class=\"ask-ui-example-wrap\"><p class=\"ask-ui-section-label\">SUGGESTED QUESTIONS</p><div class=\"ask-ui-examples\"><button type=\"button\" class=\"ask-ui-example\" data-ask-query=\"Which studies used SHAP?\">Which studies used SHAP? <span aria-hidden=\"true\">↗</span></button><button type=\"button\" class=\"ask-ui-example\" data-ask-query=\"Show first-author papers\">Show first-author papers <span aria-hidden=\"true\">↗</span></button><button type=\"button\" class=\"ask-ui-example\" data-ask-query=\"What machine-learning coursework did Razu take?\">Machine-learning coursework <span aria-hidden=\"true\">↗</span></button><button type=\"button\" class=\"ask-ui-example\" data-ask-query=\"Who collaborated on dengue?\">Dengue collaborations <span aria-hidden=\"true\">↗</span></button><button type=\"button\" lang=\"bn\" class=\"ask-ui-example\" data-ask-query=\"রাজু কতটি পিয়ার রিভিউ করেছেন?\">রাজু কতটি পিয়ার রিভিউ করেছেন? <span aria-hidden=\"true\">↗</span></button><button type=\"button\" class=\"ask-ui-example\" data-ask-query=\"Ami publication dekhte chai\">Ami publication dekhte chai <span aria-hidden=\"true\">↗</span></button></div></div>\n        </div>\n      </div>\n      <aside class=\"ask-ui-aside\" aria-label=\"Guided topics and system scope\">\n        <section><p class=\"ask-ui-section-label\">EXPLORE BY TOPIC</p><h3>Nine starting points</h3><div class=\"ask-ui-topics\"><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Research\">Research</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Publications\">Publications</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Methods\">Methods</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Experience\">Experience</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Collaborators\">Collaborators</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Metrics\">Metrics</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Coursework\">Coursework</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Conferences\">Conferences</button><button type=\"button\" class=\"ask-ui-topic\" data-ask-query=\"Training\">Training</button></div></section>\n        <section class=\"ask-ui-aside-divider\"><p class=\"ask-ui-section-label\">RESPONSE WORKFLOW</p><ol class=\"ask-ui-how\"><li><span>01</span><div><strong>Question</strong><p>Enter a question or guided subject</p></div></li><li><span>02</span><div><strong>Keyword matching</strong><p>Rank matching public records</p></div></li><li><span>03</span><div><strong>Evidence-linked response</strong><p>Read record extracts and supporting links</p></div></li></ol></section>\n        <section class=\"ask-ui-scope\"><p class=\"ask-ui-section-label\">IMPORTANT LIMITATION</p><p>This version matches public portfolio records in your browser. It does not search the live web, send your question to an AI provider, or access private research. Please do not enter confidential information. See <a href=\"privacy.html\">Privacy</a> and <a href=\"copyright.html#portfolio-copyright\">Copyright &amp; Reuse</a>.</p></section>\n      </aside>\n    </div>\n  </div>\n</section>";
   window.MRA_ASK_APP = () => markup;
 
   const items = [
@@ -39,22 +39,36 @@
 
   const capability = id => window.MRA_ASK_CAPABILITIES?.byId['portfolio.' + id]?.status === 'active';
 
+  function localizedAnswer(matched) {
+    if (!matched) return null;
+    const outcome = route(matched.target,false);
+    if (!outcome.kind) return null;
+    const localized = matched.localized?.(outcome);
+    return localized ? {...outcome,answer:localized,label:'পাবলিক রেকর্ড দেখুন',lang:'bn'} : outcome;
+  }
+  function reformulate(query, request, language) {
+    const module = capability('query-reformulation') && window.MRA_ASK_REFORMULATION;
+    const proposal = module && module.propose(query,request);
+    if (!proposal) return null;
+    const known = language && language.match(proposal.candidate);
+    const outcome = known ? localizedAnswer(known) : route(proposal.candidate,false);
+    // A rewrite is never a reason to guess between candidates or override a denial.
+    return outcome && ['retrieved','curated'].includes(outcome.kind) ?
+      {...outcome,matchRule:proposal.id} : null;
+  }
+
   function choose(query) {
     const key = window.MRA_ASK_QUERY?.prepare(query).key || '';
-    if (query.trim().startsWith('/')) return route(query);
+    if (query.trim().startsWith('/')) return route(query,false);
     const language = capability('multilingual') && window.MRA_ASK_LANGUAGES;
-    const matched = language && language.match(key);
-    if (matched) {
-      const outcome = route(matched.target);
-      if (outcome.kind && matched.localized) {
-        const localized = matched.localized(outcome);
-        if (localized) return {...outcome, answer: localized, label: 'পাবলিক রেকর্ড দেখুন', lang: 'bn'};
-      }
-      if (outcome.kind) return outcome;
-    }
+    const matched = localizedAnswer(language && language.match(key));
+    if (matched) return matched;
     // Do not let an unrelated Bengali question fall back to an English keyword
     // merely because it also contains a familiar acronym or name.
     if (language?.usesBanglaScript(key)) {
+      const request = window.MRA_ASK_INTENTS?.classify(query);
+      const revised = reformulate(query,request,language);
+      if (revised) return revised;
       return {
         answer: 'এই প্রশ্নের সঙ্গে মেলে এমন কোনো পাবলিক পোর্টফোলিও রেকর্ড খুঁজে পাইনি। প্রকাশনা, পিয়ার রিভিউ বা নিচের উদাহরণ দিয়ে চেষ্টা করুন।',
         page: 'projects.html#ask-razu-ai-project',
@@ -62,7 +76,7 @@
         lang: 'bn'
       };
     }
-    return route(query);
+    return route(query,true);
   }
 
   const sourceLink = (title,href) => ({title,href});
@@ -160,11 +174,14 @@
     return cited(response,[sourceLink(labels[row.kind]+': '+row.title,row.href)]);
   }
 
-  function route(query) {
+  function route(query, allowReformulation) {
     const router = capability('intent-routing') && window.MRA_ASK_INTENTS;
     const request = router && router.classify(query);
     if (!router || !router.valid(request)) return scope('no-match');
-    if (request.type === 'guidance') return scope(request.reason);
+    if (request.type === 'guidance') {
+      const revised = allowReformulation && reformulate(query,request,window.MRA_ASK_LANGUAGES);
+      return revised || scope(request.reason);
+    }
     if (request.type === 'entity') return resolveEntity(request,true);
     if (request.type === 'count' && capability('public-keyword')) return readCount(request.subject) || scope('no-match');
     if (request.type === 'citation' && capability('public-keyword')) {
@@ -181,6 +198,8 @@
         const hit = resolveEntity(tools.request('any','record',query),false);
         if (hit) return hit;
       }
+      const revised = allowReformulation && reformulate(query,request,window.MRA_ASK_LANGUAGES);
+      if (revised) return revised;
       // Untyped text can search public extracts, but cannot trigger the old
       // engine's embedded metric/citation rules as a substring side effect.
       const hits = capability('public-keyword') && window.MRA_INTELLIGENCE?.rank(request.key,{limit:3});
@@ -210,6 +229,8 @@
       // normalized match key back into what the visitor typed.
       if (input.value !== q) input.value = q;
       answer.textContent = outcome.answer;
+      if (outcome.matchRule) panel.dataset.matchRule = outcome.matchRule;
+      else delete panel.dataset.matchRule;
       answer.lang = source.lang = outcome.lang || 'en';
       badge.textContent = outcome.kind === 'retrieved' ? 'Retrieved public records' : outcome.kind === 'curated' ? 'Curated topic response' : outcome.kind === 'ambiguous' ? 'Multiple public matches' : 'Topic guidance';
       let list=document.getElementById('askRetrievedSources');if(!list){list=document.createElement('ul');list.id='askRetrievedSources';list.className='ri-source-list';source.after(list);}list.replaceChildren();(outcome.sources||[]).forEach(item=>{const li=document.createElement('li'),a=document.createElement('a');a.href=item.href;a.textContent=item.title;li.append(a);list.append(li);});
