@@ -28,7 +28,7 @@ The V2 archive contains 720 original meal-platter photographs, 1,728 processed i
 
 Images were acquired from the publisher-deposited **NIH NLM NCBI PMC Article Datasets** (PMCID: PMC13629197), rendered as WebP for faster browsing, and attributed to the published research article. See `figure-manifest.json` for the precise original media links and image dimensions.
 
-The published article is open access under **CC BY**. This attribution covers the optimized figure reproductions. The dataset itself is separately released under **CC BY 4.0** on Mendeley Data. Do not mistake the CC BY figure images for an MIT software project or for the complete released dataset.
+The [published article](https://pmc.ncbi.nlm.nih.gov/articles/PMC13629197/) states [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). For a figure, cite the article and authors, check its specific credits, and indicate that this portfolio copy was converted to WebP. The **dataset V2** has a separate CC BY 4.0 notice and DOI on Mendeley Data; do not use the article citation as a substitute for the dataset citation. This does not grant an MIT software license or override separate third-party credits.
 
 The full data archive remains on Mendeley Data; this portfolio **does not mirror the dataset's original photos or annotation files**.
 

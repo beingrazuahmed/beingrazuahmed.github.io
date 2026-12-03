@@ -13,6 +13,6 @@ Do **not** add a second nested folder or upload the ZIP in place of the individu
 - Original Figure 4 comprises four annual map panels, stored as `fig04a`–`fig04d`.
 - Figures 10 and 11 preserve their named subpanels.
 
-There is one display instance per image. The source paper was accepted by *BMC Public Health* on **28 October 2026**; no journal publication DOI is claimed.
+There is one display instance per image. The source paper was accepted by *BMC Public Health* on **28 October 2026** and is now [published online](https://link.springer.com/article/10.1186/s12889-026-30204-3), DOI **10.1186/s12889-026-30204-3**. The publisher specifies [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the article subject to any separate credits. These locally hosted images came from an author-supplied archive, so verify the exact published counterpart and any separate credits or map sources before reusing a particular file. This notice does not assign a blanket license to the archive.
 
 See `figure-manifest.json` for exact source filenames and SHA-256 hashes.
