@@ -1,0 +1,32 @@
+name: Phase 18.34 offline localization and portability
+on:
+  push:
+    branches: [main, phase-18-34-localization-portability]
+    paths:
+      - '.github/workflows/phase18-34-localization-portability.yml'
+      - 'docs/PHASE18-34-LOCALIZATION-PORTABILITY.md'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'documents/data-hub*'
+      - 'publications.html'
+      - 'quality-artifacts/phase18-*.json'
+      - 'scripts/phase18-33-multimodal-fallbacks.cjs'
+      - 'scripts/phase18-34-localization-portability.cjs'
+      - 'scripts/check-public-boundary.py'
+      - 'scripts/check-ask-source-policy.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Verify local preferences, migration and public boundaries
+        run: |
+          python3 -I scripts/check-ask-source-policy.py
+          python3 -I scripts/check-public-boundary.py
+          node scripts/phase18-33-multimodal-fallbacks.cjs --check
+          node scripts/phase18-34-localization-portability.cjs --check

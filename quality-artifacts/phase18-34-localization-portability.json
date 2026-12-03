@@ -1,0 +1,60 @@
+{
+  "phase": "18.34",
+  "checks_passed": 30,
+  "checks": [
+    "both citation targets exist in the public repository HTML",
+    "default has no inferred personalization",
+    "explicit Bangla and plain-text selection accepted",
+    "preferences cannot cross sessions",
+    "returned preference copy cannot mutate active state",
+    "invalid locale cannot alter prior preferences",
+    "invalid presentation is rejected",
+    "preferences cannot include known user attributes, identifiers or text history",
+    "language and direction follow the displayed label",
+    "explicit display choice does not infer query language",
+    "near-match abstains instead of inventing a citation",
+    "plain-text mode matches supported phrases without rewriting them",
+    "unsupported query produces localized fallback with no link",
+    "localized fallbacks and labels have the same keys",
+    "session reset clears display preferences",
+    "remote mode rejected",
+    "positive and unknown fee rejected",
+    "unknown version and ID rejected",
+    "external URL output cannot pass migration",
+    "Banglish regression blocks migration",
+    "parity gate covers both locales, both preferences and abstentions",
+    "planning does not switch active adapter",
+    "missing or wrong review cannot switch",
+    "plan edit invalidates review",
+    "altered report fails independently of matching review digest",
+    "reviewed migration switches only the fixture adapter",
+    "cannot overwrite rollback with second migration",
+    "rollback restores known-good adapter",
+    "old review cannot authorize replay after rollback",
+    "second rollback rejected"
+  ],
+  "parity_cases": 36,
+  "localization": [
+    "en",
+    "bn"
+  ],
+  "state": "session only, synthetic fixtures",
+  "experimental_adapters": [
+    {
+      "id": "fixture-array",
+      "version": 1,
+      "mode": "fixture-local",
+      "cents": 0
+    },
+    {
+      "id": "fixture-index",
+      "version": 2,
+      "mode": "fixture-local",
+      "cents": 0
+    }
+  ],
+  "live_model_switches": 0,
+  "provider_calls": 0,
+  "learning_runs": 0,
+  "script_sha256": "6cf1fbee4fbc8a1e706eb2ad47e86d9224bdcaa51bae5f7ca0ad8173d37bf717"
+}
