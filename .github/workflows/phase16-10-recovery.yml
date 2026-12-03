@@ -8,12 +8,12 @@ on:
       candidate_sha:
         description: 'Exact Phase 16.10 candidate commit (40 hexadecimal characters)'
         required: true
-        default: 'ae292a24a41cba1e997b6454568b32bd5bed9551'
+        default: '7a8484078f44b08f502b22984ca9e6e7983e5f08'
         type: string
 permissions:
   contents: read
 env:
-  CANDIDATE_SHA: ${{ inputs.candidate_sha || 'ae292a24a41cba1e997b6454568b32bd5bed9551' }}
+  CANDIDATE_SHA: ${{ inputs.candidate_sha || '7a8484078f44b08f502b22984ca9e6e7983e5f08' }}
 concurrency:
   group: phase1610-display
   cancel-in-progress: false
@@ -45,7 +45,8 @@ jobs:
           test "$(git diff --name-only 8ea1a145a761fdd9049d2b33b39c7fd7395ea906 HEAD -- '*.html' '*.js' '*.css' '*.json')" = v2-app.js
           node --check v2-app.js
           node --check scripts/phase16-10-display.cjs
-          npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0
+          npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 postcss@8.5.6
+          node -e "for (const p of ['esbuild','terser','postcss']) console.log(p,require.resolve(p))"
           PORTFOLIO_RENDERER_CANDIDATE=1 node scripts/prepare-renderer-release.cjs
           node <<'NODE'
           const fs=require('node:fs'),cp=require('node:child_process'),crypto=require('node:crypto');
