@@ -16,12 +16,12 @@
     try { window.history.replaceState(window.history.state, '', address.pathname + address.search + address.hash); }
     catch (_) { /* Browser history can be unavailable; never restore the raw question. */ }
   }
-  const markup = `<section class="section ask-ui-section" aria-labelledby="ask-ui-heading">
+  const markup = `<section class="section ask-ui-section" data-ask-release="public-core-v1" aria-labelledby="ask-ui-heading">
   <div class="container">
     <header class="ask-ui-head"><div><p class="ask-ui-eyebrow"><span aria-hidden="true"></span> RESEARCH PORTFOLIO GUIDE</p><h2 id="ask-ui-heading">Explore the academic record, one question at a time.</h2><p>Ask about research methods, projects, publications or academic experience. This is a guided, browser-based assistant using curated public information—not a generative AI service.</p></div><a class="ask-ui-back" href="projects.html#ask-razu-ai-project">About this project <span aria-hidden="true">↗</span></a></header>
     <div class="ask-ui-shell">
       <div class="ask-ui-main">
-        <div class="ask-ui-panel-top"><div class="ask-ui-brand"><span class="ask-ui-logo" aria-hidden="true">A</span><div><strong>Ask Razu AI</strong><small>Guided academic portfolio assistant</small></div></div><span class="ask-ui-engine"><span aria-hidden="true"></span> Local portfolio retrieval</span></div>
+        <div class="ask-ui-panel-top"><div class="ask-ui-brand"><span class="ask-ui-logo" aria-hidden="true">A</span><div><strong>Ask Razu AI</strong><small>Guided academic portfolio assistant</small></div></div><span class="ask-ui-engine"><span aria-hidden="true"></span> Browser only · Read-only</span></div>
         <div class="ask-ui-content">
           <div class="ask-ui-welcome"><span class="ask-ui-welcome-label">WELCOME</span><h3>What would you like to explore?</h3><p>Use a suggested question or write your own. Supported English, Bangla and Banglish phrases return brief answers with links to public records.</p></div>
           <form id="askForm" class="ask-ui-form" aria-label="Ask a portfolio question">
@@ -50,13 +50,20 @@
       <aside class="ask-ui-aside" aria-label="Guided topics and system scope">
         <section><p class="ask-ui-section-label">EXPLORE BY TOPIC</p><h3>Nine starting points</h3><div class="ask-ui-topics"><button type="button" class="ask-ui-topic" data-ask-query="Research">Research</button><button type="button" class="ask-ui-topic" data-ask-query="Publications">Publications</button><button type="button" class="ask-ui-topic" data-ask-query="Methods">Methods</button><button type="button" class="ask-ui-topic" data-ask-query="Experience">Experience</button><button type="button" class="ask-ui-topic" data-ask-query="Collaborators">Collaborators</button><button type="button" class="ask-ui-topic" data-ask-query="Metrics">Metrics</button><button type="button" class="ask-ui-topic" data-ask-query="Coursework">Coursework</button><button type="button" class="ask-ui-topic" data-ask-query="Conferences">Conferences</button><button type="button" class="ask-ui-topic" data-ask-query="Training">Training</button></div></section>
         <section class="ask-ui-aside-divider"><p class="ask-ui-section-label">RESPONSE WORKFLOW</p><ol class="ask-ui-how"><li><span>01</span><div><strong>Question</strong><p>Enter a question or guided subject</p></div></li><li><span>02</span><div><strong>Keyword matching</strong><p>Rank matching public records</p></div></li><li><span>03</span><div><strong>Evidence-linked response</strong><p>Read record extracts and supporting links</p></div></li></ol></section>
-        <section class="ask-ui-scope"><p class="ask-ui-section-label">IMPORTANT LIMITATION</p><p>This version matches public portfolio records in your browser. It does not search the live web, send your question to an AI provider, or access private research. Please do not enter confidential information. See <a href="privacy.html">Privacy</a> and <a href="copyright.html#portfolio-copyright">Copyright &amp; Reuse</a>.</p></section>
+        <section class="ask-ui-scope"><p class="ask-ui-section-label">IMPORTANT LIMITATION</p><p>This release looks up public portfolio records in your browser. Ask Razu does not store what you type, search the live web, call an AI provider, or access private research. Please do not enter confidential information. See <a href="privacy.html">Privacy</a> and <a href="copyright.html#portfolio-copyright">Copyright &amp; Reuse</a>.</p></section>
       </aside>
     </div>
   </div>
 </section>`;
   let resumeFallbackFocus = false;
   window.MRA_ASK_APP = () => {
+    const core = window.MRA_ASK_PUBLIC_CORE;
+    if (core?.version !== 1 || !core.readiness()) {
+      const staticPage = document.getElementById('askLiteIntro')?.cloneNode(true);
+      const status = staticPage?.querySelector('#askLiteStatus');
+      if (status) status.textContent = 'Interactive questions are unavailable right now. You can still open these public records.';
+      return core?.fallback?.() || staticPage?.outerHTML || '';
+    }
     resumeFallbackFocus = !!document.activeElement?.closest('#askLiteIntro a');
     return markup;
   };

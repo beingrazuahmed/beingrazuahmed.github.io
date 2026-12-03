@@ -441,7 +441,7 @@ async function main(){
   assert(projects.indexOf('src="ask-razu-project.js') < projects.indexOf('src="v2-app.js'),
     'Ask Razu portfolio renderer must load before the main Projects renderer');
   const askPage = text('ask-razu.html');
-  for(const asset of ['ask-razu-ui.css','ask-razu-ui.js']){
+  for(const asset of ['ask-razu-ui.css','ask-razu-ui.js','ask-public-core.js']){
     const pin=createHash('sha256').update(fs.readFileSync(asset)).digest('hex').slice(0,12);
     assert(askPage.includes(asset+'?v='+pin+'"'), 'Ask Razu asset must use its current content fingerprint: '+asset);
   }

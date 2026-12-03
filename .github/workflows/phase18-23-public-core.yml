@@ -1,0 +1,46 @@
+name: Phase 18.23 validated Ask Razu public core
+on:
+  push:
+    branches: [main, phase-18-23-public-core]
+    paths:
+      - '.github/workflows/phase18-23-public-core.yml'
+      - 'docs/PHASE18-23-PUBLIC-CORE.md'
+      - 'docs/phase18-23-public-core.json'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'ask*.js'
+      - 'ask-razu.html'
+      - '*data.js'
+      - '*intelligence.js'
+      - 'v2-app.js'
+      - 'scripts/phase18-23-public-core.cjs'
+      - 'scripts/check-owner-citations.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Recheck the local-only release policy and portfolio
+        run: |
+          node scripts/portfolio.mjs check
+          python3 scripts/check-ask-source-policy.py
+          python3 scripts/check-public-boundary.py
+      - name: Exercise normal and degraded release modes
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsdom@26.1.0
+          node scripts/check-owner-citations.cjs
+          npx playwright install --with-deps --only-shell chromium
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"${RUNNER_TEMP}/phase1823-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ask-razu.html >/dev/null
+          node scripts/phase18-23-public-core.cjs
+          node scripts/phase18-22-cross-device-ask.cjs

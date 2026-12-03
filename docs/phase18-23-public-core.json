@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "release": "public-core-v1",
+  "entry": "ask-razu.html",
+  "lastKnownGoodCommit": "97ab26da041a43ec87df0390f0e5b2f3fe683cdb",
+  "mode": "browser-read-only",
+  "allowed": [
+    "curated-public-answers",
+    "public-record-lookup",
+    "supported-multilingual-phrases",
+    "read-only-commands",
+    "local-source-links",
+    "static-browse-fallback"
+  ],
+  "disabled": [
+    "external-model",
+    "external-fetch",
+    "full-text-ingestion",
+    "private-research",
+    "visitor-query-storage",
+    "automatic-sync",
+    "background-jobs",
+    "writes",
+    "billing"
+  ]
+}
