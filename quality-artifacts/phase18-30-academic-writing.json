@@ -1,0 +1,139 @@
+{
+  "checks": [
+    "manuscript-outline: pre-review preview blocked",
+    "manuscript-outline: all required sections in order",
+    "manuscript-outline: each statement matches its versioned evidence",
+    "manuscript-outline: review only, no delivery data",
+    "revision-response: pre-review preview blocked",
+    "revision-response: all required sections in order",
+    "revision-response: each statement matches its versioned evidence",
+    "revision-response: review only, no delivery data",
+    "coauthor-update: pre-review preview blocked",
+    "coauthor-update: all required sections in order",
+    "coauthor-update: each statement matches its versioned evidence",
+    "coauthor-update: review only, no delivery data",
+    "self-approval blocked",
+    "unassigned reviewer blocked",
+    "empty reviewer blocked",
+    "unsupported review decision blocked",
+    "a later request for changes supersedes approval",
+    "revoked review access invalidates preview",
+    "approval cannot be transferred to a different draft",
+    "external destination is not a supported audience",
+    "missing limitation blocked",
+    "duplicate inputs blocked",
+    "unknown evidence cannot produce a citation",
+    "wrong evidence type blocked",
+    "cross-project evidence blocked",
+    "withdrawn evidence invalidates review",
+    "evidence revision invalidates review even when prose stays the same",
+    "silent prose edit invalidates review even without version increment",
+    "revision cannot reuse approval",
+    "fresh review allows the revised evidence only",
+    "review fingerprint is independent of catalogue insertion order"
+  ],
+  "checks_passed": 31,
+  "data": "invented academic fixtures only",
+  "deliveries": 0,
+  "network_calls": 0,
+  "phase": "18.30",
+  "sample_reviewed_drafts": {
+    "coauthor-update": {
+      "audience": "coauthor-review-draft",
+      "kind": "coauthor-update",
+      "label": "Reviewed draft only; not sent or submitted",
+      "revision": 1,
+      "sections": [
+        {
+          "evidence": {
+            "id": "status",
+            "revision": 1
+          },
+          "section": "status",
+          "text": "The fictional outline is in internal review."
+        },
+        {
+          "evidence": {
+            "id": "next-review",
+            "revision": 1
+          },
+          "section": "next-review",
+          "text": "Check the dependent table before the next internal review."
+        }
+      ]
+    },
+    "manuscript-outline": {
+      "audience": "project-review",
+      "kind": "manuscript-outline",
+      "label": "Reviewed draft only; not sent or submitted",
+      "revision": 1,
+      "sections": [
+        {
+          "evidence": {
+            "id": "objective",
+            "revision": 1
+          },
+          "section": "objective",
+          "text": "Compare two fictional counting methods."
+        },
+        {
+          "evidence": {
+            "id": "method",
+            "revision": 1
+          },
+          "section": "method",
+          "text": "The fictional comparison used one invented batch."
+        },
+        {
+          "evidence": {
+            "id": "result",
+            "revision": 1
+          },
+          "section": "result",
+          "text": "In the toy batch, methods agreed on 8 of 10 cases."
+        },
+        {
+          "evidence": {
+            "id": "limitation",
+            "revision": 1
+          },
+          "section": "limitation",
+          "text": "One toy batch cannot establish general performance."
+        }
+      ]
+    },
+    "revision-response": {
+      "audience": "editor-review-draft",
+      "kind": "revision-response",
+      "label": "Reviewed draft only; not sent or submitted",
+      "revision": 1,
+      "sections": [
+        {
+          "evidence": {
+            "id": "review-comment",
+            "revision": 1
+          },
+          "section": "review-comment",
+          "text": "Toy comment 1: define what counts as agreement."
+        },
+        {
+          "evidence": {
+            "id": "revised-passage",
+            "revision": 1
+          },
+          "section": "revised-passage",
+          "text": "Toy Methods, paragraph 2 now defines agreement per case."
+        },
+        {
+          "evidence": {
+            "id": "limitation",
+            "revision": 1
+          },
+          "section": "limitation",
+          "text": "One toy batch cannot establish general performance."
+        }
+      ]
+    }
+  },
+  "script_sha256": "0e5aadaeffaf9293da4b0c3c308c07f56ef010ca5c0db12dd95e0aac5892df89"
+}
