@@ -1,10 +1,16 @@
 #!/usr/bin/env node
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{chromium,firefox,webkit}=require('playwright');
-const adaptive=process.env.PHASE1612_ADAPTIVE==='1';
+const hidpi=process.env.PHASE1613_HIDPI==='1';
+const adaptive=hidpi||process.env.PHASE1612_ADAPTIVE==='1';
 const highResolution=adaptive||process.env.PHASE1611_HIGH_RES==='1';
-const phase=adaptive?'1612':highResolution?'1611':'1610';
-const profiles=adaptive?{
+const phase=hidpi?'1613':adaptive?'1612':highResolution?'1611':'1610';
+const profiles=hidpi?{
+ 'standard':[1440,900,1,1440,900],'desktop-150dpr':[1440,900,1.5,2160,1350],
+ 'desktop-2dpr':[1440,900,2,2880,1800],'desktop-3dpr':[1440,900,3,4320,2700],
+ 'zoom-125':[1152,720,1.25,1440,900],'zoom-150':[960,600,1.5,1440,900],
+ 'zoom-200':[720,450,2,1440,900],'mobile-3dpr':[390,844,3,1170,2532]
+}:adaptive?{
  'ultrawide':[3440,1440,1,3440,1440],'super-ultrawide':[5120,1440,1,5120,1440],
  'portrait':[1080,1920,1,1080,1920],'folded':[390,844,1,390,844],
  'unfolded':[884,1104,1,884,1104],'split-window':[960,1080,1,960,1080],
@@ -24,7 +30,7 @@ assert.equal(new URL(origin).hostname,'127.0.0.1');
 const routes=['index.html','publications.html','dashboard-live.html','network.html','academic.html','experience.html','projects.html','resources.html','notes.html','ask-razu.html','cv.html','search.html','bazarbondhu-ai/'];
 const rendered={'index.html':'home','publications.html':'publications','dashboard-live.html':'dashboard'};
 const variants=[{theme:'scientific',mode:'light',scale:100},{theme:'scientific',mode:'dark',scale:120}];
-const mobile=adaptive&&width<=1080,touch=adaptive&&['folded','unfolded'].includes(profile);
+const mobile=adaptive&&width<=1080,touch=adaptive&&['folded','unfolded','mobile-3dpr'].includes(profile);
 if(highResolution){
  assert(Math.abs(width*dpr-physicalWidth)<=1 && Math.abs(height*dpr-physicalHeight)<=1,'Invalid effective viewport');
 }
@@ -119,6 +125,19 @@ async function geometry(p){return p.evaluate(()=>{
  const image=document.querySelector('img.hero-portrait');
  return{viewport:{width:root.clientWidth,height:innerHeight,dpr:devicePixelRatio},overflow,offenders,heading:heading.innerText,headingRect:rect(heading),mainRect:rect(main),heroRect:rect(main.querySelector('.hero')),theme:root.dataset.theme||null,mode:root.dataset.mode||null,scale:root.dataset.textScale||null,nav:nav?{visible:visible(nav),rect:rect(nav),items,clientWidth:nav.clientWidth,scrollWidth:nav.scrollWidth,scrollLeft:nav.scrollLeft,overflowX:getComputedStyle(nav).overflowX,left:rect(document.querySelector('#navScrollLeft')),right:rect(document.querySelector('#navScrollRight')),active:rect(nav.querySelector('[aria-current="page"]'))}:null,portrait:image?{rect:rect(image),naturalWidth:image.naturalWidth,naturalHeight:image.naturalHeight,source:image.getAttribute('src')}:null,links:[...main.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).sort(),profiles:document.querySelectorAll('.network-person-card').length};
  });}
+async function imageDiagnostics(p,route){
+ return p.evaluate(async route=>{
+  const visible=i=>{const r=i.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&getComputedStyle(i).visibility==='visible';};
+  const candidates=[...document.querySelectorAll('main img[srcset],main picture img')].filter(visible).slice(0,6);
+  const responsive=candidates.map(i=>({currentSrc:i.currentSrc||null,srcset:i.getAttribute('srcset'),sizes:i.getAttribute('sizes'),pictureSources:[...(i.closest('picture')?.querySelectorAll('source')||[])].map(n=>({media:n.media,srcset:n.srcset,sizes:n.sizes}))}));
+  if(route!=='index.html')return {responsive};
+  const i=document.querySelector('img.hero-portrait'),requested=new URL(i.currentSrc,location.href);
+  if(requested.origin!==location.origin)throw Error('Featured portrait is not a same-origin asset');
+  const native=new Image();native.src=requested.href;await native.decode();
+  const r=i.getBoundingClientRect(),required=Math.ceil(r.width*devicePixelRatio);
+  return {responsive,hero:{source:requested.pathname,sourceWidth:native.naturalWidth,sourceHeight:native.naturalHeight,cssWidth:r.width,requiredPixels:required,meetsDpr:native.naturalWidth>=required,srcset:i.getAttribute('srcset'),sizes:i.getAttribute('sizes')}};
+ },route);
+}
 function validate(d,route,v){
  assert.equal(d.viewport.width,width);assert.equal(d.viewport.height,height);assert(Math.abs(d.viewport.dpr-dpr)<.02,'DPR mismatch '+JSON.stringify(d.viewport));
  assert(d.overflow<=2,'Horizontal document overflow '+d.overflow+'px: '+JSON.stringify(d.offenders));
@@ -146,7 +165,7 @@ function validate(d,route,v){
    p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(new URL(r.url()).origin===new URL(origin).origin&&r.status()>=400)http.push({url:r.url(),status:r.status()});});
    try{
     await ready(p,route);if(route==='index.html')await p.locator('img.hero-portrait').evaluate(i=>i.decode());
-    d=await geometry(p);validate(d,route,v);d.navReachability=await verifyNavReachability(p);assert.deepEqual(errors,[]);assert.deepEqual(http,[]);
+    d=await geometry(p);validate(d,route,v);if(hidpi){d.imageDiagnostics=await imageDiagnostics(p,route);const h=d.imageDiagnostics.hero;if(h)assert(h.sourceWidth>=Math.floor(h.cssWidth)&&h.sourceHeight>0,'Featured portrait is below rendered CSS size: '+JSON.stringify(h));}d.navReachability=await verifyNavReachability(p);assert.deepEqual(errors,[]);assert.deepEqual(http,[]);
     if(['index.html','publications.html','dashboard-live.html','network.html'].includes(route)){
      const signature={heading:d.heading.replace(/\s+/g,' ').trim(),links:d.links,profiles:d.profiles};if(signatures.has(route))assert.deepEqual(signature,signatures.get(route),'Appearance altered core academic content');else signatures.set(route,signature);
      // Keep screenshot capture bounded even at an 8K viewport. Full geometry is recorded separately.
@@ -167,6 +186,6 @@ function validate(d,route,v){
   await test('Desktop primary navigation and active state',async()=>{await ready(p,'index.html');if(mobile){const toggle=p.locator('#menuBtn');if(touch)await toggle.tap();else await toggle.click();const link=p.locator('#mobilePanel a[href="publications.html"]').first();if(touch)await link.tap();else await link.click();}else await p.locator('#primaryNav a[href="publications.html"]').first().click();await p.waitForURL('**/publications.html');await p.locator((mobile?'#mobilePanel':'#primaryNav')+' a[aria-current="page"]').waitFor({state:'attached'});});
   await test('Resize desktop without reload, preserve heading and route',async()=>{await ready(p,'index.html');const url=p.url(),heading=await p.locator('main h1').first().innerText();await p.evaluate(()=>{window.__phase1610ResizeSentinel=1;});for(const [w,h] of [[1280,720],[2560,1440],[width,height]]){await p.setViewportSize({width:w,height:h});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const g=await geometry(p);assert.equal(g.viewport.width,w);assert(g.overflow<=2,'Resize overflow '+JSON.stringify(g.offenders));assert.equal(g.heading.replace(/\s+/g,' ').trim(),heading.replace(/\s+/g,' ').trim());assert.equal(p.url(),url);assert.equal(await p.evaluate(()=>window.__phase1610ResizeSentinel),1);assert.equal(g.nav?.visible,!(adaptive&&w<=1080));}});
  }finally{await c.close();}
-}finally{await browser.close();const report={revision:process.env.GITHUB_SHA||null,engine,profile,viewport:{width,height,dpr,referencePhysicalWidth:physicalWidth,referencePhysicalHeight:physicalHeight},expected:routes.length*variants.length,passed:rows.length,expectedInteractions:3,interactions,failures,scope:adaptive?'Adaptive CSS viewport/DPR and touch emulation, not hardware certification.':'Desktop browser viewport/DPR emulation; scaled profiles approximate effective CSS sizes, not actual OS scaling or hardware certification. Site appearance is tested where supported; BazarBondhu is a standalone application. Third-party requests excluded. No field-performance or WCAG certification claim.',rows};fs.writeFileSync(path.join(out,'phase'+phase+'-report.json'),JSON.stringify(report,null,2)+'\n');console.log('PHASE'+phase+'_DISPLAY '+JSON.stringify({...report,rows:undefined}));}
+}finally{await browser.close();const report={revision:process.env.GITHUB_SHA||null,engine,profile,viewport:{width,height,dpr,referencePhysicalWidth:physicalWidth,referencePhysicalHeight:physicalHeight},expected:routes.length*variants.length,passed:rows.length,expectedInteractions:3,interactions,failures,scope:hidpi?'CSS viewport and DPR emulation; zoom levels are approximations, not real browser zoom. Image source density is measured, not a hardware certification.':adaptive?'Adaptive CSS viewport/DPR and touch emulation, not hardware certification.':'Desktop browser viewport/DPR emulation; scaled profiles approximate effective CSS sizes, not actual OS scaling or hardware certification. Site appearance is tested where supported; BazarBondhu is a standalone application. Third-party requests excluded. No field-performance or WCAG certification claim.',rows};fs.writeFileSync(path.join(out,'phase'+phase+'-report.json'),JSON.stringify(report,null,2)+'\n');console.log('PHASE'+phase+'_DISPLAY '+JSON.stringify({...report,rows:undefined}));}
 assert.equal(rows.length,routes.length*variants.length);assert.equal(interactions.length,3);assert.deepEqual(failures,[]);
 })().catch(e=>{console.error(e);process.exitCode=1;});

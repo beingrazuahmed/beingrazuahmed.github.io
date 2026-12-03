@@ -1,0 +1,5 @@
+# Phase 16.13: HiDPI, zoom and responsive image diagnostics
+
+Start from the exact Phase 16.12 verified revision. Test eight profiles in Chromium, Firefox and WebKit: desktop at 1×, 1.5×, 2× and 3× DPR; effective zoom profiles at 125%, 150% and 200%; and a 3× touch viewport. Zoom profiles approximate the effective CSS viewport and device scale. This is not physical Retina certification or native browser zoom testing.
+
+Retain all 13 routes, two appearance/text settings, 2 CSS px document overflow tolerance, responsive navigation and resize checks, local HTTP and JavaScript error checks, and academic evidence parity. Total: 24 browser jobs, 624 observations and 72 interaction checks. Capture limited screenshots and record each observed responsive candidate's selected source and source declarations. Decode the featured portrait, require a same-origin source with at least the rendered CSS width, and record its pixel coverage against each DPR. A DPR shortfall is a diagnostic finding, not proof of visibly blurry output. Use this baseline to choose any image change without adding unnecessary payload at low DPR. Live runtime files are unchanged.
