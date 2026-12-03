@@ -1,0 +1,231 @@
+{
+  "budget": {
+    "sections": 2,
+    "utf8Bytes": 700
+  },
+  "cases": [
+    {
+      "contextBytes": 572,
+      "contextSha256": "f106d9d1b5cefefdac1f7d3084dc40e647ee8d65924e44606c95c1acc4e12d3d",
+      "exclusions": {
+        "revision": 1,
+        "scope": 1
+      },
+      "expectedAnchor": "sky-booking",
+      "id": "current-entry",
+      "initialTop": "sky-booking-old",
+      "sections": [
+        {
+          "facet": "entry-policy",
+          "id": "sky-booking",
+          "record": "fictional:observatory",
+          "revision": 2,
+          "sha256": "423d4be518d8e1c0f36c0ee3cb002e32a1808e8c9d34e6a43ff63cdf9a50d06a",
+          "source": "fixture-catalogue"
+        },
+        {
+          "facet": "entry-policy",
+          "id": "sky-booking-field",
+          "record": "fictional:observatory",
+          "revision": 2,
+          "sha256": "57716ba70dae5c5e0a248ad67272da62f891b21832d008cda7d4ca6d534c8245",
+          "source": "fixture-observer"
+        }
+      ],
+      "status": "ready"
+    },
+    {
+      "contextBytes": 295,
+      "contextSha256": "6f7f4bfaeb106e2c9cc726526d81a053adc20efda2ae498ed66c14b8186e386c",
+      "exclusions": {
+        "revision": 1
+      },
+      "expectedAnchor": "sky-booking-old",
+      "id": "past-entry",
+      "initialTop": "sky-booking",
+      "sections": [
+        {
+          "facet": "entry-policy",
+          "id": "sky-booking-old",
+          "record": "fictional:observatory",
+          "revision": 1,
+          "sha256": "2239b08e75653e3ff7f8b457a286fdd427a95639ccbced92115012542bb81f38",
+          "source": "fixture-catalogue"
+        }
+      ],
+      "status": "ready"
+    },
+    {
+      "contextBytes": 551,
+      "contextSha256": "1af543ff488de63b6819087120888ce141d8361ac3057ab0aab78ec46a9ca2fb",
+      "exclusions": {
+        "duplicate": 1,
+        "same-origin": 1,
+        "scope": 1
+      },
+      "expectedAnchor": "archive-hours",
+      "id": "archive-opening",
+      "initialTop": "archive-general",
+      "sections": [
+        {
+          "facet": "opening-time",
+          "id": "archive-hours",
+          "record": "fictional:archive",
+          "revision": 1,
+          "sha256": "1350c338a80350923593c2b70de93698879ba07b18b189814f5fbccf709ea23d",
+          "source": "fixture-catalogue"
+        },
+        {
+          "facet": "opening-time",
+          "id": "archive-hours-field",
+          "record": "fictional:archive",
+          "revision": 1,
+          "sha256": "1d896fe4406eaf4064b6e7647aed4380704f57c2f6e7665349a23113f3aadfec",
+          "source": "fixture-observer"
+        }
+      ],
+      "status": "ready"
+    },
+    {
+      "contextBytes": 543,
+      "contextSha256": "aaf559f3fe18e7993c3e1668c3eb5138888cabe9abf54a158931a7d1603d13b6",
+      "exclusions": {},
+      "expectedAnchor": "cycle-site",
+      "id": "cycle-source-order",
+      "initialTop": "cycle-partner",
+      "sections": [
+        {
+          "facet": "service-site",
+          "id": "cycle-site",
+          "record": "fictional:cycles",
+          "revision": 1,
+          "sha256": "679b31fb9e769f10ea3ba05ef102073f5273c38972f9b2b07a5af9dfe66da83a",
+          "source": "fixture-catalogue"
+        },
+        {
+          "facet": "service-site",
+          "id": "cycle-partner",
+          "record": "fictional:cycles",
+          "revision": 1,
+          "sha256": "8afadb77e8fa2b788f72749cff96a6fc167e814a5f8b0789a5b93de46f8f5800",
+          "source": "fixture-observer"
+        }
+      ],
+      "status": "ready"
+    },
+    {
+      "contextBytes": 291,
+      "contextSha256": "fd65b2160f05e9b49fd92148b42a46eae13385f33b0c26aa3841a6b273de6f09",
+      "exclusions": {
+        "byte-budget": 1
+      },
+      "expectedAnchor": "lights-unit-short",
+      "id": "budget-alternative",
+      "initialTop": "lights-unit-long",
+      "sections": [
+        {
+          "facet": "energy-unit",
+          "id": "lights-unit-short",
+          "record": "fictional:lighting",
+          "revision": 1,
+          "sha256": "5478f9e8bb72d7cd2d127e4029868a297c16851c3a43b28ac2486c17782de506",
+          "source": "fixture-observer"
+        }
+      ],
+      "status": "ready"
+    },
+    {
+      "contextBytes": 273,
+      "contextSha256": "a6c51f44fe8c0f656963dedbba6076ccc3c2160f58e7f845c92327c3f9116f23",
+      "exclusions": {
+        "scope": 1
+      },
+      "expectedAnchor": "harbor-unit",
+      "id": "literal-unit",
+      "initialTop": "harbor-unit",
+      "sections": [
+        {
+          "facet": "gauge-unit",
+          "id": "harbor-unit",
+          "record": "fictional:harbor",
+          "revision": 2,
+          "sha256": "a6f8eb2363507332fe209a3ae828afc1f362ad4f344252836f813d8cb6f5c75d",
+          "source": "fixture-catalogue"
+        }
+      ],
+      "status": "ready"
+    },
+    {
+      "contextBytes": 0,
+      "contextSha256": null,
+      "exclusions": {
+        "scope": 2
+      },
+      "expectedAnchor": null,
+      "id": "wrong-facet",
+      "initialTop": "archive-general",
+      "sections": [],
+      "status": "no-evidence"
+    },
+    {
+      "contextBytes": 0,
+      "contextSha256": null,
+      "exclusions": {
+        "unapproved-source": 1
+      },
+      "expectedAnchor": null,
+      "id": "exact-conflict",
+      "initialTop": "access-ramp",
+      "sections": [],
+      "status": "conflict"
+    },
+    {
+      "contextBytes": 0,
+      "contextSha256": null,
+      "exclusions": {
+        "unapproved-source": 1
+      },
+      "expectedAnchor": null,
+      "id": "unchecked-source",
+      "initialTop": "access-unreviewed",
+      "sections": [],
+      "status": "no-evidence"
+    },
+    {
+      "contextBytes": 0,
+      "contextSha256": null,
+      "exclusions": {
+        "byte-budget": 1
+      },
+      "expectedAnchor": null,
+      "id": "byte-budget",
+      "initialTop": "lights-unit-long",
+      "sections": [],
+      "status": "over-budget"
+    },
+    {
+      "contextBytes": 0,
+      "contextSha256": null,
+      "exclusions": {
+        "revision": 1
+      },
+      "expectedAnchor": null,
+      "id": "absent-revision",
+      "initialTop": "harbor-unit",
+      "sections": [],
+      "status": "no-evidence"
+    }
+  ],
+  "evidenceFixtureSha256": "7847de735aa8b319172694bfa72df165341184a9db75f4525e2d34beb84687f9",
+  "hybridReportSha256": "a9f7d1c2a2fb48b497bc72686bfa04ee70979e9eaff57d946c1b2e2cca889cc1",
+  "metrics": {
+    "answerable": 6,
+    "challengeAbstentions": 5,
+    "challengeCases": 11,
+    "inheritedAbstentionsPreserved": 10,
+    "initialCorrectAnchor": 1,
+    "rerankedCorrectAnchor": 6
+  },
+  "schemaVersion": 1,
+  "scope": "synthetic-offline-only"
+}
