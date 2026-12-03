@@ -1,0 +1,35 @@
+name: Phase 18.28 offline scholarly discovery
+on:
+  push:
+    branches: [main, phase-18-28-scholarly-discovery]
+    paths:
+      - '.github/workflows/phase18-28-scholarly-discovery.yml'
+      - 'docs/PHASE18-28-SCHOLARLY-DISCOVERY.md'
+      - 'docs/phase18-28-discovery-config.json'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'documents/data-hub*'
+      - 'publications.html'
+      - 'scripts/check-ask-source-policy.py'
+      - 'scripts/check-public-boundary.py'
+      - 'scripts/data-hub-v1.cjs'
+      - 'scripts/phase18-*.py'
+      - 'scripts/phase18-15-research-intelligence.cjs'
+      - 'quality-artifacts/phase18-*.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Verify source lineage, discovery and claim boundaries
+        run: |
+          python3 scripts/check-ask-source-policy.py
+          python3 scripts/check-public-boundary.py
+          node scripts/phase18-15-research-intelligence.cjs --check
+          python3 scripts/phase18-17-citation-evidence.py --check
+          python3 scripts/phase18-28-scholarly-discovery.py --check

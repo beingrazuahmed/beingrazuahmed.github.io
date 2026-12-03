@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-approved-public-metadata",
+  "maximumResults": 3,
+  "topics": {
+    "dengue-forecasting": {
+      "aliases": ["dengue forecasting", "ডেঙ্গু পূর্বাভাস", "dengue purbabhas"],
+      "titleTerms": ["dengue", "forecasting"]
+    },
+    "cafeteria-image-data": {
+      "aliases": ["cafeteria food dataset", "ক্যাফেটেরিয়া খাবারের ডেটাসেট", "cafeteria khabar dataset"],
+      "titleTerms": ["cafeteria", "food", "dataset"]
+    }
+  },
+  "companions": [
+    ["mra:bmc-dengue-article", "mra:dengue-code-deposit", "reproducibility-code"],
+    ["mra:cafeteria-public-article", "mra:cafeteria-dataset-v2", "companion-dataset"]
+  ],
+  "externalSearch": false,
+  "fullText": false,
+  "live": false
+}
