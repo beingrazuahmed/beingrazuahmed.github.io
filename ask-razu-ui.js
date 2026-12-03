@@ -37,13 +37,10 @@
     { topics: ["training"], answer: 'Public training, workshops and professional-development activities can be found in the Academic and Workshops sections.', page: 'workshops.html', label: 'Explore workshops and training' }
   ];
 
-  const normalizeTopic = value => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const capability = id => window.MRA_ASK_CAPABILITIES?.byId['portfolio.' + id]?.status === 'active';
 
   function choose(query) {
-    const text = String(query || '').trim();
-    if (!text) return null;
-    const topic = normalizeTopic(text);
+    const topic = window.MRA_ASK_QUERY?.prepare(query).key || '';
     const item = capability('curated-topic') && items.find(entry => entry.topics.includes(topic));
     // The question asks for study-level evidence; a toolkit hit does not establish study use.
     if (item && topic === 'which studies used shap') return {...item, kind: 'curated'};
@@ -58,7 +55,7 @@
         kind: 'curated'
       };
     }
-    const retrieved = capability('public-keyword') && window.MRA_INTELLIGENCE?.answer(text);
+    const retrieved = topic && capability('public-keyword') && window.MRA_INTELLIGENCE?.answer(topic);
     if (retrieved?.sources?.length) return {...retrieved, page: retrieved.sources[0].href, label: 'Open primary record', kind: 'retrieved'};
     if (item) return {...item, kind: 'curated'};
     return {
@@ -79,10 +76,11 @@
     form.dataset.ready = 'true';
 
     const reply = value => {
-      const q = String(value || '').trim().slice(0, 240);
-      if (!q) { input.focus(); return; }
+      const q = typeof value === 'string' ? value : '';
       const outcome = choose(q);
-      input.value = q;
+      // Only a suggested/public prompt replaces the input; never write its
+      // normalized match key back into what the visitor typed.
+      if (input.value !== q) input.value = q;
       answer.textContent = outcome.answer;
       badge.textContent = outcome.kind === 'retrieved' ? 'Retrieved public records' : outcome.kind === 'curated' ? 'Curated topic response' : 'Topic guidance';
       let list=document.getElementById('askRetrievedSources');if(!list){list=document.createElement('ul');list.id='askRetrievedSources';list.className='ri-source-list';source.after(list);}list.replaceChildren();(outcome.sources||[]).forEach(item=>{const li=document.createElement('li'),a=document.createElement('a');a.href=item.href;a.textContent=item.title;li.append(a);list.append(li);});

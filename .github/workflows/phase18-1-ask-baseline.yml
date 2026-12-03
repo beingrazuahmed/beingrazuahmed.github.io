@@ -1,15 +1,18 @@
 name: Phase 18.1 Ask Razu baseline
 on:
   push:
-    branches: [main, phase-18-1-ask-baseline]
+    branches: [main, phase-18-1-ask-baseline, phase-18-3-query]
     paths:
       - 'ask-razu.html'
       - 'ask-capabilities.js'
+      - 'ask-query.js'
       - 'ask-razu-ui.js'
       - '*data.js'
       - '*intelligence*.js'
       - 'v2-app.js'
       - 'scripts/phase18-1-ask-baseline.cjs'
+      - 'scripts/phase18-3-query.cjs'
+      - 'docs/PHASE18-3-QUERY.md'
       - 'scripts/phase17-5-query-privacy.cjs'
       - '.github/workflows/phase18-1-ask-baseline.yml'
   workflow_dispatch:
@@ -41,4 +44,5 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ask-razu.html >/dev/null
           node scripts/phase18-1-ask-baseline.cjs
+          node scripts/phase18-3-query.cjs
           node scripts/phase17-5-query-privacy.cjs
