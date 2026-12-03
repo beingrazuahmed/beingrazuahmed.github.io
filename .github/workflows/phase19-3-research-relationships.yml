@@ -1,0 +1,53 @@
+name: Phase 19.3 public research relationships
+on:
+  push:
+    branches: [main, phase-19-3-research-relationships]
+    paths:
+      - '.github/workflows/phase19-3-research-relationships.yml'
+      - 'docs/PHASE19-3-RESEARCH-RELATIONSHIPS.md'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'documents/data-hub-v1.json'
+      - 'research-relationships.html'
+      - 'research-catalogue.*'
+      - 'publications.html'
+      - 'projects.html'
+      - 'resources.html'
+      - 'research.html'
+      - 'data.js'
+      - 'extra-data.js'
+      - 'coursework-data.js'
+      - 'v2-data.js'
+      - 'v2-app.js'
+      - 'scripts/phase19-*-*.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Verify canonical evidence and prior checks
+        run: |
+          node scripts/portfolio.mjs check
+          python3 -I scripts/check-ask-source-policy.py
+          python3 -I scripts/check-public-boundary.py
+          node scripts/phase19-1-research-catalogue.cjs --check
+          node scripts/phase19-2-editorial-status.cjs --check
+          node scripts/phase19-3-research-relationships.cjs --check
+      - name: Test navigation and static fallback
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsdom@26.1.0
+          node scripts/check-owner-citations.cjs
+          npx playwright install --with-deps --only-shell chromium
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"$RUNNER_TEMP/phase193-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/research-relationships.html >/dev/null
+          node scripts/phase19-3-research-relationships-browser.cjs

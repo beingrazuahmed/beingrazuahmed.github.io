@@ -139,7 +139,7 @@ function render(catalogue) {
 ${catalogue.records.map(card).join('\n')}
   </section>
 </main>
-<footer><a href="documents/data-hub-v1.json">Public metadata JSON</a> · <a href="privacy.html">Privacy</a></footer>
+<footer><a href="research-relationships.html">Explore research relationships</a> · <a href="documents/data-hub-v1.json">Public metadata JSON</a> · <a href="privacy.html">Privacy</a></footer>
 </body></html>
 `;
 }
