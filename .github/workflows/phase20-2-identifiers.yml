@@ -1,0 +1,59 @@
+name: Phase 20.2 DOI and ORCID reconciliation
+on:
+  push:
+    branches: [main, phase-20-2-identifiers]
+    paths:
+      - '**.html'
+      - '*.js'
+      - 'documents/data-hub-v1.json'
+      - 'documents/research-preservation-manifest-v1.json'
+      - 'documents/research-downloads-sha256.txt'
+      - 'scripts/data-hub-v1.cjs'
+      - 'scripts/phase19-*.cjs'
+      - 'scripts/phase20-2-identifiers*.cjs'
+      - 'quality-artifacts/phase20-2-identifier-receipt.json'
+      - '.github/workflows/phase20-2-identifiers.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  identifiers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Reconcile public identifiers and dependent evidence
+        run: |
+          node scripts/portfolio.mjs check
+          node scripts/portfolio-integrity.cjs
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          python3 -I scripts/phase20-1-discovery.py
+          node scripts/phase20-2-identifiers.cjs
+          python3 -I scripts/phase18-8-metadata-intake.py --check
+          python3 -I scripts/phase18-17-citation-evidence.py --check
+          node scripts/phase18-15-research-intelligence.cjs
+          node scripts/phase18-16-scoped-context.cjs
+          node scripts/phase19-1-research-catalogue.cjs --check
+          node scripts/phase19-2-editorial-status.cjs --check
+          node scripts/phase19-3-research-relationships.cjs --check
+          node scripts/phase19-4-citation-exports.cjs --check
+          node scripts/phase19-5-reproducibility.cjs --check
+          node scripts/phase19-6-preservation.cjs --rehearse
+          node scripts/phase18-36-release-acceptance.cjs --check
+      - name: Verify public links and evidence in a browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps --only-shell chromium
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"$RUNNER_TEMP/phase202-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/contact.html >/dev/null
+          node scripts/phase20-2-identifiers-browser.cjs
+          node scripts/phase19-1-research-catalogue-browser.cjs
+          node scripts/phase19-6-preservation-browser.cjs

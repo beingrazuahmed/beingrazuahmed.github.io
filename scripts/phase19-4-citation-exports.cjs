@@ -79,6 +79,7 @@ function facts(row){
   assert.equal(code.url,row.lineage.sourceUrl);
   assert(linked.links.some(x=>x.url===code.url));
   assert.match(code.version,/^\d+\.\d+\.\d+$/);
+  assert.equal(version,code.version,'software version drift from the Data Hub');
   assert.equal(code.label,'Zenodo analysis code');
   return {venue:'Zenodo',issued:dateParts(code.published),version:code.version,authors:[],
     companion:publication.doi.replace('https://doi.org/','')};

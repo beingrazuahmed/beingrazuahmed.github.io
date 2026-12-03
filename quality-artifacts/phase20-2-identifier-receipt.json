@@ -1,0 +1,169 @@
+{
+  "asOf": "2026-12-03",
+  "dois": {
+    "10.1002/eng2.70575": {
+      "authors": [
+        {
+          "name": "Md. Razu Ahmed",
+          "orcid": "0009-0001-8646-1881"
+        },
+        {
+          "name": "Jannatul Mauya"
+        },
+        {
+          "name": "Md. Shamim Reza",
+          "orcid": "0000-0002-3699-0494"
+        },
+        {
+          "name": "Ruhul Amin",
+          "orcid": "0000-0002-1145-3385"
+        }
+      ],
+      "provider": "Crossref",
+      "title": "Sophisticated Audio Source Separation: A Statistical Exploration of Clarity and Precision With FastICA",
+      "type": "journal-article"
+    },
+    "10.1016/j.dib.2026.113262": {
+      "authors": [
+        {
+          "name": "Marufa Yeasmin",
+          "orcid": "0009-0001-4685-1033"
+        },
+        {
+          "name": "Md. Razu Ahmed",
+          "orcid": "0009-0001-8646-1881"
+        },
+        {
+          "name": "Protiva Rani Kundu"
+        },
+        {
+          "name": "Jannatul Mauya",
+          "orcid": "0009-0005-7294-1306"
+        },
+        {
+          "name": "Md. Shamim Reza",
+          "orcid": "0000-0002-3699-0494"
+        }
+      ],
+      "provider": "Crossref",
+      "title": "PUST Cafeteria Food Image Dataset: Real-world Bangladeshi meal-platter images with bounding-box and polygon annotations",
+      "type": "journal-article"
+    },
+    "10.1186/s12889-026-30204-3": {
+      "authors": [
+        {
+          "name": "Muhammad Ziaul Haque"
+        },
+        {
+          "name": "Md. Razu Ahmed"
+        },
+        {
+          "name": "Mimosa Saha"
+        },
+        {
+          "name": "Md. Feroz Ali"
+        },
+        {
+          "name": "Diganto Biswas"
+        },
+        {
+          "name": "Md Shafiul Alam"
+        },
+        {
+          "name": "S M Shakil"
+        },
+        {
+          "name": "Obaidullah Obaidi"
+        }
+      ],
+      "provider": "Crossref",
+      "title": "Nationwide evaluation of district-informed bottom-up and direct national approaches for one-week-ahead forecasting of dengue hospital admissions in Bangladesh",
+      "type": "journal-article"
+    },
+    "10.17632/fn6yhzjz83.2": {
+      "authors": [
+        {
+          "name": "Marufa Yeasmin"
+        },
+        {
+          "name": "Md. Razu Ahmed"
+        },
+        {
+          "name": "Protiva Rani Kundu"
+        },
+        {
+          "name": "Jannatul Mauya"
+        },
+        {
+          "name": "Md. Shamim Reza"
+        }
+      ],
+      "landing": "https://data.mendeley.com/datasets/fn6yhzjz83/2",
+      "provider": "DataCite",
+      "title": "PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations",
+      "type": "Dataset",
+      "version": null,
+      "versionOf": [
+        "10.17632/fn6yhzjz83"
+      ]
+    },
+    "10.24432/c5d612": {
+      "landing": "https://archive.ics.uci.edu/dataset/571",
+      "provider": "DataCite",
+      "title": "HCV data",
+      "type": "Dataset",
+      "version": null,
+      "versionOf": []
+    },
+    "10.3329/ijss.v25i2.85732": {
+      "authors": [
+        {
+          "name": "Md Razu Ahmed"
+        },
+        {
+          "name": "Md Abdur Rakib"
+        },
+        {
+          "name": "Abu Bakar Shiddik"
+        },
+        {
+          "name": "Md Shamim Reza"
+        }
+      ],
+      "provider": "Crossref",
+      "title": "Identification of Predisposing Risk Factors for Chronic Kidney Disease and Optimizing Disease Prediction Using a Stacking Machine Learning Algorithm",
+      "type": "journal-article"
+    },
+    "10.5281/zenodo.23928401": {
+      "landing": "https://zenodo.org/doi/10.5281/zenodo.23928401",
+      "provider": "DataCite",
+      "title": "Code for: Nationwide Evaluation of District-Informed Bottom-Up and Direct National Approaches for One-Week-Ahead Forecasting of Dengue Hospital Admissions in Bangladesh",
+      "type": "Software",
+      "version": "1.0.0",
+      "versionOf": [
+        "10.5281/zenodo.23928400"
+      ]
+    }
+  },
+  "orcidPublicNames": {
+    "0000-0001-7849-1979": "S M SHAKIL",
+    "0000-0002-1145-3385": "Ruhul Amin",
+    "0000-0002-3699-0494": "Md Shamim Reza",
+    "0000-0002-5293-4636": "Md. Menhazul Abedin",
+    "0000-0002-7622-0216": "Md Ashad Alam",
+    "0000-0002-8505-8011": "Md Shafiul Alam",
+    "0000-0002-8613-2324": "Obaidullah Obaidi",
+    "0000-0003-1214-256X": "Md. Aminul Hoque",
+    "0000-0003-2764-9371": "Dr. Md. Feroz Ali",
+    "0009-0000-0463-1107": "Protiva Rani Kundu",
+    "0009-0000-7625-0442": "Md Abdur Rakib",
+    "0009-0001-4685-1033": "Marufa Yeasmin",
+    "0009-0001-8646-1881": "Md. Razu Ahmed",
+    "0009-0005-2588-1777": "Muhammad Ziaul Haque",
+    "0009-0005-7294-1306": "Jannatul Mauya",
+    "0009-0006-9699-264X": "Diganto Biswas",
+    "0009-0008-2321-8738": "Sabba Ruhi",
+    "0009-0008-2799-9404": "Abu Bakar Shiddik",
+    "0009-0009-6929-6667": "Mimosa Saha"
+  }
+}
