@@ -1,0 +1,37 @@
+name: Phase 17.3 dependency and origin checks
+on:
+  push:
+    branches: [main, phase-17-3-dependencies]
+    paths:
+      - '**.html'
+      - '**.css'
+      - '.github/workflows/**'
+      - 'scripts/phase17-3-dependency-inventory.py'
+      - 'docs/phase17-3-browser-origins.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Record dependencies and check portfolio sources
+        run: |
+          python3 scripts/phase17-3-dependency-inventory.py --check > phase17-3-inventory.json
+          node scripts/portfolio.mjs check
+          node scripts/check-critical-css.cjs --required
+          node scripts/check-optimized-assets.cjs --required
+          git diff --check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: phase17-3-inventory
+          path: phase17-3-inventory.json
+          if-no-files-found: error

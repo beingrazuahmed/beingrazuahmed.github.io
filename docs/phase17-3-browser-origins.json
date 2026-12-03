@@ -1,0 +1,38 @@
+{
+  "cdn.simpleicons.org": {
+    "resources": [
+      "img:src"
+    ],
+    "purpose": "Simple Icons CDN; brand marks, separate per-icon rights review."
+  },
+  "fonts.googleapis.com": {
+    "resources": [
+      "link:href"
+    ],
+    "purpose": "Google Fonts stylesheet for Inter; upstream SIL Open Font License 1.1."
+  },
+  "fonts.gstatic.com": {
+    "resources": [
+      "link:href"
+    ],
+    "purpose": "Google Fonts font delivery and/or preconnect."
+  },
+  "static.cloudflareinsights.com": {
+    "resources": [
+      "script:src"
+    ],
+    "purpose": "Existing Cloudflare Web Analytics client; hosted service, not a bundled library."
+  },
+  "upload.wikimedia.org": {
+    "resources": [
+      "img:src"
+    ],
+    "purpose": "Publisher logos; consult each Commons file description and applicable rights."
+  },
+  "www.google.com": {
+    "resources": [
+      "img:src"
+    ],
+    "purpose": "Existing externally fetched favicons; brand rights not inferred."
+  }
+}
