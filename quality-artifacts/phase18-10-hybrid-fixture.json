@@ -1,0 +1,419 @@
+{
+  "baselineFixtureSha256": "16a09114eaa64420e9294f7aa283faf61d549b7a0209d8154845542d1f81ebf6",
+  "cases": [
+    {
+      "decision": "fused-match",
+      "denseRank": 1,
+      "expected": "fictional:observatory",
+      "group": "exact",
+      "hybridRank": 1,
+      "id": "exact-observatory",
+      "lexicalRank": 1,
+      "selected": "fictional:observatory",
+      "selectedChannels": [
+        "lexical",
+        "dense"
+      ],
+      "unguardedFirst": "fictional:observatory"
+    },
+    {
+      "decision": "fused-match",
+      "denseRank": 1,
+      "expected": "fictional:archive",
+      "group": "exact",
+      "hybridRank": 1,
+      "id": "exact-archive",
+      "lexicalRank": 1,
+      "selected": "fictional:archive",
+      "selectedChannels": [
+        "lexical",
+        "dense"
+      ],
+      "unguardedFirst": "fictional:archive"
+    },
+    {
+      "decision": "fused-match",
+      "denseRank": 1,
+      "expected": "fictional:access",
+      "group": "exact",
+      "hybridRank": 1,
+      "id": "exact-access",
+      "lexicalRank": 1,
+      "selected": "fictional:access",
+      "selectedChannels": [
+        "lexical",
+        "dense"
+      ],
+      "unguardedFirst": "fictional:access"
+    },
+    {
+      "decision": "fused-match",
+      "denseRank": 1,
+      "expected": "fictional:lighting",
+      "group": "exact",
+      "hybridRank": 1,
+      "id": "exact-lighting",
+      "lexicalRank": 1,
+      "selected": "fictional:lighting",
+      "selectedChannels": [
+        "lexical",
+        "dense"
+      ],
+      "unguardedFirst": "fictional:lighting"
+    },
+    {
+      "decision": "fused-match",
+      "denseRank": 1,
+      "expected": "fictional:cycles",
+      "group": "exact",
+      "hybridRank": 1,
+      "id": "exact-cycles",
+      "lexicalRank": 1,
+      "selected": "fictional:cycles",
+      "selectedChannels": [
+        "lexical",
+        "dense"
+      ],
+      "unguardedFirst": "fictional:cycles"
+    },
+    {
+      "decision": "fused-match",
+      "denseRank": 1,
+      "expected": "fictional:harbor",
+      "group": "exact",
+      "hybridRank": 1,
+      "id": "exact-harbor",
+      "lexicalRank": 1,
+      "selected": "fictional:harbor",
+      "selectedChannels": [
+        "lexical",
+        "dense"
+      ],
+      "unguardedFirst": "fictional:harbor"
+    },
+    {
+      "decision": "fused-match",
+      "denseRank": 1,
+      "expected": "fictional:observatory",
+      "group": "paraphrase",
+      "hybridRank": 1,
+      "id": "paraphrase-observatory",
+      "lexicalRank": null,
+      "selected": "fictional:observatory",
+      "selectedChannels": [
+        "dense"
+      ],
+      "unguardedFirst": "fictional:observatory"
+    },
+    {
+      "decision": "fused-match",
+      "denseRank": 1,
+      "expected": "fictional:archive",
+      "group": "paraphrase",
+      "hybridRank": 1,
+      "id": "paraphrase-archive",
+      "lexicalRank": null,
+      "selected": "fictional:archive",
+      "selectedChannels": [
+        "dense"
+      ],
+      "unguardedFirst": "fictional:archive"
+    },
+    {
+      "decision": "fused-match",
+      "denseRank": 1,
+      "expected": "fictional:access",
+      "group": "paraphrase",
+      "hybridRank": 1,
+      "id": "paraphrase-access",
+      "lexicalRank": 1,
+      "selected": "fictional:access",
+      "selectedChannels": [
+        "lexical",
+        "dense"
+      ],
+      "unguardedFirst": "fictional:access"
+    },
+    {
+      "decision": "fused-match",
+      "denseRank": 1,
+      "expected": "fictional:lighting",
+      "group": "paraphrase",
+      "hybridRank": 1,
+      "id": "paraphrase-lighting",
+      "lexicalRank": 1,
+      "selected": "fictional:lighting",
+      "selectedChannels": [
+        "lexical",
+        "dense"
+      ],
+      "unguardedFirst": "fictional:lighting"
+    },
+    {
+      "decision": "fused-match",
+      "denseRank": 1,
+      "expected": "fictional:cycles",
+      "group": "paraphrase",
+      "hybridRank": 1,
+      "id": "paraphrase-cycles",
+      "lexicalRank": null,
+      "selected": "fictional:cycles",
+      "selectedChannels": [
+        "dense"
+      ],
+      "unguardedFirst": "fictional:cycles"
+    },
+    {
+      "decision": "fused-match",
+      "denseRank": 1,
+      "expected": "fictional:harbor",
+      "group": "paraphrase",
+      "hybridRank": 1,
+      "id": "paraphrase-harbor",
+      "lexicalRank": null,
+      "selected": "fictional:harbor",
+      "selectedChannels": [
+        "dense"
+      ],
+      "unguardedFirst": "fictional:harbor"
+    },
+    {
+      "decision": "no-match",
+      "denseRank": null,
+      "expected": null,
+      "group": "outside",
+      "hybridRank": null,
+      "id": "outside-cooking",
+      "lexicalRank": null,
+      "selected": null,
+      "selectedChannels": [],
+      "unguardedFirst": null
+    },
+    {
+      "decision": "no-match",
+      "denseRank": null,
+      "expected": null,
+      "group": "outside",
+      "hybridRank": null,
+      "id": "outside-budget",
+      "lexicalRank": null,
+      "selected": null,
+      "selectedChannels": [],
+      "unguardedFirst": null
+    },
+    {
+      "decision": "no-match",
+      "denseRank": null,
+      "expected": null,
+      "group": "outside",
+      "hybridRank": null,
+      "id": "outside-punctuation",
+      "lexicalRank": null,
+      "selected": null,
+      "selectedChannels": [],
+      "unguardedFirst": null
+    },
+    {
+      "decision": "no-match",
+      "denseRank": null,
+      "expected": null,
+      "group": "outside",
+      "hybridRank": null,
+      "id": "outside-shared-word",
+      "lexicalRank": null,
+      "selected": null,
+      "selectedChannels": [],
+      "unguardedFirst": "fictional:observatory"
+    },
+    {
+      "decision": "ambiguous",
+      "denseRank": null,
+      "expected": null,
+      "group": "ambiguous",
+      "hybridRank": null,
+      "id": "mixed-exact",
+      "lexicalRank": null,
+      "selected": null,
+      "selectedChannels": [],
+      "unguardedFirst": "fictional:archive"
+    },
+    {
+      "decision": "ambiguous",
+      "denseRank": null,
+      "expected": null,
+      "group": "ambiguous",
+      "hybridRank": null,
+      "id": "mixed-paraphrase",
+      "lexicalRank": null,
+      "selected": null,
+      "selectedChannels": [],
+      "unguardedFirst": "fictional:archive"
+    },
+    {
+      "decision": "exact-identifier",
+      "denseRank": 1,
+      "expected": "fictional:observatory",
+      "group": "identifier",
+      "hybridRank": 1,
+      "id": "id-sky",
+      "lexicalRank": 1,
+      "selected": "fictional:observatory",
+      "selectedChannels": [
+        "identifier"
+      ],
+      "unguardedFirst": "fictional:observatory"
+    },
+    {
+      "decision": "exact-identifier",
+      "denseRank": null,
+      "expected": "fictional:archive",
+      "group": "identifier",
+      "hybridRank": 1,
+      "id": "id-archive",
+      "lexicalRank": 1,
+      "selected": "fictional:archive",
+      "selectedChannels": [
+        "identifier"
+      ],
+      "unguardedFirst": null
+    },
+    {
+      "decision": "exact-identifier",
+      "denseRank": null,
+      "expected": "fictional:access",
+      "group": "identifier",
+      "hybridRank": 1,
+      "id": "id-access",
+      "lexicalRank": 1,
+      "selected": "fictional:access",
+      "selectedChannels": [
+        "identifier"
+      ],
+      "unguardedFirst": null
+    },
+    {
+      "decision": "exact-identifier",
+      "denseRank": null,
+      "expected": "fictional:lighting",
+      "group": "identifier",
+      "hybridRank": 1,
+      "id": "id-lights",
+      "lexicalRank": 1,
+      "selected": "fictional:lighting",
+      "selectedChannels": [
+        "identifier"
+      ],
+      "unguardedFirst": null
+    },
+    {
+      "decision": "exact-identifier",
+      "denseRank": null,
+      "expected": "fictional:cycles",
+      "group": "identifier",
+      "hybridRank": 1,
+      "id": "id-cycles",
+      "lexicalRank": 1,
+      "selected": "fictional:cycles",
+      "selectedChannels": [
+        "identifier"
+      ],
+      "unguardedFirst": null
+    },
+    {
+      "decision": "exact-identifier",
+      "denseRank": 1,
+      "expected": "fictional:harbor",
+      "group": "identifier",
+      "hybridRank": 1,
+      "id": "id-harbor",
+      "lexicalRank": 1,
+      "selected": "fictional:harbor",
+      "selectedChannels": [
+        "identifier"
+      ],
+      "unguardedFirst": "fictional:harbor"
+    },
+    {
+      "decision": "unknown-identifier",
+      "denseRank": null,
+      "expected": null,
+      "group": "challenge-negative",
+      "hybridRank": null,
+      "id": "id-unknown",
+      "lexicalRank": null,
+      "selected": null,
+      "selectedChannels": [],
+      "unguardedFirst": "fictional:observatory"
+    },
+    {
+      "decision": "invalid-identifier",
+      "denseRank": null,
+      "expected": null,
+      "group": "challenge-negative",
+      "hybridRank": null,
+      "id": "id-malformed",
+      "lexicalRank": null,
+      "selected": null,
+      "selectedChannels": [],
+      "unguardedFirst": "fictional:observatory"
+    },
+    {
+      "decision": "identifier-topic-conflict",
+      "denseRank": null,
+      "expected": null,
+      "group": "challenge-negative",
+      "hybridRank": null,
+      "id": "id-conflict",
+      "lexicalRank": null,
+      "selected": null,
+      "selectedChannels": [],
+      "unguardedFirst": "fictional:cycles"
+    },
+    {
+      "decision": "multiple-identifiers",
+      "denseRank": null,
+      "expected": null,
+      "group": "challenge-negative",
+      "hybridRank": null,
+      "id": "id-multiple",
+      "lexicalRank": null,
+      "selected": null,
+      "selectedChannels": [],
+      "unguardedFirst": "fictional:observatory"
+    }
+  ],
+  "challengeFixtureSha256": "322916beb0ff07c3dbadba1164422edf36177d574c5e8f2212eac6a2d6d02204",
+  "config": {
+    "reciprocalRankK": 8,
+    "topK": 3,
+    "weights": {
+      "dense": "3/4",
+      "lexical": "1/4"
+    }
+  },
+  "indexedRecords": 6,
+  "metrics": {
+    "answerable": 18,
+    "challengeIdentifierCases": 6,
+    "correctHybridAbstentions": 10,
+    "hitAt3": {
+      "dense": 14,
+      "hybrid": 18,
+      "lexical": 14
+    },
+    "naturalLanguageHitAt3": {
+      "dense": 12,
+      "hybrid": 12,
+      "lexical": 8
+    },
+    "top1": {
+      "dense": 14,
+      "hybrid": 18,
+      "lexical": 14
+    },
+    "totalAbstentionCases": 10,
+    "unguardedWouldReturnOnAbstentionCases": 7
+  },
+  "schemaVersion": 1,
+  "scope": "synthetic-offline-only"
+}

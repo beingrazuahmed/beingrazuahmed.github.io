@@ -1,0 +1,41 @@
+name: Phase 18.10 offline synthetic hybrid retrieval
+on:
+  push:
+    branches: [main, phase-18-10-hybrid-fixture]
+    paths:
+      - '.github/workflows/phase18-10-hybrid-fixture.yml'
+      - 'docs/PHASE18-10-HYBRID-FIXTURE.md'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'scripts/check-ask-source-policy.py'
+      - 'scripts/phase18-8-metadata-intake.py'
+      - 'scripts/phase18-9-synthetic-index.py'
+      - 'scripts/phase18-10-hybrid-fixture.py'
+      - 'quality-artifacts/phase18-9-synthetic-index.json'
+      - 'quality-artifacts/phase18-10-hybrid-fixture.json'
+      - 'documents/data-hub-intake-v1.json'
+      - 'documents/data-hub-v1.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Reproduce both synthetic reports and verify policy boundaries
+        run: |
+          python3 scripts/check-ask-source-policy.py
+          python3 scripts/check-public-boundary.py
+          python3 scripts/phase18-8-metadata-intake.py --check
+          python3 scripts/phase18-9-synthetic-index.py --check
+          python3 scripts/phase18-10-hybrid-fixture.py --check
+          status=0
+          python3 scripts/phase18-10-hybrid-fixture.py --corpus documents/data-hub-v1.json >"${RUNNER_TEMP}/phase1810-denial.log" 2>&1 || status=$?
+          test "$status" = 2
+          grep -F 'unrecognized arguments: --corpus' "${RUNNER_TEMP}/phase1810-denial.log"
