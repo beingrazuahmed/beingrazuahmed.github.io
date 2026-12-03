@@ -77,6 +77,14 @@
 <li><a href="documents/reproducibility-index-v1.json" download>Download the public reproducibility index (.json)</a></li>
 <li><a href="research-catalogue.html#catalogue-downloads">Citation and catalogue downloads</a></li></ul>
 </section>
+<hr>
+<section id="verify-downloads" aria-labelledby="verify-heading">
+<h2 id="verify-heading">Verify public downloads</h2>
+<p>Check a downloaded file against its SHA-256 checksum. The manifest also records which portfolio sources produced each copy and where to find the authoritative external record.</p>
+<ul><li><a href="documents/research-preservation-manifest-v1.json" download>Download the provenance manifest (.json)</a></li>
+<li><a href="documents/research-downloads-sha256.txt" download>Download the SHA-256 checksums (.txt)</a></li></ul>
+<p>For a batch check, put the six listed files and the checksum file in one folder, then run <code>sha256sum -c research-downloads-sha256.txt</code>. These checksums cover public exports only, not publisher files, research inputs, or the whole site.</p>
+</section>
 </main>
 <footer><a href="research-relationships.html">Research relationships</a> · <a href="privacy.html">Privacy</a></footer>
 </body></html>

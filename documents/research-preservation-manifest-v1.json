@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "hashAlgorithm": "SHA-256",
+  "steward": "Md. Razu Ahmed",
+  "scope": "Six approved local public metadata and synthetic-report downloads only",
+  "identityNote": "Stewardship records catalogue responsibility; it does not establish copyright ownership",
+  "preservation": {
+    "repository": "https://github.com/beingrazuahmed/beingrazuahmed.github.io",
+    "localRule": "Keep canonical source files under version control and regenerate public derivatives after review",
+    "externalRule": "Preserve references and version identifiers; do not mirror restricted or publisher originals",
+    "independentBackup": false
+  },
+  "sources": {
+    "coursework-data.js": "66aa23a384f333e0429bcfe6c6f5206fb53143ceba502d7a719e2b94733f2135",
+    "data.js": "14efa39896e496d73b49cf9a7aad5f26aecf15ca57a9803bd5cf351f0ae8d829",
+    "docs/phase17-11-ask-source-policy.json": "b5bbb859d8fef6b05d8feaf33ab48853c3f0a6193ce16505b27744dbd1ffe92e",
+    "documents/data-hub-v1.json": "185a0f558a6f654c6e837c1ab492d451052329a259b1ad48ef452540cae57231",
+    "extra-data.js": "6ef644409f91da217276721c6b3b19075d2ce523bfb623329b1e365fcacaaed7",
+    "publications.html": "b56aef95fb0d785b52ec174c46a3b7f71159ec1b42796d1d0ba6482b43b5d558",
+    "quality-artifacts/phase18-29-scientific-computing.json": "e5305a2aafaed7e55169023120d0f582dcb1a65fd1bc94b2fb81fc786a8329d4",
+    "scripts/data-hub-v1.cjs": "bbce136d218740e7d85da00b47c54b51178654d2d980ef5e728b2b0c54b60fbe",
+    "scripts/phase18-29-scientific-computing.py": "afd0ff4f45b7c736f63b5b04d29b7c6ecc284911bc0ead6c56783d2eace17028",
+    "scripts/phase19-4-citation-exports.cjs": "d066770036e83db175884d0993bc65be54df528ca3b3a7075546f084db071ed7",
+    "scripts/phase19-5-reproducibility.cjs": "573c40b9df3c4eec52104a75828ef57c947039a41fe714a00604f962c46a84ef",
+    "v2-data.js": "29dbad1a3987230bbdb42f31dda5069f9510f610664eaf82787645bfe93f6f0b"
+  },
+  "files": [
+    {
+      "filename": "data-hub-v1.json",
+      "path": "documents/data-hub-v1.json",
+      "mediaType": "application/json",
+      "kind": "Public reference metadata",
+      "bytes": 5194,
+      "sha256": "185a0f558a6f654c6e837c1ab492d451052329a259b1ad48ef452540cae57231",
+      "sourceFiles": [
+        "data.js",
+        "extra-data.js",
+        "coursework-data.js",
+        "v2-data.js",
+        "docs/phase17-11-ask-source-policy.json",
+        "scripts/data-hub-v1.cjs"
+      ]
+    },
+    {
+      "filename": "research-catalogue.csv",
+      "path": "documents/research-catalogue.csv",
+      "mediaType": "text/csv",
+      "kind": "Public catalogue export",
+      "bytes": 2599,
+      "sha256": "306744e2e484ffd474b42d8e68ac2b6732fea27be4246a3a3303a46619e316b2",
+      "sourceFiles": [
+        "documents/data-hub-v1.json",
+        "data.js",
+        "v2-data.js",
+        "scripts/phase19-4-citation-exports.cjs"
+      ]
+    },
+    {
+      "filename": "research-citations.bib",
+      "path": "documents/research-citations.bib",
+      "mediaType": "application/x-bibtex",
+      "kind": "Bibliographic export",
+      "bytes": 1761,
+      "sha256": "085b1dfe3a7dd2ec994c147e94ecd81530bd035322c115e601763653c50447f4",
+      "sourceFiles": [
+        "documents/data-hub-v1.json",
+        "data.js",
+        "v2-data.js",
+        "scripts/phase19-4-citation-exports.cjs"
+      ]
+    },
+    {
+      "filename": "research-citations.csl.json",
+      "path": "documents/research-citations.csl.json",
+      "mediaType": "application/json",
+      "kind": "Bibliographic export",
+      "bytes": 2913,
+      "sha256": "3e479c274acc9ae2a581b3f1ab136604c663c06ca6ff08d35df2c07f6cd30e88",
+      "sourceFiles": [
+        "documents/data-hub-v1.json",
+        "data.js",
+        "v2-data.js",
+        "scripts/phase19-4-citation-exports.cjs"
+      ]
+    },
+    {
+      "filename": "reproducibility-index-v1.json",
+      "path": "documents/reproducibility-index-v1.json",
+      "mediaType": "application/json",
+      "kind": "Public discovery index",
+      "bytes": 4996,
+      "sha256": "a47ee7e8b2607f54b1cd73dc4c5179bb440eaf6590f42b2735b0eedf9b5cfc11",
+      "sourceFiles": [
+        "documents/data-hub-v1.json",
+        "v2-data.js",
+        "docs/phase17-11-ask-source-policy.json",
+        "quality-artifacts/phase18-29-scientific-computing.json",
+        "scripts/phase19-5-reproducibility.cjs"
+      ]
+    },
+    {
+      "filename": "phase18-29-scientific-computing.json",
+      "path": "quality-artifacts/phase18-29-scientific-computing.json",
+      "mediaType": "application/json",
+      "kind": "Invented-fixture test report",
+      "bytes": 2852,
+      "sha256": "e5305a2aafaed7e55169023120d0f582dcb1a65fd1bc94b2fb81fc786a8329d4",
+      "sourceFiles": [
+        "scripts/phase18-29-scientific-computing.py",
+        "publications.html"
+      ]
+    }
+  ],
+  "externalReferences": [
+    {
+      "id": "mra:bmc-dengue-article",
+      "kind": "publisher-article",
+      "identifier": "10.1186/s12889-026-30204-3",
+      "version": null,
+      "source": "https://link.springer.com/article/10.1186/s12889-026-30204-3",
+      "allowedUse": "reference_metadata",
+      "rights": {
+        "notice": "CC BY 4.0",
+        "evidence": "https://link.springer.com/article/10.1186/s12889-026-30204-3",
+        "note": "Article notice only; check separate figure credits. Data, maps, and code have different terms."
+      },
+      "originalHandling": "Keep canonical original at its cited source; no original copy in this bundle"
+    },
+    {
+      "id": "mra:cafeteria-dataset-v2",
+      "kind": "dataset-record",
+      "identifier": "10.17632/fn6yhzjz83.2",
+      "version": "2",
+      "source": "https://data.mendeley.com/datasets/fn6yhzjz83/2",
+      "allowedUse": "reference_metadata",
+      "rights": {
+        "notice": "CC BY 4.0",
+        "evidence": "https://data.mendeley.com/datasets/fn6yhzjz83/2",
+        "note": "Version 2 record, not a permit to import the images or annotations into Ask Razu."
+      },
+      "originalHandling": "Keep canonical original at its cited source; no original copy in this bundle"
+    },
+    {
+      "id": "mra:cafeteria-public-article",
+      "kind": "publisher-article",
+      "identifier": "10.1016/j.dib.2026.113262",
+      "version": null,
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13629197/",
+      "allowedUse": "reference_metadata",
+      "rights": {
+        "notice": "CC BY 4.0",
+        "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13629197/",
+        "note": "Article notice only; verify separately credited components and do not substitute the dataset license."
+      },
+      "originalHandling": "Keep canonical original at its cited source; no original copy in this bundle"
+    },
+    {
+      "id": "mra:dengue-code-deposit",
+      "kind": "software-record",
+      "identifier": "10.5281/zenodo.23928401",
+      "version": null,
+      "source": "https://doi.org/10.5281/zenodo.23928401",
+      "allowedUse": "reference_metadata",
+      "rights": {
+        "notice": "MIT",
+        "evidence": "https://zenodo.org/api/records/23928401",
+        "note": "Deposited code only. Does not transfer rights in article figures or access to surveillance inputs."
+      },
+      "originalHandling": "Keep canonical original at its cited source; no original copy in this bundle"
+    },
+    {
+      "id": "mra:portfolio-research",
+      "kind": "portfolio-page",
+      "identifier": null,
+      "version": null,
+      "source": "https://beingrazuahmed.github.io/research.html",
+      "allowedUse": "reference_metadata",
+      "rights": {
+        "notice": null,
+        "evidence": null,
+        "note": "Original owner-held portfolio material is reserved. This policy does not grant a content reuse or training license."
+      },
+      "originalHandling": "Keep canonical original at its cited source; no original copy in this bundle"
+    }
+  ]
+}
