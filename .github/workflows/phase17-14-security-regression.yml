@@ -10,6 +10,8 @@ on:
       - 'scripts/check-ask-source-policy.py'
       - 'scripts/check-workflow-advisories.py'
       - 'scripts/check-research-file-provenance.py'
+      - 'scripts/portfolio-integrity.cjs'
+      - 'terms.html'
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,6 +30,7 @@ jobs:
         run: |
           git diff --check
           node scripts/portfolio.mjs check
+          node scripts/portfolio-integrity.cjs
           node scripts/check-optimized-assets.cjs --required
           node scripts/check-critical-css.cjs --required
           node scripts/phase17-2-csp.cjs --static

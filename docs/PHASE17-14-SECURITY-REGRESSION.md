@@ -1,6 +1,6 @@
 # Phase 17.14: Portfolio security regression and dependency review
 
-Baseline: `65d93ed9084db3079896609a1afdebec99bcaf79`. This is a scoped acceptance checkpoint, not a penetration test or security certification. It does not enable an LLM, ingest material, change production pages, permissions, analytics settings, or add a polling schedule.
+Baseline: `65d93ed9084db3079896609a1afdebec99bcaf79`. This is a scoped acceptance checkpoint, not a penetration test or security certification. It does not enable an LLM, ingest material, change visitor-facing page content, permissions, analytics settings, or add a polling schedule.
 
 ## Retained checks
 
@@ -15,4 +15,4 @@ Baseline: `65d93ed9084db3079896609a1afdebec99bcaf79`. This is a scoped acceptanc
 - **PostCSS 8.5.34** round-tripped the two canonical stylesheets byte-for-byte, and **Terser 5.51.4** minified and parsed the canonical renderer in an isolated check. Those are smoke checks, not full compatible-release evidence. Keep the older generation pins until a complete regenerated candidate is tested across routes and failure modes.
 - OSV did not return matches for the four screened replacement versions at the prior check. That is not an assurance about transitive dependencies, binaries, or future advisories. Retain the Phase 17.13 monitoring results rather than marking all remaining pins resolved.
 
-The public site is unchanged by this checkpoint. Outstanding work includes the permissions pilot from Phase 17.1 on its review branch, remaining build-tool upgrades, site-wide security header limitations on the current host, and per-asset rights items that need evidence. Phase 18.1 can start with an audit of the existing browser-local assistant and a public baseline; the next phase does not authorize connecting an LLM, private sources, or services.
+The visible public site is unchanged by this checkpoint. The broader production audit found a missing social-preview title on the terms page; the title and related share metadata are now present, and this matrix runs the same integrity check to catch recurrence. Outstanding work includes the permissions pilot from Phase 17.1 on its review branch, remaining build-tool upgrades, site-wide security header limitations on the current host, and per-asset rights items that need evidence. Phase 18.1 can start with an audit of the existing browser-local assistant and a public baseline; the next phase does not authorize connecting an LLM, private sources, or services.
