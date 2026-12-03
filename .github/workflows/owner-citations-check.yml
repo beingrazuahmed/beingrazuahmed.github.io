@@ -60,5 +60,5 @@ jobs:
           node --check scripts/check-owner-citations.cjs
           node scripts/check-optimized-assets.cjs
 
-      - name: Test 45 pages and published reference panels
+      - name: Test portfolio pages and published reference panels
         run: node scripts/check-owner-citations.cjs

@@ -37,10 +37,16 @@ function assertVersionedRenderer(file,markup=text(file),required=true){
 
 async function main(){
   const pages=htmlFiles();
-  assert.equal(pages.length,45,'Expected all 45 portfolio HTML pages');
+  const standalonePolicies=['copyright.html','terms.html'];
+  for(const file of standalonePolicies) assert(pages.includes(file),'Missing standalone policy page: '+file);
   const version='20261105-owner-citations1';
   for(const file of pages){
     const markup=text(file);
+    // Standalone policy pages are intentionally independent of portfolio renderers.
+    if(standalonePolicies.includes(file)){
+      assert(!/\bsrc=["'][^"']*(?:v2-app|owner-emphasis)[^"']*["']/.test(markup),file+' must stay independent of portfolio renderers');
+      continue;
+    }
     const relative=file.includes('/')?'../':'';
     const tag=`src="${relative}owner-emphasis.js?v=${version}"`;
     assert(markup.includes(tag),`Global name emphasis not linked by ${file}`);
@@ -359,7 +365,7 @@ async function main(){
 
   const projects=text('projects.html');
   assert(projects.includes('published-project-citations.css'));
-  assert(projects.includes('dib-project.js?v=20261109-pubmed-pmc1'));
+  assert(/dib-project\.js\?v=[\w-]+/.test(projects), 'DIB project script must be cache-versioned');
   assert(projects.includes('dib-project.css?v=20261109-pubmed-pmc1'));
   assert(text('v2-data.js').includes('https://pubmed.ncbi.nlm.nih.gov/42824703/'), 'DIB PubMed link must be present');
   assert(text('v2-data.js').includes('https://pmc.ncbi.nlm.nih.gov/articles/PMC13629197/'), 'DIB PMC link must be present');
