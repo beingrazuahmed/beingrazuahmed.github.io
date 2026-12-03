@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "phase": "22.4",
+  "scope": "Offline source, index and provider-policy verification. No automatic refresh or external source check.",
+  "asOf": "2026-12-03",
+  "manualSourceObservationOn": "2026-12-03",
+  "reviewWindowDays": 30,
+  "observationAge": {
+    "status": "within-review-window",
+    "ageDays": 0
+  },
+  "sourceApprovalAge": {
+    "status": "within-review-window",
+    "ageDays": 0
+  },
+  "verifiedSourcesSummary": {
+    "approvedPublicReferences": 5,
+    "directObservations": 4,
+    "alternateRegistryObservations": 1
+  },
+  "releaseAssetsSha256": {
+    "docs/phase17-11-ask-source-policy.json": "b5bbb859d8fef6b05d8feaf33ab48853c3f0a6193ce16505b27744dbd1ffe92e",
+    "docs/phase18-20-model-registry.json": "d59cfb231770cf7269749f33a71bd1d159db74ff15d1177c3d27d45ec8852f40",
+    "docs/phase18-21-governance.json": "c1ee34d6812567b3e3370081a3b79f79d64b92e30d639e022d2a0754384093f1",
+    "docs/phase18-23-public-core.json": "7c3072e58271fbd47e44a85e1190045adcbad395fbd9406fedbb08abe34b3c12",
+    "docs/phase18-27-workspace-policy.json": "de00fbeb7a0b1ff78ab8a2675377357943d89643b7e03f8f82cf0b9c9c8d4cda",
+    "documents/data-hub-intake-v1.json": "b5299e0871198624545c4e36a7ccddba63336fd4d35c62a13291d0224ad1fe09",
+    "documents/data-hub-v1.json": "a26730ece8e77bc248356a7e012ff861532c237e88cae4b32fc33724a9b1642d",
+    "documents/research-discovery-v1.json": "555d783a7cc9d60242260e3b1517da475d6ecbb8d31c46b9316d8351a7e7a295",
+    "quality-artifacts/phase18-19-source-freshness.json": "41025a7f190a7c308f2131bbded573d995581ddff306e6fde87deccf604f15e7",
+    "quality-artifacts/phase20-2-identifier-receipt.json": "c8f7547ac4e63279ad3c2570404eb9ff4eb4f39be5f1c24e8d714566a38c17c3",
+    "quality-artifacts/phase20-7-source-observations.json": "c285be5cbc2d2ef8143fb0be01a96dff3666499ddaa98585663afe47ca83b6c4",
+    "research-discovery.html": "b059718582fec853e1ceeb2cf0439c431f22a8564134d6119935c8893ca7322a"
+  },
+  "activeServingMode": "browser-only curated public metadata and static links",
+  "fixtureModelEvaluation": "offline only; not a deployment authorization",
+  "externalProviderEnabled": false,
+  "automaticSyncEnabled": false,
+  "budgetCents": 0,
+  "rejectedFixtures": [
+    "embedded-index-drift",
+    "matching-but-outdated-index-copies",
+    "duplicate-index-record",
+    "outdated-intake-digest",
+    "unapproved-source",
+    "restricted-source",
+    "software-version-prefix",
+    "ambiguous-version-observation",
+    "provider-deployment",
+    "external-provider-connection",
+    "automatic-sync-removed-from-deny-list"
+  ],
+  "note": "A dated observation does not prove current reachability, index ranking, new publication status or provider availability."
+}

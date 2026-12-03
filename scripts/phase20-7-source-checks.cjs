@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
 const root=path.join(__dirname,'..'), read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const json=f=>JSON.parse(read(f)),site='https://beingrazuahmed.github.io/', page='research-source-checks.html';
+const {reportedVersion}=require('./exact-source-version.cjs');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const catalogue=json('documents/data-hub-v1.json').records;
 const receipt=json('quality-artifacts/phase20-7-source-observations.json');
@@ -25,10 +26,10 @@ const rows=receipt.records.map((obs,i)=>{
     assert.equal(url.href,'https://api.crossref.org/works/'+c.identifiers.doi);
   }else if(c.kind==='software-record'){
     assert.equal(url.href,c.rights.evidenceUrl);
-    assert(obs.detail.includes(c.identifiers.version));
+    assert.equal(reportedVersion(obs.detail),c.identifiers.version,'software observation version does not match exactly');
   }else{
     assert.equal(url.href,source.href);
-    if(c.identifiers.version)assert(obs.detail.includes('version '+c.identifiers.version));
+    if(c.identifiers.version)assert.equal(reportedVersion(obs.detail),c.identifiers.version,'observation version does not match exactly');
   }
   return {obs,c};
 });

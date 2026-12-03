@@ -1,0 +1,51 @@
+name: Phase 22.4 public index and provider lifecycle
+on:
+  push:
+    branches: [main, phase-22-4-index-lifecycle]
+    paths:
+      - '.github/workflows/phase22-4-index-lifecycle.yml'
+      - 'scripts/phase22-4-index-release.cjs'
+      - 'scripts/exact-source-version.cjs'
+      - 'scripts/phase20-7-source-checks.cjs'
+      - 'quality-artifacts/phase22-4-public-index-release.json'
+      - 'docs/PHASE22-4-PUBLIC-INDEX-LIFECYCLE.md'
+      - 'research-discovery.html'
+      - 'documents/data-hub-v1.json'
+      - 'documents/research-discovery-v1.json'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'docs/phase18-20-model-registry.json'
+      - 'docs/phase18-21-governance.json'
+      - 'docs/phase18-23-public-core.json'
+      - 'docs/phase18-27-workspace-policy.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  index_lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Verify release lineage, policy and historical evidence
+        run: |
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          python3 -I scripts/phase18-19-source-freshness.py --check
+          node scripts/phase20-8-acceptance.cjs --check
+          node scripts/phase22-4-index-release.cjs --check
+          git diff --exit-code
+      - name: Replay Finder and Ask fallback without external services
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps --only-shell chromium
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"$RUNNER_TEMP/phase224-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/research-discovery.html >/dev/null
+          node scripts/phase20-6-discovery-browser.cjs
+          node scripts/phase18-36-recovery-browser.cjs
