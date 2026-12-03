@@ -1,0 +1,39 @@
+name: Phase 18.2 public Data Hub
+on:
+  push:
+    branches: [main, phase-18-2-data-hub]
+    paths:
+      - 'data.js'
+      - 'extra-data.js'
+      - 'coursework-data.js'
+      - 'v2-data.js'
+      - 'research.html'
+      - 'resources.html'
+      - 'publications.html'
+      - 'documents/data-hub-v1.json'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'docs/PHASE18-2-DATA-HUB.md'
+      - 'scripts/data-hub-v1.cjs'
+      - 'scripts/check-ask-source-policy.py'
+      - 'scripts/check-public-boundary.py'
+      - '.github/workflows/phase18-2-data-hub.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Check approval, lineage and generated export
+        run: |
+          python3 scripts/check-ask-source-policy.py
+          node scripts/data-hub-v1.cjs --check
+          python3 scripts/check-public-boundary.py
+          node scripts/portfolio-integrity.cjs

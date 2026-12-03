@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "mode": "public-metadata-reference",
+  "records": [
+    {
+      "id": "mra:bmc-dengue-article",
+      "kind": "publisher-article",
+      "title": "Nationwide Evaluation of District-Informed Bottom-Up and Direct National Approaches for One-Week-Ahead Forecasting of Dengue Hospital Admissions in Bangladesh",
+      "status": "published",
+      "visibility": "public",
+      "identifiers": {
+        "doi": "10.1186/s12889-026-30204-3",
+        "version": null
+      },
+      "portfolioUrl": "https://beingrazuahmed.github.io/publications.html#output-dengue-forecast",
+      "stewardship": {
+        "catalogue": "Md. Razu Ahmed"
+      },
+      "lineage": {
+        "sourceId": "bmc-dengue-article",
+        "sourceUrl": "https://link.springer.com/article/10.1186/s12889-026-30204-3",
+        "policyReviewedOn": "2026-12-03",
+        "canonicalId": "dengue-forecast"
+      },
+      "rights": {
+        "allowedUse": "reference_metadata",
+        "statedLicense": "CC BY 4.0",
+        "evidenceUrl": "https://link.springer.com/article/10.1186/s12889-026-30204-3",
+        "note": "Article notice only; check separate figure credits. Data, maps, and code have different terms."
+      }
+    },
+    {
+      "id": "mra:cafeteria-dataset-v2",
+      "kind": "dataset-record",
+      "title": "PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations",
+      "status": "published",
+      "visibility": "public",
+      "identifiers": {
+        "doi": "10.17632/fn6yhzjz83.2",
+        "version": "2"
+      },
+      "portfolioUrl": "https://beingrazuahmed.github.io/publications.html#output-pust-cafeteria-dataset",
+      "stewardship": {
+        "catalogue": "Md. Razu Ahmed"
+      },
+      "lineage": {
+        "sourceId": "cafeteria-dataset-v2",
+        "sourceUrl": "https://data.mendeley.com/datasets/fn6yhzjz83/2",
+        "policyReviewedOn": "2026-12-03",
+        "canonicalId": "pust-cafeteria-dataset"
+      },
+      "rights": {
+        "allowedUse": "reference_metadata",
+        "statedLicense": "CC BY 4.0",
+        "evidenceUrl": "https://data.mendeley.com/datasets/fn6yhzjz83/2",
+        "note": "Version 2 record, not a permit to import the images or annotations into Ask Razu."
+      }
+    },
+    {
+      "id": "mra:cafeteria-public-article",
+      "kind": "publisher-article",
+      "title": "PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations",
+      "status": "published",
+      "visibility": "public",
+      "identifiers": {
+        "doi": "10.1016/j.dib.2026.113262",
+        "version": null
+      },
+      "portfolioUrl": "https://beingrazuahmed.github.io/publications.html#output-dib",
+      "stewardship": {
+        "catalogue": "Md. Razu Ahmed"
+      },
+      "lineage": {
+        "sourceId": "cafeteria-public-article",
+        "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13629197/",
+        "policyReviewedOn": "2026-12-03",
+        "canonicalId": "dib"
+      },
+      "rights": {
+        "allowedUse": "reference_metadata",
+        "statedLicense": "CC BY 4.0",
+        "evidenceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13629197/",
+        "note": "Article notice only; verify separately credited components and do not substitute the dataset license."
+      }
+    },
+    {
+      "id": "mra:dengue-code-deposit",
+      "kind": "software-record",
+      "title": "Nationwide dengue forecasting (analysis code)",
+      "status": "public-deposit",
+      "visibility": "public",
+      "identifiers": {
+        "doi": "10.5281/zenodo.23928401",
+        "version": null
+      },
+      "portfolioUrl": "https://beingrazuahmed.github.io/resources.html#open-science",
+      "stewardship": {
+        "catalogue": "Md. Razu Ahmed"
+      },
+      "lineage": {
+        "sourceId": "dengue-code-deposit",
+        "sourceUrl": "https://doi.org/10.5281/zenodo.23928401",
+        "policyReviewedOn": "2026-12-03",
+        "canonicalId": "dengue-code"
+      },
+      "rights": {
+        "allowedUse": "reference_metadata",
+        "statedLicense": "MIT",
+        "evidenceUrl": "https://zenodo.org/api/records/23928401",
+        "note": "Deposited code only. Does not transfer rights in article figures or access to surveillance inputs."
+      }
+    },
+    {
+      "id": "mra:portfolio-research",
+      "kind": "portfolio-page",
+      "title": "Research",
+      "status": "public-page",
+      "visibility": "public",
+      "identifiers": {
+        "doi": null,
+        "version": null
+      },
+      "portfolioUrl": "https://beingrazuahmed.github.io/research.html",
+      "stewardship": {
+        "catalogue": "Md. Razu Ahmed"
+      },
+      "lineage": {
+        "sourceId": "portfolio-research",
+        "sourceUrl": "https://beingrazuahmed.github.io/research.html",
+        "policyReviewedOn": "2026-12-03",
+        "canonicalId": null
+      },
+      "rights": {
+        "allowedUse": "reference_metadata",
+        "statedLicense": null,
+        "evidenceUrl": null,
+        "note": "Original owner-held portfolio material is reserved. This policy does not grant a content reuse or training license."
+      }
+    }
+  ]
+}
