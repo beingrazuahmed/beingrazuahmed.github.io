@@ -5,7 +5,7 @@
     "terser": "5.39.0"
   },
   "sources": {
-    "v2-app.js": "26faf55d7705be8168abeac8e0a90394b9ac22b1c5e97a14639aff4955e50f2a",
+    "v2-app.js": "3e6557ecbf95b273984ed17134fd271d8fc92e215161db096585571d271ac45f",
     "v2.css": "31ffc14f7b2984d34e47ef7f59f1997313587c7721256a44d80c8c24d9277490",
     "v2-extra.css": "47ee4f832efeb875e6f4586b3597157cc9bf1453c760fc31669b0b3657202018",
     "scripts/optimization-experiment.cjs": "fd500dea64fac49507dbffdd79cc756dae868c28d747f3e16c3c3728686351de",
@@ -42,11 +42,11 @@
       "source": "v2-app.js",
       "route": "index.html",
       "output": "v2-app.home.optimized.js",
-      "sourceBytes": 395808,
-      "esbuildOnlyBytes": 353161,
+      "sourceBytes": 396560,
+      "esbuildOnlyBytes": 353460,
       "deepPrune": true,
-      "outputBytes": 82149,
-      "sha256": "9368886538a5cd61a01e0c4a57e38afd3bc8012a6cd4b4642ac8237b95395034",
+      "outputBytes": 82448,
+      "sha256": "d4d32834ec3edb4de6588cbb26c00110d7467376b73dc510e22175334544105c",
       "warnings": [],
       "portableFeatureYield": false
     },
@@ -54,11 +54,11 @@
       "source": "v2-app.js",
       "route": "publications.html",
       "output": "v2-app.publications.optimized.js",
-      "sourceBytes": 395808,
-      "esbuildOnlyBytes": 353579,
+      "sourceBytes": 396560,
+      "esbuildOnlyBytes": 353878,
       "deepPrune": true,
-      "outputBytes": 66089,
-      "sha256": "a77bbe18cd262df91cf473b0a7145d574b412f0b950c5103ba06fb836da1e0a7",
+      "outputBytes": 66388,
+      "sha256": "dd9789d4297b1f4eec1424aa894e228c3d71e21e7319bd3a43d800e5b9b577c0",
       "warnings": [],
       "portableFeatureYield": true
     },
@@ -66,11 +66,11 @@
       "source": "v2-app.js",
       "route": "dashboard-live.html",
       "output": "v2-app.dashboard.optimized.js",
-      "sourceBytes": 395808,
-      "esbuildOnlyBytes": 353576,
+      "sourceBytes": 396560,
+      "esbuildOnlyBytes": 353875,
       "deepPrune": true,
-      "outputBytes": 58163,
-      "sha256": "e7b734f4eb04a2b83cafaded36bbc4b53452bd3d954b0bfc7cc08c0ac37d64cc",
+      "outputBytes": 58462,
+      "sha256": "53d7be2427ac9f904041001728c30fbd401b7bea9fa08d007d616c75c86ae3c4",
       "warnings": [],
       "portableFeatureYield": true
     }
@@ -206,10 +206,10 @@
     "route": "network.html",
     "source": "v2-app.js",
     "output": "v2-app.network.optimized.js",
-    "sha256": "eeb9ed40b4d83a947446a4f1a4c56d1ff729e5003045b777744555bc3b484a13",
-    "sourceBytes": 395808,
-    "outputBytes": 47139,
-    "sourceGzipBytes": 97642,
-    "gzipBytes": 15703
+    "sha256": "5dbbecad23cf089ad086f41b378a20348000b7d5ccfa3bb75d66ddaf3aef6ce2",
+    "sourceBytes": 396560,
+    "outputBytes": 47438,
+    "sourceGzipBytes": 97852,
+    "gzipBytes": 15802
   }
 }
