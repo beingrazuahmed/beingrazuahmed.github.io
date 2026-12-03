@@ -1,0 +1,61 @@
+name: Phase 16.18 integrated display regression
+on:
+  push:
+    branches: [phase-16-18-display-regression]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact baseline and retain earlier feature contracts
+        run: |
+          git merge-base --is-ancestor eb9229c2af52f82304036962dbf257b4f07deff8 HEAD
+          git diff --check eb9229c2af52f82304036962dbf257b4f07deff8 HEAD
+          test -z "$(git diff --name-only eb9229c2af52f82304036962dbf257b4f07deff8 HEAD -- . ':(exclude)scripts/phase16-18-display-regression.cjs' ':(exclude).github/workflows/phase16-18-display-regression.yml' ':(exclude)docs/PHASE16-17-SCIENTIFIC-3D.md' ':(exclude)docs/PHASE16-18-DISPLAY-REGRESSION.md')"
+          node --check scripts/phase16-18-display-regression.cjs
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node scripts/phase16-15-motion-schedule.cjs
+          PHASE1616_STATIC=1 node scripts/phase16-16-scientific-graphics.cjs
+          PHASE1617_STATIC=1 node scripts/phase16-17-scientific-3d.cjs
+  regression:
+    needs: static-contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+        profile: ['desktop-keyboard', 'touch', 'slow-touch', 'forced-keyboard']
+    env:
+      PHASE1618_ENGINE: ${{ matrix.engine }}
+      PHASE1618_PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test dependencies
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3
+          npx playwright install --with-deps "$PHASE1618_ENGINE"
+      - name: Check key journeys and collect regression evidence
+        run: |
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >/tmp/phase1618-server.log 2>&1 &
+          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:8765/ >/dev/null
+          node scripts/phase16-18-display-regression.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression-${{ matrix.engine }}-${{ matrix.profile }}
+          path: quality-artifacts/
+          if-no-files-found: warn
