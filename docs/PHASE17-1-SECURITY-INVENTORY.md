@@ -24,3 +24,9 @@ Re-run `python3 scripts/phase17-1-security-inventory.py --self-test` and the inv
 Next: confirm the protected-branch and deployment settings, then review whether direct production-writing jobs can generate branch-only output without disrupting publishing. Pick one candidate workflow for a guarded pilot. Separately check content classification and permitted integrations before advancing. No GitHub settings, production files, access grants or tracking were changed in this step.
 
 References: [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use) and [GitHub token permissions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication).
+
+## First write-path pilot: annual report
+
+The annual report is a useful first pilot because report generation and publication were combined. On this audit branch, the workflow runs with read-only contents permissions, does not persist checkout credentials, and has no commit or push step. It generates and validates the same public report, packages only the four allowed report files, records the source revision, and emits checksums and previews for review. A candidate artifact does not update the dated public report.
+
+Acceptance: reproduce the initial inventory, confirm that this workflow drops from the declared write and direct-production-push sets, obtain a successful build and checksum check, and visually review the resulting report before electing to adopt the pilot. Keep the main-branch rules and all other publishing jobs unchanged during evaluation.
