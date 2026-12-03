@@ -1,0 +1,5 @@
+Contact: mailto:razuahmed038@gmail.com
+Expires: 2027-06-03T00:00:00Z
+Preferred-Languages: en
+Canonical: https://beingrazuahmed.github.io/.well-known/security.txt
+Policy: https://beingrazuahmed.github.io/terms.html#security-reporting
