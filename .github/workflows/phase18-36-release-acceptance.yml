@@ -1,0 +1,45 @@
+name: Phase 18.36 exact release acceptance
+on:
+  push:
+    branches: [main, phase-18-36-release-acceptance]
+    paths:
+      - '.github/workflows/phase18-36-release-acceptance.yml'
+      - 'docs/PHASE18-36-RELEASE-ACCEPTANCE.md'
+      - 'scripts/phase18-36-release-acceptance.cjs'
+      - 'scripts/phase18-36-recovery-browser.cjs'
+      - 'quality-artifacts/phase18-36-release-acceptance.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Check exact bytes and public boundaries
+        run: |
+          node scripts/phase18-36-release-acceptance.cjs --check
+          node -e 'const r=require("./quality-artifacts/phase18-36-release-acceptance.json"); for(const n of Object.keys(r.sha256_by_file)) console.log(n)' >"$RUNNER_TEMP/acceptance-files"
+          xargs -d '\n' git diff --exit-code 3afed3e50e1473f19d0bd62f0099b049a9e2b82f HEAD -- <"$RUNNER_TEMP/acceptance-files"
+          python3 -I scripts/check-ask-source-policy.py
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/phase18-27-workspace-foundation.py --check
+          python3 -I scripts/phase18-35-integrated-trials.py --check
+      - name: Rehearse fallback and restoration in the browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps --only-shell chromium
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"$RUNNER_TEMP/phase1836-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ask-razu.html >/dev/null
+          node scripts/ask-local-voice.test.cjs
+          node scripts/phase18-23-public-core.cjs
+          node scripts/phase18-36-recovery-browser.cjs
