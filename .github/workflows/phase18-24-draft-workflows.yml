@@ -1,0 +1,36 @@
+name: Phase 18.24 offline draft workflows
+on:
+  push:
+    branches: [main, phase-18-24-draft-workflows]
+    paths:
+      - '.github/workflows/phase18-24-draft-workflows.yml'
+      - 'docs/PHASE18-24-DRAFT-WORKFLOWS.md'
+      - 'docs/phase18-24-workflow-templates.json'
+      - 'docs/phase18-21-governance.json'
+      - 'docs/phase18-13-fixture-releases.json'
+      - 'docs/ask-razu-fixture-prompts/**'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'documents/data-hub*'
+      - 'scripts/check-ask-source-policy.py'
+      - 'scripts/check-public-boundary.py'
+      - 'scripts/data-hub-v1.cjs'
+      - 'scripts/phase18-*.py'
+      - 'quality-artifacts/phase18-*.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Verify policy, approval boundaries and offline transitions
+        run: |
+          python3 scripts/check-ask-source-policy.py
+          python3 scripts/check-public-boundary.py
+          python3 scripts/phase18-17-citation-evidence.py --check
+          python3 scripts/phase18-21-governance.py --check
+          python3 scripts/phase18-24-draft-workflows.py --check

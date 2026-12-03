@@ -1,0 +1,199 @@
+{
+  "cases": [
+    {
+      "id": "citation-checklist:no-execution",
+      "outcome": false
+    },
+    {
+      "id": "citation-checklist:checklist-steps",
+      "outcome": 3
+    },
+    {
+      "id": "citation-checklist:verified-citations",
+      "outcome": 1
+    },
+    {
+      "id": "research-outline:no-execution",
+      "outcome": false
+    },
+    {
+      "id": "research-outline:checklist-steps",
+      "outcome": 3
+    },
+    {
+      "id": "research-outline:verified-citations",
+      "outcome": 2
+    },
+    {
+      "id": "portfolio-update-checklist:no-execution",
+      "outcome": false
+    },
+    {
+      "id": "portfolio-update-checklist:checklist-steps",
+      "outcome": 3
+    },
+    {
+      "id": "portfolio-update-checklist:verified-citations",
+      "outcome": 2
+    },
+    {
+      "id": "collaboration-prep:no-execution",
+      "outcome": false
+    },
+    {
+      "id": "collaboration-prep:checklist-steps",
+      "outcome": 3
+    },
+    {
+      "id": "collaboration-prep:verified-citations",
+      "outcome": 1
+    },
+    {
+      "id": "unknown-template",
+      "outcome": "invalid-draft"
+    },
+    {
+      "id": "no-unreviewed-source",
+      "outcome": "unapproved-reference"
+    },
+    {
+      "id": "duplicate-references",
+      "outcome": "invalid-references"
+    },
+    {
+      "id": "too-many-references",
+      "outcome": "invalid-references"
+    },
+    {
+      "id": "wrong-reference-type",
+      "outcome": "wrong-reference-kind"
+    },
+    {
+      "id": "no-free-form-request",
+      "outcome": "invalid-draft"
+    },
+    {
+      "id": "no-private-scope",
+      "outcome": "invalid-draft"
+    },
+    {
+      "id": "untrusted-actor",
+      "outcome": "denied"
+    },
+    {
+      "id": "cross-owner-view",
+      "outcome": null
+    },
+    {
+      "id": "equality-claim-is-not-identity",
+      "outcome": null
+    },
+    {
+      "id": "identical-draft-cannot-borrow-digest",
+      "outcome": "stale-draft"
+    },
+    {
+      "id": "malformed-review-clock",
+      "outcome": "invalid-clock"
+    },
+    {
+      "id": "deny-cross-owner-approval",
+      "outcome": "denied"
+    },
+    {
+      "id": "deny-owner-self-approval",
+      "outcome": "denied"
+    },
+    {
+      "id": "deny-shortcut-to-review",
+      "outcome": "invalid-transition"
+    },
+    {
+      "id": "deny-reviewer-execution",
+      "outcome": "operation-denied"
+    },
+    {
+      "id": "reviewed-draft",
+      "outcome": "approved-draft"
+    },
+    {
+      "id": "approval-is-not-execution",
+      "outcome": false
+    },
+    {
+      "id": "no-publishing-after-approval",
+      "outcome": "operation-denied"
+    },
+    {
+      "id": "approval-not-replayable",
+      "outcome": "invalid-transition"
+    },
+    {
+      "id": "revision-returns-to-draft",
+      "outcome": "draft"
+    },
+    {
+      "id": "old-approval-wont-transfer",
+      "outcome": "stale-draft"
+    },
+    {
+      "id": "revision-advances",
+      "outcome": 2
+    },
+    {
+      "id": "review-expires-at-boundary",
+      "outcome": "review-expired"
+    },
+    {
+      "id": "decline-closes",
+      "outcome": "declined"
+    },
+    {
+      "id": "decline-cannot-be-revised",
+      "outcome": "invalid-transition"
+    },
+    {
+      "id": "cancel-while-pending",
+      "outcome": "cancelled"
+    },
+    {
+      "id": "cancelled-approval-denied",
+      "outcome": "invalid-transition"
+    },
+    {
+      "id": "cancelled-state-stays-terminal-after-withdrawal",
+      "outcome": {
+        "status": "cancelled"
+      }
+    },
+    {
+      "id": "withdrawal-cannot-reopen-cancelled-task",
+      "outcome": "invalid-transition"
+    },
+    {
+      "id": "withdrawal-before-approval",
+      "outcome": "evidence-changed"
+    },
+    {
+      "id": "withdrawn-reference-not-exposed",
+      "outcome": {
+        "status": "evidence-changed"
+      }
+    },
+    {
+      "id": "withdrawn-draft-does-not-revive",
+      "outcome": "invalid-transition"
+    },
+    {
+      "id": "revision-drift-before-approval",
+      "outcome": "evidence-changed"
+    }
+  ],
+  "externalCalls": false,
+  "live": false,
+  "schemaVersion": 1,
+  "scope": "offline-draft-only",
+  "sideEffects": false,
+  "templateCount": 4,
+  "templateDigest": "a768e75f53e684b9d960d36db8135ffd5fc291cd89b800e4a89601993276798a"
+}
