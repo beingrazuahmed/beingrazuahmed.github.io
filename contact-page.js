@@ -19,6 +19,15 @@
     });
   }
   if(!form)return;
+  // Put the delivery disclosure before entry fields; keep the email alternative.
+  const notice=form.querySelector('.contact-form-note');
+  if(notice){
+    notice.id='contact-delivery-notice';
+    form.prepend(notice);
+    const descriptions=new Set((form.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean));
+    descriptions.add(notice.id);
+    form.setAttribute('aria-describedby',[...descriptions].join(' '));
+  }
   const status=document.getElementById('contactSubmissionStatus');
   const submit=form.querySelector('button[type="submit"]');
   const destination='razuahmed038@gmail.com';

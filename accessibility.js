@@ -87,6 +87,10 @@
       meta.content=getComputedStyle(root).getPropertyValue('--bg').trim()||(resolved==='dark'?'#06111d':'#f6fbff');
     });
   };
+  document.addEventListener('mra:reset-device-appearance',()=>{
+    transientSettings.clear();
+    applyAppearance();
+  });
   theme.addEventListener('change',()=>{store.setItem('mra-theme',theme.value);applyAppearance();});
   mode.addEventListener('change',()=>{store.setItem('mra-mode',mode.value);applyAppearance();});
   motion.addEventListener('change',()=>{store.setItem('mra-motion',motion.value);applyAppearance();});
