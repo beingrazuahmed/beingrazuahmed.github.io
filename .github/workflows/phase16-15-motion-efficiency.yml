@@ -1,0 +1,67 @@
+name: Phase 16.15 motion and resource efficiency display acceptance
+on:
+  push:
+    branches: [phase-16-15-motion-efficiency]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase1615-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  static-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preserve the accepted runtime
+        run: |
+          git merge-base --is-ancestor 83f341124a39c36eff3257eb9998797a266ccea7 HEAD
+          git diff --check 83f341124a39c36eff3257eb9998797a266ccea7 HEAD
+          test -z "$(git diff --name-only 83f341124a39c36eff3257eb9998797a266ccea7 HEAD -- . ':(exclude).github/workflows/phase16-15-motion-efficiency.yml' ':(exclude)docs/PHASE16-14-COLOR-CONTRAST.md' ':(exclude)docs/PHASE16-15-MOTION-EFFICIENCY.md' ':(exclude)scripts/phase16-15-motion-schedule.cjs' ':(exclude)scripts/phase16-10-display.cjs')"
+          node --check scripts/phase16-10-display.cjs
+          node scripts/phase16-15-motion-schedule.cjs
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+  display:
+    needs: static-contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+        profile: ['desktop-balanced', 'desktop-os-reduced', 'desktop-site-reduced', 'mobile-balanced']
+    env:
+      PHASE1615_MOTION: '1'
+      PHASE1610_ENGINE: ${{ matrix.engine }}
+      PHASE1610_PROFILE: ${{ matrix.profile }}
+      PORTFOLIO_TEST_ORIGIN: http://127.0.0.1:8765/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps "$PHASE1610_ENGINE"
+      - name: Serve the accepted runtime
+        run: |
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >/tmp/phase1615-server.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS --compressed http://127.0.0.1:8765/ >/dev/null
+          PORTFOLIO_GZIP_PORT=8765 node scripts/phase16-gzip-server-smoke.cjs
+      - name: Verify motion policy and resource evidence and interactions
+        run: node scripts/phase16-10-display.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: motion-${{ matrix.engine }}-${{ matrix.profile }}
+          path: quality-artifacts/
+          if-no-files-found: warn
