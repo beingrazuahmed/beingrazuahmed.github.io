@@ -1,0 +1,31 @@
+name: Phase 17.1 read-only security inventory
+on:
+  push:
+    branches: [phase-17-1-security-inventory]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify audit scope
+        run: |
+          git merge-base --is-ancestor 25a7e2be9a6f91ceeee811f9ec68508f3e7366ea HEAD
+          git diff --check 25a7e2be9a6f91ceeee811f9ec68508f3e7366ea HEAD
+          test -z "$(git diff --name-only 25a7e2be9a6f91ceeee811f9ec68508f3e7366ea HEAD -- . ':(exclude)scripts/phase17-1-security-inventory.py' ':(exclude)docs/PHASE17-1-SECURITY-INVENTORY.md' ':(exclude).github/workflows/phase17-1-security-inventory.yml')"
+      - name: Install exact YAML parser
+        run: |
+          python3.12 -m venv "$RUNNER_TEMP/phase171-venv"
+          printf '%s\n' 'PyYAML==6.0.3 --hash=sha256:ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc' > "$RUNNER_TEMP/phase171-requirements.txt"
+          "$RUNNER_TEMP/phase171-venv/bin/python" -m pip install --disable-pip-version-check --no-deps --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/phase171-requirements.txt"
+      - name: Check extraction logic and report aggregate inventory
+        run: |
+          PY="$RUNNER_TEMP/phase171-venv/bin/python"
+          "$PY" scripts/phase17-1-security-inventory.py --self-test
+          "$PY" scripts/phase17-1-security-inventory.py | "$PY" -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps(d["counts"], indent=2))'

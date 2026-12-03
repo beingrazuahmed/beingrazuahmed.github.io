@@ -1,0 +1,26 @@
+# Phase 17.1: Repository permissions and trust boundary audit
+
+Status: initial read-only inventory, not a completed vulnerability audit. Baseline: `25a7e2be9a6f91ceeee811f9ec68508f3e7366ea`, before adding the audit workflow.
+
+## Trust boundaries
+
+1. **Owner and collaborators → GitHub:** repository identity and approval determine who can alter tracked public material and workflows. Repository administration and branch rules are separate from public source evidence.
+2. **GitHub Actions → repository → GitHub Pages:** distinguish checks that only report, jobs that stage a candidate, and jobs that can update the production branch. A workflow's declared write permission is a capability, not a finding of unauthorized access.
+3. **Published portfolio → browser and Ask Razu:** assets committed to the published site are public. The checked Ask Razu path retrieves records from the browser-local public data model; no model API call was observed in that inspected path. Future automated ingestion must have a separately verified public allowlist and must not consult private manuscripts, reviews, credentials or owner-only records.
+4. **Browser → vendors:** public HTML references externally hosted fonts, icons and Cloudflare Web Analytics. The current privacy page discloses that analytics. Verify actual requests and ownership during the privacy work; do not expand collection during this audit.
+5. **Future Data Hub and Command Center:** keep privileged storage and actions server-side, isolated from public hosting. Validate publishing and retrieval boundaries before bringing private data into those systems.
+
+## Initial evidence
+
+- 54 tracked workflow definitions, 82 jobs; 20 showed an effective declared write scope.
+- Eight jobs contained a direct push to the production branch, confirmed by reading the checked source. All eight trigger on specified main-branch changes and support manual dispatch. Verify repository protection settings and job requirements before choosing a change.
+- No `pull_request_target` workflow and no write job paired with the selected review-trigger types were found by this static inventory. This does not rule out other risks, inherited organization rules, or indirect steps.
+- 216 referenced action instances were not pinned to full commit SHAs at this baseline. Prioritize narrowing exposure in publish-capable jobs rather than mass-changing dependencies.
+
+## Verification and next decision
+
+Re-run `python3 scripts/phase17-1-security-inventory.py --self-test` and the inventory from a trusted checkout with PyYAML installed. The branch CI is read-only and uploads aggregate counts only. A push statement is a triage signal, not evidence of abuse or proof of branch access.
+
+Next: confirm the protected-branch and deployment settings, then review whether direct production-writing jobs can generate branch-only output without disrupting publishing. Pick one candidate workflow for a guarded pilot. Separately check content classification and permitted integrations before advancing. No GitHub settings, production files, access grants or tracking were changed in this step.
+
+References: [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use) and [GitHub token permissions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication).
