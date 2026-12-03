@@ -1,0 +1,44 @@
+name: Phase 18.1 Ask Razu baseline
+on:
+  push:
+    branches: [main, phase-18-1-ask-baseline]
+    paths:
+      - 'ask-razu.html'
+      - 'ask-capabilities.js'
+      - 'ask-razu-ui.js'
+      - '*data.js'
+      - '*intelligence*.js'
+      - 'v2-app.js'
+      - 'scripts/phase18-1-ask-baseline.cjs'
+      - 'scripts/phase17-5-query-privacy.cjs'
+      - '.github/workflows/phase18-1-ask-baseline.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Check portfolio and public source rules
+        run: |
+          node scripts/portfolio.mjs check
+          node scripts/portfolio-integrity.cjs
+          python3 scripts/check-ask-source-policy.py
+          python3 scripts/check-public-boundary.py
+      - name: Test answer quality, sources and privacy in local Chromium
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"${RUNNER_TEMP}/phase181-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ask-razu.html >/dev/null
+          node scripts/phase18-1-ask-baseline.cjs
+          node scripts/phase17-5-query-privacy.cjs

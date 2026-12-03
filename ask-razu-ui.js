@@ -15,36 +15,54 @@
   window.MRA_ASK_APP = () => markup;
 
   const items = [
-    { match: /media|press|scienmag|bioengineer/i, answer: 'The media centre documents one Scienmag news report, its syndicated appearance on Bioengineer.org, an automated monitoring entry and a publisher-affiliated Springer Medizin listing. These are not scholarly citations.', page: 'resources.html#research-media', label: 'Explore media and press records' },
-    { match: /open science|reproducib|source code|github|zenodo|open dataset|data availability/i, answer: 'The Open Science hub connects public FastICA and CKD research repositories, the dengue forecasting Zenodo analysis-code record, Mendeley Data V2 and the BazarBondhu AI demonstration. Each record distinguishes access conditions, documented limitations and publication status.', page: 'resources.html#open-science', label: 'Explore open science resources' },
-    { match: /research statement|research philosophy|research interests/i, answer: 'The research statement describes statistics as the methodological foundation, with responsible AI, rigorous validation, interpretability, reproducibility and decision relevance as guiding priorities.', page: 'research.html#research-statement', label: 'Read the research statement' },
-    { match: /methods explorer|methodology|method family|imputation|fastica|causal discovery/i, answer: 'The Methods Explorer links documented statistical learning, deep learning, inference and data-quality methods to the corresponding research case and editorial status.', page: 'research.html#research-methods-explorer', label: 'Explore methods and evidence' },
-    { match: /leadership|team leader|course ambassador|stat4change/i, answer: 'Md. Razu Ahmed served as Team Leader of Team SocioNova, Course Ambassador for AI Navigator, CEO and Team Leader of Stat4Change, and Campus Ambassador at the International Agri-Art Festival 2020. Supporting records are linked from the leadership section.', page: 'profile.html#leadership-innovation', label: 'Explore leadership and innovation' },
-    { match: /bazarbondhu|socionova/i, answer: 'BazarBondhu AI is the Team SocioNova capstone jointly developed by course partners Md. Razu Ahmed (Team Leader) and Muhammad Ziaul Haque during AI Navigator Autumn Cohort 2026 (AU26SA2). It is a working demonstration prototype for household budgeting and grocery planning.', page: 'projects.html#bazarbondhu-ai', label: 'Explore Team SocioNova capstone' },
-    { match: /ai navigator|au26sa2|cert-2026-2018|course partner/i, answer: 'Md. Razu Ahmed successfully completed the AI Navigator Programme, Autumn Cohort 2026, by Send a Little Hope (Batch/Group AU26SA2; Certificate ID CERT-2026-2018), demonstrating AI literacy, responsible AI use and AI ethics in higher education.', page: 'gallery.html#ai-navigator-2026-certificate', label: 'View AI Navigator certificate' },
-    { match: /shap/i, answer: 'SHAP appears in the CKD, HCV and public-health / explainability research records where public-approved details are available.', page: 'research.html', label: 'Explore research methods' },
-    { match: /first[- ]author/i, answer: 'First-author research is documented in the public publications list and individual project records. Please consult those pages for the current publication and review statuses.', page: 'publications.html', label: 'Explore publications and authorship' },
-    { match: /course|machine.learning coursework/i, answer: 'Relevant coursework includes Data Mining, Machine Learning, Deep Learning for Computer Vision, Programming with Python and R, Numerical Analysis and Simulation, and supporting statistics and mathematics courses.', page: 'academic.html#academic-curriculum', label: 'Explore the academic curriculum' },
-    { match: /dengue/i, answer: 'The public portfolio documents dengue forecasting and preparedness research, including collaborations with Md. Ziaul Haque and additional co-authors. Individual studies and their statuses appear in the research record.', page: 'research.html', label: 'Explore dengue research' },
-    { match: /review|peer.review/i, answer: 'Peer-review activity is listed across journals including PLOS ONE, Biomedical Signal Processing and Control, Engineering Applications of Artificial Intelligence, Array and Data in Brief. See the recognition record for the latest verified totals.', page: 'recognition.html', label: 'Explore scholarly peer-review service' },
-    { match: /^research$/i, answer: 'Research areas include applied statistics, interpretable machine learning, medical-image analysis, environmental forecasting and data-driven public-health research. Browse the research page for project-level details.', page: 'research.html', label: 'Explore research areas' },
-    { match: /^publications?$/i, answer: 'The public publications page separates published, accepted and under-review work. It includes full citations, available DOI links and public research outputs.', page: 'publications.html', label: 'Explore scholarly outputs' },
-    { match: /^methods?$/i, answer: 'Methods documented in public projects include classification, feature selection, model explainability, bootstrap uncertainty analysis and numerical modelling. See the underlying studies for exact protocols.', page: 'research.html', label: 'Explore methods in research' },
-    { match: /^experience$/i, answer: 'Research appointments, academic experience and other public professional roles are listed chronologically on the Experience page.', page: 'experience.html', label: 'Explore research experience' },
-    { match: /^collaborators?$/i, answer: 'Public collaborators and co-authors are credited in project and publication records. Browse the Network and Publications pages to explore those connections.', page: 'network.html', label: 'Explore research collaborations' },
-    { match: /^metrics?$/i, answer: 'Public research impact and scholarly-service figures are documented in the portfolio dashboard and recognition pages. Counts can change as records are updated.', page: 'dashboard.html', label: 'Explore research metrics' },
-    { match: /^conferences?$/i, answer: 'Conference contributions and presentations are documented in the Conferences section, with event details and available public materials.', page: 'conferences.html', label: 'Explore conference contributions' },
-    { match: /^training$/i, answer: 'Public training, workshops and professional-development activities can be found in the Academic and Workshops sections.', page: 'workshops.html', label: 'Explore workshops and training' }
+    { topics: ["media", "press", "media coverage", "scienmag", "bioengineer"], answer: 'The media centre documents one Scienmag news report, its syndicated appearance on Bioengineer.org, an automated monitoring entry and a publisher-affiliated Springer Medizin listing. These are not scholarly citations.', page: 'resources.html#research-media', label: 'Explore media and press records' },
+    { topics: ["open science", "reproducibility", "source code", "github", "zenodo", "open dataset", "data availability"], answer: 'The Open Science hub connects public FastICA and CKD research repositories, the dengue forecasting Zenodo analysis-code record, Mendeley Data V2 and the BazarBondhu AI demonstration. Each record distinguishes access conditions, documented limitations and publication status.', page: 'resources.html#open-science', label: 'Explore open science resources' },
+    { topics: ["research statement", "research philosophy", "research interests"], answer: 'The research statement describes statistics as the methodological foundation, with responsible AI, rigorous validation, interpretability, reproducibility and decision relevance as guiding priorities.', page: 'research.html#research-statement', label: 'Read the research statement' },
+    { topics: ["methods explorer", "methodology", "method families", "imputation", "fastica", "causal discovery"], answer: 'The Methods Explorer links documented statistical learning, deep learning, inference and data-quality methods to the corresponding research case and editorial status.', page: 'research.html#research-methods-explorer', label: 'Explore methods and evidence' },
+    { topics: ["leadership", "team leader", "course ambassador", "stat4change"], answer: 'Md. Razu Ahmed served as Team Leader of Team SocioNova, Course Ambassador for AI Navigator, CEO and Team Leader of Stat4Change, and Campus Ambassador at the International Agri-Art Festival 2020. Supporting records are linked from the leadership section.', page: 'profile.html#leadership-innovation', label: 'Explore leadership and innovation' },
+    { topics: ["bazarbondhu", "bazarbondhu ai", "socionova", "team socionova"], answer: 'BazarBondhu AI is the Team SocioNova capstone jointly developed by course partners Md. Razu Ahmed (Team Leader) and Muhammad Ziaul Haque during AI Navigator Autumn Cohort 2026 (AU26SA2). It is a working demonstration prototype for household budgeting and grocery planning.', page: 'projects.html#bazarbondhu-ai', label: 'Explore Team SocioNova capstone' },
+    { topics: ["ai navigator", "au26sa2", "cert 2026 2018"], answer: 'Md. Razu Ahmed successfully completed the AI Navigator Programme, Autumn Cohort 2026, by Send a Little Hope (Batch/Group AU26SA2; Certificate ID CERT-2026-2018), demonstrating AI literacy, responsible AI use and AI ethics in higher education.', page: 'gallery.html#ai-navigator-2026-certificate', label: 'View AI Navigator certificate' },
+    { topics: ["shap", "which studies used shap"], answer: 'The research toolkit documents SHAP as a tool for feature attribution. The current assistant index does not verify which individual studies used it. Check each study’s methods before citing SHAP use.', page: 'resources.html#research-toolkit', label: 'Open the research toolkit' },
+    { topics: ["first author", "first author papers", "show first author papers"], answer: 'First-author research is documented in the public publications list and individual project records. Please consult those pages for the current publication and review statuses.', page: 'publications.html', label: 'Explore publications and authorship' },
+    { topics: ["machine learning coursework", "what machine learning coursework did razu take"], answer: 'Relevant coursework includes Data Mining, Machine Learning, Deep Learning for Computer Vision, Programming with Python and R, Numerical Analysis and Simulation, and supporting statistics and mathematics courses.', page: 'academic.html#academic-curriculum', label: 'Explore the academic curriculum' },
+    { topics: ["dengue", "who collaborated on dengue", "who collaborated on dengue forecasting"], answer: 'The public portfolio documents dengue forecasting and preparedness research, including collaborations with Md. Ziaul Haque and additional co-authors. Individual studies and their statuses appear in the research record.', page: 'research.html', label: 'Explore dengue research' },
+    { topics: ["review", "peer review", "peer reviews"], answer: 'Peer-review activity is listed across journals including PLOS ONE, Biomedical Signal Processing and Control, Engineering Applications of Artificial Intelligence, Array and Data in Brief. See the recognition record for the latest verified totals.', page: 'recognition.html', label: 'Explore scholarly peer-review service' },
+    { topics: ["research"], answer: 'Research areas include applied statistics, interpretable machine learning, medical-image analysis, environmental forecasting and data-driven public-health research. Browse the research page for project-level details.', page: 'research.html', label: 'Explore research areas' },
+    { topics: ["publication", "publications"], answer: 'The public publications page separates published, accepted and under-review work. It includes full citations, available DOI links and public research outputs.', page: 'publications.html', label: 'Explore scholarly outputs' },
+    { topics: ["method", "methods"], answer: 'Methods documented in public projects include classification, feature selection, model explainability, bootstrap uncertainty analysis and numerical modelling. See the underlying studies for exact protocols.', page: 'research.html', label: 'Explore methods in research' },
+    { topics: ["experience"], answer: 'Research appointments, academic experience and other public professional roles are listed chronologically on the Experience page.', page: 'experience.html', label: 'Explore research experience' },
+    { topics: ["collaborator", "collaborators"], answer: 'Public collaborators and co-authors are credited in project and publication records. Browse the Network and Publications pages to explore those connections.', page: 'network.html', label: 'Explore research collaborations' },
+    { topics: ["metric", "metrics"], answer: 'Public research impact and scholarly-service figures are documented in the portfolio dashboard and recognition pages. Counts can change as records are updated.', page: 'dashboard.html', label: 'Explore research metrics' },
+    { topics: ["conference", "conferences"], answer: 'Conference contributions and presentations are documented in the Conferences section, with event details and available public materials.', page: 'conferences.html', label: 'Explore conference contributions' },
+    { topics: ["training"], answer: 'Public training, workshops and professional-development activities can be found in the Academic and Workshops sections.', page: 'workshops.html', label: 'Explore workshops and training' }
   ];
+
+  const normalizeTopic = value => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const capability = id => window.MRA_ASK_CAPABILITIES?.byId['portfolio.' + id]?.status === 'active';
 
   function choose(query) {
     const text = String(query || '').trim();
     if (!text) return null;
-    const retrieved=window.MRA_INTELLIGENCE?.answer(text);
-    if(retrieved?.sources?.length)return {...retrieved,page:retrieved.sources[0].href,label:'Open primary record',retrieved:true};
-    const item = items.find(entry => entry.match.test(text));
-    return item || {
-      answer: 'This version supports a defined set of public-portfolio topics. Try research, publications, methods, coursework, peer-review service, conferences or one of the suggested questions. Open-ended questions may not have a matching answer.',
+    const topic = normalizeTopic(text);
+    const item = capability('curated-topic') && items.find(entry => entry.topics.includes(topic));
+    // The question asks for study-level evidence; a toolkit hit does not establish study use.
+    if (item && topic === 'which studies used shap') return {...item, kind: 'curated'};
+    if (item && ['who collaborated on dengue', 'who collaborated on dengue forecasting'].includes(topic)) {
+      const published = window.MRA_V2?.outputs?.find(record => record.id === 'dengue-forecast' && record.bucket === 'published');
+      const authors = (published?.publicationAuthors || published?.authors || [])
+        .map(author => typeof author === 'string' ? author : author?.name).filter(Boolean);
+      if (authors.length) return {
+        answer: 'The published dengue forecasting paper lists these authors: ' + authors.join('; ') + '. This is the author list for that paper, not a list for every dengue project.',
+        page: 'publications.html#output-dengue-forecast',
+        label: 'Open the published dengue forecasting record',
+        kind: 'curated'
+      };
+    }
+    const retrieved = capability('public-keyword') && window.MRA_INTELLIGENCE?.answer(text);
+    if (retrieved?.sources?.length) return {...retrieved, page: retrieved.sources[0].href, label: 'Open primary record', kind: 'retrieved'};
+    if (item) return {...item, kind: 'curated'};
+    return {
+      answer: 'I couldn’t find a matching public portfolio record. Try research, publications, methods, coursework, peer-review service, conferences or one of the suggested questions. Open-ended questions may not have a matching answer.',
       page: 'projects.html#ask-razu-ai-project',
       label: 'Review the project scope'
     };
@@ -66,7 +84,7 @@
       const outcome = choose(q);
       input.value = q;
       answer.textContent = outcome.answer;
-      badge.textContent = outcome.retrieved ? 'Retrieved public records' : items.includes(outcome) ? 'Curated topic response' : 'Topic guidance';
+      badge.textContent = outcome.kind === 'retrieved' ? 'Retrieved public records' : outcome.kind === 'curated' ? 'Curated topic response' : 'Topic guidance';
       let list=document.getElementById('askRetrievedSources');if(!list){list=document.createElement('ul');list.id='askRetrievedSources';list.className='ri-source-list';source.after(list);}list.replaceChildren();(outcome.sources||[]).forEach(item=>{const li=document.createElement('li'),a=document.createElement('a');a.href=item.href;a.textContent=item.title;li.append(a);list.append(li);});
       source.href = outcome.page;
       source.firstChild.textContent = outcome.label + ' ';
