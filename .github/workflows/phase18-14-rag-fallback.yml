@@ -1,0 +1,38 @@
+name: Phase 18.14 offline retrieval and fallback
+on:
+  push:
+    branches: [main, phase-18-14-rag-fallback]
+    paths:
+      - '.github/workflows/phase18-14-rag-fallback.yml'
+      - 'docs/PHASE18-14-RAG-FALLBACK.md'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'docs/phase18-13-fixture-releases.json'
+      - 'docs/ask-razu-fixture-prompts/**'
+      - 'documents/data-hub*'
+      - 'scripts/data-hub-v1.cjs'
+      - 'scripts/check-ask-source-policy.py'
+      - 'scripts/check-public-boundary.py'
+      - 'scripts/phase18-*.py'
+      - 'quality-artifacts/phase18-*.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Check policies, previous fixture gates, and offline composition
+        run: |
+          python3 scripts/check-ask-source-policy.py
+          python3 scripts/check-public-boundary.py
+          python3 scripts/phase18-12-adapter-contract.py --check
+          python3 scripts/phase18-13-versioned-fixture.py --check
+          python3 scripts/phase18-14-rag-fallback.py --check
+          status=0
+          python3 scripts/phase18-14-rag-fallback.py --provider example >"${RUNNER_TEMP}/phase1814-denial.log" 2>&1 || status=$?
+          test "$status" = 2
+          grep -F 'unrecognized arguments: --provider' "${RUNNER_TEMP}/phase1814-denial.log"

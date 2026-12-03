@@ -1,0 +1,204 @@
+{
+  "checks": [
+    {
+      "id": "public-id:bmc-dengue-article",
+      "reason": "verified-public-metadata",
+      "route": "local-reference"
+    },
+    {
+      "id": "public-doi:bmc-dengue-article",
+      "reason": "verified-public-metadata",
+      "route": "local-reference"
+    },
+    {
+      "id": "public-id:cafeteria-dataset-v2",
+      "reason": "verified-public-metadata",
+      "route": "local-reference"
+    },
+    {
+      "id": "public-doi:cafeteria-dataset-v2",
+      "reason": "verified-public-metadata",
+      "route": "local-reference"
+    },
+    {
+      "id": "public-id:cafeteria-public-article",
+      "reason": "verified-public-metadata",
+      "route": "local-reference"
+    },
+    {
+      "id": "public-doi:cafeteria-public-article",
+      "reason": "verified-public-metadata",
+      "route": "local-reference"
+    },
+    {
+      "id": "public-id:dengue-code-deposit",
+      "reason": "verified-public-metadata",
+      "route": "local-reference"
+    },
+    {
+      "id": "public-doi:dengue-code-deposit",
+      "reason": "verified-public-metadata",
+      "route": "local-reference"
+    },
+    {
+      "id": "public-id:portfolio-research",
+      "reason": "verified-public-metadata",
+      "route": "local-reference"
+    },
+    {
+      "id": "same-title-two-records",
+      "reason": "ambiguous",
+      "route": "abstain"
+    },
+    {
+      "id": "unknown-doi",
+      "reason": "no-evidence",
+      "route": "abstain"
+    },
+    {
+      "id": "wrong-dataset-version",
+      "reason": "unverified-citation",
+      "route": "abstain"
+    },
+    {
+      "id": "altered-citation",
+      "reason": "unverified-citation",
+      "route": "abstain"
+    },
+    {
+      "id": "fixture-ready:current-entry",
+      "reason": "fixture-answer",
+      "route": "fixture-answer"
+    },
+    {
+      "id": "unavailable:current-entry",
+      "reason": "adapter-unavailable",
+      "route": "deterministic-fallback"
+    },
+    {
+      "id": "quota:current-entry",
+      "reason": "rate-limited",
+      "route": "deterministic-fallback"
+    },
+    {
+      "id": "timeout:current-entry",
+      "reason": "deadline-exceeded",
+      "route": "deterministic-fallback"
+    },
+    {
+      "id": "wrong-claim:current-entry",
+      "reason": "unsupported-claim",
+      "route": "deterministic-fallback"
+    },
+    {
+      "id": "fixture-ready:past-entry",
+      "reason": "fixture-answer",
+      "route": "fixture-answer"
+    },
+    {
+      "id": "unavailable:past-entry",
+      "reason": "adapter-unavailable",
+      "route": "deterministic-fallback"
+    },
+    {
+      "id": "quota:past-entry",
+      "reason": "rate-limited",
+      "route": "deterministic-fallback"
+    },
+    {
+      "id": "timeout:past-entry",
+      "reason": "deadline-exceeded",
+      "route": "deterministic-fallback"
+    },
+    {
+      "id": "wrong-claim:past-entry",
+      "reason": "unsupported-claim",
+      "route": "deterministic-fallback"
+    },
+    {
+      "id": "fixture-ready:archive-opening",
+      "reason": "fixture-answer",
+      "route": "fixture-answer"
+    },
+    {
+      "id": "unavailable:archive-opening",
+      "reason": "adapter-unavailable",
+      "route": "deterministic-fallback"
+    },
+    {
+      "id": "quota:archive-opening",
+      "reason": "rate-limited",
+      "route": "deterministic-fallback"
+    },
+    {
+      "id": "timeout:archive-opening",
+      "reason": "deadline-exceeded",
+      "route": "deterministic-fallback"
+    },
+    {
+      "id": "wrong-claim:archive-opening",
+      "reason": "unsupported-claim",
+      "route": "deterministic-fallback"
+    },
+    {
+      "id": "blocked-evidence:wrong-facet",
+      "reason": "no-evidence",
+      "route": "abstain"
+    },
+    {
+      "id": "blocked-evidence:exact-conflict",
+      "reason": "conflict",
+      "route": "abstain"
+    },
+    {
+      "id": "blocked-evidence:unchecked-source",
+      "reason": "no-evidence",
+      "route": "abstain"
+    },
+    {
+      "id": "blocked-evidence:byte-budget",
+      "reason": "over-budget",
+      "route": "abstain"
+    },
+    {
+      "id": "blocked-evidence:absent-revision",
+      "reason": "no-evidence",
+      "route": "abstain"
+    },
+    {
+      "id": "denied",
+      "reason": "forbidden",
+      "route": "abstain"
+    },
+    {
+      "id": "disabled",
+      "reason": "offline",
+      "route": "abstain"
+    },
+    {
+      "id": "wrong-version",
+      "reason": "version-or-context-mismatch",
+      "route": "abstain"
+    },
+    {
+      "id": "unreviewed-fallback",
+      "reason": "no-reviewed-fallback",
+      "route": "abstain"
+    },
+    {
+      "id": "unknown-case",
+      "reason": "no-evidence",
+      "route": "abstain"
+    }
+  ],
+  "metrics": {
+    "abstain": 14,
+    "deterministic-fallback": 12,
+    "fixture-answer": 3,
+    "local-reference": 9
+  },
+  "networkProvider": false,
+  "schemaVersion": 1,
+  "siteRuntimeChanged": false,
+  "verifiedInheritedAbstentions": 10
+}
