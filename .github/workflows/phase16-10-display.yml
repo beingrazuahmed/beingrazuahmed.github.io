@@ -26,7 +26,8 @@ jobs:
           test "$(git diff --name-only 8ea1a145a761fdd9049d2b33b39c7fd7395ea906 HEAD -- '*.html' '*.js' '*.css' '*.json')" = v2-app.js
           node --check v2-app.js
           node --check scripts/phase16-10-display.cjs
-          npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0
+          npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 postcss@8.5.6
+          node -e "for (const p of ['esbuild','terser','postcss']) console.log(p,require.resolve(p))"
           PORTFOLIO_RENDERER_CANDIDATE=1 node scripts/prepare-renderer-release.cjs
           node <<'NODE'
           const fs=require('node:fs'),cp=require('node:child_process'),crypto=require('node:crypto');
