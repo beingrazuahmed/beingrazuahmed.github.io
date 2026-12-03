@@ -28,7 +28,7 @@ jobs:
           node scripts/check-critical-css.cjs --required
           node scripts/check-optimized-assets.cjs --required
       - run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
           npx playwright install --with-deps "$PHASE172_ENGINE"
       - run: |
           PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"${RUNNER_TEMP}/phase172-server.log" 2>&1 &

@@ -26,7 +26,7 @@ jobs:
           node scripts/phase17-7-analytics.cjs --static
           python3 scripts/phase17-3-dependency-inventory.py --check
           node scripts/portfolio.mjs check
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: Check visitor choices with simulated analytics only
         run: |

@@ -29,7 +29,7 @@ jobs:
           node scripts/portfolio.mjs check
           PHASE1616_STATIC=1 node scripts/phase16-16-scientific-graphics.cjs
           node scripts/phase17-7-analytics.cjs --static
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: Check notices, credit links and downloads
         run: |

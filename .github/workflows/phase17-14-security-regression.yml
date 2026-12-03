@@ -1,0 +1,80 @@
+name: Phase 17.14 security regression
+on:
+  push:
+    branches: [main, phase-17-14-security-regression]
+    paths:
+      - '.github/workflows/phase17-*.yml'
+      - 'scripts/phase17-*.cjs'
+      - 'scripts/check-public-boundary.py'
+      - 'scripts/check-portfolio-reporting.py'
+      - 'scripts/check-ask-source-policy.py'
+      - 'scripts/check-workflow-advisories.py'
+      - 'scripts/check-research-file-provenance.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Verify Phase 17 source invariants
+        run: |
+          git diff --check
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node scripts/phase17-2-csp.cjs --static
+          node scripts/phase17-7-analytics.cjs --static
+          python3 scripts/check-public-boundary.py
+          python3 scripts/phase17-3-dependency-inventory.py --check
+          python3 scripts/check-research-file-provenance.py
+          python3 scripts/check-ask-source-policy.py
+          python3 scripts/check-portfolio-reporting.py
+          python3 scripts/check-workflow-advisories.py
+          for f in .github/workflows/phase17-{2-csp,5-query-privacy,6-visitor-privacy,7-analytics,8-rights,9-attribution}.yml; do
+            grep -Fq 'playwright@1.56.1' "$f"
+            if grep -Fq 'playwright@1.51.1' "$f"; then echo "Unexpected old Playwright pin: $f"; exit 1; fi
+          done
+  browsers:
+    needs: static
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      PHASE172_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Install the reviewed browser-test version
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps "$PHASE172_ENGINE"
+      - name: Verify local browser behavior without sending reports or analytics
+        run: |
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"${RUNNER_TEMP}/phase1714-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ask-razu.html >/dev/null
+          node scripts/phase17-2-csp.cjs
+          if test "$PHASE172_ENGINE" = chromium; then
+            node scripts/phase17-5-query-privacy.cjs
+            node scripts/phase17-6-visitor-privacy.cjs
+            node scripts/phase17-7-analytics.cjs
+            node scripts/phase17-8-rights.cjs
+            node scripts/phase17-9-attribution.cjs
+            curl -fsS http://127.0.0.1:8765/.well-known/security.txt | cmp - .well-known/security.txt
+          fi

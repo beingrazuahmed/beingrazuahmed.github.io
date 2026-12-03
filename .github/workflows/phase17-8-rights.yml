@@ -28,7 +28,7 @@ jobs:
           node scripts/portfolio.mjs check
           node scripts/phase17-7-analytics.cjs --static
           python3 scripts/check-public-boundary.py
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: Verify the reuse page with normal and no-JavaScript reading
         run: |

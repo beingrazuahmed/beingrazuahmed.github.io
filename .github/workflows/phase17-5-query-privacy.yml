@@ -27,7 +27,7 @@ jobs:
         run: |
           node scripts/portfolio.mjs check
           python3 scripts/check-public-boundary.py
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: Check the real project link and local Ask Razu flow at two widths
         run: |
