@@ -22,6 +22,7 @@ const oldText = 'phase175-legacy-fixture';
       assert.equal(await demo.getAttribute('href'),'ask-razu.html#topic=shap');
       await demo.click();
       await page.waitForURL('**/ask-razu.html#topic=shap');
+      assert(await page.locator('[id="topic=shap"]').isVisible());
       await page.waitForFunction(q => document.querySelector('#askInput')?.value === q, legacy);
       assert.match(await answer.innerText(), /shap/i);
       const askRequest = requests.find(req => req.isNavigationRequest() && new URL(req.url()).pathname==='/ask-razu.html');

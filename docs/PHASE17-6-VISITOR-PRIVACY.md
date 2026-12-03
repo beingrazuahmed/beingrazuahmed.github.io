@@ -8,4 +8,6 @@ The contact form puts the existing delivery disclosure before the fields and ret
 
 Verification: scope of export and reset, preserved unrelated storage, keyboard access, correct local appearance, working notice links and disclosure order, no real form submissions, plus blocked-storage and no-JavaScript fallbacks. Check both a narrow phone and a desktop viewport.
 
+Follow-through from Phase 17.5: the existing public SHAP fragment now also resolves to a real answer anchor. This preserves the local question flow and fixes the rendered-link finding without bringing free text back into links.
+
 Sources: [FormSubmit documentation](https://formsubmit.co/documentation) · [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/) · [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages)
