@@ -1,0 +1,37 @@
+name: Phase 17.2 portfolio security policy
+on:
+  push:
+    branches: [phase-17-2-csp]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      PHASE172_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node scripts/phase17-2-csp.cjs --static
+          node scripts/portfolio.mjs check
+          node scripts/check-critical-css.cjs --required
+          node scripts/check-optimized-assets.cjs --required
+      - run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps "$PHASE172_ENGINE"
+      - run: |
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"${RUNNER_TEMP}/phase172-server.log" 2>&1 &
+          trap 'kill "$!" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ask-razu.html >/dev/null
+          node scripts/phase17-2-csp.cjs
