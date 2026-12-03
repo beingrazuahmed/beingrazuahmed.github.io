@@ -36,7 +36,7 @@ class HTMLOrigins(HTMLParser):
         attrs = dict(attrs)
         rel = set((attrs.get("rel") or "").lower().split())
         keys = {
-            "script": ("src",), "iframe": ("src",), "embed": ("src",),
+            "script": ("src", "data-analytics-src"), "iframe": ("src",), "embed": ("src",),
             "object": ("data",), "img": ("src", "srcset"), "source": ("src", "srcset"),
             "audio": ("src",), "video": ("src", "poster"), "track": ("src",),
         }.get(tag, ())

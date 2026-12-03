@@ -19,9 +19,9 @@
   },
   "static.cloudflareinsights.com": {
     "resources": [
-      "script:src"
+      "script:data-analytics-src"
     ],
-    "purpose": "Existing Cloudflare Web Analytics client; hosted service, not a bundled library."
+    "purpose": "Cloudflare Web Analytics, loaded only after opt-in on eligible pages."
   },
   "upload.wikimedia.org": {
     "resources": [

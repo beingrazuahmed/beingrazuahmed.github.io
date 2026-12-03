@@ -6,7 +6,7 @@ const basic = "base-uri 'none'; object-src 'none'; form-action 'self'";
 const figure = "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'";
 const pages = [
   ['dashboard-live.html', basic],
-  ['ask-razu.html', basic + "; script-src 'self' https://static.cloudflareinsights.com; script-src-attr 'none'"],
+  ['ask-razu.html', basic + "; script-src 'self'; script-src-attr 'none'"],
   ['scientific-figures/index.html', figure],
   ['scientific-figures/density-surface/index.html', figure + "; script-src 'self'"],
 ];
