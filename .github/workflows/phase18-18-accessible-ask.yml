@@ -13,6 +13,7 @@ on:
       - 'v2*.css'
       - 'scripts/phase18-18-accessible-ask.cjs'
       - 'scripts/phase17-5-query-privacy.cjs'
+      - 'scripts/check-owner-citations.cjs'
       - 'scripts/phase18-[1-7]-*.cjs'
   workflow_dispatch:
 permissions:
@@ -36,7 +37,8 @@ jobs:
           python3 scripts/check-public-boundary.py
       - name: Test actual mobile and desktop entry points
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsdom@26.1.0
+          node scripts/check-owner-citations.cjs
           npx playwright install --with-deps --only-shell chromium
           PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"${RUNNER_TEMP}/phase1818-server.log" 2>&1 &
           server=$!

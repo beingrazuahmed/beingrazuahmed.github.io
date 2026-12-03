@@ -8,6 +8,7 @@ const path=require('node:path');
 const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const {JSDOM}=require('jsdom');
+const {createHash}=require('node:crypto');
 
 function text(file){return fs.readFileSync(file,'utf8');}
 function htmlFiles(){
@@ -440,8 +441,10 @@ async function main(){
   assert(projects.indexOf('src="ask-razu-project.js') < projects.indexOf('src="v2-app.js'),
     'Ask Razu portfolio renderer must load before the main Projects renderer');
   const askPage = text('ask-razu.html');
-  assert(askPage.includes('ask-razu-ui.css?v=20261106-ask-redesign6'));
-  assert(/ask-razu-ui\.js\?v=[\w-]+/.test(askPage), 'Ask Razu UI must use a cache-versioned script');
+  for(const asset of ['ask-razu-ui.css','ask-razu-ui.js']){
+    const pin=createHash('sha256').update(fs.readFileSync(asset)).digest('hex').slice(0,12);
+    assert(askPage.includes(asset+'?v='+pin+'"'), 'Ask Razu asset must use its current content fingerprint: '+asset);
+  }
   assert(/v2-app\.js\?v=[\w-]+/.test(askPage), 'The Ask page must use versioned v2-app.js');
   assert(askPage.indexOf('src="ask-razu-ui.js') < askPage.indexOf('src="v2-app.js'),
     'Ask Razu interface renderer must load before the main application');

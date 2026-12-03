@@ -16,3 +16,7 @@ in the browser. Regression tests cover 320 px, 393 px and 1366 px in Chromium:
 keyboard handling, focus, source links, reset, Bangla answers, unsupported
 commands, exact local-only links, and no requests during question handling.
 This is not a complete screen-reader or WCAG conformance audit.
+
+When either Ask Razu UI asset changes, refresh its `v=` value in
+`ask-razu.html` to the first 12 characters of its SHA-256. The owner-citation
+audit verifies these fingerprints so a stale asset cannot silently ship.
