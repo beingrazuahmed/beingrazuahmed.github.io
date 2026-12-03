@@ -1,0 +1,30 @@
+name: Phase 18.31 offline research operations
+on:
+  push:
+    branches: [main, phase-18-31-research-operations]
+    paths:
+      - '.github/workflows/phase18-31-research-operations.yml'
+      - 'docs/PHASE18-31-RESEARCH-OPERATIONS.md'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'documents/data-hub*'
+      - 'quality-artifacts/phase18-*.json'
+      - 'scripts/phase18-*.py'
+      - 'scripts/check-public-boundary.py'
+      - 'scripts/check-ask-source-policy.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Verify offline research operations and public boundaries
+        run: |
+          python3 -I scripts/check-ask-source-policy.py
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/phase18-30-academic-writing.py --check
+          python3 -I scripts/phase18-31-research-operations.py --check

@@ -1,0 +1,94 @@
+{
+  "checks": [
+    "dependency ordering is deterministic",
+    "parallel-ready work reported",
+    "join waits for both prerequisites",
+    "evidence milestone complete; draft still pending",
+    "one completion does not unlock a join",
+    "both reviewed completions unlock handoff",
+    "completion cannot bypass dependencies",
+    "missing completion evidence blocked",
+    "obsolete review revision blocked",
+    "absent dependency blocked",
+    "cross-project task blocked",
+    "duplicate identity blocked",
+    "duplicate prerequisite blocked",
+    "cycle blocked",
+    "empty project blocked",
+    "unfinished prerequisites block schedule proposal",
+    "completed task cannot be scheduled",
+    "no past or equal start time",
+    "no arbitrary far-future schedule",
+    "timezone required in canonical UTC",
+    "automatic recurrence denied",
+    "only internal milestone reviews in scope",
+    "no approval by default",
+    "outside approver denied",
+    "revoked owner access denied",
+    "expired approval denied",
+    "date edits need fresh authorization",
+    "a plan edit invalidates permission",
+    "a reopened prerequisite invalidates permission",
+    "denied attempts do not consume approval",
+    "review validates but never activates",
+    "approved rehearsal cannot be repeated"
+  ],
+  "checks_passed": 32,
+  "data": "invented research operations fixtures",
+  "example_plan": {
+    "milestones": {
+      "draft": {
+        "complete": false,
+        "completed": 0,
+        "total": 2
+      },
+      "evidence": {
+        "complete": true,
+        "completed": 1,
+        "total": 1
+      },
+      "handoff": {
+        "complete": false,
+        "completed": 0,
+        "total": 1
+      }
+    },
+    "plan_digest": "3706d5b4587318acb9d1c54bb9feb44dcde0828e08ff43472fb30c88b3dfb923",
+    "task_order": [
+      "audit",
+      "outline",
+      "table",
+      "review"
+    ],
+    "tasks": {
+      "audit": {
+        "state": "complete",
+        "waiting_for": []
+      },
+      "outline": {
+        "state": "ready",
+        "waiting_for": []
+      },
+      "review": {
+        "state": "blocked",
+        "waiting_for": [
+          "outline",
+          "table"
+        ]
+      },
+      "table": {
+        "state": "ready",
+        "waiting_for": []
+      }
+    }
+  },
+  "example_rehearsal": {
+    "scheduled": false,
+    "state": "validated in rehearsal",
+    "task": "review",
+    "when_utc": "2031-04-02T10:00:00Z"
+  },
+  "phase": "18.31",
+  "scheduled_tasks": 0,
+  "script_sha256": "fb826275c8d2b72b45c19f52f9dd71d592d3174982ab0e287dab9d2897f3091c"
+}
