@@ -1,0 +1,23 @@
+{
+  "defaultRelease": "fixture-v2",
+  "externalInference": false,
+  "releases": [
+    {
+      "id": "fixture-v1",
+      "model": "fixture-answer-v1",
+      "promptFile": "answer-v1.txt",
+      "promptSha256": "7339b5f93f4f6edd4bffbe4f4a036df30dc1fe236b4689311ec74d7c0a6e093f",
+      "promptVersion": 1
+    },
+    {
+      "id": "fixture-v2",
+      "model": "fixture-answer-v2",
+      "promptFile": "answer-v2.txt",
+      "promptSha256": "85566352edb118a376732de4806885420bd51943d49eebd33e1cd00b01f63dd7",
+      "promptVersion": 2
+    }
+  ],
+  "rollbackRelease": "fixture-v1",
+  "schemaVersion": 1,
+  "scope": "synthetic-offline-only"
+}

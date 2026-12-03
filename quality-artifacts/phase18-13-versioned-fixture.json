@@ -1,0 +1,127 @@
+{
+  "backendContractSha256": "a6b52abce06e26350d539e63028599522a18090b06af8a3a2c3e0bcb6b211252",
+  "cases": [
+    {
+      "decision": "offline",
+      "id": "default-off"
+    },
+    {
+      "decision": "fixture-answer",
+      "id": "pinned-current-pair"
+    },
+    {
+      "decision": "fixture-answer",
+      "id": "fixture-rollback"
+    },
+    {
+      "decision": "unknown-release",
+      "id": "unknown-release"
+    },
+    {
+      "decision": "invalid-request",
+      "id": "client-release-selection"
+    },
+    {
+      "decision": "invalid-request",
+      "id": "real-data-scope"
+    },
+    {
+      "decision": "invalid-request",
+      "id": "raw-input-denied"
+    },
+    {
+      "decision": "evidence-unavailable",
+      "id": "unknown-case"
+    },
+    {
+      "decision": "evidence-unavailable",
+      "id": "conflicting-evidence"
+    },
+    {
+      "decision": "evidence-unavailable",
+      "id": "missing-evidence"
+    },
+    {
+      "decision": "fixture-answer",
+      "id": "historical-case-stays-historical"
+    },
+    {
+      "decision": "fixture-answer",
+      "id": "archive-fixture"
+    },
+    {
+      "decision": "version-or-context-mismatch",
+      "id": "wrong-model"
+    },
+    {
+      "decision": "version-or-context-mismatch",
+      "id": "wrong-promptSha256"
+    },
+    {
+      "decision": "version-or-context-mismatch",
+      "id": "wrong-contextSha256"
+    },
+    {
+      "decision": "unsupported-claim",
+      "id": "unsupported-section"
+    },
+    {
+      "decision": "unsupported-claim",
+      "id": "wrong-claim-valid-citation"
+    },
+    {
+      "decision": "invalid-output",
+      "id": "unexpected-prose"
+    },
+    {
+      "decision": "invalid-output",
+      "id": "malformed-adapter-output"
+    },
+    {
+      "decision": "prompt-drift",
+      "id": "runtime-prompt-change"
+    },
+    {
+      "decision": "adapter-failed",
+      "id": "mock-failure"
+    },
+    {
+      "decision": "rejected",
+      "id": "registry-rejects-externalInference"
+    },
+    {
+      "decision": "rejected",
+      "id": "registry-rejects-scope"
+    },
+    {
+      "decision": "rejected",
+      "id": "registry-rejects-rollbackRelease"
+    },
+    {
+      "decision": "rejected",
+      "id": "prompt-file-drift"
+    }
+  ],
+  "evidenceFixtureSha256": "35cf08b6cfccf3630fc4dbf31206c5f67c8969d26061bb7fdb6238ec0ab30092",
+  "externalCalls": 0,
+  "liveProvider": false,
+  "registrySha256": "95d61f37596f4e8d86631813b7e282d697124810226a83ffbb94745a15ff2cbb",
+  "releases": [
+    {
+      "id": "fixture-v1",
+      "model": "fixture-answer-v1",
+      "promptFile": "answer-v1.txt",
+      "promptSha256": "7339b5f93f4f6edd4bffbe4f4a036df30dc1fe236b4689311ec74d7c0a6e093f",
+      "promptVersion": 1
+    },
+    {
+      "id": "fixture-v2",
+      "model": "fixture-answer-v2",
+      "promptFile": "answer-v2.txt",
+      "promptSha256": "85566352edb118a376732de4806885420bd51943d49eebd33e1cd00b01f63dd7",
+      "promptVersion": 2
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "synthetic-offline-only"
+}
