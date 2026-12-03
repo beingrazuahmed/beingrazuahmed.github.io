@@ -1,0 +1,63 @@
+{
+  "phase": "19.8",
+  "accepted_revision": "9ce75a4c62f3446f8251093f5152284c95653350",
+  "checkpoint_suites": [
+    {
+      "id": "19.1",
+      "kind": "public catalogue",
+      "outcome": "passed"
+    },
+    {
+      "id": "19.2",
+      "kind": "public consistency and offline status rehearsal",
+      "outcome": "passed"
+    },
+    {
+      "id": "19.3",
+      "kind": "public project and method links",
+      "outcome": "passed"
+    },
+    {
+      "id": "19.4",
+      "kind": "public citation and data exports",
+      "outcome": "passed"
+    },
+    {
+      "id": "19.5",
+      "kind": "public guide and synthetic tests",
+      "outcome": "passed"
+    },
+    {
+      "id": "19.6",
+      "kind": "public manifest and Git restoration rehearsal",
+      "outcome": "passed"
+    },
+    {
+      "id": "19.7",
+      "kind": "public comparisons of recorded observations",
+      "outcome": "passed"
+    }
+  ],
+  "independently_regenerated_files": 14,
+  "sha256_by_file": {
+    "documents/data-hub-v1.json": "185a0f558a6f654c6e837c1ab492d451052329a259b1ad48ef452540cae57231",
+    "documents/reproducibility-index-v1.json": "a47ee7e8b2607f54b1cd73dc4c5179bb440eaf6590f42b2735b0eedf9b5cfc11",
+    "documents/research-catalogue.csv": "306744e2e484ffd474b42d8e68ac2b6732fea27be4246a3a3303a46619e316b2",
+    "documents/research-citations.bib": "085b1dfe3a7dd2ec994c147e94ecd81530bd035322c115e601763653c50447f4",
+    "documents/research-citations.csl.json": "3e479c274acc9ae2a581b3f1ab136604c663c06ca6ff08d35df2c07f6cd30e88",
+    "documents/research-downloads-sha256.txt": "af1c0920846417b7da6486ae48fcf3452ae25f3e3d3d1500ad629dc24d396424",
+    "documents/research-impact-series-v1.json": "e5afa59e549e06e69941a761903966ba2eb7e4a876ef6ee6e7ad44c2e9d0c01f",
+    "documents/research-preservation-manifest-v1.json": "11686775a2ae98c44490f3e9c9bed6b2d1eae5ee7e152458437b781145af3783",
+    "open-reproducibility.html": "0128a688d9807dbe83343ca4a819bacdf4c871e5536fce5537e1d891fd3d22b1",
+    "quality-artifacts/phase18-29-scientific-computing.json": "e5305a2aafaed7e55169023120d0f582dcb1a65fd1bc94b2fb81fc786a8329d4",
+    "quality-artifacts/phase19-2-editorial-status.json": "ab5d41e61a3b79a3039f2935f3ef05cd29294d14aa242a1269caa8673ed46155",
+    "research-catalogue.html": "078980198adfc7ac893d795f8b7b8c0dcfd872cf3f85aad5aa922e3a71dbba30",
+    "research-impact-trends.html": "5d5b40b391688e1a5f3dc54d6a1d8dddb599be1249b4081e3325b91fa1f0ff43",
+    "research-relationships.html": "cf4338392d14e9cc24ccdfa74b0e37c5e6151a1483baeb5702303e07228d60b0"
+  },
+  "approved_records": 5,
+  "private_workspaces_activated": 0,
+  "external_model_calls": 0,
+  "scheduled_synchronizations": 0,
+  "scope": "Clean Git-snapshot regeneration of portfolio evidence; no publisher revalidation, physical-device certification or future-impact estimates."
+}

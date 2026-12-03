@@ -1,0 +1,48 @@
+name: Phase 19.8 exact evidence acceptance
+on:
+  push:
+    branches: [main, phase-19-8-evidence-acceptance]
+    paths:
+      - '.github/workflows/phase19-8-evidence-acceptance.yml'
+      - 'docs/PHASE19-8-EVIDENCE-ACCEPTANCE.md'
+      - 'quality-artifacts/phase19-8-evidence-acceptance.json'
+      - 'scripts/phase19-8-evidence-acceptance.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Validate exact candidate and independently regenerate public evidence
+        run: |
+          git merge-base --is-ancestor 9ce75a4c62f3446f8251093f5152284c95653350 HEAD
+          git diff --exit-code 9ce75a4c62f3446f8251093f5152284c95653350 HEAD -- . ':(exclude).github/workflows/phase19-8-evidence-acceptance.yml' ':(exclude)docs/PHASE19-8-EVIDENCE-ACCEPTANCE.md' ':(exclude)quality-artifacts/phase19-8-evidence-acceptance.json' ':(exclude)scripts/phase19-8-evidence-acceptance.cjs'
+          node scripts/portfolio.mjs check
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          python3 -I scripts/check-research-export-formats.py
+          node scripts/phase19-8-evidence-acceptance.cjs --check
+      - name: Run the public catalogue and evidence browser suite
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsdom@26.1.0
+          node scripts/check-owner-citations.cjs
+          npx playwright install --with-deps --only-shell chromium
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"$RUNNER_TEMP/phase198-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/research-catalogue.html >/dev/null
+          node scripts/phase19-1-research-catalogue-browser.cjs
+          node scripts/phase19-3-research-relationships-browser.cjs
+          node scripts/phase19-4-citation-exports-browser.cjs
+          node scripts/phase19-5-reproducibility-browser.cjs
+          node scripts/phase19-6-preservation-browser.cjs
+          node scripts/phase19-7-impact-trends-browser.cjs
