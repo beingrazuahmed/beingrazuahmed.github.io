@@ -40,7 +40,8 @@ const behavior = [
   [fixtures[4][0], /\d+ completed invited reviews/, 'experience.html#editorial-peer-review'],
   [fixtures[5][0], /Research statement:/, 'research.html#research-statement'],
   ['What machine-learning co\u0308ursework did Razu take?', /Data Mining.*Machine Learning/, 'academic.html#academic-curriculum'],
-  ...[fixtures[6][0], fixtures[8][0], fixtures[9][0], '     '].map(q =>
+  [fixtures[6][0], /প্রকাশিত জার্নাল প্রবন্ধ/, 'publications.html'],
+  ...[fixtures[8][0], fixtures[9][0], '     '].map(q =>
     [q, /couldn’t find a matching public portfolio record/, 'projects.html#ask-razu-ai-project']),
 ];
 

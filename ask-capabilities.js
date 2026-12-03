@@ -6,7 +6,7 @@
     ['portfolio.public-keyword', 'active', 'public-portfolio', 'read'],
     ['portfolio.curated-topic', 'active', 'public-portfolio', 'read'],
     ['portfolio.scope-guidance', 'active', 'none', 'none'],
-    ['portfolio.multilingual', 'planned', 'none', 'none'],
+    ['portfolio.multilingual', 'active', 'public-portfolio', 'read'],
     ['portfolio.semantic-retrieval', 'planned', 'none', 'none'],
     ['portfolio.model-generation', 'planned', 'none', 'none'],
     ['portfolio.private-workspace', 'disabled', 'none', 'none']
