@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Bivariate Normal Density | Scientific Figures</title><link rel="stylesheet" href="../figure.css"><link rel="stylesheet" href="surface.css"><script defer src="density-model.js"></script><script defer src="surface.js"></script></head>
+<body><a class="skip" href="#content">Skip to content</a><main id="content">
+<a href="../">← Scientific figures</a>
+<p class="kicker">Scientific computing · Phase 16.17 candidate</p><h1>A bivariate normal density surface</h1>
+<p>An analytic example, not fitted study data. Both variables have mean zero and unit variance, with fixed correlation 0.65. High points represent greater probability density, not probabilities at single points.</p>
+<section aria-labelledby="surface-title"><h2 id="surface-title">Optional 3D surface</h2>
+<p id="surface-status" role="status">Use the contour plot and data table below. If WebGL is available, you can also open a 3D view.</p>
+<button id="open-surface" type="button" hidden>Open 3D view</button>
+<div id="surface-panel" hidden>
+<canvas id="density-canvas" width="960" height="560" role="img" aria-label="Rotatable wireframe of the bivariate normal density; contour and exact values follow"></canvas>
+<div class="surface-actions"><button id="rotate-left" type="button">Rotate left</button><button id="rotate-right" type="button">Rotate right</button><button id="reset" type="button">Reset angle</button></div>
+<p id="angle" role="status"></p>
+</div></section>
+<section aria-labelledby="contour-title"><h2 id="contour-title" tabindex="-1">2D contour and exact values</h2>
+<p>The contours stretch along the positive diagonal. At equal distance from the origin, density is higher when X and Y have the same sign than when their signs differ.</p>
+<figure><img src="contours.svg" width="480" height="390" alt="Density contours elongated from lower left to upper right. Highest density is at the origin."><figcaption>Lines connect points of equal density. The table gives selected values.</figcaption></figure>
+<table><caption>Selected density values</caption><thead><tr><th scope="col">(X, Y)</th><th scope="col">Density</th></tr></thead><tbody>
+<tr><th scope="row">(0, 0)</th><td>0.20943</td></tr>
+<tr><th scope="row">(1, 1)</th><td>0.11424</td></tr>
+<tr><th scope="row">(1, -1)</th><td>0.01203</td></tr>
+<tr><th scope="row">(2, 2)</th><td>0.01854</td></tr>
+<tr><th scope="row">(2, -2)</th><td>0.00000</td></tr>
+</tbody></table></section></main></body></html>

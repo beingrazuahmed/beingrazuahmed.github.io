@@ -1,0 +1,3 @@
+# Phase 16.17: Optional scientific 3D
+
+A theoretical bivariate normal density at correlation 0.65 is an illustrative example, not a fitted model. The opt-in WebGL wireframe makes density height and orientation visible, with user-triggered keyboard rotation and no idle animation. A 2D contour, explanatory text and numerical table remain available with no GPU or JavaScript. The fallback view is verified in all three engines, and Chromium exercises drawing, rotation, reset and the context-loss fallback using software-rendered WebGL. Static checks confirm table and contour math from the same model. This is a branch candidate, not a production release or hardware-specific GPU certification.

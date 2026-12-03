@@ -1,0 +1,64 @@
+name: Phase 16.17 optional scientific 3D acceptance
+on:
+  push:
+    branches: [phase-16-17-scientific-3d]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify reference math and preserve earlier scope
+        run: |
+          git merge-base --is-ancestor 95376998eeec8a61b9fee95a5c80bdd51b0d7bf8 HEAD
+          git diff --check 95376998eeec8a61b9fee95a5c80bdd51b0d7bf8 HEAD
+          test -z "$(git diff --name-only 95376998eeec8a61b9fee95a5c80bdd51b0d7bf8 HEAD -- . ':(exclude)scientific-figures/density-surface/**' ':(exclude)scripts/phase16-17-scientific-3d.cjs' ':(exclude).github/workflows/phase16-17-scientific-3d.yml' ':(exclude)docs/PHASE16-16-SCIENTIFIC-GRAPHICS.md' ':(exclude)docs/PHASE16-17-SCIENTIFIC-3D.md')"
+          node --check scientific-figures/density-surface/surface.js
+          PHASE1617_STATIC=1 node scripts/phase16-17-scientific-3d.cjs
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+  visual:
+    needs: static-contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {engine: chromium, profile: gpu}
+          - {engine: chromium, profile: fallback}
+          - {engine: firefox, profile: fallback}
+          - {engine: webkit, profile: fallback}
+          - {engine: chromium, profile: no-js}
+          - {engine: firefox, profile: no-js}
+          - {engine: webkit, profile: no-js}
+    env:
+      PHASE1617_ENGINE: ${{ matrix.engine }}
+      PHASE1617_PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps "$PHASE1617_ENGINE"
+      - name: Verify optional 3D and persistent 2D content
+        run: |
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >/tmp/phase1617-server.log 2>&1 &
+          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:8765/scientific-figures/density-surface/ >/dev/null
+          node scripts/phase16-17-scientific-3d.cjs
+      - uses: actions/upload-artifact@v4
+        if: matrix.profile == 'gpu'
+        with:
+          name: scientific-surface
+          path: quality-artifacts/
+          if-no-files-found: warn

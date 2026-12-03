@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="390" viewBox="0 0 480 390" role="img" aria-labelledby="ct cd">
+<title id="ct">Contours of a standard bivariate normal distribution</title><desc id="cd">For positive correlation of 0.65, the contours are ellipses aligned along the positive diagonal. Density is highest at the origin.</desc>
+<rect width="480" height="390" fill="#fff"/><path d="M88 184H392 M240 32V336" stroke="#718397"/>
+<g fill="none" stroke="#164c6b" stroke-width="2.2" transform="rotate(-45 240 184)">
+<ellipse data-density="0.025" cx="240" cy="184" rx="119.18" ry="54.89"/>
+<ellipse data-density="0.05" cx="240" cy="184" rx="97.84" ry="45.06"/>
+<ellipse data-density="0.1" cx="240" cy="184" rx="70.28" ry="32.37"/>
+<ellipse data-density="0.15" cx="240" cy="184" rx="47.23" ry="21.75"/>
+</g><circle cx="240" cy="184" r="3" fill="#164c6b"/>
+<g fill="#172a43" font-family="system-ui,sans-serif" font-size="14"><text x="400" y="189">X</text><text x="245" y="30">Y</text><text x="247" y="203">0</text><text x="55" y="365">Outer → inner density: 0.025, 0.05, 0.10, 0.15</text></g></svg>
