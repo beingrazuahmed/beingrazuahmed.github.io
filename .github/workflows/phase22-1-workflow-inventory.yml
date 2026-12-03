@@ -1,0 +1,28 @@
+name: Phase 22.1 read-only workflow inventory
+on:
+  push:
+    branches: [main, phase-22-1-workflow-inventory]
+    paths:
+      - '.github/workflows/phase22-1-workflow-inventory.yml'
+      - 'scripts/phase22-1-workflow-inventory.py'
+      - 'quality-artifacts/phase22-1-workflow-inventory.json'
+      - 'docs/PHASE22-1-WORKFLOW-INVENTORY.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Verify workflow snapshot and reporting boundaries
+        run: |
+          python3 -m venv "$RUNNER_TEMP/phase221"
+          "$RUNNER_TEMP/phase221/bin/pip" install PyYAML==6.0.3
+          "$RUNNER_TEMP/phase221/bin/python" -I scripts/phase22-1-workflow-inventory.py check
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          git diff --check
