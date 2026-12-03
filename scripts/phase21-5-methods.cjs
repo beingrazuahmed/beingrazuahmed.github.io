@@ -77,6 +77,7 @@ const html=`<!doctype html>
 <p class="eyebrow">Md. Razu Ahmed · Selected research</p>
 <h1 id="methods-title">Research methods and computing evidence</h1>
 <p class="lead">Four examples of how I work with prediction, forecasting, audio and images. Each example links to the published work and explains what readers can check for themselves.</p>
+<p><a href="research-case-studies.html">Read the research case studies</a></p>
 <nav class="method-jumps" aria-label="Jump to a method">
 ${[['ckd','Prediction'],['dengue','Forecasting'],['fastica','Signals'],['cafeteria','Images'],['computing-checks','Software checks']].map(([id,label])=>link('#'+id,label)).join('')}
 </nav>
