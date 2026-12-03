@@ -5,6 +5,9 @@ on:
     paths:
       - 'scripts/annual-report-snapshot.cjs'
       - 'scripts/build-annual-report.py'
+      - 'scripts/annual-report-december-snapshot.cjs'
+      - 'scripts/build-annual-report-december.py'
+      - 'scripts/check-annual-report-candidates.sh'
       - '.github/workflows/annual-report.yml'
   workflow_dispatch:
 permissions:
@@ -32,40 +35,15 @@ jobs:
           python -m pip install python-docx pypdf
           sudo apt-get update -qq
           sudo apt-get install -y -qq libreoffice-writer fonts-liberation poppler-utils
-      - name: Rebuild the pinned November edition outside the checkout
-        env:
-          REPORT_SOURCE_SHA: 8c80c4a3dbdf8fe559cf728bd8a6eb97489c5c40
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git merge-base --is-ancestor "$REPORT_SOURCE_SHA" HEAD
-          src="$RUNNER_TEMP/annual-report-source"
-          mkdir -p "$src" report-candidate report-previews
-          git archive "$REPORT_SOURCE_SHA" data.js extra-data.js coursework-data.js v2-data.js annual-report-data.js scripts/annual-report-snapshot.cjs scripts/build-annual-report.py | tar -x -C "$src"
-          python "$src/scripts/build-annual-report.py"
-          git show "$REPORT_SOURCE_SHA:documents/annual-report-2026-11-30/report-data.json" > "$RUNNER_TEMP/published-report-data.json"
-          REPORT_CANDIDATE_JSON="$src/documents/annual-report-2026-11-30/report-data.json" python - <<'PYTHON'
-          import json, os
-          from pathlib import Path
-          published = Path(os.environ["RUNNER_TEMP"]) / "published-report-data.json"
-          assert json.loads(published.read_text(encoding="utf-8")) == json.loads(Path(os.environ["REPORT_CANDIDATE_JSON"]).read_text(encoding="utf-8"))
-          print("PASS: dated report data exactly matches the published November snapshot")
-          PYTHON
-          for file in Md_Razu_Ahmed_2026_YTD_Academic_Report.docx Md_Razu_Ahmed_2026_YTD_Academic_Report.pdf report-data.json manifest.json; do
-            test -s "$src/documents/annual-report-2026-11-30/$file"
-            test ! -L "$src/documents/annual-report-2026-11-30/$file"
-            cp -- "$src/documents/annual-report-2026-11-30/$file" "report-candidate/$file"
-          done
-          pdftoppm -scale-to 1000 -png "report-candidate/Md_Razu_Ahmed_2026_YTD_Academic_Report.pdf" report-previews/page
-          printf '%s\n' "$REPORT_SOURCE_SHA" > report-candidate/source-revision.txt
-          printf '%s\n' "$GITHUB_SHA" > report-candidate/workflow-revision.txt
-          (cd report-candidate && sha256sum -- *.docx *.pdf *.json source-revision.txt workflow-revision.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
-          git diff --exit-code
+      - name: Rebuild and verify both immutable report editions
+        run: bash scripts/check-annual-report-candidates.sh "$RUNNER_TEMP/annual-report-review" "$GITHUB_SHA"
       - uses: actions/upload-artifact@v4
         with:
           name: annual-academic-report-2026-review-candidate
           path: |
-            report-candidate/
-            report-previews/page-*.png
+            ${{ runner.temp }}/annual-report-review/2026-11-30/candidate/
+            ${{ runner.temp }}/annual-report-review/2026-11-30/previews/page-*.png
+            ${{ runner.temp }}/annual-report-review/2026-12-03/candidate/
+            ${{ runner.temp }}/annual-report-review/2026-12-03/previews/page-*.png
           if-no-files-found: error
           retention-days: 7

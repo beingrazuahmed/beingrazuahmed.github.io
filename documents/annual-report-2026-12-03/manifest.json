@@ -1,0 +1,22 @@
+{
+  "date": "3 December 2026",
+  "sourceRevision": "25a7e2be9a6f91ceeee811f9ec68508f3e7366ea",
+  "pages": 7,
+  "files": [
+    {
+      "name": "Md_Razu_Ahmed_2026_YTD_Academic_Report_2026-12-03.docx",
+      "bytes": 43155,
+      "sha256": "da489bce792c7d9c6e35fce48c12a64fcdb6927f05154178510c7d450de59aa7"
+    },
+    {
+      "name": "Md_Razu_Ahmed_2026_YTD_Academic_Report_2026-12-03.pdf",
+      "bytes": 141759,
+      "sha256": "d49929fcca59485e72d2031c858113c3db482487b28f82ce28452f895d63df44"
+    },
+    {
+      "name": "report-data.json",
+      "bytes": 22201,
+      "sha256": "6cb2127a1d7770d2a65565f2506247820b6c4a1506b969733748ea325c5f2b47"
+    }
+  ]
+}

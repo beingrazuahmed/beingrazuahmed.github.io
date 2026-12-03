@@ -16,9 +16,9 @@ jobs:
           persist-credentials: false
       - name: Verify audit scope
         run: |
-          git merge-base --is-ancestor 25a7e2be9a6f91ceeee811f9ec68508f3e7366ea HEAD
-          git diff --check 25a7e2be9a6f91ceeee811f9ec68508f3e7366ea HEAD
-          test -z "$(git diff --name-only 25a7e2be9a6f91ceeee811f9ec68508f3e7366ea HEAD -- . ':(exclude)scripts/phase17-1-security-inventory.py' ':(exclude)docs/PHASE17-1-SECURITY-INVENTORY.md' ':(exclude).github/workflows/phase17-1-security-inventory.yml' ':(exclude).github/workflows/annual-report.yml')"
+          git merge-base --is-ancestor 3b3a4f4d297899923baa22a4b297d062e11a6060 HEAD
+          git diff --check 3b3a4f4d297899923baa22a4b297d062e11a6060 HEAD
+          test -z "$(git diff --name-only 3b3a4f4d297899923baa22a4b297d062e11a6060 HEAD -- . ':(exclude)scripts/phase17-1-security-inventory.py' ':(exclude)docs/PHASE17-1-SECURITY-INVENTORY.md' ':(exclude).github/workflows/phase17-1-security-inventory.yml' ':(exclude).github/workflows/annual-report.yml' ':(exclude)scripts/check-annual-report-candidates.sh')"
       - name: Install exact YAML parser
         run: |
           python3.12 -m venv "$RUNNER_TEMP/phase171-venv"
@@ -36,7 +36,8 @@ jobs:
           assert candidate["permissions"] == {"contents": "read"}
           assert "permissions" not in candidate["jobs"]["build"]
           assert candidate["jobs"]["build"]["steps"][0]["with"]["persist-credentials"] == "false"
-          assert "git push" not in raw and "git commit" not in raw
+          script = Path("scripts/check-annual-report-candidates.sh").read_text(encoding="utf-8")
+          assert all(x not in raw and x not in script for x in ("git push", "git commit"))
           print("PASS: annual-report pilot remains artifact-only and read-only")
           PYTHON
           "$PY" scripts/phase17-1-security-inventory.py | "$PY" -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps(d["counts"], indent=2))'
