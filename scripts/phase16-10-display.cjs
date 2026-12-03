@@ -1,9 +1,15 @@
 #!/usr/bin/env node
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{chromium,firefox,webkit}=require('playwright');
-const highResolution=process.env.PHASE1611_HIGH_RES==='1';
-const phase=highResolution?'1611':'1610';
-const profiles=highResolution?{
+const adaptive=process.env.PHASE1612_ADAPTIVE==='1';
+const highResolution=adaptive||process.env.PHASE1611_HIGH_RES==='1';
+const phase=adaptive?'1612':highResolution?'1611':'1610';
+const profiles=adaptive?{
+ 'ultrawide':[3440,1440,1,3440,1440],'super-ultrawide':[5120,1440,1,5120,1440],
+ 'portrait':[1080,1920,1,1080,1920],'folded':[390,844,1,390,844],
+ 'unfolded':[884,1104,1,884,1104],'split-window':[960,1080,1,960,1080],
+ 'tv':[1920,1080,2,3840,2160]
+}:highResolution?{
  '4k':[3840,2160,1,3840,2160],'5k':[5120,2880,1,5120,2880],'8k':[7680,4320,1,7680,4320],
  '4k-125':[3072,1728,1.25,3840,2160],'4k-150':[2560,1440,1.5,3840,2160],
  '5k-200':[2560,1440,2,5120,2880],'8k-200':[3840,2160,2,7680,4320]
@@ -18,6 +24,7 @@ assert.equal(new URL(origin).hostname,'127.0.0.1');
 const routes=['index.html','publications.html','dashboard-live.html','network.html','academic.html','experience.html','projects.html','resources.html','notes.html','ask-razu.html','cv.html','search.html','bazarbondhu-ai/'];
 const rendered={'index.html':'home','publications.html':'publications','dashboard-live.html':'dashboard'};
 const variants=[{theme:'scientific',mode:'light',scale:100},{theme:'scientific',mode:'dark',scale:120}];
+const mobile=adaptive&&width<=1080,touch=adaptive&&['folded','unfolded'].includes(profile);
 if(highResolution){
  assert(Math.abs(width*dpr-physicalWidth)<=1 && Math.abs(height*dpr-physicalHeight)<=1,'Invalid effective viewport');
 }
@@ -30,8 +37,30 @@ async function ready(p,route){
  await p.locator(route==='ask-razu.html'?'main #ask-ui-heading':'main h1').first().waitFor({state:'visible',timeout:12000});
  await p.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
 }
+async function verifyMobileNav(p){
+ const trigger=p.locator('#menuBtn'),panel=p.locator('#mobilePanel');
+ assert(await trigger.isVisible(),'Responsive navigation toggle hidden');
+ assert.equal(await trigger.getAttribute('aria-expanded'),'false');
+ assert.equal(await panel.isVisible(),false);
+ if(touch)await trigger.tap();else{await trigger.focus();await p.keyboard.press('Enter');}
+ await panel.waitFor({state:'visible'});
+ assert.equal(await trigger.getAttribute('aria-expanded'),'true');
+ const rect=await panel.boundingBox();
+ assert(rect&&rect.x>=-2&&rect.x+rect.width<=width+2&&rect.y>=-2&&rect.y<height,'Mobile navigation outside viewport '+JSON.stringify(rect));
+ const links=panel.locator('a[href]');
+ assert(await links.count()>0,'Mobile navigation has no links');
+ for(const link of [links.first(),links.last()]){
+  await link.focus();
+  await p.waitForFunction(h=>{const x=document.activeElement,r=x.getBoundingClientRect();return !!x.closest('#mobilePanel')&&r.top>=-2&&r.bottom<=h+2;},height,{timeout:4000});
+ }
+ if(touch)await trigger.tap();else{await trigger.focus();await p.keyboard.press('Enter');}
+ await panel.waitFor({state:'hidden'});
+ assert.equal(await trigger.getAttribute('aria-expanded'),'false');
+ return {mode:'mobile',links:await links.count()};
+}
 async function verifyNavReachability(p){
  const nav=p.locator('#primaryNav');if(!await nav.count())return null;
+ if(mobile)return verifyMobileNav(p);
  // Measure one atomic DOM snapshot, including the control state and endpoint geometry.
  const measure=()=>nav.evaluate(n=>{const r=n.getBoundingClientRect(),links=[...n.querySelectorAll('a[href]')],first=links[0]?.getBoundingClientRect(),last=links.at(-1)?.getBoundingClientRect(),l=document.querySelector('#navScrollLeft'),b=document.querySelector('#navScrollRight');return{left:n.scrollLeft,width:n.clientWidth,total:n.scrollWidth,max:Math.max(0,n.scrollWidth-n.clientWidth),first:!!first&&first.left>=r.left-2&&first.right<=r.right+2,last:!!last&&last.left>=r.left-2&&last.right<=r.right+2,leftDisabled:l?.disabled,rightDisabled:b?.disabled,leftAria:l?.getAttribute('aria-disabled'),rightAria:b?.getAttribute('aria-disabled'),active:document.activeElement?.getAttribute('href')||null};});
  const left=p.locator('#navScrollLeft'),right=p.locator('#navScrollRight');
@@ -96,7 +125,8 @@ function validate(d,route,v){
  assert(d.heading.trim()&&d.headingRect.w>0&&d.headingRect.h>0,'Missing visible heading');
  assert(d.headingRect.x>=-2&&d.headingRect.right<=width+2,'Heading outside viewport '+JSON.stringify(d.headingRect));
  if(route!=='bazarbondhu-ai/'){assert.equal(d.theme,v.theme);assert.equal(d.mode,v.mode);assert.equal(d.scale,String(v.scale));}
- if(d.nav){
+ if(d.nav&&mobile)assert(!d.nav.visible,'Desktop navigation visible at mobile width');
+ if(d.nav&&!mobile){
   const n=d.nav,within=r=>r&&r.w>0&&r.x>=-2&&r.right<=width+2;
   assert(n.visible&&within(n.rect),'Desktop navigation scrollport outside viewport '+JSON.stringify(n.rect));
   assert(n.items.length>0,'Missing navigation links');
@@ -108,7 +138,7 @@ function validate(d,route,v){
 }
 (async()=>{const browser=await engines[engine].launch();try{
  for(const v of variants){
-  const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,colorScheme:v.mode,reducedMotion:'reduce',hasTouch:false,isMobile:false,serviceWorkers:'block'});
+  const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,colorScheme:v.mode,reducedMotion:'reduce',hasTouch:touch,isMobile:false,serviceWorkers:'block'});
   await c.route('**/*',r=>new URL(r.request().url()).origin===new URL(origin).origin?r.continue():r.abort());
   await c.addInitScript(v=>{if(!sessionStorage.getItem('phase1610-seeded')){localStorage.setItem('mra-theme',v.theme);localStorage.setItem('mra-mode',v.mode);localStorage.setItem('mra-text-scale',String(v.scale));localStorage.setItem('mra-motion','reduced');sessionStorage.setItem('phase1610-seeded','1');}},v);
   try{for(const route of routes){
@@ -128,15 +158,15 @@ function validate(d,route,v){
    finally{await p.close();}
   }}finally{await c.close();}
  }
- const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,colorScheme:'light',reducedMotion:'reduce',serviceWorkers:'block'});
+ const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,colorScheme:'light',reducedMotion:'reduce',hasTouch:touch,serviceWorkers:'block'});
  await c.route('**/*',r=>new URL(r.request().url()).origin===new URL(origin).origin?r.continue():r.abort());
  const p=await c.newPage();
  const test=async(name,fn)=>{try{await fn();interactions.push({name,passed:true});}catch(e){failures.push({interaction:name,error:e.message.slice(0,2000)});}};
  try{
   await test('Desktop keyboard appearance and text-size control',async()=>{await ready(p,'index.html');const settings=p.locator('#settingsBtn');await settings.focus();await p.keyboard.press('Enter');await p.locator('#themeSel').waitFor({state:'visible'});await p.locator('#textSel').selectOption('120');await p.waitForFunction(()=>document.documentElement.dataset.textScale==='120');await p.locator('#appearanceClose').click();assert.equal(await settings.getAttribute('aria-expanded'),'false');const trigger=p.locator('#textSizeTrigger');await trigger.focus();await p.keyboard.press('Enter');await p.locator('#textSizePanel').waitFor({state:'visible'});assert.equal(await trigger.getAttribute('aria-expanded'),'true');assert.equal(await p.locator('.text-size-option[data-text-scale="120"]').getAttribute('aria-pressed'),'true');await p.locator('.text-size-option[data-text-scale="100"]').click();await p.waitForFunction(()=>document.documentElement.dataset.textScale==='100');assert.equal(await p.locator('.text-size-option[data-text-scale="100"]').getAttribute('aria-pressed'),'true');await p.locator('#textSizeClose').click();assert.equal(await trigger.getAttribute('aria-expanded'),'false');});
-  await test('Desktop primary navigation and active state',async()=>{await ready(p,'index.html');await p.locator('#primaryNav a[href="publications.html"]').first().click();await p.waitForURL('**/publications.html');await p.locator('#primaryNav a[aria-current="page"]').waitFor({state:'attached'});});
-  await test('Resize desktop without reload, preserve heading and route',async()=>{await ready(p,'index.html');const url=p.url(),heading=await p.locator('main h1').first().innerText();await p.evaluate(()=>{window.__phase1610ResizeSentinel=1;});for(const [w,h] of [[1280,720],[2560,1440],[width,height]]){await p.setViewportSize({width:w,height:h});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const g=await geometry(p);assert.equal(g.viewport.width,w);assert(g.overflow<=2,'Resize overflow '+JSON.stringify(g.offenders));assert.equal(g.heading.replace(/\s+/g,' ').trim(),heading.replace(/\s+/g,' ').trim());assert.equal(p.url(),url);assert.equal(await p.evaluate(()=>window.__phase1610ResizeSentinel),1);assert(g.nav?.visible);}});
+  await test('Desktop primary navigation and active state',async()=>{await ready(p,'index.html');if(mobile){const toggle=p.locator('#menuBtn');if(touch)await toggle.tap();else await toggle.click();const link=p.locator('#mobilePanel a[href="publications.html"]').first();if(touch)await link.tap();else await link.click();}else await p.locator('#primaryNav a[href="publications.html"]').first().click();await p.waitForURL('**/publications.html');await p.locator((mobile?'#mobilePanel':'#primaryNav')+' a[aria-current="page"]').waitFor({state:'attached'});});
+  await test('Resize desktop without reload, preserve heading and route',async()=>{await ready(p,'index.html');const url=p.url(),heading=await p.locator('main h1').first().innerText();await p.evaluate(()=>{window.__phase1610ResizeSentinel=1;});for(const [w,h] of [[1280,720],[2560,1440],[width,height]]){await p.setViewportSize({width:w,height:h});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const g=await geometry(p);assert.equal(g.viewport.width,w);assert(g.overflow<=2,'Resize overflow '+JSON.stringify(g.offenders));assert.equal(g.heading.replace(/\s+/g,' ').trim(),heading.replace(/\s+/g,' ').trim());assert.equal(p.url(),url);assert.equal(await p.evaluate(()=>window.__phase1610ResizeSentinel),1);assert.equal(g.nav?.visible,!(adaptive&&w<=1080));}});
  }finally{await c.close();}
-}finally{await browser.close();const report={revision:process.env.GITHUB_SHA||null,engine,profile,viewport:{width,height,dpr,referencePhysicalWidth:physicalWidth,referencePhysicalHeight:physicalHeight},expected:routes.length*variants.length,passed:rows.length,expectedInteractions:3,interactions,failures,scope:'Desktop browser viewport/DPR emulation; scaled profiles approximate effective CSS sizes, not actual OS scaling or hardware certification. Site appearance is tested where supported; BazarBondhu is a standalone application. Third-party requests excluded. No field-performance or WCAG certification claim.',rows};fs.writeFileSync(path.join(out,'phase'+phase+'-report.json'),JSON.stringify(report,null,2)+'\n');console.log('PHASE'+phase+'_DISPLAY '+JSON.stringify({...report,rows:undefined}));}
+}finally{await browser.close();const report={revision:process.env.GITHUB_SHA||null,engine,profile,viewport:{width,height,dpr,referencePhysicalWidth:physicalWidth,referencePhysicalHeight:physicalHeight},expected:routes.length*variants.length,passed:rows.length,expectedInteractions:3,interactions,failures,scope:adaptive?'Adaptive CSS viewport/DPR and touch emulation, not hardware certification.':'Desktop browser viewport/DPR emulation; scaled profiles approximate effective CSS sizes, not actual OS scaling or hardware certification. Site appearance is tested where supported; BazarBondhu is a standalone application. Third-party requests excluded. No field-performance or WCAG certification claim.',rows};fs.writeFileSync(path.join(out,'phase'+phase+'-report.json'),JSON.stringify(report,null,2)+'\n');console.log('PHASE'+phase+'_DISPLAY '+JSON.stringify({...report,rows:undefined}));}
 assert.equal(rows.length,routes.length*variants.length);assert.equal(interactions.length,3);assert.deepEqual(failures,[]);
 })().catch(e=>{console.error(e);process.exitCode=1;});
