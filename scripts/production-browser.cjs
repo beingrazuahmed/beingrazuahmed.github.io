@@ -39,6 +39,8 @@ async function main(){
     try{
      const response=await page.goto(new URL(route,base).href,{waitUntil:'domcontentloaded',timeout:25000});
      await page.waitForFunction(()=>!document.querySelector('link[data-mra-full-css][data-mra-href]')||window.__MRA_FULL_STYLES_READY__===true,null,{timeout:20000});
+     // This section is mounted by a deliberately low-priority script.
+     if(route==='dashboard-live.html') await page.locator('#annual-academic-report').waitFor({state:'attached',timeout:12000});
      await page.waitForTimeout(120);
      const info=await page.evaluate(()=>({title:document.title,main:!!document.querySelector('main'),body:document.body.innerText.length,viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,ids:[...document.querySelectorAll('[id]')].map(x=>x.id),anchors:[...document.querySelectorAll('a[href]')].map(x=>x.href),images:[...document.images].filter(x=>x.complete&&x.naturalWidth===0&&x.src.startsWith(location.origin)).map(x=>x.src)}));
      const status=response?.status(),duplicateIds=[...new Set(info.ids.filter((id,i)=>info.ids.indexOf(id)!==i))],overflow=Math.max(0,info.scroll-info.viewport);
