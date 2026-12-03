@@ -1,0 +1,49 @@
+name: Phase 20.5 crawler and public data integrity
+on:
+  push:
+    branches: [main, phase-20-5-crawler-integrity]
+    paths:
+      - '**.html'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - 'knowledge-hub.js'
+      - 'knowledge-project-library.js'
+      - 'documents/data-hub-v1.json'
+      - 'documents/scholarly-metadata-v1.jsonld'
+      - 'documents/research-evidence-graph-v1.json'
+      - 'scripts/phase20-5-*'
+      - '.github/workflows/phase20-5-crawler-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  crawler:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Audit public routes and data contracts
+        run: |
+          node scripts/portfolio.mjs check
+          node scripts/portfolio-integrity.cjs
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          python3 -I scripts/phase20-1-discovery.py
+          python3 -I scripts/phase20-5-crawler.py
+          node scripts/phase20-3-scholarly-metadata.cjs --check
+          node scripts/phase20-4-evidence-graph.cjs --check
+      - name: Read valid and excluded routes in a browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsdom@26.1.0
+          node scripts/check-owner-citations.cjs
+          npx playwright install --with-deps --only-shell chromium
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"$RUNNER_TEMP/phase205-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/reading.html >/dev/null
+          node scripts/phase20-5-crawler-browser.cjs
