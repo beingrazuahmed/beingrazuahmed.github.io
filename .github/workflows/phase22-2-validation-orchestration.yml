@@ -1,0 +1,63 @@
+name: Phase 22.2 shared validation orchestration
+on:
+  push:
+    branches: [main, phase-22-2-validation-orchestration]
+    paths:
+      - '.github/actions/portfolio-integrity-v1/**'
+      - '.github/workflows/phase22-2-validation-orchestration.yml'
+      - '.github/workflows/phase22-1-workflow-inventory.yml'
+      - '.github/workflows/portfolio-integrity.yml'
+      - '.github/workflows/production-quality.yml'
+      - 'scripts/phase22-2-*'
+      - 'scripts/phase22-1-workflow-inventory.py'
+      - 'docs/phase22-2-integrity-contract-v1.json'
+      - 'docs/PHASE22-2-VALIDATION-ORCHESTRATION.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validation_contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Verify original callers and historical inventory
+        run: |
+          python3 -m venv "$RUNNER_TEMP/phase222"
+          "$RUNNER_TEMP/phase222/bin/pip" install PyYAML==6.0.3
+          before=080e0d96d95cf97994661928ca2732dd5b60da9b
+          snapshot=a296e0fa947ec7e1a7532bf0d2a2e16687480129
+          git fetch --no-tags --depth=1 origin "$before" "$snapshot"
+          mkdir "$RUNNER_TEMP/phase222-before" "$RUNNER_TEMP/phase222-inventory"
+          git archive "$before" .github/workflows | tar -x -C "$RUNNER_TEMP/phase222-before"
+          git archive "$snapshot" .github/workflows | tar -x -C "$RUNNER_TEMP/phase222-inventory"
+          "$RUNNER_TEMP/phase222/bin/python" -I scripts/phase22-2-validate-orchestration.py "$RUNNER_TEMP/phase222-before/.github/workflows"
+          "$RUNNER_TEMP/phase222/bin/python" -I scripts/phase22-1-workflow-inventory.py check --source-workflows "$RUNNER_TEMP/phase222-inventory/.github/workflows"
+          node scripts/phase22-2-integrity-modes.test.cjs
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          node scripts/portfolio.mjs check
+      - name: Record local output from the original checker
+        run: |
+          node scripts/portfolio-integrity.cjs
+          mv portfolio-integrity-report.json "$RUNNER_TEMP/phase222-original.json"
+      - name: Run the same action used by production quality
+        uses: ./.github/actions/portfolio-integrity-v1
+        with:
+          policy: local-only
+      - name: Compare local output
+        run: |
+          node scripts/phase22-2-compare-reports.cjs "$RUNNER_TEMP/phase222-original.json" portfolio-integrity-report.json
+          rm portfolio-integrity-report.json
+      - name: Run the integrity-monitor caller on this test event
+        uses: ./.github/actions/portfolio-integrity-v1
+        with:
+          policy: existing-integrity
+          remote: 'false'
+      - name: Verify monitor local output
+        run: node scripts/phase22-2-compare-reports.cjs "$RUNNER_TEMP/phase222-original.json" portfolio-integrity-report.json

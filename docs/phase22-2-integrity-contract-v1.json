@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "baselineCommit": "080e0d96d95cf97994661928ca2732dd5b60da9b",
+  "inventorySourceCommit": "a296e0fa947ec7e1a7532bf0d2a2e16687480129",
+  "sharedAction": ".github/actions/portfolio-integrity-v1",
+  "implementation": "scripts/portfolio-integrity.cjs",
+  "output": "portfolio-integrity-report.json",
+  "dependencies": [
+    {"caller": "portfolio-integrity.yml", "policy": "existing-integrity", "consumers": ["portfolio-integrity-report"]},
+    {"caller": "production-quality.yml", "policy": "local-only", "consumers": ["portfolio-browser-quality"]}
+  ],
+  "advisoryModes": {
+    "local-only": [],
+    "existing-integrity": ["schedule", "workflow_dispatch with remote enabled"]
+  },
+  "concurrency": {
+    "existingPolicyChanged": false,
+    "productionQuality": "existing latest-run audit behavior",
+    "integrityMonitoring": "existing independent history and report",
+    "releasePromotion": "not part of this action"
+  }
+}

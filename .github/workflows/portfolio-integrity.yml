@@ -9,6 +9,7 @@ on:
       - 'sitemap.xml'
       - 'assets/**'
       - 'scripts/portfolio-integrity.cjs'
+      - '.github/actions/portfolio-integrity-v1/**'
       - '.github/workflows/portfolio-integrity.yml'
       - 'documents/**'
   schedule:
@@ -31,13 +32,10 @@ jobs:
         with:
           node-version: '22'
       - name: Check portfolio records and static links
-        shell: bash
-        run: |
-          if [[ "${{ github.event_name }}" == "schedule" || "${{ inputs.remote }}" == "true" ]]; then
-            node scripts/portfolio-integrity.cjs --remote
-          else
-            node scripts/portfolio-integrity.cjs
-          fi
+        uses: ./.github/actions/portfolio-integrity-v1
+        with:
+          policy: existing-integrity
+          remote: ${{ inputs.remote }}
       - name: Publish audit report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

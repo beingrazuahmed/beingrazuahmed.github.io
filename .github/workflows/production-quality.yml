@@ -8,6 +8,7 @@ on:
       - '**.css'
       - 'scripts/portfolio.mjs'
       - 'scripts/portfolio-integrity.cjs'
+      - '.github/actions/portfolio-integrity-v1/**'
       - 'scripts/production-browser.cjs'
       - 'scripts/production-lighthouse.cjs'
       - 'scripts/check-critical-css.cjs'
@@ -40,8 +41,11 @@ jobs:
           node scripts/portfolio.mjs check
           node scripts/check-optimized-assets.cjs
           node scripts/check-critical-css.cjs
-          node scripts/portfolio-integrity.cjs
           git diff --check
+      - name: Check portfolio records and static links
+        uses: ./.github/actions/portfolio-integrity-v1
+        with:
+          policy: local-only
       - name: Install test tools
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3

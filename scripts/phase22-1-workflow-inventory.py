@@ -166,15 +166,15 @@ def self_test():
         raise AssertionError("Duplicate mapping was accepted")
 
 
-def build():
-    files = sorted(f for f in DIR.iterdir() if f.is_file() and f.suffix in {".yml", ".yaml"})
-    harness = next(f for f in files if f.name == SELF)
+def build(source_dir=DIR):
+    files = sorted(f for f in source_dir.iterdir() if f.is_file() and f.suffix in {".yml", ".yaml"})
+    harness = DIR / SELF
     cfg = yaml.load(harness.read_text(encoding="utf-8"), Loader=StrictLoader)
     assert cfg.get("permissions") == READONLY
     assert set(events(cfg["on"])) == {"push", "workflow_dispatch"}
     assert all(token(j.get("permissions", cfg["permissions"])) == ("read-only", []) for j in cfg["jobs"].values())
     assert all("uses" not in j for j in cfg["jobs"].values())
-    source_files = [f for f in files if f != harness]
+    source_files = [f for f in files if f.name != SELF]
     source_hash = sha256()
     for file in source_files:
         source_hash.update(file.name.encode() + b"\0" + sha256(file.read_bytes()).digest())
@@ -194,7 +194,7 @@ def build():
     write = [x for x in rows if x["requestedWriteScopes"]]
     explicit_main = [x for x in write if x["mainBranchPush"] == "explicit-main"]
     integrity_check = "node scripts/portfolio-integrity.cjs"
-    overlaps = [f for f in scheduled if integrity_check in (DIR/f).read_text(encoding="utf-8")]
+    overlaps = [f for f in scheduled if integrity_check in (source_dir/f).read_text(encoding="utf-8")]
     assert overlaps == ["portfolio-integrity.yml", "production-quality.yml"]
     assert "phase21-8-acceptance.yml" in by_name
     tasks = [
@@ -301,9 +301,11 @@ def compact_matrix(data):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["write", "check"])
+    ap.add_argument("--source-workflows", type=Path, default=DIR,
+                    help="Use workflow files extracted from the pinned historical release")
     args = ap.parse_args()
     self_test()
-    data = build()
+    data = build(args.source_workflows)
     outputs = {REPORT: compact_matrix(data), SUMMARY: summary(data)}
     for file, desired in outputs.items():
         if args.mode == "write":

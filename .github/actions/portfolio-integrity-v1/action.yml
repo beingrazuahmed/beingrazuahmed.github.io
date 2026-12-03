@@ -1,0 +1,17 @@
+name: Portfolio integrity v1
+description: Reuse the public portfolio integrity check with a fixed caller policy.
+inputs:
+  policy:
+    description: Local-only validation or the existing integrity workflow policy.
+    default: local-only
+  remote:
+    description: Existing workflow_dispatch advisory flag for the existing policy.
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        PORTFOLIO_INTEGRITY_POLICY: ${{ inputs.policy }}
+        PORTFOLIO_INTEGRITY_REMOTE: ${{ inputs.remote }}
+      run: node "$GITHUB_ACTION_PATH/run.cjs"
