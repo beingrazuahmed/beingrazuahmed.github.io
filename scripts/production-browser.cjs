@@ -3,6 +3,9 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'),base=process.env.PORTFOLIO_TEST_ORIGIN||'http://127.0.0.1:8765/',canonical='https://beingrazuahmed.github.io/';
+// Serve the test helper from a virtual same-origin URL; do not relax page CSP.
+const axeUrl=new URL('/__portfolio-test-only__/axe.min.js',base).href;
+const axePath=require.resolve('axe-core/axe.min.js');
 const output=path.join(root,'quality-artifacts');fs.mkdirSync(output,{recursive:true});
 const report={checkedAt:new Date().toISOString(),scope:'Chromium against checked-out static site; third-party requests excluded from browser tests',pages:[],links:[],interactions:[],errors:[],advisories:[]};
 const publicRoutes=[...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1].replace(/&amp;/g,'&')).filter(x=>x.startsWith(canonical)).map(x=>x.slice(canonical.length));
@@ -27,6 +30,7 @@ async function main(){
    const observed=new Map();observedByViewport.set(screen.name,observed);
    const context=await browser.newContext({viewport:{width:screen.width,height:screen.height},deviceScaleFactor:1,hasTouch:screen.touch,isMobile:screen.touch,reducedMotion:'reduce'});
    await context.route('**/*',route=>{try{const u=new URL(route.request().url());if(!isLocal(u)&&/^https?:/.test(u.protocol))return route.abort();}catch{}return route.continue();});
+   await context.route(axeUrl,route=>route.fulfill({path:axePath,contentType:'application/javascript'}));
    const page=await context.newPage();
    let faults=[],failed=[];page.on('pageerror',e=>faults.push(e.message));page.on('response',r=>{try{if(isLocal(new URL(r.url()))&&r.status()>=400)failed.push({url:r.url(),status:r.status()});}catch{}});
    for(const route of routes){
@@ -48,7 +52,7 @@ async function main(){
      if(core.includes(route)){
       const name=(route||'home').replace(/[^a-z0-9]+/gi,'-');
       await page.screenshot({path:path.join(output,screen.name+'-'+name+'.png'),fullPage:false,timeout:12000});
-      await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+      await page.addScriptTag({url:axeUrl});
       const axe=await page.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return r.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary})).slice(0,12)}));});
       record.accessibility=axe;
       if(axe.length)report.advisories.push(screen.name+': '+axe.length+' accessibility rule violations on '+route);
@@ -83,7 +87,7 @@ async function main(){
    await test('Optimized homepage image delivery',async()=>{await go('','#homeHero');const img=page.locator('img.hero-portrait');assert.match(await img.getAttribute('src'),/razu-portrait-640\.webp$/);await img.evaluate(i=>i.decode());assert(await img.evaluate(i=>i.naturalWidth>0));const manifest=JSON.parse(fs.readFileSync(path.join(root,'assets/optimized/manifest.json'),'utf8'));assert.equal(manifest.length,2);for(const r of manifest){assert(r.optimizedBytes<r.originalBytes);assert.equal(fs.statSync(path.join(root,r.derivative)).size,r.optimizedBytes);assert.equal(fs.statSync(path.join(root,r.original)).size,r.originalBytes);}const fig=page.locator('.field-survey-workflow img');await fig.waitFor({state:'attached'});assert.equal(await fig.count(),1);assert.match(await fig.getAttribute('src'),/ai-employment-workflow-1000\.webp/);assert.equal(await fig.evaluate(i=>getComputedStyle(i).backgroundColor),'rgb(255, 255, 255)');assert.match(await fig.getAttribute('loading'),/lazy/);assert.match(await fig.locator('..').getAttribute('href'),/ai-job-market-field-survey-workflow\.png/);});
    await test('Collaboration default, filter and reset',async()=>{await go('network.html','#ci-profile-directory');const expectedProfiles=await page.evaluate(()=>window.MRA_V2.people.filter(p=>p.id!=='rezwan-babu'&&String(p.name||'').trim().toLowerCase()!=='rezwan babu').length);assert(expectedProfiles>0);assert.equal(await page.locator('.network-person-card').count(),expectedProfiles);assert.equal(await page.locator('.ci-disclosure').getAttribute('open'),null);assert(await page.locator('#ci-profile-directory').evaluate(el=>!!(el.compareDocumentPosition(document.getElementById('collaboration-intelligence'))&Node.DOCUMENT_POSITION_FOLLOWING)));await page.locator('.ci-disclosure > summary').click();await page.locator('#ciDetail h3').waitFor({state:'visible'});assert.match(await page.locator('#ciDetail').innerText(),/Shamim Reza/);await page.locator('#ciCategory').selectOption('accepted');await page.locator('.ci-secondary:has(#ciMatrix) > summary').click();assert.match(await page.locator('#ciMatrix').innerText(),/AI & employment/);await page.locator('#ciReset').click();assert.match(await page.locator('#ciDetail').innerText(),/Shamim Reza/);});
    await test('Direct collaborator selection',async()=>{await go('network.html?person=md-feroz-ali','#ciDetail');await page.locator('#ciDetail h3').waitFor({state:'visible'});assert.match(await page.locator('#ciDetail').innerText(),/Feroz Ali/);});
-   await test('Publisher filter and CSV download',async()=>{await go('experience.html','#ssiPublisher');await page.locator('#ssiPublisher').selectOption('Elsevier');assert.match(await page.locator('#ssiCount').innerText(),/33 completed reviews/);const download=page.waitForEvent('download');await page.locator('#ssiExport').click();assert.match((await download).suggestedFilename(),/\.csv$/);});
+   await test('Publisher filter and CSV download',async()=>{await go('experience.html','#ssiPublisher');await page.locator('#ssiPublisher').selectOption('Elsevier');assert.match(await page.locator('#ssiCount').innerText(),/33 completed reviews/);const [download]=await Promise.all([page.waitForEvent('download',{predicate:d=>d.suggestedFilename()==='razu-peer-review-journal-summary.csv',timeout:12000}),page.locator('#ssiExport').click()]);assert.equal(await download.failure(),null);});
    await test('Annual report filter and download manifest',async()=>{await go('dashboard-live.html','#arFilter');await page.locator('#arFilter').selectOption('2');assert.equal(await page.locator('[data-ar-group]:visible').count(),1);await page.locator('#arFiles a').first().waitFor({timeout:12000});assert.equal(await page.locator('#arFiles a').count(),3);});
    await test('Application package manifest and links',async()=>{await go('cv.html','#applicationFiles');await page.locator('#applicationFiles a').first().waitFor({timeout:12000});assert(await page.locator('#applicationFiles a[download]').count()>=15);});
    await test('Publication GitHub brand icons and repository links',async()=>{
