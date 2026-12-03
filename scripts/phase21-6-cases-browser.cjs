@@ -37,8 +37,8 @@ const axeUrl=base+'/__portfolio-test-only__/axe.min.js';
       assert.equal(await p.evaluate(()=>document.activeElement.id),'case-main');
       for(const href of ['#ckd','#dengue','#fastica','#cafeteria']){
         const a=p.locator('.case-nav a[href="'+href+'"]');
-        await a.focus();
-        await p.keyboard.press('Enter');
+        await a.press('Enter');
+        await p.waitForURL(url=>url.hash===href,{timeout:8000});
         assert.equal(new URL(p.url()).hash,href);
         assert(await p.locator(href).isVisible());
       }

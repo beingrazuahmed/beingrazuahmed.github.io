@@ -44,5 +44,5 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
           PHASE211_REPORT="$RUNNER_TEMP/phase211.json" node scripts/phase21-1-visitor-baseline.cjs
-          cmp "$RUNNER_TEMP/phase211.json" quality-artifacts/phase21-1-visitor-baseline.json
+          node scripts/compare-visitor-benchmark.cjs quality-artifacts/phase21-1-visitor-baseline.json "$RUNNER_TEMP/phase211.json"
           node scripts/first-render-fallback.cjs

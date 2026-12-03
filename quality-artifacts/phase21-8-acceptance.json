@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "phase": "21.8",
+  "checkpoints": [
+    {
+      "id": "21.1",
+      "name": "Visitor-task and layout benchmark"
+    },
+    {
+      "id": "21.2",
+      "name": "Research specialization and evidence links"
+    },
+    {
+      "id": "21.3",
+      "name": "Evidence-linked academic CV and ATS résumé"
+    },
+    {
+      "id": "21.4",
+      "name": "Manual academic opportunity review"
+    },
+    {
+      "id": "21.5",
+      "name": "Research methods and scientific computing evidence"
+    },
+    {
+      "id": "21.6",
+      "name": "Research case studies and accessible figures"
+    },
+    {
+      "id": "21.7",
+      "name": "English and Bangla reader guides and corrections"
+    }
+  ],
+  "staticSitemapRoutes": 55,
+  "readingRoutes": 30,
+  "labBenchmark": {
+    "layouts": 220,
+    "visitorTasks": 20,
+    "maximumOverflow": 0,
+    "initialLayouts": 196,
+    "source": "quality-artifacts/phase21-8-visitor-benchmark.json"
+  },
+  "verifiedPublicFiles": {
+    "ats-resume.html": "854e014dc693c913616087d770851707268657a99eb6b014d5290a2589cc89d2",
+    "contact.html": "5bb4bf18ca6c5639ee75cc62df338d2617c042f3eb971f91afbfe162749f0066",
+    "cv.html": "5cf552c1d2800cb6955d1d9a282164f9f98b13be2cf329c6a1349415403d15b9",
+    "documents/application-2026-12-03/academic-cv.docx": "4d72bc21964a2d3e41fc0f17e6fa581f5a92b41ecae5c7088c4158541703cabc",
+    "documents/application-2026-12-03/academic-cv.pdf": "f73a9c3706b4b1f6ce2bef8c13d546c7e33b2e2817776f30e4cf097b117af702",
+    "documents/application-2026-12-03/ats-resume.docx": "922434b76d0e29c41a9fcfce836f0cc1b64b5821793db738dbbc449565bc4b62",
+    "documents/application-2026-12-03/ats-resume.pdf": "3759356f258a4d9d7a1969c8bd36b5612b27d9dd60f19e88f3ecd0172f3cc48a",
+    "documents/application-2026-12-03/manifest.json": "48e41ba4af036c84c6b369d353e1b46837ac3390e1062d11580c2a7f544aed38",
+    "opportunity-review.html": "f546b91b66d1c98815c099a5314d5c9bc11a118f0fb495c2552b8f9797a3bf10",
+    "opportunity-review.js": "3d39383d258756f6c6d0b278527c6f9b3b1fd92e8aa752db2cf9442d67808eda",
+    "portfolio-guide-bn.html": "10749acb23f8d33e558afa272778da52a334ec4dcdc5690523cebae6e895107e",
+    "portfolio-guide.css": "fded5c52658f89e9fe8795b26224620b23a3d6b7e5a7dea8c5f5f8620850e652",
+    "portfolio-guide.html": "0e54aa455343b78a59d384a95158f23e7f2e4ee68ddded62bfccb97547622cbc",
+    "research-case-studies.css": "0041ed0fca24d483c16ed023ec976939b468e5d83b498fb2bebf378b7a195c77",
+    "research-case-studies.html": "97120e0a99e5e190be0d9852507b381f5c241d96e712c2fe9ca796c45bb2bba0",
+    "research-focus.html": "240f94faf15590165f1859af820149caac8806431171ce2288c74e8a4c900a0e",
+    "research-methods.css": "43573288b974aa50af78598a8a1bef341004ec1b58b97ac82b446c5330412b96",
+    "research-methods.html": "38f854ca918faa8673a31576d9d9654bbaa3991220c5ce8bbd5bd9f054773014",
+    "sitemap.xml": "f2c5def2da91c7638e414f8461e21c0165b6f7991aa5eb8a1f5272d30d53f93f",
+    "terms.html": "0264bb493dc60766d9bf7fb76e4501f5cbc1211b118fd654a19b956eff4d7058"
+  },
+  "approvedAskReferences": 5,
+  "limits": [
+    "Browser lab only: not a real-user study, screen-reader audit or WCAG certification.",
+    "Legacy first-tab ordering on five routes, enhanced Ask Razu heading, and duplicate top-level Network profile headings remain follow-up work.",
+    "No application submitted, no billing or scheduler changes, and no new model or data access."
+  ]
+}
