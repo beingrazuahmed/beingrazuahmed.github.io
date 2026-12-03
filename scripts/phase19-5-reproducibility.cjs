@@ -78,6 +78,7 @@ function linkCase(id,resourceId,outputId,methodId,opening){
    assert.equal(out.codeRepository.url,r.lineage.sourceUrl);
    assert.equal(out.codeRepository.doi,r.identifiers.doi);
    assert.match(out.codeRepository.version,/^\d+\.\d+\.\d+$/);
+   assert.equal(r.identifiers.version,out.codeRepository.version,'software version drift from the Data Hub');
    version=out.codeRepository.version;
   }
   reviewedLicense=r.rights.statedLicense;

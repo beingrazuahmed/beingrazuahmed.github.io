@@ -77,6 +77,8 @@ function validate(catalogue, policy) {
     if (row.kind === 'dataset-record') {
       assert.match(version, /^[1-9]\d*$/);
       assert.equal(row.lineage.sourceUrl.split('/').at(-1), version);
+    } else if (row.kind === 'software-record') {
+      assert.match(version, /^\d+\.\d+\.\d+$/);
     } else assert.equal(version, null);
   }
 }

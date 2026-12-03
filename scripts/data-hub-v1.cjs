@@ -66,6 +66,13 @@ function catalog(data, policy, researchTitle) {
       title = resource.title + ' (analysis code)';
       portfolioPath = '/resources.html#open-science';
       doi = row.url.slice('https://doi.org/'.length);
+      const output = requireOne(data.outputs, resource.output);
+      assert.equal(output.bucket, 'published');
+      const deposit = output.codeRepository;
+      assert.equal(deposit?.doi, doi, 'Deposit DOI drift from canonical output');
+      assert.equal(deposit.url, row.url, 'Deposit URL drift from canonical output');
+      assert.match(deposit.version, /^\d+\.\d+\.\d+$/, 'Missing or invalid deposit version');
+      version = deposit.version;
       status = 'public-deposit';
     } else {
       const output = requireOne(data.outputs, canonicalId);
@@ -136,6 +143,10 @@ function selfTest(data, policy, researchTitle, output) {
   const versionDrift = structuredClone(data);
   requireOne(versionDrift.outputs, 'pust-cafeteria-dataset').version = '3';
   assert.throws(() => catalog(versionDrift, policy, researchTitle), /version drift/);
+  assert.match(pick('dengue-code-deposit').identifiers.version, /^\d+\.\d+\.\d+$/);
+  const unversioned = structuredClone(data);
+  requireOne(unversioned.outputs, 'dengue-forecast').codeRepository.version = '';
+  assert.throws(() => catalog(unversioned, policy, researchTitle), /deposit version/);
   const duplicate = structuredClone(policy);
   duplicate.records.push(duplicate.records[0]);
   assert.throws(() => catalog(data, duplicate, researchTitle), /duplicate approved/);

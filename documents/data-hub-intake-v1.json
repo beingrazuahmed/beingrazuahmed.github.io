@@ -1,6 +1,6 @@
 {
   "inputs": {
-    "catalogueSha256": "185a0f558a6f654c6e837c1ab492d451052329a259b1ad48ef452540cae57231",
+    "catalogueSha256": "a26730ece8e77bc248356a7e012ff861532c237e88cae4b32fc33724a9b1642d",
     "sourcePolicySha256": "b5bbb859d8fef6b05d8feaf33ab48853c3f0a6193ce16505b27744dbd1ffe92e"
   },
   "mode": "public-metadata-digests-only",
@@ -81,10 +81,10 @@
       "allowedUse": "reference_metadata",
       "chunks": [
         {
-          "byteLength": 280,
+          "byteLength": 283,
           "id": "mra:dengue-code-deposit#metadata-v1:citation",
           "section": "citation",
-          "sha256": "ae651885d4fe748c1f270284ec933235a744fe5f3c1bb9b2b58d1c14068d6654"
+          "sha256": "6f57aff22fcc7d44ebb994668a11a78800066fefb2c0457a21797d6c34f10586"
         },
         {
           "byteLength": 444,

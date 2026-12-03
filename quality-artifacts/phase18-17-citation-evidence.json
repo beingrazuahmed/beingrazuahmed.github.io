@@ -97,8 +97,8 @@
     },
     {
       "id": "mra:dengue-code-deposit:version",
-      "reason": "unsupported-field",
-      "route": "abstain"
+      "reason": "verified-metadata",
+      "route": "supported"
     },
     {
       "id": "mra:portfolio-research:doi",
@@ -229,8 +229,8 @@
   "externalCalls": false,
   "live": false,
   "metrics": {
-    "abstained": 22,
-    "supported": 23
+    "abstained": 21,
+    "supported": 24
   },
   "schemaVersion": 1,
   "scope": "offline-approved-public-reference-metadata"
