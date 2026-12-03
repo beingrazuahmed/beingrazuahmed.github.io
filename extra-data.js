@@ -5,9 +5,9 @@ window.PORTFOLIO_EXTRA = {
     { label: "ResearchGate citations", value: 5, source: "ResearchGate", date: "15 September 2026" },
     { label: "Research Interest Score", value: 15.9, source: "ResearchGate", date: "3 December 2026" },
     { label: "h-index", value: 1, source: "Google Scholar / ResearchGate", date: "15 September 2026" },
-    { label: "Usage", value: 441, source: "Mendeley Data", date: "26 October 2026" },
-    { label: "Views", value: 197, source: "Mendeley Data", date: "26 October 2026" },
-    { label: "Downloads", value: 244, source: "Mendeley Data", date: "26 October 2026" }
+    { label: "Usage", value: 1269, source: "Mendeley Data", date: "3 December 2026" },
+    { label: "Views", value: 385, source: "Mendeley Data", date: "3 December 2026" },
+    { label: "Downloads", value: 884, source: "Mendeley Data", date: "3 December 2026" }
   ],
   peerReviewMilestone: {
     achieved: "16 November 2026", date: "16 Nov 2026", count: 50, journalCount: 5,
