@@ -73,7 +73,7 @@ const content=`<!doctype html>
 <p class="eyebrow">Md. Razu Ahmed · Research specializations</p>
 <h1 id="specialization-title">Applied statistics and interpretable machine learning</h1>
 <p class="lead">I study how to build, validate, and interpret models for health, audio, and image data. I compare methods against clear baselines and document what the results can and cannot support.</p>
-<p class="links"><a href="publications.html">Publications and data</a><a href="${owner.sameAs}">ORCID iD</a><a href="contact.html">Discuss a research collaboration</a></p>
+<p class="links"><a href="portfolio-guide.html">Portfolio reader guide</a><a href="publications.html">Publications and data</a><a href="${owner.sameAs}">ORCID iD</a><a href="contact.html">Discuss a research collaboration</a></p>
 </section>
 <section class="focus-areas" aria-label="Research areas and selected evidence">
 ${links.map((a,i)=>`<article class="focus-area" id="${a.id}">
