@@ -1,0 +1,65 @@
+{
+  "phase": "18.33",
+  "checks_passed": 35,
+  "checks": [
+    "all optional modes off by default",
+    "keyboard or touch does not depend on media consent",
+    "unknown visual has no invented description",
+    "opt-in is explicit and capability-scoped",
+    "no start without explicit action",
+    "remote or unknown adapter denied",
+    "unknown capability denied",
+    "ticket is session-bound",
+    "recognized command remains a confirmation preview",
+    "voice response cannot replay",
+    "Bangla sample routes safely",
+    "Banglish sample routes safely",
+    "interim transcript falls back to text",
+    "low confidence falls back to text",
+    "impossible confidence falls back to text",
+    "unknown action falls back to text",
+    "compound instruction falls back to text",
+    "oversized transcript falls back to text",
+    "a newer request invalidates the old callback",
+    "revocation invalidates pending callback even after re-opt-in",
+    "no local voice preserves text path",
+    "unsupported speech locale preserves text path",
+    "speech output is a preview of reviewed text, not audio playback",
+    "visual consent is separate",
+    "chart preview has reviewed values, units and summary",
+    "table preview preserves row order",
+    "visual low confidence returns reviewed alternative, not extracted values",
+    "visual wrong unit returns reviewed alternative, not extracted values",
+    "visual wrong chart type returns reviewed alternative, not extracted values",
+    "visual changed data returns reviewed alternative, not extracted values",
+    "visual missing data returns reviewed alternative, not extracted values",
+    "visual reordered labels returns reviewed alternative, not extracted values",
+    "unknown source cannot enter visual preview",
+    "reviewed fallback ignores changes to returned rows",
+    "closing removes consent and pending work"
+  ],
+  "media": "simulated transcripts, speech previews and structured extraction only",
+  "device_access": 0,
+  "network_calls": 0,
+  "uploads": 0,
+  "playback": 0,
+  "example_accessible_chart": {
+    "state": "verified-fixture-preview",
+    "title": "Fictional item counts",
+    "summary": "Batch A has 2 items; batch B has 5 items.",
+    "unit": "items",
+    "rows": [
+      {
+        "label": "Batch A",
+        "value": 2
+      },
+      {
+        "label": "Batch B",
+        "value": 5
+      }
+    ],
+    "input": "keyboard-or-touch",
+    "liveMediaUsed": false
+  },
+  "script_sha256": "efe83fa7a482abcda873985be7375e383c346f7fc79e9b1c297262445d06ac61"
+}
