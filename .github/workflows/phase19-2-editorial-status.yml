@@ -1,0 +1,41 @@
+name: Phase 19.2 editorial status checks
+on:
+  push:
+    branches: [main, phase-19-2-editorial-status]
+    paths:
+      - '.github/workflows/phase19-2-editorial-status.yml'
+      - 'docs/PHASE19-2-EDITORIAL-STATUS.md'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'documents/data-hub-v1.json'
+      - 'quality-artifacts/phase19-2-editorial-status.json'
+      - 'publications.html'
+      - 'research-catalogue.*'
+      - 'research.html'
+      - 'resources.html'
+      - 'data.js'
+      - 'extra-data.js'
+      - 'coursework-data.js'
+      - 'v2-data.js'
+      - 'scripts/data-hub-v1.cjs'
+      - 'scripts/phase19-1-research-catalogue.cjs'
+      - 'scripts/phase19-2-editorial-status.cjs'
+      - 'scripts/check-ask-source-policy.py'
+      - 'scripts/check-public-boundary.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  editorial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Verify canonical status, catalogue and boundaries
+        run: |
+          node scripts/portfolio.mjs check
+          python3 -I scripts/check-ask-source-policy.py
+          python3 -I scripts/check-public-boundary.py
+          node scripts/phase19-1-research-catalogue.cjs --check
+          node scripts/phase19-2-editorial-status.cjs --check

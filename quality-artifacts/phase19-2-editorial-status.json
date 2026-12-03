@@ -1,0 +1,156 @@
+{
+  "phase": "19.2",
+  "checked_cards": 13,
+  "policy_backed_publications": 3,
+  "checks_passed": 51,
+  "checks": [
+    "fastica: card has one canonical record, identical stage and title",
+    "fastica: classification does not overstate publication",
+    "ckd: card has one canonical record, identical stage and title",
+    "ckd: classification does not overstate publication",
+    "dib: card has one canonical record, identical stage and title",
+    "dib: classification does not overstate publication",
+    "dengue-forecast: card has one canonical record, identical stage and title",
+    "dengue-forecast: classification does not overstate publication",
+    "pust-cafeteria-dataset: card has one canonical record, identical stage and title",
+    "pust-cafeteria-dataset: classification does not overstate publication",
+    "ai-employment: card has one canonical record, identical stage and title",
+    "ai-employment: classification does not overstate publication",
+    "bs-ccfs-heart-disease: card has one canonical record, identical stage and title",
+    "bs-ccfs-heart-disease: classification does not overstate publication",
+    "dr: card has one canonical record, identical stage and title",
+    "dr: classification does not overstate publication",
+    "hcv: card has one canonical record, identical stage and title",
+    "hcv: classification does not overstate publication",
+    "beyond-burden: card has one canonical record, identical stage and title",
+    "beyond-burden: classification does not overstate publication",
+    "food-billing: card has one canonical record, identical stage and title",
+    "food-billing: classification does not overstate publication",
+    "sentiment: card has one canonical record, identical stage and title",
+    "sentiment: classification does not overstate publication",
+    "academic-performance: card has one canonical record, identical stage and title",
+    "academic-performance: classification does not overstate publication",
+    "all canonical output IDs appear once in publication cards",
+    "every Data Hub publication label is linked to its approved published record",
+    "editorial notice yields a reviewable acceptance plan, not publication",
+    "reject wrong record",
+    "reject outdated revision",
+    "reject private evidence",
+    "reject unreviewed evidence",
+    "reject invalid date",
+    "reject future date",
+    "reject backdated notice",
+    "reject extra source text",
+    "reject unapproved DOI on acceptance",
+    "reject wrong source type for acceptance",
+    "reject skip acceptance",
+    "missing or wrong reviewer rejected",
+    "source changes after review require another approval",
+    "altered plan cannot reuse approval",
+    "accepted fixture advances revision without mutating prior state",
+    "old transition cannot be replayed onto advanced record",
+    "production notice remains in accepted family; no publication DOI",
+    "publication needs matching publisher evidence and DOI",
+    "revision notices can send a draft back to review without publishing",
+    "withdrawal before publication requires the correct evidence type",
+    "published state does not silently revert to editorial review",
+    "withdrawn state cannot be silently reinstated"
+  ],
+  "public_status_snapshot": [
+    {
+      "id": "fastica",
+      "kind": "article",
+      "bucket": "published",
+      "label": "Published",
+      "doi": "https://doi.org/10.1002/eng2.70575"
+    },
+    {
+      "id": "ckd",
+      "kind": "article",
+      "bucket": "published",
+      "label": "Published",
+      "doi": "https://doi.org/10.3329/ijss.v25i2.85732"
+    },
+    {
+      "id": "dib",
+      "kind": "article",
+      "bucket": "published",
+      "label": "Published",
+      "doi": "https://doi.org/10.1016/j.dib.2026.113262"
+    },
+    {
+      "id": "dengue-forecast",
+      "kind": "article",
+      "bucket": "published",
+      "label": "Published",
+      "doi": "https://doi.org/10.1186/s12889-026-30204-3"
+    },
+    {
+      "id": "pust-cafeteria-dataset",
+      "kind": "dataset",
+      "bucket": "published",
+      "label": "Published",
+      "doi": "https://doi.org/10.17632/fn6yhzjz83.2"
+    },
+    {
+      "id": "ai-employment",
+      "kind": "article",
+      "bucket": "accepted",
+      "label": "Accepted — In Production",
+      "doi": null
+    },
+    {
+      "id": "bs-ccfs-heart-disease",
+      "kind": "article",
+      "bucket": "under-review",
+      "label": "Editor Invited",
+      "doi": null
+    },
+    {
+      "id": "dr",
+      "kind": "article",
+      "bucket": "under-review",
+      "label": "Under Review",
+      "doi": null
+    },
+    {
+      "id": "hcv",
+      "kind": "article",
+      "bucket": "under-review",
+      "label": "Under Review",
+      "doi": null
+    },
+    {
+      "id": "beyond-burden",
+      "kind": "article",
+      "bucket": "under-review",
+      "label": "Under Review",
+      "doi": null
+    },
+    {
+      "id": "food-billing",
+      "kind": "article",
+      "bucket": "under-review",
+      "label": "Under Review",
+      "doi": null
+    },
+    {
+      "id": "sentiment",
+      "kind": "article",
+      "bucket": "under-review",
+      "label": "Under Revision",
+      "doi": null
+    },
+    {
+      "id": "academic-performance",
+      "kind": "article",
+      "bucket": "under-review",
+      "label": "Awaiting Admin Processing",
+      "doi": null
+    }
+  ],
+  "transition_scope": "invented typed evidence only; nothing applied",
+  "external_calls": 0,
+  "records_changed": 0,
+  "script_sha256": "b2bb96b95613c08e59705c03e00b091a8e3edbfa4d5080b0d612502ace6b6864"
+}
