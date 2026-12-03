@@ -41,12 +41,13 @@ async function task(name,fn){const start=Date.now();try{await fn();report.tasks.
    p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(new URL(r.url()).origin===new URL(origin).origin&&r.status()>=400)http.push({status:r.status(),path:new URL(r.url()).pathname});});
    const result={id:entry.id,errors,http};
    try{
+    // Test-runner instrumentation before navigation; leave the page CSP intact.
+    await p.addInitScript({path:require.resolve('axe-core/axe.min.js')});
     const response=await p.goto(new URL(entry.url,origin).href,{waitUntil:'load',timeout:45000});assert.equal(response.status(),200);
     await settle(p,entry);
     result.geometry=await p.evaluate(()=>({width:document.documentElement.clientWidth,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,forced:matchMedia('(forced-colors: active)').matches}));
     assert(result.geometry.overflow<=2,'Unexpected horizontal overflow: '+JSON.stringify(result.geometry));
     assert.equal(result.geometry.forced,forced);
-    await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
     result.axe=await p.evaluate(async()=>{const result=await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});const map=v=>({id:v.id,impact:v.impact,nodes:v.nodes.slice(0,8).map(n=>n.target)});return{violations:result.violations.map(map),manual:result.incomplete.map(map)};});
     await p.screenshot({path:out+'/'+entry.id+'.png',scale:'css',fullPage:false,timeout:20000});
     assert.deepEqual(errors,[]);assert.deepEqual(http,[]);
