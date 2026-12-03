@@ -1,0 +1,57 @@
+name: Phase 16.16 scientific graphics acceptance
+on:
+  push:
+    branches: [phase-16-16-scientific-graphics]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify source figures and unchanged live files
+        run: |
+          git merge-base --is-ancestor 02086fcafb46883a102e6a9835531d0ed6c38c1a HEAD
+          git diff --check 02086fcafb46883a102e6a9835531d0ed6c38c1a HEAD
+          test -z "$(git diff --name-only 02086fcafb46883a102e6a9835531d0ed6c38c1a HEAD -- . ':(exclude)scientific-figures/**' ':(exclude)scripts/phase16-16-scientific-graphics.cjs' ':(exclude).github/workflows/phase16-16-scientific-graphics.yml' ':(exclude)docs/PHASE16-15-MOTION-EFFICIENCY.md' ':(exclude)docs/PHASE16-16-SCIENTIFIC-GRAPHICS.md')"
+          PHASE1616_STATIC=1 node scripts/phase16-16-scientific-graphics.cjs
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+  figure:
+    needs: static-contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+        profile: [desktop, mobile, forced]
+    env:
+      PHASE1616_ENGINE: ${{ matrix.engine }}
+      PHASE1616_PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps "$PHASE1616_ENGINE"
+      - name: Serve and check the scientific figure
+        run: |
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >/tmp/phase1616-server.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/scientific-figures/ >/dev/null
+          node scripts/phase16-16-scientific-graphics.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graphics-${{ matrix.engine }}-${{ matrix.profile }}
+          path: quality-artifacts/
+          if-no-files-found: warn

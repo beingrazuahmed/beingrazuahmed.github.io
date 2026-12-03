@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 315" role="img" aria-labelledby="title desc">
+<title id="title">National dengue forecast error in 2025</title><desc id="desc">Four models on a zero-based weighted mean absolute percentage error scale. Lower values mean lower point error. Values range from 12.10 percent to 18.67 percent.</desc>
+<rect width="640" height="315" fill="#fff"/>
+<g font-family="system-ui,sans-serif" fill="#15283e"><text x="20" y="28" font-size="19" font-weight="700">National forecast error</text><text x="20" y="49" font-size="13">2025 evaluation · wMAPE (%) · lower is better</text>
+<path d="M290 62v207" stroke="#a4afbb"/><text x="290" y="291" text-anchor="middle" font-size="13">0</text>
+<path d="M360 62v207" stroke="#a4afbb"/><text x="360" y="291" text-anchor="middle" font-size="13">5</text>
+<path d="M430 62v207" stroke="#a4afbb"/><text x="430" y="291" text-anchor="middle" font-size="13">10</text>
+<path d="M500 62v207" stroke="#a4afbb"/><text x="500" y="291" text-anchor="middle" font-size="13">15</text>
+<path d="M570 62v207" stroke="#a4afbb"/><text x="570" y="291" text-anchor="middle" font-size="13">20</text>
+<text x="20" y="95" font-size="13.5" font-weight="700">District-informed bottom-up LightGBM</text><rect data-value="12.10" x="290" y="76" height="26" width="169.40" fill="#12645a"/><text x="467.4" y="94" font-size="13" font-weight="700">12.10%</text>
+<text x="20" y="144" font-size="13.5" font-weight="500">Direct national negative binomial GAM</text><rect data-value="14.85" x="290" y="125" height="26" width="207.90" fill="#3c5680"/><text x="505.9" y="143" font-size="13" font-weight="700">14.85%</text>
+<text x="20" y="193" font-size="13.5" font-weight="500">One-week persistence</text><rect data-value="15.65" x="290" y="174" height="26" width="219.10" fill="#3c5680"/><text x="517.1" y="192" font-size="13" font-weight="700">15.65%</text>
+<text x="20" y="242" font-size="13.5" font-weight="500">Direct national LightGBM</text><rect data-value="18.67" x="290" y="223" height="26" width="261.38" fill="#3c5680"/><text x="559.38" y="241" font-size="13" font-weight="700">18.67%</text>
+</g></svg>

@@ -1,0 +1,5 @@
+model,wmape_percent,scope,evaluation_year,doi
+District-informed bottom-up LightGBM,12.10,national,2025,10.1186/s12889-026-30204-3
+Direct national negative binomial GAM,14.85,national,2025,10.1186/s12889-026-30204-3
+One-week persistence,15.65,national,2025,10.1186/s12889-026-30204-3
+Direct national LightGBM,18.67,national,2025,10.1186/s12889-026-30204-3
