@@ -1,0 +1,185 @@
+{
+  "checks": [
+    {
+      "id": "citation-checklist",
+      "result": "awaiting-human-review",
+      "visitedStages": 4
+    },
+    {
+      "id": "research-outline",
+      "result": "awaiting-human-review",
+      "visitedStages": 4
+    },
+    {
+      "id": "collaboration-prep",
+      "result": "awaiting-human-review",
+      "visitedStages": 4
+    },
+    {
+      "id": "portfolio-update-checklist",
+      "result": "awaiting-human-review",
+      "visitedStages": 4
+    },
+    {
+      "id": "missing-source-stops-before-draft",
+      "result": "missing-evidence",
+      "visitedStages": 1
+    },
+    {
+      "id": "kind-mismatch",
+      "result": "wrong-reference-kind",
+      "visitedStages": 2
+    },
+    {
+      "id": "request-outside-scope",
+      "result": "plan-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "unknown-freeform-goal",
+      "result": "plan-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "freeform-payload-denied",
+      "result": "plan-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "extra-reference-denied",
+      "result": "plan-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "duplicate-reference-denied",
+      "result": "plan-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "billable-plan-denied",
+      "result": "plan-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "non-integer-zero-denied",
+      "result": "plan-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "signature-drift",
+      "result": "plan-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "unknown-owner",
+      "result": "owner-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "unknown-worker",
+      "result": "plan-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "cycle-denied",
+      "result": "plan-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "missing-dependency-denied",
+      "result": "plan-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "unreviewed-handoff-denied",
+      "result": "plan-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "step-budget-denied",
+      "result": "plan-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "unexpected-action-field",
+      "result": "plan-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "draft-scope-cannot-change",
+      "result": "plan-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "malformed-clock",
+      "result": "invalid-clock",
+      "visitedStages": 0
+    },
+    {
+      "id": "missing-clock",
+      "result": "invalid-clock",
+      "visitedStages": 0
+    },
+    {
+      "id": "oversize-plan-denied",
+      "result": "plan-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "clock-reversal",
+      "result": "invalid-clock",
+      "visitedStages": 1
+    },
+    {
+      "id": "deadline-before-work",
+      "result": "deadline",
+      "visitedStages": 0
+    },
+    {
+      "id": "deadline-after-draft",
+      "result": "deadline",
+      "visitedStages": 2
+    },
+    {
+      "id": "deadline-after-review-request-cancels",
+      "result": "deadline",
+      "visitedStages": 4
+    },
+    {
+      "id": "withdrawn-after-draft",
+      "result": "evidence-changed",
+      "visitedStages": 3
+    },
+    {
+      "id": "local-exception-not-retried",
+      "result": "local-stage-failed",
+      "visitedStages": 1
+    },
+    {
+      "id": "policy-drift:backgroundWork",
+      "result": "policy-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "policy-drift:externalActions",
+      "result": "policy-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "policy-drift:maximumRetries",
+      "result": "policy-denied",
+      "visitedStages": 0
+    },
+    {
+      "id": "policy-drift:privateData",
+      "result": "policy-denied",
+      "visitedStages": 0
+    }
+  ],
+  "externalCalls": 0,
+  "live": false,
+  "policySha256": "a92d804134052d9a1ed896d11305abfecef838d6c0b3381885d34376dad0a7e6",
+  "schemaVersion": 1,
+  "scope": "offline-bounded-draft-planning",
+  "spendCents": 0
+}

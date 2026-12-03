@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-bounded-draft-planning",
+  "maximumSteps": 4,
+  "maximumPlanBytes": 1200,
+  "simulatedDeadlineMs": 120,
+  "maximumRetries": 0,
+  "maximumCostCents": 0,
+  "roles": ["evidence-checker", "draft-builder", "draft-verifier", "review-handoff"],
+  "externalActions": false,
+  "backgroundWork": false,
+  "privateData": false,
+  "live": false
+}
