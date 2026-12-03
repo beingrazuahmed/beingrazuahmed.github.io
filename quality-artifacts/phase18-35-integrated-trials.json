@@ -1,0 +1,94 @@
+{
+  "checks": [
+    "manuscript-outline/direct: pre-review preview blocked",
+    "manuscript-outline/direct: output remains an unsent draft",
+    "manuscript-outline/milestone: pre-review preview blocked",
+    "manuscript-outline/milestone: output remains an unsent draft",
+    "manuscript-outline: both routes yield identical reviewed content",
+    "revision-response/direct: pre-review preview blocked",
+    "revision-response/direct: output remains an unsent draft",
+    "revision-response/milestone: pre-review preview blocked",
+    "revision-response/milestone: output remains an unsent draft",
+    "revision-response: both routes yield identical reviewed content",
+    "coauthor-update/direct: pre-review preview blocked",
+    "coauthor-update/direct: output remains an unsent draft",
+    "coauthor-update/milestone: pre-review preview blocked",
+    "coauthor-update/milestone: output remains an unsent draft",
+    "coauthor-update: both routes yield identical reviewed content",
+    "pending evidence blocks milestone route before drafting",
+    "blocked route creates no task",
+    "unsupported route has no fallback to unrestricted action",
+    "viewer cannot review",
+    "cross-project reviewer cannot review",
+    "same identity cannot approve even with both roles",
+    "blocked reviews produced no academic review receipt",
+    "source revision invalidates the reviewed artifact",
+    "new draft revision needs review even with identical prose",
+    "same exact version matches the original fixture",
+    "revoked workspace grant blocks even a previously valid receipt",
+    "requested changes do not permit export",
+    "a completed review cannot be silently overwritten",
+    "rejected overwrite did not replace original decision",
+    "expired grant blocks the preview at boundary",
+    "workspace kill switch blocks existing draft access",
+    "disabled workspace cannot grant new access",
+    "default workspace is off",
+    "comparison uses fixed local workflows only"
+  ],
+  "checks_passed": 34,
+  "data": "invented academic workflows only",
+  "external_actions": 0,
+  "live_model_calls": 0,
+  "module_integrity": {
+    "phase18-27-workspace-foundation.py": "556040b5b45a60ca244dd18b6061d84a0498b016100a1397bbda31e7e8198d2f",
+    "phase18-30-academic-writing.py": "0e5aadaeffaf9293da4b0c3c308c07f56ef010ca5c0db12dd95e0aac5892df89",
+    "phase18-31-research-operations.py": "fb826275c8d2b72b45c19f52f9dd71d592d3174982ab0e287dab9d2897f3091c"
+  },
+  "phase": "18.35",
+  "real_agents": 0,
+  "script_sha256": "1d02b34573b4259e087336bab80809812b7436180a323edf2a964723749b0d3f",
+  "trials": [
+    {
+      "artifact": "manuscript-outline",
+      "artifact_sha256": "47c81f7106bc37d0b25fef96ee0a575b8013b07d86d2045ce45ea8c10f92fac6",
+      "route": "direct",
+      "sections": 4,
+      "workflow_steps": 5
+    },
+    {
+      "artifact": "manuscript-outline",
+      "artifact_sha256": "47c81f7106bc37d0b25fef96ee0a575b8013b07d86d2045ce45ea8c10f92fac6",
+      "route": "milestone",
+      "sections": 4,
+      "workflow_steps": 6
+    },
+    {
+      "artifact": "revision-response",
+      "artifact_sha256": "574b180c5bf399ac7c8d7abc41c883e086179c3484fd1e4f5b81aced91812786",
+      "route": "direct",
+      "sections": 3,
+      "workflow_steps": 5
+    },
+    {
+      "artifact": "revision-response",
+      "artifact_sha256": "574b180c5bf399ac7c8d7abc41c883e086179c3484fd1e4f5b81aced91812786",
+      "route": "milestone",
+      "sections": 3,
+      "workflow_steps": 6
+    },
+    {
+      "artifact": "coauthor-update",
+      "artifact_sha256": "41dc3a350adedaa6b204006b13201dc68e5a7e3a56054c270fc197702ee6fcc1",
+      "route": "direct",
+      "sections": 2,
+      "workflow_steps": 5
+    },
+    {
+      "artifact": "coauthor-update",
+      "artifact_sha256": "41dc3a350adedaa6b204006b13201dc68e5a7e3a56054c270fc197702ee6fcc1",
+      "route": "milestone",
+      "sections": 2,
+      "workflow_steps": 6
+    }
+  ]
+}
