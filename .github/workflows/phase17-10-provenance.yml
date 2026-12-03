@@ -1,0 +1,28 @@
+name: Phase 17.10 research file provenance
+on:
+  push:
+    branches: [main, phase-17-10-provenance]
+    paths:
+      - 'documents/research-file-provenance-2026-12-03.json'
+      - 'assets/academic/projects/dengue-bmc/**'
+      - 'assets/academic/projects/pust-food-dataset/**'
+      - 'dengue-bmc-project.js'
+      - 'copyright.html'
+      - 'scientific-figures/**'
+      - 'scripts/check-research-file-provenance.py'
+      - '.github/workflows/phase17-10-provenance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  provenance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: |
+          python3 scripts/check-research-file-provenance.py
+          python3 scripts/check-public-boundary.py
+          git diff --check

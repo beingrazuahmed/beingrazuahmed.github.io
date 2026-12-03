@@ -21,8 +21,8 @@ const base='http://127.0.0.1:8765/', cc='https://creativecommons.org/licenses/by
    assert.equal(await figures.getByRole('link',{name:'CC BY 4.0'}).getAttribute('href'),cc);
    assert.equal(await page.locator('#dib-food-dataset-project .dib-image-link').count(),7);
    await dengue.waitFor();
-   assert.match(await dengue.innerText(),/does not establish rights to code or surveillance data/);
-   assert.equal(await dengue.getByRole('link',{name:'separate Zenodo deposit'}).getAttribute('href'),'https://doi.org/10.5281/zenodo.23928401');
+   assert.match(await dengue.innerText(),/does not provide the underlying surveillance data/);
+   assert.equal(await dengue.getByRole('link',{name:'separate Zenodo code deposit'}).getAttribute('href'),'https://doi.org/10.5281/zenodo.23928401');
    assert.equal(await dengue.getByRole('link',{name:'CC BY 4.0'}).getAttribute('href'),cc);
    for (const notice of [data,figures,dengue]){
     const href=await notice.getByRole('link',{name:'Reuse details'}).getAttribute('href');

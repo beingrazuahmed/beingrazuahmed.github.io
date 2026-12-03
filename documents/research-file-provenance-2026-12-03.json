@@ -1,0 +1,464 @@
+{
+  "schema": 1,
+  "checked_on": "2026-12-03",
+  "source_revision_before_audit": "691b15f27f52ef7b64ec99fea6f3f16be82bae97",
+  "scope": "Research gallery files for two case studies and the two national forecast downloads. This is not a site-wide rights clearance.",
+  "sources": {
+    "cafeteria_article_figures": {
+      "article_doi": "10.1016/j.dib.2026.113262",
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13629197/",
+      "article_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "deposit_version": "PMC13629197.1"
+    },
+    "dengue_article_figures": {
+      "article_doi": "10.1186/s12889-026-30204-3",
+      "article_url": "https://link.springer.com/article/10.1186/s12889-026-30204-3",
+      "article_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reference_pdf_url": "https://link.springer.com/content/pdf/10.1186/s12889-026-30204-3_reference.pdf",
+      "reference_pdf_sha256": "aa1f0581ff675903cea7cb5f77d630da808c0ec7d21e5bfe2d5730f30c7116b7",
+      "reference_pdf_pages": 36
+    },
+    "dengue_portfolio_derivatives": {
+      "article_doi": "10.1186/s12889-026-30204-3",
+      "article_url": "https://link.springer.com/article/10.1186/s12889-026-30204-3",
+      "reference_pdf_url": "https://link.springer.com/content/pdf/10.1186/s12889-026-30204-3_reference.pdf",
+      "reference_pdf_sha256": "aa1f0581ff675903cea7cb5f77d630da808c0ec7d21e5bfe2d5730f30c7116b7",
+      "source_location": "Table 4, PDF page 22"
+    },
+    "cafeteria_dataset_v2": {
+      "dataset_doi": "10.17632/fn6yhzjz83.2",
+      "record_url": "https://data.mendeley.com/datasets/fn6yhzjz83/2",
+      "record_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "dataset_files_mirrored": false
+    },
+    "dengue_code_deposit": {
+      "record_doi": "10.5281/zenodo.23928401",
+      "record_url": "https://doi.org/10.5281/zenodo.23928401",
+      "rights_status": "MIT for the deposited code; it does not establish access to surveillance inputs or rights in article figures.",
+      "license_evidence_url": "https://zenodo.org/api/records/23928401",
+      "rights_term": "MIT",
+      "rights_url": "https://opensource.org/licenses/MIT"
+    }
+  },
+  "files": [
+    {
+      "path": "assets/academic/projects/pust-food-dataset/fig01-meal-platter-examples.webp",
+      "bytes": 149768,
+      "sha256": "fb4b93a21f8ab18ab0ab15caa7005d999a56b76c4e2588fd334da6835d14574b",
+      "group": "cafeteria_article_figures",
+      "source_figure": "1",
+      "source_asset_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13629197.1/gr1.webp?md5=e78cd80fe4c9bf9c7b3f5feb34c0f7e2",
+      "source_asset_sha256": "25c05a2cbaf909e520cde9932e23c40af54e18acb4e8ebeba0b49ffabd5fb087",
+      "local_dimensions": [
+        1599,
+        781
+      ],
+      "source_dimensions": [
+        1599,
+        781
+      ],
+      "mean_absolute_rgb_difference_at_256px": 0.66,
+      "comparison": "Decoded image match after WebP optimization; not byte-identical.",
+      "rights_status": "Check published figure credits; article license does not override separate terms."
+    },
+    {
+      "path": "assets/academic/projects/pust-food-dataset/fig02-class-distribution-before.webp",
+      "bytes": 26876,
+      "sha256": "c75a1675fceb8e3858b7993a4aa8534eee9e3f6878fd7a19ae95c47c8eeb73c5",
+      "group": "cafeteria_article_figures",
+      "source_figure": "2",
+      "source_asset_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13629197.1/gr2.webp?md5=b70dfe6c533f7b70bc540158cf92dc70",
+      "source_asset_sha256": "60d5b6b6223e24272e6fb2dc0be73bdd701296593ac8eb0bb0d5a78ef17c6306",
+      "local_dimensions": [
+        1600,
+        801
+      ],
+      "source_dimensions": [
+        1600,
+        801
+      ],
+      "mean_absolute_rgb_difference_at_256px": 0.113,
+      "comparison": "Decoded image match after WebP optimization; not byte-identical.",
+      "rights_status": "Check published figure credits; article license does not override separate terms."
+    },
+    {
+      "path": "assets/academic/projects/pust-food-dataset/fig03-class-distribution-after.webp",
+      "bytes": 29042,
+      "sha256": "f5047a186e612ccbc7748268be7361673d206933f93c031af3042bf3550b8e10",
+      "group": "cafeteria_article_figures",
+      "source_figure": "3",
+      "source_asset_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13629197.1/gr3.webp?md5=6579f87dac57fe287e9da832314af916",
+      "source_asset_sha256": "66f672d8da1c398e40d8c51c515b216cca1dfd3872964a673ddfd824f9055711",
+      "local_dimensions": [
+        1600,
+        800
+      ],
+      "source_dimensions": [
+        1600,
+        800
+      ],
+      "mean_absolute_rgb_difference_at_256px": 0.142,
+      "comparison": "Decoded image match after WebP optimization; not byte-identical.",
+      "rights_status": "Check published figure credits; article license does not override separate terms."
+    },
+    {
+      "path": "assets/academic/projects/pust-food-dataset/fig04-class-distribution-splits.webp",
+      "bytes": 24150,
+      "sha256": "b68e6be5c80615d197c788da8ed513a1137b66a371efcee9e4212bb35cbcece8",
+      "group": "cafeteria_article_figures",
+      "source_figure": "4",
+      "source_asset_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13629197.1/gr4.webp?md5=06ba01b5289478f72a23755effe64313",
+      "source_asset_sha256": "487622ac4e4b843e4c639e58eaedd6ff9bfc5f34f7af8760ff6c21af391ad9a6",
+      "local_dimensions": [
+        1599,
+        721
+      ],
+      "source_dimensions": [
+        1599,
+        721
+      ],
+      "mean_absolute_rgb_difference_at_256px": 0.206,
+      "comparison": "Decoded image match after WebP optimization; not byte-identical.",
+      "rights_status": "Check published figure credits; article license does not override separate terms."
+    },
+    {
+      "path": "assets/academic/projects/pust-food-dataset/fig05-detection-segmentation-annotations.webp",
+      "bytes": 98714,
+      "sha256": "29174f8cb3ac138fd701bf7bcd6439325ba33ec6af47f2f8f44473c598114643",
+      "group": "cafeteria_article_figures",
+      "source_figure": "5",
+      "source_asset_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13629197.1/gr5.webp?md5=00b2519aa6b29b6d0dbb62f004fbe956",
+      "source_asset_sha256": "44bef04fb803681b70f64b0385d762831eef64ecf09d32a2218443d9bf37f1f7",
+      "local_dimensions": [
+        1599,
+        680
+      ],
+      "source_dimensions": [
+        1599,
+        680
+      ],
+      "mean_absolute_rgb_difference_at_256px": 0.723,
+      "comparison": "Decoded image match after WebP optimization; not byte-identical.",
+      "rights_status": "Check published figure credits; article license does not override separate terms."
+    },
+    {
+      "path": "assets/academic/projects/pust-food-dataset/fig06-dataset-directory-structure.webp",
+      "bytes": 103464,
+      "sha256": "65a9717b7dd73721f90d20dbfd1e0c1519432d35148f7a6f4897dd70ddb2f0db",
+      "group": "cafeteria_article_figures",
+      "source_figure": "6",
+      "source_asset_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13629197.1/gr6.webp?md5=8c814bc0991d136441d3ed980d3ada6f",
+      "source_asset_sha256": "25d839899570a980442fc1b2704b5f0ad5e886f932c1eeb884d3412a348654c6",
+      "local_dimensions": [
+        1600,
+        1135
+      ],
+      "source_dimensions": [
+        1600,
+        1135
+      ],
+      "mean_absolute_rgb_difference_at_256px": 0.377,
+      "comparison": "Decoded image match after WebP optimization; not byte-identical.",
+      "rights_status": "Check published figure credits; article license does not override separate terms."
+    },
+    {
+      "path": "assets/academic/projects/pust-food-dataset/fig07-dataset-preparation-workflow.webp",
+      "bytes": 294844,
+      "sha256": "e3183a67fcbd0afd584d6c0727c28628912cf31cf1efb578f8b065900a182262",
+      "group": "cafeteria_article_figures",
+      "source_figure": "7",
+      "source_asset_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13629197.1/gr7.webp?md5=62ceedcae940f34fb9cd317f72df56b1",
+      "source_asset_sha256": "129ac3d5bb184b30df0f25f8d1127e0511096aebe80e4ae93585d7b705c6df81",
+      "local_dimensions": [
+        1600,
+        1677
+      ],
+      "source_dimensions": [
+        1600,
+        1677
+      ],
+      "mean_absolute_rgb_difference_at_256px": 0.433,
+      "comparison": "Decoded image match after WebP optimization; not byte-identical.",
+      "rights_status": "Check published figure credits; article license does not override separate terms."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig01-study-workflow.webp",
+      "bytes": 101806,
+      "sha256": "c6b23889865cc57f246771aed7cdcecf537e1a2f46be2eaf621cb1c01141cd04",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "1",
+      "published_counterpart": "1",
+      "reference_pdf_image_page": 4,
+      "reference_pdf_caption_page": 5,
+      "comparison": "Visual match to a full figure in the publisher PDF; local file is an author-supplied version.",
+      "rights_status": "Publisher license applies to the published material as stated; no new grant for the local author-archive file."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig02-weekly-aggregation.webp",
+      "bytes": 28722,
+      "sha256": "706f333f02c5822f226632407ca7972ed2a97292938710166c774cbe9550ca95",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "2",
+      "published_counterpart": "3",
+      "reference_pdf_image_page": 10,
+      "reference_pdf_caption_page": 10,
+      "comparison": "Visual match to a full figure in the publisher PDF; local file is an author-supplied version.",
+      "rights_status": "Publisher license applies to the published material as stated; no new grant for the local author-archive file."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig03-weather-lag-diagnostics.webp",
+      "bytes": 121410,
+      "sha256": "717d291117c65675c9312b32e32d4e2fb21139add83d99586450c48341ab79e5",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "3",
+      "published_counterpart": "2",
+      "reference_pdf_image_page": 10,
+      "reference_pdf_caption_page": 10,
+      "comparison": "Visual match to a full figure in the publisher PDF; local file is an author-supplied version.",
+      "rights_status": "Publisher license applies to the published material as stated; no new grant for the local author-archive file."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig04a-district-admissions-2022.webp",
+      "bytes": 250178,
+      "sha256": "599b2e2fc2e7306bf6ac2ecc9ed59a05a5ef9c65951530197532219280176b2d",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "4a",
+      "published_counterpart": "4a",
+      "reference_pdf_image_page": 19,
+      "reference_pdf_caption_page": 19,
+      "comparison": "Visual match to a panel of a composite figure in the publisher PDF; local file is an author-supplied standalone panel.",
+      "rights_status": "Cartographic boundary or map-layer reuse not verified; check separate source and terms."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig04b-district-admissions-2023.webp",
+      "bytes": 259790,
+      "sha256": "8232df50380ea6255631166c0634ba218d4591f1976082df99aa26a0068f176d",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "4b",
+      "published_counterpart": "4b",
+      "reference_pdf_image_page": 19,
+      "reference_pdf_caption_page": 19,
+      "comparison": "Visual match to a panel of a composite figure in the publisher PDF; local file is an author-supplied standalone panel.",
+      "rights_status": "Cartographic boundary or map-layer reuse not verified; check separate source and terms."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig04c-district-admissions-2024.webp",
+      "bytes": 260234,
+      "sha256": "4ce4f5624b89101c33513b4f2ed009fc8713d16d0041d9d713e9af8419a8b20b",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "4c",
+      "published_counterpart": "4c",
+      "reference_pdf_image_page": 19,
+      "reference_pdf_caption_page": 19,
+      "comparison": "Visual match to a panel of a composite figure in the publisher PDF; local file is an author-supplied standalone panel.",
+      "rights_status": "Cartographic boundary or map-layer reuse not verified; check separate source and terms."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig04d-district-admissions-2025.webp",
+      "bytes": 255764,
+      "sha256": "11dcd6a0fe932756964ae18a4723386f08820b34581a6f210e07098da1d5fd38",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "4d",
+      "published_counterpart": "4d",
+      "reference_pdf_image_page": 19,
+      "reference_pdf_caption_page": 19,
+      "comparison": "Visual match to a panel of a composite figure in the publisher PDF; local file is an author-supplied standalone panel.",
+      "rights_status": "Cartographic boundary or map-layer reuse not verified; check separate source and terms."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig05-monthly-seasonality.webp",
+      "bytes": 15848,
+      "sha256": "1d064f91d16aef1657457766deffeba75ac4a7e6368360e301679a7324ee0de4",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "5",
+      "published_counterpart": "5",
+      "reference_pdf_image_page": 20,
+      "reference_pdf_caption_page": 20,
+      "comparison": "Visual match to a full figure in the publisher PDF; local file is an author-supplied version.",
+      "rights_status": "Publisher license applies to the published material as stated; no new grant for the local author-archive file."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig06-top20-district-heatmap.webp",
+      "bytes": 11258,
+      "sha256": "cde4d38bcc8f23ee5fe06a9a3a548fd6a2a9eaa6dc763d4be4510243739cc310",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "6",
+      "published_counterpart": "6",
+      "reference_pdf_image_page": 21,
+      "reference_pdf_caption_page": 21,
+      "comparison": "Visual match to a full figure in the publisher PDF; local file is an author-supplied version.",
+      "rights_status": "Publisher license applies to the published material as stated; no new grant for the local author-archive file."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig07-weekly-admissions.webp",
+      "bytes": 45570,
+      "sha256": "750628f6ba8ed9beace37b1f5625910d60215fa2032548886880d22ec407eb1a",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "7",
+      "published_counterpart": "7",
+      "reference_pdf_image_page": 21,
+      "reference_pdf_caption_page": 21,
+      "comparison": "Visual match to a full figure in the publisher PDF; local file is an author-supplied version.",
+      "rights_status": "Publisher license applies to the published material as stated; no new grant for the local author-archive file."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig08-national-forecast-comparison.webp",
+      "bytes": 105104,
+      "sha256": "6b6cea7dbe88620ada387d208d6b72fdf28c6f129773d0649f8ad3102a7cdb56",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "8",
+      "published_counterpart": "8",
+      "reference_pdf_image_page": 23,
+      "reference_pdf_caption_page": 23,
+      "comparison": "Visual match to a full figure in the publisher PDF; local file is an author-supplied version.",
+      "rights_status": "Publisher license applies to the published material as stated; no new grant for the local author-archive file."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig09-bootstrap-comparisons.webp",
+      "bytes": 10410,
+      "sha256": "36b21c78e8553e29023b1fed20b0c45c1f202eb27ff2206e5b596bdaa50762c7",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "9",
+      "published_counterpart": "9",
+      "reference_pdf_image_page": 25,
+      "reference_pdf_caption_page": 25,
+      "comparison": "Visual match to a full figure in the publisher PDF; local file is an author-supplied version.",
+      "rights_status": "Publisher license applies to the published material as stated; no new grant for the local author-archive file."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig10a-shap-global.webp",
+      "bytes": 83062,
+      "sha256": "96a77d97382c6b2c233df69f73599eb10cf21ac99208b4ed42e722ae1220b1ba",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "10a",
+      "published_counterpart": "10a",
+      "reference_pdf_image_page": 26,
+      "reference_pdf_caption_page": 26,
+      "comparison": "Visual match to a panel of a composite figure in the publisher PDF; local file is an author-supplied standalone panel.",
+      "rights_status": "Publisher license applies to the published material as stated; no new grant for the local author-archive file."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig10b-shap-admissions.webp",
+      "bytes": 49940,
+      "sha256": "bc82bfc0ab3acb795585fc1edcb40a3e9c828e065ec0985c7659e13fc272846a",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "10b",
+      "published_counterpart": "10b",
+      "reference_pdf_image_page": 26,
+      "reference_pdf_caption_page": 26,
+      "comparison": "Visual match to a panel of a composite figure in the publisher PDF; local file is an author-supplied standalone panel.",
+      "rights_status": "Publisher license applies to the published material as stated; no new grant for the local author-archive file."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig10c-shap-humidity.webp",
+      "bytes": 59680,
+      "sha256": "f24098cfef285de018c7c2f8f66c6826e530e8143e03d241192540781cd962fb",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "10c",
+      "published_counterpart": "10c",
+      "reference_pdf_image_page": 26,
+      "reference_pdf_caption_page": 26,
+      "comparison": "Visual match to a panel of a composite figure in the publisher PDF; local file is an author-supplied standalone panel.",
+      "rights_status": "Publisher license applies to the published material as stated; no new grant for the local author-archive file."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig10d-shap-temperature.webp",
+      "bytes": 54946,
+      "sha256": "73ea072c3316a51ea770a6234fc51f50691353e23bd1fd5c21c58cb1fe9ea0eb",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "10d",
+      "published_counterpart": "10d",
+      "reference_pdf_image_page": 26,
+      "reference_pdf_caption_page": 26,
+      "comparison": "Visual match to a panel of a composite figure in the publisher PDF; local file is an author-supplied standalone panel.",
+      "rights_status": "Publisher license applies to the published material as stated; no new grant for the local author-archive file."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig10e-shap-seasonality.webp",
+      "bytes": 25554,
+      "sha256": "95b8821d941ae030a58782819a49e4c1a9530d6eef55da3ece3d51f99d9c0310",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "10e",
+      "published_counterpart": "10e",
+      "reference_pdf_image_page": 26,
+      "reference_pdf_caption_page": 26,
+      "comparison": "Visual match to a panel of a composite figure in the publisher PDF; local file is an author-supplied standalone panel.",
+      "rights_status": "Publisher license applies to the published material as stated; no new grant for the local author-archive file."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig11a-spatial-residual-map.webp",
+      "bytes": 97272,
+      "sha256": "0b29e6b833662d8db5cc8fe7ef9f69a1b6a1824b97142daa67dbd592383d7e4f",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "11a",
+      "published_counterpart": "11a",
+      "reference_pdf_image_page": 27,
+      "reference_pdf_caption_page": 27,
+      "comparison": "Visual match to a panel of a composite figure in the publisher PDF; local file is an author-supplied standalone panel.",
+      "rights_status": "Cartographic boundary or map-layer reuse not verified; check separate source and terms."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig11b-spatial-moran.webp",
+      "bytes": 41466,
+      "sha256": "184835c78c5b835cab26bb59da2b06c3d720897e7340013ac0c527843750c33d",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "11b",
+      "published_counterpart": "11b",
+      "reference_pdf_image_page": 27,
+      "reference_pdf_caption_page": 27,
+      "comparison": "Visual match to a panel of a composite figure in the publisher PDF; local file is an author-supplied standalone panel.",
+      "rights_status": "Publisher license applies to the published material as stated; no new grant for the local author-archive file."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig12-population-sensitivity.webp",
+      "bytes": 56866,
+      "sha256": "69d06bbf93284b0be39f5604c73b08ab032ea15915f9ad3e2b73e30aa7179342",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "12",
+      "published_counterpart": "12",
+      "reference_pdf_image_page": 28,
+      "reference_pdf_caption_page": 28,
+      "comparison": "Visual match to a full figure in the publisher PDF; local file is an author-supplied version.",
+      "rights_status": "Publisher license applies to the published material as stated; no new grant for the local author-archive file."
+    },
+    {
+      "path": "assets/academic/projects/dengue-bmc/fig13-residual-uncertainty.webp",
+      "bytes": 97638,
+      "sha256": "83ef64e4be8b452f5353b9524a150faa4a2361dd2f63182a76dab5809205319d",
+      "group": "dengue_article_figures",
+      "author_archive_figure": "13",
+      "published_counterpart": "13",
+      "reference_pdf_image_page": 29,
+      "reference_pdf_caption_page": 29,
+      "comparison": "Visual match to a full figure in the publisher PDF; local file is an author-supplied version.",
+      "rights_status": "Publisher license applies to the published material as stated; no new grant for the local author-archive file."
+    },
+    {
+      "path": "scientific-figures/dengue-wmape.csv",
+      "bytes": 355,
+      "sha256": "b6ee322814a1697f315a3cf63e5bbe6016ed1f05b5feecb5f54ca2f1908cc63d",
+      "group": "dengue_portfolio_derivatives",
+      "published_counterpart": "Table 4, selected national wMAPE results",
+      "reference_pdf_caption_page": 22,
+      "comparison": "Values verified against the publisher PDF; portfolio transcription or redraw, not the publisher’s original file.",
+      "rights_status": "Cite the study and note the transcription/redraw; this register does not create a new file license."
+    },
+    {
+      "path": "scientific-figures/dengue-wmape.svg",
+      "bytes": 2619,
+      "sha256": "11f9f60e00023ec3ca47b3327f9c8db5a45ded470bb9e769abaa8487a9912b42",
+      "group": "dengue_portfolio_derivatives",
+      "published_counterpart": "Table 4, selected national wMAPE results",
+      "reference_pdf_caption_page": 22,
+      "comparison": "Values verified against the publisher PDF; portfolio transcription or redraw, not the publisher’s original file.",
+      "rights_status": "Cite the study and note the transcription/redraw; this register does not create a new file license."
+    }
+  ],
+  "outside_scope": [
+    "Certificates and letters",
+    "Logos and trademarks",
+    "Event/media images",
+    "Collaborator portraits",
+    "Other case studies and application documents"
+  ]
+}

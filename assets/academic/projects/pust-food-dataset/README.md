@@ -33,3 +33,5 @@ The [published article](https://pmc.ncbi.nlm.nih.gov/articles/PMC13629197/) stat
 The full data archive remains on Mendeley Data; this portfolio **does not mirror the dataset's original photos or annotation files**.
 
 For accuracy and license conditions, always refer to the published source and the latest version of the Mendeley Data record.
+
+A [file-level provenance register](../../../../documents/research-file-provenance-2026-12-03.json) records the source and local file hashes and the decoded-image comparison for each of the seven figures. The optimized copies are not byte-identical to the source assets.
