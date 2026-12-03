@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-governance-fixture",
+  "budgetCents": 0,
+  "externalProvider": false,
+  "externalDataTransfer": false,
+  "writes": false,
+  "billingChanges": false,
+  "persistQueries": false,
+  "fixtureRelease": "fixture-v2",
+  "fixtureDeadlineMs": 80,
+  "fixturePerPrincipalLimit": 2,
+  "fixtureTotalLimit": 3,
+  "approvalUses": 1,
+  "approvalTtlMs": 30000
+}

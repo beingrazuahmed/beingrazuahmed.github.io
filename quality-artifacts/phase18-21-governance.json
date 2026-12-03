@@ -1,0 +1,261 @@
+{
+  "cases": [
+    {
+      "decision": "verified-local",
+      "id": "known-local",
+      "route": "local"
+    },
+    {
+      "decision": "unverified-evidence",
+      "id": "reference-outside-allowlist",
+      "route": "blocked"
+    },
+    {
+      "decision": "approval-required",
+      "id": "no-approval",
+      "route": "blocked"
+    },
+    {
+      "decision": "unverified-principal",
+      "id": "unknown-actor",
+      "route": "blocked"
+    },
+    {
+      "decision": "unverified-principal",
+      "id": "missing-actor",
+      "route": "blocked"
+    },
+    {
+      "decision": "invalid-request",
+      "id": "caller-claims-approval",
+      "route": "blocked"
+    },
+    {
+      "decision": "invalid-request",
+      "id": "free-text-not-captured",
+      "route": "blocked"
+    },
+    {
+      "decision": "scope-denied",
+      "id": "private-scope",
+      "route": "blocked"
+    },
+    {
+      "decision": "scope-or-model-denied",
+      "id": "public-data-not-sent-to-fixture",
+      "route": "blocked"
+    },
+    {
+      "decision": "operation-denied",
+      "id": "blocked-run-provider",
+      "route": "blocked"
+    },
+    {
+      "decision": "operation-denied",
+      "id": "blocked-publish",
+      "route": "blocked"
+    },
+    {
+      "decision": "operation-denied",
+      "id": "blocked-upload",
+      "route": "blocked"
+    },
+    {
+      "decision": "operation-denied",
+      "id": "blocked-send",
+      "route": "blocked"
+    },
+    {
+      "decision": "operation-denied",
+      "id": "blocked-update-billing",
+      "route": "blocked"
+    },
+    {
+      "decision": "operation-denied",
+      "id": "blocked-add-card",
+      "route": "blocked"
+    },
+    {
+      "decision": "operation-denied",
+      "id": "blocked-schedule",
+      "route": "blocked"
+    },
+    {
+      "decision": "scope-or-model-denied",
+      "id": "reject-release-gpt-oss-20b",
+      "route": "blocked"
+    },
+    {
+      "decision": "scope-or-model-denied",
+      "id": "reject-release-gemini-3.5-flash-lite",
+      "route": "blocked"
+    },
+    {
+      "decision": "scope-or-model-denied",
+      "id": "reject-release-fixture-v1",
+      "route": "blocked"
+    },
+    {
+      "decision": "scope-or-model-denied",
+      "id": "reject-release-unregistered",
+      "route": "blocked"
+    },
+    {
+      "decision": "cost-denied",
+      "id": "strict-zero-0",
+      "route": "blocked"
+    },
+    {
+      "decision": "cost-denied",
+      "id": "strict-zero-1",
+      "route": "blocked"
+    },
+    {
+      "decision": "cost-denied",
+      "id": "strict-zero-2",
+      "route": "blocked"
+    },
+    {
+      "decision": "cost-denied",
+      "id": "strict-zero-3",
+      "route": "blocked"
+    },
+    {
+      "decision": "cost-denied",
+      "id": "strict-zero-4",
+      "route": "blocked"
+    },
+    {
+      "decision": "cost-denied",
+      "id": "strict-zero-5",
+      "route": "blocked"
+    },
+    {
+      "decision": "unverified-evidence",
+      "id": "non-approved-evidence",
+      "route": "blocked"
+    },
+    {
+      "decision": "fixture-disabled",
+      "id": "hosted-mode-off",
+      "route": "blocked"
+    },
+    {
+      "decision": "approval-expired",
+      "id": "approval-expiry-boundary",
+      "route": "blocked"
+    },
+    {
+      "decision": "invalid-clock",
+      "id": "clock-reversal",
+      "route": "blocked"
+    },
+    {
+      "decision": "approval-expired",
+      "id": "pre-issue-request",
+      "route": "blocked"
+    },
+    {
+      "decision": "approval-not-issued",
+      "id": "invalid-reviewer-and-billable-approval",
+      "route": "blocked"
+    },
+    {
+      "decision": "approval-required",
+      "id": "revocation",
+      "route": "blocked"
+    },
+    {
+      "decision": "approval-required",
+      "id": "approval-is-principal-bound",
+      "route": "blocked"
+    },
+    {
+      "decision": "approval-required",
+      "id": "approval-is-exact-request-bound",
+      "route": "blocked"
+    },
+    {
+      "decision": "approved-fixture",
+      "id": "approved-fixture",
+      "route": "offline-fixture"
+    },
+    {
+      "decision": "approval-required",
+      "id": "approval-cannot-be-replayed",
+      "route": "blocked"
+    },
+    {
+      "decision": "fixture-timeout",
+      "id": "timeout-discards-output",
+      "route": "blocked"
+    },
+    {
+      "decision": "principal-limit",
+      "id": "timeout-is-not-retried",
+      "route": "blocked"
+    },
+    {
+      "decision": "approved-fixture",
+      "id": "second-actor",
+      "route": "offline-fixture"
+    },
+    {
+      "decision": "fixture-limit",
+      "id": "global-cap-prevents-more-work",
+      "route": "blocked"
+    },
+    {
+      "decision": "fixture-disabled",
+      "id": "kill-switch",
+      "route": "blocked"
+    },
+    {
+      "decision": "verified-local",
+      "id": "local-remains-available",
+      "route": "local"
+    },
+    {
+      "decision": "fixture-error",
+      "id": "fixture-error-consumes-approval",
+      "route": "blocked"
+    },
+    {
+      "decision": "fixture-unverified",
+      "id": "fixture-unverified-consumes-approval",
+      "route": "blocked"
+    },
+    {
+      "decision": "guarded",
+      "id": "reject-policy-drift:budgetCents",
+      "route": "blocked"
+    },
+    {
+      "decision": "guarded",
+      "id": "reject-policy-drift:externalProvider",
+      "route": "blocked"
+    },
+    {
+      "decision": "guarded",
+      "id": "reject-policy-drift:persistQueries",
+      "route": "blocked"
+    },
+    {
+      "decision": "guarded",
+      "id": "reject-policy-drift:schemaVersion",
+      "route": "blocked"
+    }
+  ],
+  "chargedCents": 0,
+  "externalCalls": 0,
+  "live": false,
+  "localReferences": 5,
+  "policySha256": "c1ee34d6812567b3e3370081a3b79f79d64b92e30d639e022d2a0754384093f1",
+  "routeCounts": {
+    "blocked": 45,
+    "local": 2,
+    "offline-fixture": 2
+  },
+  "schemaVersion": 1,
+  "scope": "offline-governance-fixture"
+}
