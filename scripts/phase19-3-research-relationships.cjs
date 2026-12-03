@@ -149,6 +149,7 @@ const html = `<!doctype html>
 <h1>Research Relationships</h1>
 <p class="lead">Follow four published research cases from the method and project to the exact paper, dataset or code record and the people credited on each output.</p>
 <p class="notice">These are documented links, not inferred collaborations or claims about who performed a particular task. The approved metadata catalogue remains unchanged.</p>
+<p><a href="research-evidence-graph.html">Explore the evidence graph</a> to see the source behind each connection.</p>
 <nav aria-label="Research cases" class="links">${cases.map(p=>`<a href="#case-${p.id}">${esc(p.label)}</a>`).join('')}</nav>
 <section class="cards" aria-label="Relationship cards">
 ${cases.map(p=>`<article id="case-${p.id}" aria-labelledby="case-${p.id}-heading">

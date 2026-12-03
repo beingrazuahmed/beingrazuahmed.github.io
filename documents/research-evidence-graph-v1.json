@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "scope": "Selected portfolio records and explicit evidence links only. Not inferred collaboration, authorship of software, or private research.",
+  "nodes": [
+    {
+      "id": "person-razu",
+      "kind": "Person",
+      "label": "Md. Razu Ahmed",
+      "url": "https://beingrazuahmed.github.io/contact.html#academic-profiles",
+      "canonical": "https://orcid.org/0009-0001-8646-1881"
+    },
+    {
+      "id": "project-fastica",
+      "kind": "Project",
+      "label": "FastICA audio separation",
+      "url": "https://beingrazuahmed.github.io/projects.html#fastica-audio-project"
+    },
+    {
+      "id": "method-signal",
+      "kind": "Method",
+      "label": "Multivariate signal separation",
+      "url": "https://beingrazuahmed.github.io/research.html#research-methods-explorer"
+    },
+    {
+      "id": "work-fastica",
+      "kind": "ScholarlyArticle",
+      "label": "FastICA article",
+      "url": "https://beingrazuahmed.github.io/publications.html#output-fastica",
+      "canonical": "https://doi.org/10.1002/eng2.70575"
+    },
+    {
+      "id": "project-ckd",
+      "kind": "Project",
+      "label": "CKD prediction",
+      "url": "https://beingrazuahmed.github.io/projects.html#ckd-prediction-project"
+    },
+    {
+      "id": "method-stacking",
+      "kind": "Method",
+      "label": "Ensemble learning & risk prediction",
+      "url": "https://beingrazuahmed.github.io/research.html#research-methods-explorer"
+    },
+    {
+      "id": "work-ckd",
+      "kind": "ScholarlyArticle",
+      "label": "CKD prediction article",
+      "url": "https://beingrazuahmed.github.io/publications.html#output-ckd",
+      "canonical": "https://doi.org/10.3329/ijss.v25i2.85732"
+    },
+    {
+      "id": "project-cafeteria",
+      "kind": "Project",
+      "label": "Cafeteria image dataset",
+      "url": "https://beingrazuahmed.github.io/projects.html#dib-food-dataset-project"
+    },
+    {
+      "id": "method-vision",
+      "kind": "Method",
+      "label": "Computer vision data & annotation",
+      "url": "https://beingrazuahmed.github.io/research.html#research-methods-explorer"
+    },
+    {
+      "id": "work-dib",
+      "kind": "ScholarlyArticle",
+      "label": "Data in Brief article",
+      "url": "https://beingrazuahmed.github.io/publications.html#output-dib",
+      "canonical": "https://doi.org/10.1016/j.dib.2026.113262"
+    },
+    {
+      "id": "work-pust-cafeteria-dataset",
+      "kind": "Dataset",
+      "label": "Cafeteria dataset · version 2",
+      "url": "https://beingrazuahmed.github.io/publications.html#output-pust-cafeteria-dataset",
+      "canonical": "https://doi.org/10.17632/fn6yhzjz83.2"
+    },
+    {
+      "id": "project-dengue",
+      "kind": "Project",
+      "label": "Dengue forecasting",
+      "url": "https://beingrazuahmed.github.io/projects.html#dengue-bmc-project"
+    },
+    {
+      "id": "method-forecasting",
+      "kind": "Method",
+      "label": "Time-series & hierarchical forecasting",
+      "url": "https://beingrazuahmed.github.io/research.html#research-methods-explorer"
+    },
+    {
+      "id": "work-dengue-forecast",
+      "kind": "ScholarlyArticle",
+      "label": "BMC Public Health article",
+      "url": "https://beingrazuahmed.github.io/publications.html#output-dengue-forecast",
+      "canonical": "https://doi.org/10.1186/s12889-026-30204-3"
+    },
+    {
+      "id": "work-forecast-code",
+      "kind": "SoftwareSourceCode",
+      "label": "Forecast code · version 1.0.0",
+      "url": "https://beingrazuahmed.github.io/research-catalogue.html#mra:dengue-code-deposit",
+      "canonical": "https://doi.org/10.5281/zenodo.23928401"
+    }
+  ],
+  "edges": [
+    {
+      "from": "project-fastica",
+      "type": "usesMethod",
+      "to": "method-signal",
+      "evidence": [
+        {
+          "url": "https://beingrazuahmed.github.io/research-relationships.html#case-fastica",
+          "basis": "Public case documents the method"
+        }
+      ]
+    },
+    {
+      "from": "project-fastica",
+      "type": "reportsWork",
+      "to": "work-fastica",
+      "evidence": [
+        {
+          "url": "https://beingrazuahmed.github.io/research-relationships.html#case-fastica",
+          "basis": "Public case lists the published output"
+        },
+        {
+          "url": "https://doi.org/10.1002/eng2.70575",
+          "basis": "Article DOI"
+        }
+      ]
+    },
+    {
+      "from": "project-ckd",
+      "type": "usesMethod",
+      "to": "method-stacking",
+      "evidence": [
+        {
+          "url": "https://beingrazuahmed.github.io/research-relationships.html#case-ckd",
+          "basis": "Public case documents the method"
+        }
+      ]
+    },
+    {
+      "from": "project-ckd",
+      "type": "reportsWork",
+      "to": "work-ckd",
+      "evidence": [
+        {
+          "url": "https://beingrazuahmed.github.io/research-relationships.html#case-ckd",
+          "basis": "Public case lists the published output"
+        },
+        {
+          "url": "https://doi.org/10.3329/ijss.v25i2.85732",
+          "basis": "Article DOI"
+        }
+      ]
+    },
+    {
+      "from": "project-cafeteria",
+      "type": "usesMethod",
+      "to": "method-vision",
+      "evidence": [
+        {
+          "url": "https://beingrazuahmed.github.io/research-relationships.html#case-cafeteria",
+          "basis": "Public case documents the method"
+        }
+      ]
+    },
+    {
+      "from": "project-cafeteria",
+      "type": "reportsWork",
+      "to": "work-dib",
+      "evidence": [
+        {
+          "url": "https://beingrazuahmed.github.io/research-relationships.html#case-cafeteria",
+          "basis": "Public case lists the published output"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.dib.2026.113262",
+          "basis": "Article DOI"
+        }
+      ]
+    },
+    {
+      "from": "work-dib",
+      "type": "hasDataCompanion",
+      "to": "work-pust-cafeteria-dataset",
+      "evidence": [
+        {
+          "url": "https://beingrazuahmed.github.io/research-relationships.html#case-cafeteria",
+          "basis": "Case lists the article and dataset together"
+        },
+        {
+          "url": "https://doi.org/10.17632/fn6yhzjz83.2",
+          "basis": "Versioned dataset DOI"
+        }
+      ]
+    },
+    {
+      "from": "project-dengue",
+      "type": "usesMethod",
+      "to": "method-forecasting",
+      "evidence": [
+        {
+          "url": "https://beingrazuahmed.github.io/research-relationships.html#case-dengue",
+          "basis": "Public case documents the method"
+        }
+      ]
+    },
+    {
+      "from": "project-dengue",
+      "type": "reportsWork",
+      "to": "work-dengue-forecast",
+      "evidence": [
+        {
+          "url": "https://beingrazuahmed.github.io/research-relationships.html#case-dengue",
+          "basis": "Public case lists the published output"
+        },
+        {
+          "url": "https://doi.org/10.1186/s12889-026-30204-3",
+          "basis": "Article DOI"
+        }
+      ]
+    },
+    {
+      "from": "work-dengue-forecast",
+      "type": "hasCodeCompanion",
+      "to": "work-forecast-code",
+      "evidence": [
+        {
+          "url": "https://beingrazuahmed.github.io/research-relationships.html#case-dengue",
+          "basis": "Case documents the distinct code deposit"
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.23928401",
+          "basis": "Versioned code DOI"
+        }
+      ]
+    },
+    {
+      "from": "work-fastica",
+      "type": "creditsContributor",
+      "to": "person-razu",
+      "evidence": [
+        {
+          "url": "https://beingrazuahmed.github.io/publications.html#output-fastica",
+          "basis": "Public output byline"
+        },
+        {
+          "url": "https://doi.org/10.1002/eng2.70575",
+          "basis": "Bibliographic record"
+        }
+      ],
+      "bylinePosition": 1
+    },
+    {
+      "from": "work-ckd",
+      "type": "creditsContributor",
+      "to": "person-razu",
+      "evidence": [
+        {
+          "url": "https://beingrazuahmed.github.io/publications.html#output-ckd",
+          "basis": "Public output byline"
+        },
+        {
+          "url": "https://doi.org/10.3329/ijss.v25i2.85732",
+          "basis": "Bibliographic record"
+        }
+      ],
+      "bylinePosition": 1
+    },
+    {
+      "from": "work-dib",
+      "type": "creditsContributor",
+      "to": "person-razu",
+      "evidence": [
+        {
+          "url": "https://beingrazuahmed.github.io/publications.html#output-dib",
+          "basis": "Public output byline"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.dib.2026.113262",
+          "basis": "Bibliographic record"
+        }
+      ],
+      "bylinePosition": 2
+    },
+    {
+      "from": "work-pust-cafeteria-dataset",
+      "type": "creditsContributor",
+      "to": "person-razu",
+      "evidence": [
+        {
+          "url": "https://beingrazuahmed.github.io/publications.html#output-pust-cafeteria-dataset",
+          "basis": "Public output byline"
+        },
+        {
+          "url": "https://doi.org/10.17632/fn6yhzjz83.2",
+          "basis": "Bibliographic record"
+        }
+      ],
+      "bylinePosition": 2
+    },
+    {
+      "from": "work-dengue-forecast",
+      "type": "creditsContributor",
+      "to": "person-razu",
+      "evidence": [
+        {
+          "url": "https://beingrazuahmed.github.io/publications.html#output-dengue-forecast",
+          "basis": "Public output byline"
+        },
+        {
+          "url": "https://doi.org/10.1186/s12889-026-30204-3",
+          "basis": "Bibliographic record"
+        }
+      ],
+      "bylinePosition": 2
+    }
+  ]
+}
