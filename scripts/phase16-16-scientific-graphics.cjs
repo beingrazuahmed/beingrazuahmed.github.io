@@ -28,8 +28,15 @@ async function expectedFiles(){
   assert.equal(await p.getByRole('rowheader').count(),4);
   assert.deepEqual(await p.getByRole('cell').allTextContents(),expected);
   assert.equal(await p.getByRole('img').count(),1);
-  const observed=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,forced:matchMedia('(forced-colors: active)').matches,image:document.querySelector('figure img').naturalWidth}));
-  assert(observed.overflow<=2&&observed.image>0);assert.equal(observed.forced,profile==='forced');
+  const observed=await p.locator('figure img').evaluate(async image=>{
+   let decodeError=null;try{await image.decode();}catch(e){decodeError=String(e);}
+   const root=document.documentElement;
+   const rect=image.getBoundingClientRect();
+   return {overflow:root.scrollWidth-root.clientWidth,forced:matchMedia('(forced-colors: active)').matches,source:image.currentSrc||image.src,naturalWidth:image.naturalWidth,naturalHeight:image.naturalHeight,renderedWidth:rect.width,renderedHeight:rect.height,decodeError};
+  });
+  assert(observed.overflow<=2,'Figure page has horizontal overflow: '+JSON.stringify(observed));
+  assert(!observed.decodeError&&observed.naturalWidth===640&&observed.naturalHeight===315&&observed.renderedWidth>0&&observed.renderedHeight>0,'SVG has invalid intrinsic or rendered geometry: '+JSON.stringify(observed));
+  assert.equal(observed.forced,profile==='forced');
   for(let i=0;i<names.length;i++){
    const link=p.getByRole('link',{name:i===0?'Download data (CSV)':'Download figure (SVG)'});
    await link.focus();assert(await link.evaluate(e=>e===document.activeElement&&e.matches(':focus-visible')));
