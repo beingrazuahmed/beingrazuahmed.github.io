@@ -1,0 +1,225 @@
+{
+  "calibrationRows": 12,
+  "cases": [
+    {
+      "denseRank": 1,
+      "denseScore": 1.0,
+      "expected": "fictional:observatory",
+      "group": "exact",
+      "id": "exact-observatory",
+      "knownTermCoverage": 1.0,
+      "lexicalRank": 1,
+      "result": "match",
+      "retained": "fictional:observatory"
+    },
+    {
+      "denseRank": 1,
+      "denseScore": 0.99956447,
+      "expected": "fictional:archive",
+      "group": "exact",
+      "id": "exact-archive",
+      "knownTermCoverage": 0.66666667,
+      "lexicalRank": 1,
+      "result": "match",
+      "retained": "fictional:archive"
+    },
+    {
+      "denseRank": 1,
+      "denseScore": 1.0,
+      "expected": "fictional:access",
+      "group": "exact",
+      "id": "exact-access",
+      "knownTermCoverage": 1.0,
+      "lexicalRank": 1,
+      "result": "match",
+      "retained": "fictional:access"
+    },
+    {
+      "denseRank": 1,
+      "denseScore": 1.0,
+      "expected": "fictional:lighting",
+      "group": "exact",
+      "id": "exact-lighting",
+      "knownTermCoverage": 1.0,
+      "lexicalRank": 1,
+      "result": "match",
+      "retained": "fictional:lighting"
+    },
+    {
+      "denseRank": 1,
+      "denseScore": 0.99576082,
+      "expected": "fictional:cycles",
+      "group": "exact",
+      "id": "exact-cycles",
+      "knownTermCoverage": 1.0,
+      "lexicalRank": 1,
+      "result": "match",
+      "retained": "fictional:cycles"
+    },
+    {
+      "denseRank": 1,
+      "denseScore": 1.0,
+      "expected": "fictional:harbor",
+      "group": "exact",
+      "id": "exact-harbor",
+      "knownTermCoverage": 1.0,
+      "lexicalRank": 1,
+      "result": "match",
+      "retained": "fictional:harbor"
+    },
+    {
+      "denseRank": 1,
+      "denseScore": 1.0,
+      "expected": "fictional:observatory",
+      "group": "paraphrase",
+      "id": "paraphrase-observatory",
+      "knownTermCoverage": 0.66666667,
+      "lexicalRank": null,
+      "result": "match",
+      "retained": "fictional:observatory"
+    },
+    {
+      "denseRank": 1,
+      "denseScore": 0.99882968,
+      "expected": "fictional:archive",
+      "group": "paraphrase",
+      "id": "paraphrase-archive",
+      "knownTermCoverage": 0.8,
+      "lexicalRank": null,
+      "result": "match",
+      "retained": "fictional:archive"
+    },
+    {
+      "denseRank": 1,
+      "denseScore": 1.0,
+      "expected": "fictional:access",
+      "group": "paraphrase",
+      "id": "paraphrase-access",
+      "knownTermCoverage": 1.0,
+      "lexicalRank": 1,
+      "result": "match",
+      "retained": "fictional:access"
+    },
+    {
+      "denseRank": 1,
+      "denseScore": 1.0,
+      "expected": "fictional:lighting",
+      "group": "paraphrase",
+      "id": "paraphrase-lighting",
+      "knownTermCoverage": 1.0,
+      "lexicalRank": 1,
+      "result": "match",
+      "retained": "fictional:lighting"
+    },
+    {
+      "denseRank": 1,
+      "denseScore": 0.99135389,
+      "expected": "fictional:cycles",
+      "group": "paraphrase",
+      "id": "paraphrase-cycles",
+      "knownTermCoverage": 1.0,
+      "lexicalRank": null,
+      "result": "match",
+      "retained": "fictional:cycles"
+    },
+    {
+      "denseRank": 1,
+      "denseScore": 1.0,
+      "expected": "fictional:harbor",
+      "group": "paraphrase",
+      "id": "paraphrase-harbor",
+      "knownTermCoverage": 1.0,
+      "lexicalRank": null,
+      "result": "match",
+      "retained": "fictional:harbor"
+    },
+    {
+      "denseRank": null,
+      "denseScore": null,
+      "expected": null,
+      "group": "outside",
+      "id": "outside-cooking",
+      "knownTermCoverage": 0.0,
+      "lexicalRank": null,
+      "result": "no-match",
+      "retained": null
+    },
+    {
+      "denseRank": null,
+      "denseScore": null,
+      "expected": null,
+      "group": "outside",
+      "id": "outside-budget",
+      "knownTermCoverage": 0.0,
+      "lexicalRank": null,
+      "result": "no-match",
+      "retained": null
+    },
+    {
+      "denseRank": null,
+      "denseScore": null,
+      "expected": null,
+      "group": "outside",
+      "id": "outside-punctuation",
+      "knownTermCoverage": 0.0,
+      "lexicalRank": null,
+      "result": "no-match",
+      "retained": null
+    },
+    {
+      "denseRank": null,
+      "denseScore": 1.0,
+      "expected": null,
+      "group": "outside",
+      "id": "outside-shared-word",
+      "knownTermCoverage": 0.25,
+      "lexicalRank": null,
+      "result": "no-match",
+      "retained": null
+    },
+    {
+      "denseRank": null,
+      "denseScore": 0.71436137,
+      "expected": null,
+      "group": "ambiguous",
+      "id": "mixed-exact",
+      "knownTermCoverage": 1.0,
+      "lexicalRank": null,
+      "result": "ambiguous",
+      "retained": null
+    },
+    {
+      "denseRank": null,
+      "denseScore": 0.90064509,
+      "expected": null,
+      "group": "ambiguous",
+      "id": "mixed-paraphrase",
+      "knownTermCoverage": 1.0,
+      "lexicalRank": null,
+      "result": "ambiguous",
+      "retained": null
+    }
+  ],
+  "config": {
+    "dimensions": 6,
+    "maximumCompetingScore": 0.4,
+    "minimumKnownTermCoverage": 0.5,
+    "minimumMargin": 0.12,
+    "minimumScore": 0.35,
+    "topK": 3
+  },
+  "fixtureSha256": "16a09114eaa64420e9294f7aa283faf61d549b7a0209d8154845542d1f81ebf6",
+  "indexedRecords": 6,
+  "method": "tfidf-lsa-cosine",
+  "metrics": {
+    "answerable": 12,
+    "correctAbstentions": 6,
+    "denseCorrectAt1AfterAbstention": 12,
+    "denseHitsAt3": 12,
+    "denseMRRAt3": 1.0,
+    "lexicalHitsAt3": 8,
+    "lexicalMRRAt3": 0.666667
+  },
+  "schemaVersion": 1,
+  "scope": "synthetic-offline-only"
+}

@@ -1,0 +1,38 @@
+name: Phase 18.9 offline synthetic semantic index
+on:
+  push:
+    branches: [main, phase-18-9-synthetic-index]
+    paths:
+      - '.github/workflows/phase18-9-synthetic-index.yml'
+      - 'docs/PHASE18-9-SYNTHETIC-INDEX.md'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'scripts/check-ask-source-policy.py'
+      - 'scripts/phase18-8-metadata-intake.py'
+      - 'scripts/phase18-9-synthetic-index.py'
+      - 'quality-artifacts/phase18-9-synthetic-index.json'
+      - 'documents/data-hub-intake-v1.json'
+      - 'documents/data-hub-v1.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Verify the policy boundary and reproduce the fixture report
+        run: |
+          python3 scripts/check-ask-source-policy.py
+          python3 scripts/phase18-8-metadata-intake.py --check
+          python3 scripts/phase18-9-synthetic-index.py --check
+          status=0
+          python3 scripts/phase18-9-synthetic-index.py --corpus documents/data-hub-v1.json >"${RUNNER_TEMP}/phase189-denial.log" 2>&1 || status=$?
+          test "$status" = 2
+          grep -F 'unrecognized arguments: --corpus' "${RUNNER_TEMP}/phase189-denial.log"
+          python3 scripts/check-public-boundary.py
