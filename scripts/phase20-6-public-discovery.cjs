@@ -18,7 +18,7 @@ const groups={
 };
 const concepts=[
  {id:'cafeteria',facet:'subject',label:'cafeteria food images',aliases:['cafeteria','food images','meal platter','bounding box','polygon','annotated meals','annotation','computer vision','খাবারের ছবি','খাবারের ডেটাসেট','ক্যাফেটেরিয়া','khabarer chobi','khabarer dataset']},
- {id:'forecasting',facet:'subject',label:'hospital admissions forecasting',aliases:['dengue','forecasting','hospital admissions','one week ahead','time series','ডেঙ্গু','ভর্তি পূর্বাভাস','ডেঙ্গু পূর্বাভাস','dengu purbabhas','dengue prediction']},
+ {id:'forecasting',facet:'subject',label:'hospital admissions forecasting',aliases:['dengue','forecasting','hospital admissions','one week ahead','time series','ডেঙ্গু','ভর্তি পূর্বাভাস','হাসপাতালে ভর্তি','ডেঙ্গু পূর্বাভাস','dengu purbabhas','dengue prediction']},
  {id:'overview',facet:'subject',label:'portfolio research overview',aliases:['portfolio','research overview','research statement','গবেষণার পরিচিতি','gobeshonar porichiti']},
  {id:'paper',facet:'type',label:'article',aliases:['paper','article','journal article','গবেষণাপত্র']},
  {id:'dataset',facet:'type',label:'dataset',aliases:['dataset','data set','ডেটাসেট','ডেটাসেটটি']},
@@ -116,6 +116,7 @@ const html=`<!doctype html>
 <input id="discovery-query" type="search" maxlength="120" autocomplete="off"></div>
 <button type="submit">Find records</button><button type="reset">Clear</button></div>
 <p class="links"><button type="button" data-example="cafeteria dataset">Cafeteria dataset</button><button type="button" data-example="hospital admissions paper">Forecasting article</button><button type="button" data-example="research overview">Research overview</button></p>
+<p class="links"><button type="button" data-example="খাবারের ছবি" lang="bn">খাবারের ছবি</button><button type="button" data-example="হাসপাতালে ভর্তি" lang="bn">হাসপাতালে ভর্তি</button><button type="button" data-example="khabarer chobi dataset">khabarer chobi dataset</button></p>
 </form>
 <noscript><p>Search needs JavaScript. All five approved references and their links are below.</p></noscript>
 <p id="discovery-status" role="status">5 approved public records.</p>

@@ -135,6 +135,7 @@ function render(catalogue) {
   <p><a href="#catalogue-downloads">Go to citation and metadata downloads</a></p>
   <p><a href="research-discovery.html">Open the Public Research Finder</a> to search by topic or exact DOI.</p>
   <p class="notice">This is a metadata catalogue, not a repository for private manuscripts or raw data. The source policy review date is not a publication date or a live source check.</p>
+  <p><a href="research-source-checks.html">View dated source checks</a> and any access limitations.</p>
   <form id="catalogue-filter" class="controls" role="search" aria-label="Filter approved records" hidden>
     <div><label for="catalogue-query">Search catalogue</label><input id="catalogue-query" type="search" maxlength="100" autocomplete="off"></div>
     <div><label for="catalogue-type">Record type</label><select id="catalogue-type"><option value="">All records</option>${Object.entries(shapes).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></div>

@@ -1,0 +1,36 @@
+{
+  "observedOn": "2026-12-03",
+  "method": "manual",
+  "records": [
+    {
+      "id": "mra:bmc-dengue-article",
+      "result": "confirmed",
+      "evidenceUrl": "https://link.springer.com/article/10.1186/s12889-026-30204-3",
+      "detail": "The publisher shows the same DOI and still describes the available copy as an early, citable version, not the final Version of Record."
+    },
+    {
+      "id": "mra:cafeteria-dataset-v2",
+      "result": "confirmed",
+      "evidenceUrl": "https://data.mendeley.com/datasets/fn6yhzjz83/2",
+      "detail": "Mendeley Data lists the same dataset DOI and explicitly labels this record version 2."
+    },
+    {
+      "id": "mra:cafeteria-public-article",
+      "result": "alternate",
+      "evidenceUrl": "https://api.crossref.org/works/10.1016/j.dib.2026.113262",
+      "detail": "Crossref confirmed the article DOI. The approved PubMed Central page presented a browser verification prompt, so direct access was not confirmed in this check."
+    },
+    {
+      "id": "mra:dengue-code-deposit",
+      "result": "confirmed",
+      "evidenceUrl": "https://zenodo.org/api/records/23928401",
+      "detail": "Zenodo's public record metadata confirmed the same DOI and exact archived software version 1.0.0."
+    },
+    {
+      "id": "mra:portfolio-research",
+      "result": "confirmed",
+      "evidenceUrl": "https://beingrazuahmed.github.io/research.html",
+      "detail": "The public research page responded and declared the expected canonical address."
+    }
+  ]
+}
