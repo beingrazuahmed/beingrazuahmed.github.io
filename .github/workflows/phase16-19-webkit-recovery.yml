@@ -1,0 +1,50 @@
+name: Phase 16.19 exact WebKit recovery
+on:
+  push:
+    branches: [phase-16-19-webkit-recovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  webkit-desktop-keyboard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PHASE1618_ENGINE: webkit
+      PHASE1618_PROFILE: desktop-keyboard
+      EXACT_CANDIDATE: eaf1e9c08325ce735fa4769377d37a8e955e63af
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: eaf1e9c08325ce735fa4769377d37a8e955e63af
+          persist-credentials: false
+      - name: Require the exact Phase 16.19 candidate
+        run: test "$(git rev-parse HEAD)" = "$EXACT_CANDIDATE"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned dependencies with a bounded browser retry
+        timeout-minutes: 9
+        env:
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: '120000'
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3
+          for attempt in 1 2; do
+            if timeout 220s npx playwright install --with-deps "$PHASE1618_ENGINE"; then exit 0; fi
+            echo "WebKit installation did not finish successfully on attempt $attempt"
+          done
+          exit 1
+      - name: Run the unchanged desktop release checks
+        run: |
+          mkdir -p quality-artifacts
+          node scripts/phase16-19-release.cjs manifest
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >/tmp/phase1619-server.log 2>&1 &
+          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:8765/ >/dev/null
+          node scripts/phase16-18-display-regression.cjs
+          node scripts/phase16-19-release.cjs browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-webkit-desktop-release-evidence
+          path: quality-artifacts/
+          if-no-files-found: warn
