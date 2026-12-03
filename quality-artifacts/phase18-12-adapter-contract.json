@@ -1,0 +1,132 @@
+{
+  "cases": [
+    {
+      "case": "disabled-by-default",
+      "code": "offline",
+      "status": 503
+    },
+    {
+      "case": "health",
+      "code": "ok",
+      "status": 200
+    },
+    {
+      "case": "reference-read",
+      "code": "ok",
+      "status": 200
+    },
+    {
+      "case": "viewer-cannot-call-provider",
+      "code": "forbidden",
+      "status": 403
+    },
+    {
+      "case": "approved-mock-provider",
+      "code": "ok",
+      "status": 200
+    },
+    {
+      "case": "preserve-evidence-conflict",
+      "code": "ok",
+      "status": 200
+    },
+    {
+      "case": "unknown-reference",
+      "code": "not-found",
+      "status": 404
+    },
+    {
+      "case": "unknown-principal",
+      "code": "forbidden",
+      "status": 403
+    },
+    {
+      "case": "unregistered-same-name-principal",
+      "code": "forbidden",
+      "status": 403
+    },
+    {
+      "case": "client-supplied-identity",
+      "code": "invalid-request",
+      "status": 400
+    },
+    {
+      "case": "client-supplied-provider",
+      "code": "invalid-request",
+      "status": 400
+    },
+    {
+      "case": "invalid-scope",
+      "code": "invalid-request",
+      "status": 400
+    },
+    {
+      "case": "write-operation-rejected",
+      "code": "invalid-request",
+      "status": 400
+    },
+    {
+      "case": "oversized-frame",
+      "code": "invalid-request",
+      "status": 400
+    },
+    {
+      "case": "malformed-json",
+      "code": "invalid-request",
+      "status": 400
+    },
+    {
+      "case": "duplicate-field",
+      "code": "invalid-request",
+      "status": 400
+    },
+    {
+      "case": "missing-adapter",
+      "code": "adapter-unavailable",
+      "status": 503
+    },
+    {
+      "case": "deadline-reply-withheld",
+      "code": "deadline-exceeded",
+      "status": 504
+    },
+    {
+      "case": "adapter-failure-redacted",
+      "code": "adapter-failed",
+      "status": 502
+    },
+    {
+      "case": "unsupported-output-shape",
+      "code": "invalid-adapter-output",
+      "status": 502
+    },
+    {
+      "case": "rate-limit",
+      "code": "rate-limited",
+      "status": 429
+    },
+    {
+      "case": "separate-principal-quota",
+      "code": "ok",
+      "status": 200
+    },
+    {
+      "case": "rate-window-recovers",
+      "code": "ok",
+      "status": 200
+    }
+  ],
+  "defaultEnabled": false,
+  "evidenceFixtureSha256": "35cf08b6cfccf3630fc4dbf31206c5f67c8969d26061bb7fdb6238ec0ab30092",
+  "limits": {
+    "adapterOutputBytes": 1024,
+    "callsPerWindow": 3,
+    "deadlineMs": 40,
+    "requestBytes": 512,
+    "windowMs": 1000
+  },
+  "liveEndpoint": false,
+  "networkProvider": false,
+  "schemaVersion": 1,
+  "scope": "synthetic-offline-only"
+}

@@ -1,0 +1,42 @@
+name: Phase 18.12 offline backend adapter contract
+on:
+  push:
+    branches: [main, phase-18-12-adapter-contract]
+    paths:
+      - '.github/workflows/phase18-12-adapter-contract.yml'
+      - 'docs/PHASE18-12-ADAPTER-CONTRACT.md'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'scripts/check-ask-source-policy.py'
+      - 'scripts/check-public-boundary.py'
+      - 'scripts/phase18-8-metadata-intake.py'
+      - 'scripts/phase18-11-evidence-fixture.py'
+      - 'scripts/phase18-12-adapter-contract.py'
+      - 'quality-artifacts/phase18-11-evidence-fixture.json'
+      - 'quality-artifacts/phase18-12-adapter-contract.json'
+      - 'documents/data-hub-intake-v1.json'
+      - 'documents/data-hub-v1.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Validate policy and the fixture-only backend contract
+        run: |
+          python3 scripts/check-ask-source-policy.py
+          python3 scripts/check-public-boundary.py
+          python3 scripts/phase18-8-metadata-intake.py --check
+          python3 scripts/phase18-11-evidence-fixture.py --check
+          python3 scripts/phase18-12-adapter-contract.py --check
+          status=0
+          python3 scripts/phase18-12-adapter-contract.py --provider example >"${RUNNER_TEMP}/phase1812-denial.log" 2>&1 || status=$?
+          test "$status" = 2
+          grep -F 'unrecognized arguments: --provider' "${RUNNER_TEMP}/phase1812-denial.log"
