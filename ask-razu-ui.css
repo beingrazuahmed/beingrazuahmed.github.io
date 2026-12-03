@@ -82,3 +82,7 @@ body[data-page="ask-razu"] .ask-lite-links{display:flex;flex-wrap:wrap;gap:8px;m
 body[data-page="ask-razu"] .ask-lite-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);color:var(--accent-2);background:var(--surface-2);font-weight:650;overflow-wrap:anywhere}
 body[data-page="ask-razu"] .ask-lite-links a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 @media(max-height:480px){body[data-page="ask-razu"] .ask-ui-answer-panel{scroll-margin-top:4rem}}
+
+/* Voice controls use the hidden attribute even on styled buttons. */
+.ask-local-voice [hidden] { display: none !important; }
+.ask-local-voice :is(button, select, a):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
