@@ -1,0 +1,38 @@
+name: Phase 17.5 query privacy
+on:
+  push:
+    branches: [main, phase-17-5-data-governance]
+    paths:
+      - 'ask-razu.html'
+      - 'ask-razu-ui.js'
+      - 'ask-razu-project.js'
+      - 'projects.html'
+      - 'scripts/phase17-5-query-privacy.cjs'
+      - '.github/workflows/phase17-5-query-privacy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  privacy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Check sources and install the pinned browser test
+        run: |
+          node scripts/portfolio.mjs check
+          python3 scripts/check-public-boundary.py
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Check the real project link and local Ask Razu flow at two widths
+        run: |
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"${RUNNER_TEMP}/phase175-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ask-razu.html >/dev/null
+          node scripts/phase17-5-query-privacy.cjs
