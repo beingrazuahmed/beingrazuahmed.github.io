@@ -1,0 +1,434 @@
+{
+  "year": 2026,
+  "date": "3 December 2026",
+  "dateValid": true,
+  "name": "Md. Razu Ahmed",
+  "metrics": [
+    [
+      "Published journal articles",
+      3
+    ],
+    [
+      "Accepted / forthcoming articles",
+      1
+    ],
+    [
+      "Public dataset releases",
+      1
+    ],
+    [
+      "Conference contributions",
+      4
+    ],
+    [
+      "Presentations delivered",
+      1
+    ],
+    [
+      "Completed review assignments",
+      58
+    ],
+    [
+      "Dated certificate records",
+      12
+    ],
+    [
+      "Upcoming accepted abstracts",
+      2
+    ]
+  ],
+  "cumulative": [
+    [
+      "Published journal articles",
+      4
+    ],
+    [
+      "Accepted / forthcoming articles",
+      1
+    ],
+    [
+      "Public datasets",
+      1
+    ],
+    [
+      "Conference contributions",
+      8
+    ],
+    [
+      "Presentations delivered",
+      3
+    ],
+    [
+      "Completed review assignments",
+      58
+    ],
+    [
+      "Documented certificates",
+      25
+    ]
+  ],
+  "groups": [
+    {
+      "title": "Research publications & open data",
+      "rows": [
+        {
+          "title": "Sophisticated Audio Source Separation: A Statistical Exploration of Clarity and Precision With FastICA",
+          "detail": "Engineering Reports · First Author · Published · Ahmed, M. R., Mauya, J., Reza, M. S., & Amin, R. (2026). Sophisticated audio source separation: A statistical exploration of clarity and precision with FastICA. Engineering Reports, 8(1), e70575. https://doi.org/10.1002/eng2.70575",
+          "href": "https://doi.org/10.1002/eng2.70575"
+        },
+        {
+          "title": "PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations",
+          "detail": "Data in Brief · Second Author · Published · Yeasmin, M., Ahmed, M. R., Kundu, P. R., Mauya, J., & Reza, M. S. (2026). PUST cafeteria food image dataset: Real-world Bangladeshi meal-platter images with bounding-box and polygon annotations. Data in Brief, 69, 113262. https://doi.org/10.1016/j.dib.2026.113262",
+          "href": "https://doi.org/10.1016/j.dib.2026.113262"
+        },
+        {
+          "title": "Nationwide Evaluation of District-Informed Bottom-Up and Direct National Approaches for One-Week-Ahead Forecasting of Dengue Hospital Admissions in Bangladesh",
+          "detail": "BMC Public Health · Second Author · Published · Haque, M. Z., Ahmed, M. R., Saha, M., Ali, M. F., Biswas, D., Alam, M. S., Shakil, S. M., & Obaidi, O. (2026). Nationwide evaluation of district-informed bottom-up and direct national approaches for one-week-ahead forecasting of dengue hospital admissions in Bangladesh. BMC Public Health. https://doi.org/10.1186/s12889-026-30204-3",
+          "href": "https://doi.org/10.1186/s12889-026-30204-3"
+        },
+        {
+          "title": "Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh",
+          "detail": "International Journal of Statistical Sciences · First Author · Accepted / forthcoming — not published",
+          "href": "https://beingrazuahmed.github.io/publications.html#output-ai-employment"
+        },
+        {
+          "title": "PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations",
+          "detail": "Mendeley Data · Version 2 · CC BY 4.0 · 28 August 2026",
+          "href": "https://doi.org/10.17632/fn6yhzjz83.2"
+        }
+      ],
+      "note": "Published and accepted outputs are distinct; a dataset is not a journal article."
+    },
+    {
+      "title": "Research impact snapshot",
+      "note": "Recorded 3 December 2026. ResearchGate’s interest score is not a citation count. Usage counts are dataset-level events, not unique readers.",
+      "rows": [
+        {
+          "title": "ResearchGate Research Interest Score",
+          "detail": "15.9 as of 3 December 2026, up from 15.7 in the earlier December snapshot.",
+          "href": "https://beingrazuahmed.github.io/dashboard-live.html"
+        },
+        {
+          "title": "PUST Cafeteria Food Image Dataset",
+          "detail": "1,269 total usage: 884 downloads and 385 views. PlumX reports these figures from Mendeley Data.",
+          "href": "https://doi.org/10.17632/fn6yhzjz83.2"
+        }
+      ]
+    },
+    {
+      "title": "Conference dissemination",
+      "rows": [
+        {
+          "title": "Automated Five-Stage Diabetic Retinopathy Grading Using a Leak-Safe and Explainable Deep-Handcrafted Fusion Framework",
+          "detail": "EFAST 2026 · 27–28 June 2026 · Presented by Md. Razu Ahmed",
+          "href": "https://beingrazuahmed.github.io/conferences.html"
+        },
+        {
+          "title": "A Multi-Scale Attention-Based Dense Residual Network for Sugarcane Leaf Disease Detection Using BSRI Data",
+          "detail": "EFAST 2026 · 27–28 June 2026 · Co-authored contribution",
+          "href": "https://beingrazuahmed.github.io/conferences.html"
+        },
+        {
+          "title": "Comparative Analysis of Missing Value Imputation Methods with a Hybrid Approach for HCV Prediction Using Machine Learning",
+          "detail": "EFAST 2026 · 27–28 June 2026 · Co-authored contribution",
+          "href": "https://beingrazuahmed.github.io/conferences.html"
+        },
+        {
+          "title": "Socioeconomic Determinants of Cesarean Section Delivery in Bangladesh: A Survey-Weighted Statistical and Explainable Machine Learning Analysis",
+          "detail": "EFAST 2026 · 27–28 June 2026 · Co-authored contribution",
+          "href": "https://beingrazuahmed.github.io/conferences.html"
+        }
+      ],
+      "note": "Proceedings contributions are not necessarily presentations by the portfolio owner."
+    },
+    {
+      "title": "Scholarly service",
+      "rows": [
+        {
+          "title": "PLOS ONE",
+          "detail": "Public Library of Science (PLOS) · 25 completed invited reviews · Since 13 March 2026 · No journal-specific certificate linked",
+          "href": "https://beingrazuahmed.github.io/experience.html#reviewer-plos-one"
+        },
+        {
+          "title": "Biomedical Signal Processing and Control",
+          "detail": "Elsevier · 19 completed invited reviews · Since 22 July 2026 · Linked reviewing certificate",
+          "href": "https://beingrazuahmed.github.io/experience.html#reviewer-bspc"
+        },
+        {
+          "title": "Engineering Applications of Artificial Intelligence",
+          "detail": "Elsevier · 8 completed invited reviews · Since 14 September 2026 · Linked reviewing certificate",
+          "href": "https://beingrazuahmed.github.io/experience.html#reviewer-eaai"
+        },
+        {
+          "title": "Array",
+          "detail": "Elsevier · 5 completed invited reviews · Since 12 October 2026 · Linked reviewing certificate",
+          "href": "https://beingrazuahmed.github.io/experience.html#reviewer-array"
+        },
+        {
+          "title": "Data in Brief",
+          "detail": "Elsevier · 1 completed invited reviews · Since 3 November 2026 · Linked reviewing certificate",
+          "href": "https://beingrazuahmed.github.io/experience.html#reviewer-data-in-brief"
+        }
+      ],
+      "note": "All recorded appointments began in 2026. Counts are cumulative completed assignments as of the snapshot, not necessarily distinct manuscripts."
+    },
+    {
+      "title": "Professional development & leadership",
+      "rows": [
+        {
+          "title": "AI Navigator Programme — Autumn Cohort 2026",
+          "detail": "Send a Little Hope · Autumn 2026",
+          "href": "https://beingrazuahmed.github.io/gallery.html#ai-navigator-2026-certificate"
+        },
+        {
+          "title": "Becoming a Peer Reviewer",
+          "detail": "Elsevier Researcher Academy · 9 October 2026",
+          "href": "https://beingrazuahmed.github.io/gallery.html#elsevier-becoming-peer-reviewer-2026"
+        },
+        {
+          "title": "Certified Peer Reviewer Course",
+          "detail": "Elsevier Researcher Academy · 9 October 2026",
+          "href": "https://beingrazuahmed.github.io/gallery.html#elsevier-certified-peer-reviewer-2026"
+        },
+        {
+          "title": "Research Data Management",
+          "detail": "Researcher Academy, Elsevier · 13 August 2026",
+          "href": "https://beingrazuahmed.github.io/gallery.html#elsevier-research-data-management-2026"
+        },
+        {
+          "title": "Research Design",
+          "detail": "Researcher Academy, Elsevier · 13 August 2026",
+          "href": "https://beingrazuahmed.github.io/gallery.html#elsevier-research-design-2026"
+        },
+        {
+          "title": "Research Integrity: Publication Ethics",
+          "detail": "Nature Masterclasses · 12 August 2026",
+          "href": "https://beingrazuahmed.github.io/gallery.html#nature-publication-ethics-2026"
+        },
+        {
+          "title": "Focus on Peer Review",
+          "detail": "Nature Masterclasses · 12 August 2026",
+          "href": "https://beingrazuahmed.github.io/gallery.html#nature-focus-on-peer-review-2026"
+        },
+        {
+          "title": "Team Leader & Co-developer — Team SocioNova",
+          "detail": "2026 · AI Navigator Autumn Cohort · Led the capstone team and co-developed BazarBondhu AI with friend and course partner Muhammad Ziaul Haque. The explainable prototype supports grocery planning, household budgeting and hypothetical price scenarios.",
+          "href": "https://beingrazuahmed.github.io/projects.html#bazarbondhu-ai"
+        },
+        {
+          "title": "Course Ambassador — Send a Little Hope · AI for ALL",
+          "detail": "2026 · AI Navigator Autumn Cohort · Represented the Department of Statistics and Data Science, Pabna University of Science and Technology (PUST), as Course Ambassador; successfully completed the AI Navigator programme.",
+          "href": "https://beingrazuahmed.github.io/gallery.html#send-little-hope-course-ambassador"
+        }
+      ],
+      "note": "Training records and leadership roles are distinct from journal reviews and formal awards."
+    },
+    {
+      "title": "Research visibility & open science",
+      "rows": [
+        {
+          "title": "Scienmag",
+          "detail": "Original news report · 10 November 2026 · Science-news coverage of the district-informed forecasting study, observed performance and limitations.",
+          "href": "https://scienmag.com/district-informed-modeling-evaluated-for-dengue-hospital-admission-forecasting-in-bangladesh/"
+        },
+        {
+          "title": "Bioengineer.org",
+          "detail": "Syndication · 10 November 2026 · Reposted Scienmag report with source credit. Not a second independently reported feature.",
+          "href": "https://bioengineer.org/district-informed-modeling-evaluated-for-dengue-hospital-admission-forecasting-in-bangladesh/"
+        },
+        {
+          "title": "Global Incident Tracker",
+          "detail": "Automated monitoring · 10 November 2026 · Automated GNEWS monitoring entry #428185. Not independent reporting, a scholarly citation or a new outbreak confirmation.",
+          "href": "https://globalincidenttracker.com/incident/district-informed-modeling-evaluated-for-dengue-hospital-admission-forecasting-in-banglade-428185"
+        },
+        {
+          "title": "Springer Medizin",
+          "detail": "Publisher-affiliated discovery · Discovery listing for the same BMC Public Health publication, not independent science-news coverage.",
+          "href": "https://www.springermedizin.de/nationwide-evaluation-of-district-informed-bottom-up-and-direct-/53961082"
+        },
+        {
+          "title": "FastICA audio separation",
+          "detail": "Code & notebooks · Original participant recordings are restricted. Substitute audio does not reproduce the original numerical results.",
+          "href": "https://beingrazuahmed.github.io/resources.html#open-science"
+        },
+        {
+          "title": "CKD risk prediction & stacking",
+          "detail": "Code & notebooks · Original preprocessing and internal-validation limitations are documented; automated checks do not establish clinical validity or independently replicate paper results.",
+          "href": "https://beingrazuahmed.github.io/resources.html#open-science"
+        },
+        {
+          "title": "Nationwide dengue forecasting",
+          "detail": "Archived code · Code availability does not imply unrestricted access to every underlying surveillance input; consult the article and repository for access conditions.",
+          "href": "https://beingrazuahmed.github.io/resources.html#open-science"
+        },
+        {
+          "title": "PUST Cafeteria Food Image Dataset",
+          "detail": "Open dataset · CC BY 4.0. Cite the dataset and associated article; the published archive is not a claim about any later experimental split.",
+          "href": "https://beingrazuahmed.github.io/resources.html#open-science"
+        },
+        {
+          "title": "BazarBondhu AI",
+          "detail": "Demonstration · Working demonstration with illustrative prices; not an externally validated financial or production system.",
+          "href": "https://beingrazuahmed.github.io/resources.html#open-science"
+        },
+        {
+          "title": "Scientific figures and statistical demonstrations",
+          "detail": "The portfolio now provides a published-results chart with a data table and SVG/CSV downloads, plus an optional 3D statistics example with a 2D alternative.",
+          "href": "https://beingrazuahmed.github.io/scientific-figures/"
+        }
+      ],
+      "note": "Public resources are available as of the reporting snapshot; not all were necessarily first released in 2026. Media records are not scholarly citations."
+    },
+    {
+      "title": "Upcoming / in progress",
+      "rows": [
+        {
+          "title": "Weighted RNN–BiLSTM Probability Fusion for Sentiment Classification of Airline Tweets and IMDb Reviews",
+          "detail": "ICPS 2026 · 10–12 December 2026 · Accepted for Oral Presentation · Presentation not yet recorded as delivered",
+          "href": "https://beingrazuahmed.github.io/conferences.html"
+        },
+        {
+          "title": "Causal Consensus Feature Selection with Bootstrap Stability for Interpretable Heart Disease Prediction",
+          "detail": "ICPS 2026 · 10–12 December 2026 · Accepted for Oral Presentation · Presentation not yet recorded as delivered",
+          "href": "https://beingrazuahmed.github.io/conferences.html"
+        },
+        {
+          "title": "BS-CCFS: Bootstrap-Stable Consensus Feature Selection Across Multiple Causal Discovery Algorithms for Interpretable Heart Disease Prediction",
+          "detail": "PLOS ONE · Editor Invited · Not published",
+          "href": "https://beingrazuahmed.github.io/publications.html#output-bs-ccfs-heart-disease"
+        },
+        {
+          "title": "A Deep Learning and Handcrafted Feature Fusion Framework for Automated Diabetic Retinopathy Grading from Retinal Fundus Images",
+          "detail": "Measurement · Under Review · Not published",
+          "href": "https://beingrazuahmed.github.io/publications.html#output-dr"
+        },
+        {
+          "title": "Comparative Evaluation of Hybrid MICE–Median Missing-Value Reconstruction and Downstream Hepatitis C Prediction Using Machine Learning",
+          "detail": "BMC Medical Informatics and Decision Making · Under Review · Not published",
+          "href": "https://beingrazuahmed.github.io/publications.html#output-hcv"
+        },
+        {
+          "title": "Beyond Burden: Testing the Incremental Decision Value of Operational Readiness for Dengue Preparedness in Bangladesh",
+          "detail": "Scientific Reports · Under Review · Not published",
+          "href": "https://beingrazuahmed.github.io/publications.html#output-beyond-burden"
+        },
+        {
+          "title": "Food Detection for Automated Cafeteria Billing: A Comparative Evaluation of RT-DETR, YOLO, and Faster R-CNN with a Controlled Pix2Pix GAN Augmentation Experiment",
+          "detail": "Discover Artificial Intelligence · Under Review · Not published",
+          "href": "https://beingrazuahmed.github.io/publications.html#output-food-billing"
+        },
+        {
+          "title": "Recurrent Probability Fusion for Sentiment Classification: A Comparative Evaluation of Predictive Performance and Computational Trade-Offs",
+          "detail": "Applied AI Letters · Under Revision · Not published",
+          "href": "https://beingrazuahmed.github.io/publications.html#output-sentiment"
+        },
+        {
+          "title": "Factors Associated with Undergraduates Academic Performance Among Public University Students: A Case Study",
+          "detail": "International Journal of Educational Reform · Awaiting Admin Processing · Not published",
+          "href": "https://beingrazuahmed.github.io/publications.html#output-academic-performance"
+        }
+      ],
+      "note": "Editorial status is a recorded snapshot, not a prediction of publication. Upcoming acceptances are excluded from completed conference totals."
+    },
+    {
+      "title": "2026 certificate evidence",
+      "rows": [
+        {
+          "title": "AI Navigator — Autumn Cohort 2026 · Certificate of Achievement",
+          "detail": "Professional Development · Autumn 2026 · Send a Little Hope",
+          "href": "https://beingrazuahmed.github.io/gallery.html#ai-navigator-2026-certificate"
+        },
+        {
+          "title": "EFAST 2026 — Oral Presentation Certificate · Paper 108",
+          "detail": "Conference · 27–28 June 2026 · EFAST 2026 · Pabna University of Science and Technology",
+          "href": "https://beingrazuahmed.github.io/gallery.html#efast-2026-paper-108-oral-certificate"
+        },
+        {
+          "title": "Biomedical Signal Processing and Control — Certificate of Reviewing",
+          "detail": "Scholarly Service · 2026 · Biomedical Signal Processing and Control · Elsevier",
+          "href": "https://beingrazuahmed.github.io/gallery.html#bspc-reviewing-certificate-2026"
+        },
+        {
+          "title": "Data in Brief — Certificate of Reviewing",
+          "detail": "Scholarly Service · November 2026 · Data in Brief · Elsevier",
+          "href": "https://beingrazuahmed.github.io/gallery.html#data-in-brief-reviewing-certificate-2026"
+        },
+        {
+          "title": "Array — Certificate of Reviewing",
+          "detail": "Scholarly Service · November 2026 · Array · Elsevier",
+          "href": "https://beingrazuahmed.github.io/gallery.html#array-reviewing-certificate-2026"
+        },
+        {
+          "title": "Engineering Applications of Artificial Intelligence — Certificate of Reviewing",
+          "detail": "Scholarly Service · November 2026 · Engineering Applications of Artificial Intelligence · Elsevier",
+          "href": "https://beingrazuahmed.github.io/gallery.html#eaai-reviewing-certificate-2026"
+        },
+        {
+          "title": "Research Data Management — Certificate of Completion",
+          "detail": "Professional Development · 13 August 2026 · Researcher Academy · Elsevier",
+          "href": "https://beingrazuahmed.github.io/gallery.html#elsevier-research-data-management-2026"
+        },
+        {
+          "title": "Research Design — Certificate of Completion",
+          "detail": "Professional Development · 13 August 2026 · Researcher Academy · Elsevier",
+          "href": "https://beingrazuahmed.github.io/gallery.html#elsevier-research-design-2026"
+        },
+        {
+          "title": "Research Integrity: Publication Ethics — Certificate of Course Completion",
+          "detail": "Professional Development · 12 August 2026 · Nature Masterclasses",
+          "href": "https://beingrazuahmed.github.io/gallery.html#nature-publication-ethics-2026"
+        },
+        {
+          "title": "Becoming a Peer Reviewer — Certificate of Completion",
+          "detail": "Professional Development · 9 October 2026 · Elsevier Researcher Academy",
+          "href": "https://beingrazuahmed.github.io/gallery.html#elsevier-becoming-peer-reviewer-2026"
+        },
+        {
+          "title": "Certified Peer Reviewer Course — Certificate of Completion",
+          "detail": "Professional Development · 9 October 2026 · Elsevier Researcher Academy",
+          "href": "https://beingrazuahmed.github.io/gallery.html#elsevier-certified-peer-reviewer-2026"
+        },
+        {
+          "title": "Focus on Peer Review — Certificate of Course Completion",
+          "detail": "Professional Development · 12 August 2026 · Nature Masterclasses",
+          "href": "https://beingrazuahmed.github.io/gallery.html#nature-focus-on-peer-review-2026"
+        }
+      ],
+      "note": "Includes certificates whose recorded date contains 2026; undated or ambiguously dated evidence is not assigned to the reporting year."
+    }
+  ],
+  "reviewDate": "1 Dec 2026",
+  "scope": "Year-to-date academic activity through 3 December 2026 based on documented public records. Year-specific activity and all-years totals are shown separately. This is not the final 2026 report.",
+  "snapshotSourceRevision": "25a7e2be9a6f91ceeee811f9ec68508f3e7366ea",
+  "impactSnapshot": {
+    "researchGate": {
+      "label": "Research Interest Score",
+      "value": 15.9,
+      "source": "ResearchGate",
+      "date": "3 December 2026"
+    },
+    "dataset": {
+      "name": "PUST Cafeteria Food Image Dataset",
+      "usage": {
+        "label": "Usage",
+        "value": 1269,
+        "source": "Mendeley Data",
+        "date": "3 December 2026"
+      },
+      "downloads": {
+        "label": "Downloads",
+        "value": 884,
+        "source": "Mendeley Data",
+        "date": "3 December 2026"
+      },
+      "views": {
+        "label": "Views",
+        "value": 385,
+        "source": "Mendeley Data",
+        "date": "3 December 2026"
+      },
+      "reportingSource": "PlumX Metrics, reporting Mendeley Data activity",
+      "doi": "10.17632/fn6yhzjz83.2"
+    }
+  }
+}
