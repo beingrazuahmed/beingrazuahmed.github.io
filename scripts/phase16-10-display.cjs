@@ -59,15 +59,15 @@ async function verifyNavReachability(p){
   if(highResolution&&engine==='webkit'&&profile==='8k'){
    // Avoid locator auto-scroll on a button already visible and hit-testable.
    // Use real mouse input and retain the same directional movement requirement.
-   const target=()=>control.evaluate(b=>{
-    const r=b.getBoundingClientRect(),a=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2),s=getComputedStyle(b);
+   const target=(pointer=null)=>control.evaluate((b,pointer)=>{
+    const r=b.getBoundingClientRect(),x=pointer?.x??r.left+r.width/2,y=pointer?.y??r.top+r.height/2,a=document.elementFromPoint(x,y),s=getComputedStyle(b);
     return {x:r.left+r.width/2,y:r.top+r.height/2,inViewport:r.width>0&&r.height>0&&r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,hit:a===b||b.contains(a),enabled:!b.disabled&&b.getAttribute('aria-disabled')==='false'&&s.visibility==='visible'&&s.display!=='none'};
-   });
+   },pointer);
    const point=await target();
    assert(point.inViewport&&point.hit&&point.enabled,'Nav control not directly actionable: '+JSON.stringify({before,point}));
    await p.mouse.move(point.x,point.y);
-   const hovered=await target(),atClick=await measure();
-   assert(hovered.inViewport&&hovered.hit&&hovered.enabled&&Math.abs(hovered.x-point.x)<.25&&Math.abs(hovered.y-point.y)<.25&&same(before,atClick),'Nav control changed before pointer click: '+JSON.stringify({before,hovered,atClick}));
+   const hovered=await target({x:point.x,y:point.y}),atClick=await measure();
+   assert(hovered.inViewport&&hovered.hit&&hovered.enabled&&same(before,atClick),'Nav control changed before pointer click: '+JSON.stringify({before,point,hovered,atClick}));
    await p.mouse.down();
    await p.mouse.up();
   }else await control.click({timeout:5000});
