@@ -1,0 +1,54 @@
+name: Phase 19.5 public reproducibility guide
+on:
+  push:
+    branches: [main, phase-19-5-open-reproducibility]
+    paths:
+      - '.github/workflows/phase19-5-reproducibility.yml'
+      - 'docs/PHASE19-5-REPRODUCIBILITY.md'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'open-reproducibility.html'
+      - 'research-catalogue.*'
+      - 'documents/reproducibility-index-v1.json'
+      - 'documents/data-hub-v1.json'
+      - 'quality-artifacts/phase18-29-scientific-computing.json'
+      - 'data.js'
+      - 'extra-data.js'
+      - 'coursework-data.js'
+      - 'v2-data.js'
+      - 'publications.html'
+      - 'resources.html'
+      - 'scripts/phase19-*.cjs'
+      - 'scripts/phase18-29-scientific-computing.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Verify catalogue, exports and offline reproducibility
+        run: |
+          node scripts/portfolio.mjs check
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          python3 -I scripts/phase18-29-scientific-computing.py --check
+          node scripts/phase19-1-research-catalogue.cjs --check
+          node scripts/phase19-4-citation-exports.cjs --check
+          node scripts/phase19-5-reproducibility.cjs --check
+      - name: Check static guide and portable download bytes
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsdom@26.1.0
+          node scripts/check-owner-citations.cjs
+          npx playwright install --with-deps --only-shell chromium
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"$RUNNER_TEMP/phase195-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/open-reproducibility.html >/dev/null
+          node scripts/phase19-5-reproducibility-browser.cjs

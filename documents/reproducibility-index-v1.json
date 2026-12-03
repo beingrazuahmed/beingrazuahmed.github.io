@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "scope": "public discovery metadata; no files, datasets, models or original recordings bundled",
+  "cases": [
+    {
+      "id": "fastica",
+      "title": "FastICA audio separation",
+      "method": "Multivariate signal separation",
+      "project": "projects.html#fastica-audio-project",
+      "output": "publications.html#output-fastica",
+      "outputDoi": "https://doi.org/10.1002/eng2.70575",
+      "evidence": "Public code and synthetic/custom-audio demonstration",
+      "version": null,
+      "reviewedLicense": null,
+      "licenceEvidence": null,
+      "approvedRecord": null,
+      "links": [
+        {
+          "label": "GitHub repository",
+          "url": "https://github.com/beingrazuahmed/fastica-audio-source-separation"
+        },
+        {
+          "label": "Reproducibility guide",
+          "url": "https://github.com/beingrazuahmed/fastica-audio-source-separation/blob/main/REPRODUCIBILITY.md"
+        },
+        {
+          "label": "Data availability",
+          "url": "https://github.com/beingrazuahmed/fastica-audio-source-separation/blob/main/DATA_AVAILABILITY.md"
+        }
+      ],
+      "scope": "Original participant recordings are restricted. Substitute audio does not reproduce the original numerical results.",
+      "fixture": "quality-artifacts/phase18-29-scientific-computing.json"
+    },
+    {
+      "id": "ckd",
+      "title": "CKD risk prediction & stacking",
+      "method": "Ensemble learning & risk prediction",
+      "project": "projects.html#ckd-prediction-project",
+      "output": "publications.html#output-ckd",
+      "outputDoi": "https://doi.org/10.3329/ijss.v25i2.85732",
+      "evidence": "Public benchmark and synthetic notebooks",
+      "version": null,
+      "reviewedLicense": null,
+      "licenceEvidence": null,
+      "approvedRecord": null,
+      "links": [
+        {
+          "label": "GitHub repository",
+          "url": "https://github.com/beingrazuahmed/ckd-risk-factors-stacking-ml"
+        },
+        {
+          "label": "Reproducibility guide",
+          "url": "https://github.com/beingrazuahmed/ckd-risk-factors-stacking-ml/blob/main/REPRODUCIBILITY.md"
+        },
+        {
+          "label": "Methods & limitations",
+          "url": "https://github.com/beingrazuahmed/ckd-risk-factors-stacking-ml/blob/main/METHODS_AND_LIMITATIONS.md"
+        },
+        {
+          "label": "Official UCI data",
+          "url": "https://archive.ics.uci.edu/dataset/336/chronic+kidney+disease"
+        }
+      ],
+      "scope": "Original preprocessing and internal-validation limitations are documented; automated checks do not establish clinical validity or independently replicate paper results.",
+      "fixture": "quality-artifacts/phase18-29-scientific-computing.json"
+    },
+    {
+      "id": "cafeteria",
+      "title": "PUST Cafeteria Food Image Dataset",
+      "method": "Computer vision data & annotation",
+      "project": "projects.html#dib-food-dataset-project",
+      "output": "publications.html#output-pust-cafeteria-dataset",
+      "outputDoi": "https://doi.org/10.17632/fn6yhzjz83.2",
+      "evidence": "Versioned public dataset",
+      "version": "2",
+      "reviewedLicense": "CC BY 4.0",
+      "licenceEvidence": "https://data.mendeley.com/datasets/fn6yhzjz83/2",
+      "approvedRecord": "mra:cafeteria-dataset-v2",
+      "links": [
+        {
+          "label": "Mendeley Data V2",
+          "url": "https://data.mendeley.com/datasets/fn6yhzjz83/2"
+        },
+        {
+          "label": "Data article",
+          "url": "https://doi.org/10.1016/j.dib.2026.113262"
+        }
+      ],
+      "scope": "CC BY 4.0. Cite the dataset and associated article; the published archive is not a claim about any later experimental split.",
+      "fixture": "quality-artifacts/phase18-29-scientific-computing.json"
+    },
+    {
+      "id": "dengue",
+      "title": "Nationwide dengue forecasting",
+      "method": "Time-series & hierarchical forecasting",
+      "project": "projects.html#dengue-bmc-project",
+      "output": "publications.html#output-dengue-forecast",
+      "outputDoi": "https://doi.org/10.1186/s12889-026-30204-3",
+      "evidence": "Archived analysis code, not unrestricted inputs",
+      "version": "1.0.0",
+      "reviewedLicense": "MIT",
+      "licenceEvidence": "https://zenodo.org/api/records/23928401",
+      "approvedRecord": "mra:dengue-code-deposit",
+      "links": [
+        {
+          "label": "Zenodo analysis code",
+          "url": "https://doi.org/10.5281/zenodo.23928401"
+        }
+      ],
+      "scope": "Code availability does not imply unrestricted access to every underlying surveillance input; consult the article and repository for access conditions.",
+      "fixture": null
+    }
+  ],
+  "softwareVerification": {
+    "report": "quality-artifacts/phase18-29-scientific-computing.json",
+    "checks": 32,
+    "command": "python3 -I scripts/phase18-29-scientific-computing.py --check",
+    "inventedInputsOnly": true,
+    "publicationReplication": false
+  }
+}
