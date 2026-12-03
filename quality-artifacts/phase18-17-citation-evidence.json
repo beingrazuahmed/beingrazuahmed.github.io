@@ -1,0 +1,237 @@
+{
+  "cases": [
+    {
+      "id": "mra:bmc-dengue-article:doi",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:bmc-dengue-article:kind",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:bmc-dengue-article:status",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:bmc-dengue-article:title",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:bmc-dengue-article:version",
+      "reason": "unsupported-field",
+      "route": "abstain"
+    },
+    {
+      "id": "mra:cafeteria-dataset-v2:doi",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:cafeteria-dataset-v2:kind",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:cafeteria-dataset-v2:status",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:cafeteria-dataset-v2:title",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:cafeteria-dataset-v2:version",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:cafeteria-public-article:doi",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:cafeteria-public-article:kind",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:cafeteria-public-article:status",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:cafeteria-public-article:title",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:cafeteria-public-article:version",
+      "reason": "unsupported-field",
+      "route": "abstain"
+    },
+    {
+      "id": "mra:dengue-code-deposit:doi",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:dengue-code-deposit:kind",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:dengue-code-deposit:status",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:dengue-code-deposit:title",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:dengue-code-deposit:version",
+      "reason": "unsupported-field",
+      "route": "abstain"
+    },
+    {
+      "id": "mra:portfolio-research:doi",
+      "reason": "unsupported-field",
+      "route": "abstain"
+    },
+    {
+      "id": "mra:portfolio-research:kind",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:portfolio-research:status",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:portfolio-research:title",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "mra:portfolio-research:version",
+      "reason": "unsupported-field",
+      "route": "abstain"
+    },
+    {
+      "id": "supported:bn",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "withheld:bn",
+      "reason": "source-unavailable",
+      "route": "abstain"
+    },
+    {
+      "id": "supported:banglish",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "withheld:banglish",
+      "reason": "source-unavailable",
+      "route": "abstain"
+    },
+    {
+      "id": "explicit-doi",
+      "reason": "verified-metadata",
+      "route": "supported"
+    },
+    {
+      "id": "same-title-ambiguous",
+      "reason": "ambiguous-record",
+      "route": "abstain"
+    },
+    {
+      "id": "noncatalogue-id",
+      "reason": "no-approved-record",
+      "route": "abstain"
+    },
+    {
+      "id": "unapproved-field",
+      "reason": "unsupported-field",
+      "route": "abstain"
+    },
+    {
+      "id": "article-citation-on-dataset",
+      "reason": "citation-mismatch",
+      "route": "abstain"
+    },
+    {
+      "id": "altered:url",
+      "reason": "citation-mismatch",
+      "route": "abstain"
+    },
+    {
+      "id": "altered:chunkId",
+      "reason": "citation-mismatch",
+      "route": "abstain"
+    },
+    {
+      "id": "altered:recordId",
+      "reason": "citation-mismatch",
+      "route": "abstain"
+    },
+    {
+      "id": "altered:digest",
+      "reason": "citation-mismatch",
+      "route": "abstain"
+    },
+    {
+      "id": "irrelevant-field-with-valid-cite",
+      "reason": "claim-mismatch",
+      "route": "abstain"
+    },
+    {
+      "id": "wrong-value-with-valid-cite",
+      "reason": "claim-mismatch",
+      "route": "abstain"
+    },
+    {
+      "id": "extra-claim-with-valid-cite",
+      "reason": "claim-mismatch",
+      "route": "abstain"
+    },
+    {
+      "id": "extra-field",
+      "reason": "invalid-input",
+      "route": "abstain"
+    },
+    {
+      "id": "raw-query-rejected",
+      "reason": "invalid-input",
+      "route": "abstain"
+    },
+    {
+      "id": "no-citation",
+      "reason": "invalid-input",
+      "route": "abstain"
+    },
+    {
+      "id": "unknown-locale",
+      "reason": "invalid-input",
+      "route": "abstain"
+    }
+  ],
+  "externalCalls": false,
+  "live": false,
+  "metrics": {
+    "abstained": 22,
+    "supported": 23
+  },
+  "schemaVersion": 1,
+  "scope": "offline-approved-public-reference-metadata"
+}

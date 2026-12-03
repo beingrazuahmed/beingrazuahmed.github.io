@@ -1,0 +1,33 @@
+name: Phase 18.17 offline citation evidence
+on:
+  push:
+    branches: [main, phase-18-17-citation-evidence]
+    paths:
+      - '.github/workflows/phase18-17-citation-evidence.yml'
+      - 'docs/PHASE18-17-CITATION-EVIDENCE.md'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'documents/data-hub*'
+      - 'scripts/check-ask-source-policy.py'
+      - 'scripts/check-public-boundary.py'
+      - 'scripts/data-hub-v1.cjs'
+      - 'scripts/phase18-*.py'
+      - 'scripts/phase18-16-scoped-context.cjs'
+      - 'quality-artifacts/phase18-*.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Verify claim-citation alignment and abstention
+        run: |
+          python3 scripts/check-ask-source-policy.py
+          python3 scripts/check-public-boundary.py
+          python3 scripts/phase18-14-rag-fallback.py --check
+          node scripts/phase18-16-scoped-context.cjs --check
+          python3 scripts/phase18-17-citation-evidence.py --check
