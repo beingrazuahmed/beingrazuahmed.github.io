@@ -1,0 +1,5 @@
+# Phase 16.19: Exact-revision release verification
+
+Start from the accepted Phase 16.18 revision. Correct the long dengue-chart labels found in visual review, provide a research-case-study link into the figure and a clear link onward to the separate theoretical density example, and replace draft labels. Keep published values, CSV, model and general renderer unchanged.
+
+Re-run the integrated 12-profile acceptance matrix and verify the new visitor path and label geometry at the exact candidate SHA. Generate a SHA-256 manifest before promotion. Promote only after the complete candidate matrix passes and the production branch can advance without discarding any commits. Confirm the GitHub Pages deployment and compare the public URLs byte-for-byte against the accepted checkout. Then record the release and only then move to Phase 17.1. No change to deployment configuration is needed.

@@ -1,0 +1,68 @@
+name: Phase 16.19 exact candidate and release verification
+on:
+  push:
+    branches: [phase-16-19-exact-release]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact ancestry and restricted release changes
+        run: |
+          git merge-base --is-ancestor 55c7659da8e66b3a67cc0dd04283619607cc9065 HEAD
+          git merge-base --is-ancestor 5d9d98f6158556da376704314231824fca8e4b61 HEAD
+          git diff --check 5d9d98f6158556da376704314231824fca8e4b61 HEAD
+          test -z "$(git diff --name-only 5d9d98f6158556da376704314231824fca8e4b61 HEAD -- . ':(exclude)projects.html' ':(exclude)dengue-bmc-project.js' ':(exclude)scientific-figures/index.html' ':(exclude)scientific-figures/dengue-wmape.svg' ':(exclude)scientific-figures/density-surface/index.html' ':(exclude)scripts/phase16-19-release.cjs' ':(exclude).github/workflows/phase16-19-exact-release.yml' ':(exclude)docs/PHASE16-18-DISPLAY-REGRESSION.md' ':(exclude)docs/PHASE16-19-EXACT-RELEASE.md')"
+          node --check dengue-bmc-project.js
+          node --check scripts/phase16-19-release.cjs
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          PHASE1616_STATIC=1 node scripts/phase16-16-scientific-graphics.cjs
+          PHASE1617_STATIC=1 node scripts/phase16-17-scientific-3d.cjs
+          node scripts/phase16-19-release.cjs manifest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-release-manifest
+          path: quality-artifacts/phase1619-release-manifest.json
+  acceptance:
+    needs: static-contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+        profile: ['desktop-keyboard', 'touch', 'slow-touch', 'forced-keyboard']
+    env:
+      PHASE1618_ENGINE: ${{ matrix.engine }}
+      PHASE1618_PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test dependencies
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3
+          npx playwright install --with-deps "$PHASE1618_ENGINE"
+      - name: Accept the exact release candidate
+        run: |
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >/tmp/phase1619-server.log 2>&1 &
+          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:8765/ >/dev/null
+          node scripts/phase16-18-display-regression.cjs
+          node scripts/phase16-19-release.cjs browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-${{ matrix.engine }}-${{ matrix.profile }}
+          path: quality-artifacts/
+          if-no-files-found: warn
