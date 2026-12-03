@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "scope": "offline-local-tool-fixture",
+  "requestByteLimit": 768,
+  "responseByteLimit": 768,
+  "isolatedWorker": {
+    "sha256": "aec22336d2a8129d178e5648dfc1b0aeecfe4618eab2f94819f03f0e9a455f00",
+    "timeoutSeconds": 2,
+    "cpuSeconds": 1,
+    "memoryMiB": 128
+  },
+  "operations": ["reference.get", "fixture.count-summary"],
+  "allowExternalConnections": false,
+  "allowWrites": false,
+  "allowCharges": false,
+  "live": false
+}

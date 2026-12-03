@@ -1,0 +1,154 @@
+{
+  "chargedCents": 0,
+  "checks": [
+    {
+      "id": "separate-process:counts-a",
+      "status": "ok"
+    },
+    {
+      "id": "separate-process:counts-b",
+      "status": "ok"
+    },
+    {
+      "id": "approved-reference:mra:bmc-dengue-article",
+      "status": "ok"
+    },
+    {
+      "id": "approved-reference:mra:cafeteria-dataset-v2",
+      "status": "ok"
+    },
+    {
+      "id": "approved-reference:mra:cafeteria-public-article",
+      "status": "ok"
+    },
+    {
+      "id": "approved-reference:mra:dengue-code-deposit",
+      "status": "ok"
+    },
+    {
+      "id": "approved-reference:mra:portfolio-research",
+      "status": "ok"
+    },
+    {
+      "id": "untrusted-principal",
+      "status": "denied"
+    },
+    {
+      "id": "principal-shape-is-not-authentication",
+      "status": "denied"
+    },
+    {
+      "id": "cross-tool-denial",
+      "status": "denied"
+    },
+    {
+      "id": "blocked-external-operation",
+      "status": "denied"
+    },
+    {
+      "id": "blocked-write-operation",
+      "status": "denied"
+    },
+    {
+      "id": "unreviewed-numeric-case",
+      "status": "out-of-scope"
+    },
+    {
+      "id": "unreviewed-reference",
+      "status": "out-of-scope"
+    },
+    {
+      "id": "unapproved-input-payload",
+      "status": "invalid"
+    },
+    {
+      "id": "reject-file-path-argument",
+      "status": "invalid"
+    },
+    {
+      "id": "duplicate-key",
+      "status": "invalid"
+    },
+    {
+      "id": "nested-duplicate-key",
+      "status": "invalid"
+    },
+    {
+      "id": "bad-utf8",
+      "status": "invalid"
+    },
+    {
+      "id": "oversize-frame",
+      "status": "invalid"
+    },
+    {
+      "id": "boolean-version",
+      "status": "invalid"
+    },
+    {
+      "id": "nonfinite-json",
+      "status": "invalid"
+    },
+    {
+      "id": "wrong-scope",
+      "status": "invalid"
+    },
+    {
+      "id": "capability-revocation",
+      "status": "denied"
+    },
+    {
+      "id": "revoked-principal",
+      "status": "denied"
+    },
+    {
+      "id": "reference-missing-after-grant",
+      "status": "not-available"
+    },
+    {
+      "id": "bounded-response",
+      "status": "response-limit"
+    },
+    {
+      "id": "timeout-no-retry",
+      "status": "timed-out"
+    },
+    {
+      "id": "changed-child-summary",
+      "status": "unverified-output"
+    },
+    {
+      "id": "unexpected-worker-output-field",
+      "status": "unverified-output"
+    },
+    {
+      "id": "malformed-worker-output",
+      "status": "worker-failed"
+    },
+    {
+      "id": "policy-fail-closed:allowWrites",
+      "status": "denied"
+    },
+    {
+      "id": "policy-fail-closed:allowExternalConnections",
+      "status": "denied"
+    },
+    {
+      "id": "policy-fail-closed:allowCharges",
+      "status": "denied"
+    },
+    {
+      "id": "policy-fail-closed:schemaVersion",
+      "status": "denied"
+    },
+    {
+      "id": "worker-fingerprint-drift",
+      "status": "denied"
+    }
+  ],
+  "contractDigest": "648c96fe54a39d819dc63a02b7a942ca7fdb8f7b9a11c3fdce0118d36dda28e4",
+  "live": false,
+  "networkCalls": 0,
+  "schemaVersion": 1,
+  "scope": "offline-local-tool-fixture"
+}
