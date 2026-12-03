@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "policy_date": "2026-12-03",
+  "mode": "metadata-references-only",
+  "active_capabilities": {
+    "external_fetch": false,
+    "document_ingestion": false,
+    "embedding": false,
+    "external_model": false,
+    "training": false,
+    "private_corpus": false
+  },
+  "records": [
+    {
+      "id": "portfolio-research",
+      "url": "https://beingrazuahmed.github.io/research.html",
+      "record_type": "portfolio-page",
+      "visibility": "public",
+      "rightsholder_note": "Original owner-held portfolio material is reserved. This policy does not grant a content reuse or training license.",
+      "allowed_use": "reference_metadata"
+    },
+    {
+      "id": "bmc-dengue-article",
+      "url": "https://link.springer.com/article/10.1186/s12889-026-30204-3",
+      "record_type": "publisher-article",
+      "visibility": "public",
+      "stated_license": "CC BY 4.0",
+      "license_evidence": "https://link.springer.com/article/10.1186/s12889-026-30204-3",
+      "rightsholder_note": "Article notice only; check separate figure credits. Data, maps, and code have different terms.",
+      "allowed_use": "reference_metadata"
+    },
+    {
+      "id": "cafeteria-public-article",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13629197/",
+      "record_type": "publisher-article",
+      "visibility": "public",
+      "stated_license": "CC BY 4.0",
+      "license_evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13629197/",
+      "rightsholder_note": "Article notice only; verify separately credited components and do not substitute the dataset license.",
+      "allowed_use": "reference_metadata"
+    },
+    {
+      "id": "cafeteria-dataset-v2",
+      "url": "https://data.mendeley.com/datasets/fn6yhzjz83/2",
+      "record_type": "dataset-record",
+      "visibility": "public",
+      "stated_license": "CC BY 4.0",
+      "license_evidence": "https://data.mendeley.com/datasets/fn6yhzjz83/2",
+      "rightsholder_note": "Version 2 record, not a permit to import the images or annotations into Ask Razu.",
+      "allowed_use": "reference_metadata"
+    },
+    {
+      "id": "dengue-code-deposit",
+      "url": "https://doi.org/10.5281/zenodo.23928401",
+      "record_type": "software-record",
+      "visibility": "public",
+      "stated_license": "MIT",
+      "license_evidence": "https://zenodo.org/api/records/23928401",
+      "rightsholder_note": "Deposited code only. Does not transfer rights in article figures or access to surveillance inputs.",
+      "allowed_use": "reference_metadata"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+name: Phase 17.11 Ask Razu source permissions
+on:
+  push:
+    branches: [main, phase-17-11-source-permissions]
+    paths:
+      - 'ask-razu.html'
+      - 'ask-razu-ui.js'
+      - 'copyright.html'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'docs/PHASE17-11-ASK-SOURCE-PERMISSIONS.md'
+      - 'scripts/check-ask-source-policy.py'
+      - '.github/workflows/phase17-11-ask-source-permissions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Check the source policy and public boundary
+        run: |
+          python3 scripts/check-ask-source-policy.py
+          python3 scripts/check-public-boundary.py
+          python3 scripts/check-research-file-provenance.py
+          grep -F "© 2026 Md. Razu Ahmed. All rights reserved." copyright.html
+          grep -F 'copyright.html#portfolio-copyright' ask-razu-ui.js >/dev/null
+          git diff --check
