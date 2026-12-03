@@ -1,0 +1,72 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+const base = 'http://127.0.0.1:8765/';
+const url = base + 'research-catalogue.html';
+async function run() {
+  const browser = await chromium.launch();
+  try {
+    for (const width of [320, 390, 800, 1440]) {
+      const page = await browser.newPage({ viewport: { width, height: 830 } });
+      const requests = [], errors = [];
+      await page.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+      page.on('request', req => requests.push(req.url()));
+      page.on('pageerror', error => errors.push(error.message));
+      assert((await page.goto(url)).ok());
+      const heading = page.getByRole('heading', { name: 'Research Data Hub', level: 1 });
+      await heading.waitFor();
+      const q = page.getByRole('searchbox', { name: 'Search catalogue' });
+      await q.waitFor();
+      const type = page.getByRole('combobox', { name: 'Record type' });
+      const count = page.getByRole('status');
+      const visible = () => page.getByRole('article').count();
+      const state = () => page.evaluate(() => [Object.keys(localStorage), Object.keys(sessionStorage)]);
+      const starts = requests.length, before = await state();
+      assert.equal(await visible(), 5);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      await q.fill('   CAFETERIA  ');
+      assert.equal(await visible(), 2);
+      await type.selectOption('dataset-record');
+      assert.equal(await visible(), 1);
+      assert.match(await count.textContent(), /1 of 5/);
+      const dataset = page.getByRole('article');
+      assert.match(await dataset.textContent(), /Version 2/);
+      await dataset.getByText('Source and reuse').press('Enter');
+      assert(await dataset.getByText('Reference metadata only').isVisible());
+      assert.match(await dataset.getByRole('link', { name: 'Source record' }).getAttribute('href'), /mendeley/);
+      await page.getByRole('button', { name: 'Clear filters' }).press('Enter');
+      assert.equal(await visible(), 5);
+      assert(await q.evaluate(el => el === document.activeElement));
+      await q.fill('10.5281/zenodo.23928401');
+      await q.press('Enter');
+      assert.equal(page.url(), url);
+      assert.equal(await visible(), 1);
+      assert.match(await page.getByRole('article').textContent(), /Code deposit/);
+      await q.fill('springer.com Bangladesh');
+      assert.equal(await visible(), 1);
+      await q.fill('nothing matches this query');
+      assert.equal(await visible(), 0);
+      assert(await page.getByText('No records match.', { exact: false }).isVisible());
+      assert.deepEqual(await state(), before);
+      assert.deepEqual(requests.slice(starts), []);
+      assert(requests.every(r => r.startsWith(base)));
+      assert.deepEqual(errors, []);
+      await page.close();
+      console.log(`PASS ${width}px: search, type, DOI, source details and no network or persistence.`);
+    }
+    const plain = await browser.newPage({ javaScriptEnabled: false });
+    await plain.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+    assert((await plain.goto(base + 'resources.html')).ok());
+    await plain.getByRole('link', { name: 'Open the research catalogue' }).press('Enter');
+    await plain.waitForURL(url);
+    assert.equal(await plain.getByRole('article').count(), 5);
+    assert.equal(await plain.getByRole('searchbox').count(), 0);
+    const paper = plain.locator('[id="mra:cafeteria-public-article"]');
+    await paper.getByRole('link', { name: 'Portfolio record' }).press('Enter');
+    await plain.waitForURL(base + 'publications.html#output-dib');
+    assert.equal(await plain.locator('#output-dib').count(), 1);
+    await plain.close();
+    console.log('PASS: static entry from Resources, full no-JavaScript catalogue, real publication anchor.');
+  } finally { await browser.close(); }
+}
+run().catch(error => { console.error(error); process.exitCode = 1; });

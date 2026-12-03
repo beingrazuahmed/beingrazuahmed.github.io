@@ -1,0 +1,33 @@
+:root{color-scheme:light dark;--ink:#182633;--paper:#f4f7fa;--card:#fff;--line:#8297a8;--link:#134975;--quiet:#334d63}
+@media(prefers-color-scheme:dark){:root{--ink:#edf4fa;--paper:#111a23;--card:#1b2a37;--line:#8297a8;--link:#a6d4fa;--quiet:#c3d8ea}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main,header,footer{width:min(100% - 2rem,70rem);margin-inline:auto}
+header,footer{padding-block:1rem}
+main{padding-block:1rem 2rem}
+a{color:var(--link);text-underline-offset:.18em}
+a,dd,code{overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--link);outline-offset:4px}
+[hidden]{display:none!important}
+h1,h2{line-height:1.2;margin:0 0 .65rem}
+h1{font-size:clamp(2rem,5vw,3.15rem)}
+h2{font-size:1.25rem}
+.lead{max-width:62ch}
+.eyebrow{color:var(--quiet);font-size:.85rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:.75rem;align-items:end;margin-block:1.3rem}
+label,input,select{display:block}
+label{font-weight:650}
+input,select,button{font:inherit;min-height:44px;padding:.4rem .6rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.35rem}
+input,select{width:100%;min-width:0}
+button{cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:1rem}
+article{border:1px solid var(--line);border-radius:.6rem;padding:1rem;background:var(--card);min-width:0}
+.record-meta{font-weight:650;color:var(--quiet);margin:0 0 .6rem}
+.links{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-block:.8rem}
+details{border-top:1px solid var(--line);padding-top:.65rem}
+summary{cursor:pointer}
+dl{display:grid;grid-template-columns:minmax(6rem,auto) minmax(0,1fr);gap:.2rem .7rem}
+dt{font-weight:650}
+dd{margin:0}
+.notice{padding:.6rem .85rem;border-inline-start:3px solid var(--line)}
+@media(max-width:40rem){.controls{grid-template-columns:minmax(0,1fr)}}
