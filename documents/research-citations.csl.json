@@ -1,0 +1,132 @@
+[
+  {
+    "id": "mra:bmc-dengue-article",
+    "type": "article-journal",
+    "title": "Nationwide Evaluation of District-Informed Bottom-Up and Direct National Approaches for One-Week-Ahead Forecasting of Dengue Hospital Admissions in Bangladesh",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          9
+        ]
+      ]
+    },
+    "DOI": "10.1186/s12889-026-30204-3",
+    "URL": "https://link.springer.com/article/10.1186/s12889-026-30204-3",
+    "author": [
+      {
+        "literal": "Muhammad Ziaul Haque"
+      },
+      {
+        "literal": "Md. Razu Ahmed"
+      },
+      {
+        "literal": "Mimosa Saha"
+      },
+      {
+        "literal": "Md. Feroz Ali"
+      },
+      {
+        "literal": "Diganto Biswas"
+      },
+      {
+        "literal": "Md Shafiul Alam"
+      },
+      {
+        "literal": "S M Shakil"
+      },
+      {
+        "literal": "Obaidullah Obaidi"
+      }
+    ],
+    "container-title": "BMC Public Health"
+  },
+  {
+    "id": "mra:cafeteria-dataset-v2",
+    "type": "dataset",
+    "title": "PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          8,
+          28
+        ]
+      ]
+    },
+    "DOI": "10.17632/fn6yhzjz83.2",
+    "URL": "https://data.mendeley.com/datasets/fn6yhzjz83/2",
+    "author": [
+      {
+        "literal": "Marufa Yeasmin"
+      },
+      {
+        "literal": "Md. Razu Ahmed"
+      },
+      {
+        "literal": "Protiva Rani Kundu"
+      },
+      {
+        "literal": "Jannatul Mauya"
+      },
+      {
+        "literal": "Md. Shamim Reza"
+      }
+    ],
+    "publisher": "Mendeley Data",
+    "version": "2"
+  },
+  {
+    "id": "mra:cafeteria-public-article",
+    "type": "article-journal",
+    "title": "PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.dib.2026.113262",
+    "URL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13629197/",
+    "author": [
+      {
+        "literal": "Marufa Yeasmin"
+      },
+      {
+        "literal": "Md. Razu Ahmed"
+      },
+      {
+        "literal": "Protiva Rani Kundu"
+      },
+      {
+        "literal": "Jannatul Mauya"
+      },
+      {
+        "literal": "Md. Shamim Reza"
+      }
+    ],
+    "container-title": "Data in Brief",
+    "volume": "69",
+    "page": "113262"
+  },
+  {
+    "id": "mra:dengue-code-deposit",
+    "type": "software",
+    "title": "Nationwide dengue forecasting (analysis code)",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          4
+        ]
+      ]
+    },
+    "DOI": "10.5281/zenodo.23928401",
+    "URL": "https://doi.org/10.5281/zenodo.23928401",
+    "publisher": "Zenodo",
+    "version": "1.0.0"
+  }
+]

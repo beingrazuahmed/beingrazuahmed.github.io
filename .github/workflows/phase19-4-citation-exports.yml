@@ -1,0 +1,52 @@
+name: Phase 19.4 public citation exports
+on:
+  push:
+    branches: [main, phase-19-4-citation-exports]
+    paths:
+      - '.github/workflows/phase19-4-citation-exports.yml'
+      - 'docs/PHASE19-4-CITATION-EXPORTS.md'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'documents/data-hub-v1.json'
+      - 'documents/research-citations.*'
+      - 'documents/research-catalogue.csv'
+      - 'research-catalogue.*'
+      - 'publications.html'
+      - 'data.js'
+      - 'extra-data.js'
+      - 'coursework-data.js'
+      - 'v2-data.js'
+      - 'scripts/phase19-*.cjs'
+      - 'scripts/check-research-export-formats.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exports:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Verify approved scope and all formats
+        run: |
+          python3 -I scripts/check-ask-source-policy.py
+          python3 -I scripts/check-public-boundary.py
+          node scripts/portfolio.mjs check
+          node scripts/phase19-1-research-catalogue.cjs --check
+          node scripts/phase19-3-research-relationships.cjs --check
+          node scripts/phase19-4-citation-exports.cjs --check
+          python3 -I scripts/check-research-export-formats.py
+      - name: Test download contents and the existing owner and citation checks
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsdom@26.1.0
+          node scripts/check-owner-citations.cjs
+          npx playwright install --with-deps --only-shell chromium
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"$RUNNER_TEMP/phase194-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/research-catalogue.html >/dev/null
+          node scripts/phase19-4-citation-exports-browser.cjs

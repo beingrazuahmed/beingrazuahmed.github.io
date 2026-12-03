@@ -126,6 +126,7 @@ function render(catalogue) {
   <p class="eyebrow">Public research records</p>
   <h1>Research Data Hub</h1>
   <p class="lead">Browse ${catalogue.records.length} approved references. Search titles, record names, source domains, or DOI numbers, then open the source and its reuse terms.</p>
+  <p><a href="#catalogue-downloads">Go to citation and metadata downloads</a></p>
   <p class="notice">This is a metadata catalogue, not a repository for private manuscripts or raw data. The source policy review date is not a publication date or a live source check.</p>
   <form id="catalogue-filter" class="controls" role="search" aria-label="Filter approved records" hidden>
     <div><label for="catalogue-query">Search catalogue</label><input id="catalogue-query" type="search" maxlength="100" autocomplete="off"></div>
@@ -137,6 +138,17 @@ function render(catalogue) {
   <p id="catalogue-empty" hidden>No records match. Try fewer words or choose all record types.</p>
   <section class="cards" aria-label="Approved catalogue records">
 ${catalogue.records.map(card).join('\n')}
+  </section>
+  <hr>
+  <section id="catalogue-downloads" aria-labelledby="catalogue-download-heading">
+    <h2 id="catalogue-download-heading">Citation and metadata downloads</h2>
+    <p>Four DOI records as citations, or all five public references as metadata. These files do not contain the datasets, source code or article full text.</p>
+    <ul>
+      <li><a href="documents/research-citations.bib" download>BibTeX citations (.bib)</a></li>
+      <li><a href="documents/research-citations.csl.json" download>CSL-JSON citations (.json)</a></li>
+      <li><a href="documents/research-catalogue.csv" download>Catalogue metadata (.csv)</a></li>
+    </ul>
+    <p>The code deposit's creator list is not included in the approved local metadata. Check its DOI record for the preferred citation.</p>
   </section>
 </main>
 <footer><a href="research-relationships.html">Explore research relationships</a> · <a href="documents/data-hub-v1.json">Public metadata JSON</a> · <a href="privacy.html">Privacy</a></footer>
