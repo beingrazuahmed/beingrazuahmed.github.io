@@ -1,0 +1,130 @@
+{
+  "inputs": {
+    "catalogueSha256": "185a0f558a6f654c6e837c1ab492d451052329a259b1ad48ef452540cae57231",
+    "sourcePolicySha256": "b5bbb859d8fef6b05d8feaf33ab48853c3f0a6193ce16505b27744dbd1ffe92e"
+  },
+  "mode": "public-metadata-digests-only",
+  "records": [
+    {
+      "allowedUse": "reference_metadata",
+      "chunks": [
+        {
+          "byteLength": 405,
+          "id": "mra:bmc-dengue-article#metadata-v1:citation",
+          "section": "citation",
+          "sha256": "71380dd83308abf1678c3afbc9fe104042edbb8b5a0743304a5b9503fd8dd726"
+        },
+        {
+          "byteLength": 490,
+          "id": "mra:bmc-dengue-article#metadata-v1:provenance",
+          "section": "provenance",
+          "sha256": "0a591fe14609b28461f5e5724bb13a36f6b2e1008a0ee14aba53f763347cad94"
+        }
+      ],
+      "lineage": {
+        "canonicalId": "dengue-forecast",
+        "policyReviewedOn": "2026-12-03",
+        "sourceId": "bmc-dengue-article",
+        "sourceUrl": "https://link.springer.com/article/10.1186/s12889-026-30204-3"
+      },
+      "recordId": "mra:bmc-dengue-article"
+    },
+    {
+      "allowedUse": "reference_metadata",
+      "chunks": [
+        {
+          "byteLength": 366,
+          "id": "mra:cafeteria-dataset-v2#metadata-v1:citation",
+          "section": "citation",
+          "sha256": "eeaf763702ea9fd140e8631c8e9558ca8bdd1edb4a11cdc663ce43039a20f548"
+        },
+        {
+          "byteLength": 462,
+          "id": "mra:cafeteria-dataset-v2#metadata-v1:provenance",
+          "section": "provenance",
+          "sha256": "1cfcaa66332554d45f9d0a1374c41971e93ddb44190f29138e6fdd809ba6145d"
+        }
+      ],
+      "lineage": {
+        "canonicalId": "pust-cafeteria-dataset",
+        "policyReviewedOn": "2026-12-03",
+        "sourceId": "cafeteria-dataset-v2",
+        "sourceUrl": "https://data.mendeley.com/datasets/fn6yhzjz83/2"
+      },
+      "recordId": "mra:cafeteria-dataset-v2"
+    },
+    {
+      "allowedUse": "reference_metadata",
+      "chunks": [
+        {
+          "byteLength": 359,
+          "id": "mra:cafeteria-public-article#metadata-v1:citation",
+          "section": "citation",
+          "sha256": "4da830b88d92df7fb2b694993583e98c68a139f72dadfe6d56ad5e9e57279a70"
+        },
+        {
+          "byteLength": 477,
+          "id": "mra:cafeteria-public-article#metadata-v1:provenance",
+          "section": "provenance",
+          "sha256": "330b7f3812df1af343900b98f09ee3bd6a06882a69c460ff0ad360784dc5979a"
+        }
+      ],
+      "lineage": {
+        "canonicalId": "dib",
+        "policyReviewedOn": "2026-12-03",
+        "sourceId": "cafeteria-public-article",
+        "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13629197/"
+      },
+      "recordId": "mra:cafeteria-public-article"
+    },
+    {
+      "allowedUse": "reference_metadata",
+      "chunks": [
+        {
+          "byteLength": 280,
+          "id": "mra:dengue-code-deposit#metadata-v1:citation",
+          "section": "citation",
+          "sha256": "ae651885d4fe748c1f270284ec933235a744fe5f3c1bb9b2b58d1c14068d6654"
+        },
+        {
+          "byteLength": 444,
+          "id": "mra:dengue-code-deposit#metadata-v1:provenance",
+          "section": "provenance",
+          "sha256": "ec17fc4f07f566219616801700cb11adc7c57897130e0c9c86cec32700cd91ef"
+        }
+      ],
+      "lineage": {
+        "canonicalId": "dengue-code",
+        "policyReviewedOn": "2026-12-03",
+        "sourceId": "dengue-code-deposit",
+        "sourceUrl": "https://doi.org/10.5281/zenodo.23928401"
+      },
+      "recordId": "mra:dengue-code-deposit"
+    },
+    {
+      "allowedUse": "reference_metadata",
+      "chunks": [
+        {
+          "byteLength": 203,
+          "id": "mra:portfolio-research#metadata-v1:citation",
+          "section": "citation",
+          "sha256": "9307a8424e511da6d3979768336e5efedc4cf78d55b1612438bfc2cda1d48bbf"
+        },
+        {
+          "byteLength": 419,
+          "id": "mra:portfolio-research#metadata-v1:provenance",
+          "section": "provenance",
+          "sha256": "3d7a3a3a5d407541fa91a602e64486541120a58d8bcb1eb903e20c6abcbe2a19"
+        }
+      ],
+      "lineage": {
+        "canonicalId": null,
+        "policyReviewedOn": "2026-12-03",
+        "sourceId": "portfolio-research",
+        "sourceUrl": "https://beingrazuahmed.github.io/research.html"
+      },
+      "recordId": "mra:portfolio-research"
+    }
+  ],
+  "schemaVersion": 1
+}

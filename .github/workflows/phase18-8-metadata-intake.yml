@@ -1,0 +1,39 @@
+name: Phase 18.8 metadata intake and provenance
+on:
+  push:
+    branches: [main, phase-18-8-metadata-intake]
+    paths:
+      - 'data.js'
+      - 'extra-data.js'
+      - 'coursework-data.js'
+      - 'v2-data.js'
+      - 'research.html'
+      - 'documents/data-hub-v1.json'
+      - 'documents/data-hub-intake-v1.json'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'docs/PHASE18-8-METADATA-INTAKE.md'
+      - 'scripts/check-ask-source-policy.py'
+      - 'scripts/check-public-boundary.py'
+      - 'scripts/data-hub-v1.cjs'
+      - 'scripts/phase18-8-metadata-intake.py'
+      - '.github/workflows/phase18-8-metadata-intake.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Validate source permissions, provenance and exact manifest
+        run: |
+          python3 scripts/check-ask-source-policy.py
+          python3 scripts/phase18-8-metadata-intake.py --check
+          python3 scripts/check-public-boundary.py
+          node scripts/portfolio-integrity.cjs
