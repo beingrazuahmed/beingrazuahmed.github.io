@@ -1,0 +1,36 @@
+name: Phase 22.3 Data Hub update consistency
+on:
+  push:
+    branches: [main, phase-22-3-data-hub-consistency]
+    paths:
+      - '.github/workflows/phase22-3-data-hub-consistency.yml'
+      - 'scripts/phase22-3-data-hub-rehearsal.cjs'
+      - 'scripts/phase20-6-public-discovery.cjs'
+      - 'scripts/phase21-5-methods.cjs'
+      - 'quality-artifacts/phase22-3-data-hub-rehearsal.json'
+      - 'docs/PHASE22-3-DATA-HUB-CONSISTENCY.md'
+      - 'research.html'
+      - 'documents/data-hub-v1.json'
+      - 'documents/data-hub-intake-v1.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated_rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Rehearse source edit, stale conflict and projection repair
+        run: |
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          node scripts/phase20-8-acceptance.cjs --check
+          node scripts/phase21-5-methods.cjs --check
+          node scripts/phase22-3-data-hub-rehearsal.cjs --check
+          git diff --exit-code

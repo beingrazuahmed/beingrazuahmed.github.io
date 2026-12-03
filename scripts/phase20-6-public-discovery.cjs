@@ -77,7 +77,17 @@ const filename='research-discovery.html';
 const download='documents/research-discovery-v1.json';
 const title='Public Research Finder | Md. Razu Ahmed';
 const description='Find the portfolio’s approved public research references by topic or DOI and see the evidence for related records.';
-const shortLabels={'mra:bmc-dengue-article':'Forecasting article','mra:cafeteria-dataset-v2':'Cafeteria dataset v2','mra:cafeteria-public-article':'Data in Brief article','mra:dengue-code-deposit':'Forecasting code v1.0.0'};
+function versionLabel(id,label){
+  const row=rows.find(r=>r.id===id);
+  assert(row?.version,'Version missing for a reviewed release: '+id);
+  return label+' v'+row.version;
+}
+const shortLabels={
+ 'mra:bmc-dengue-article':'Forecasting article',
+ 'mra:cafeteria-dataset-v2':versionLabel('mra:cafeteria-dataset-v2','Cafeteria dataset'),
+ 'mra:cafeteria-public-article':'Data in Brief article',
+ 'mra:dengue-code-deposit':versionLabel('mra:dengue-code-deposit','Forecasting code')
+};
 const card=r=>`<article data-discovery-id="${r.id}">
   <p class="record-meta">${labels[r.kind]}${r.version?' · Version '+escape(r.version):''}</p>
   <h2>${escape(r.title)}</h2>

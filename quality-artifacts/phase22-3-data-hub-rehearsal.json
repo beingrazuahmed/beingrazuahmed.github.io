@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "phase": "22.3",
+  "scope": "Isolated offline rehearsal with one invented portfolio title; not an academic content update.",
+  "checkedDerivatives": 18,
+  "consistentChangedDerivatives": [
+    "documents/data-hub-intake-v1.json",
+    "documents/data-hub-v1.json",
+    "documents/research-catalogue.csv",
+    "documents/research-discovery-v1.json",
+    "documents/research-downloads-sha256.txt",
+    "documents/research-preservation-manifest-v1.json",
+    "research-catalogue.html",
+    "research-discovery.html",
+    "research-source-checks.html"
+  ],
+  "unchangedDerivatives": [
+    "documents/reproducibility-index-v1.json",
+    "documents/research-citations.bib",
+    "documents/research-citations.csl.json",
+    "documents/research-evidence-graph-v1.json",
+    "documents/scholarly-metadata-v1.jsonld",
+    "open-reproducibility.html",
+    "research-evidence-graph.html",
+    "research-methods.html",
+    "research-relationships.html"
+  ],
+  "approvedReferences": 5,
+  "referenceVersions": [
+    {
+      "id": "mra:cafeteria-dataset-v2",
+      "version": "2"
+    },
+    {
+      "id": "mra:dengue-code-deposit",
+      "version": "1.0.0"
+    }
+  ],
+  "passed": [
+    "baseline regeneration parity",
+    "one canonical edit",
+    "unrelated records preserved",
+    "ordered propagation",
+    "replayed edit no-op",
+    "byte-identical repeat generation",
+    "stale edit conflict refused",
+    "corrupt derivative detected and repaired",
+    "unverified code version refused",
+    "original public sources unchanged"
+  ]
+}

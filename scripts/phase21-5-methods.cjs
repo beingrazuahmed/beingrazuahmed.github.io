@@ -21,17 +21,27 @@ assert.equal(report.checks_passed,index.softwareVerification.checks);
 assert.equal(report.script_sha256,createHash('sha256').update(read('scripts/phase18-29-scientific-computing.py')).digest('hex'));
 const examples=[
   {id:'ckd',title:'Ensemble learning and prediction',question:'How do stacked models combine several predictors?',check:'Read how the study evaluates predictions internally. In a separate invented example, check that preprocessing learns from training data alone and that groups do not overlap across splits.',source:'Methods & limitations',checkText:'classification: train-only median unaffected by holdout outlier'},
-  {id:'dengue',title:'Time-series forecasting',question:'Does starting from district data improve a one-week national forecast?',check:'Compare the district-to-national and direct national approaches in the article. The archived code lets readers inspect the implementation; it does not guarantee access to the full input data.',source:'Zenodo analysis code',version:'1.0.0',licence:'MIT'},
+  {id:'dengue',title:'Time-series forecasting',question:'Does starting from district data improve a one-week national forecast?',check:'Compare the district-to-national and direct national approaches in the article. The archived code lets readers inspect the implementation; it does not guarantee access to the full input data.',source:'Zenodo analysis code',approvedId:'mra:dengue-code-deposit',licence:'MIT'},
   {id:'fastica',title:'Multivariate signal separation',question:'How can estimated sources be compared when their order and signs can differ?',check:'Inspect the reproducibility guide. A separate invented two-signal example checks that comparisons tolerate changes in sign, scale and order without counting the same estimate twice.',source:'Reproducibility guide',checkText:'signal: duplicate estimate cannot match both sources'},
-  {id:'cafeteria',title:'Image dataset and annotation checks',question:'What makes a labelled image release useful for other researchers?',check:'Inspect the released data and its associated article. A separate invented annotation example tests whether related images are kept together and boxes stay inside image bounds.',source:'Mendeley Data V2',version:'2',licence:'CC BY 4.0',checkText:'annotations: reject related images across splits'}
+  {id:'cafeteria',title:'Image dataset and annotation checks',question:'What makes a labelled image release useful for other researchers?',check:'Inspect the released data and its associated article. A separate invented annotation example tests whether related images are kept together and boxes stay inside image bounds.',source:'Mendeley Data V2',approvedId:'mra:cafeteria-dataset-v2',licence:'CC BY 4.0',checkText:'annotations: reject related images across splits'}
 ];
 const pubs=read('publications.html');
 const scholarly=json('documents/scholarly-metadata-v1.jsonld')['@graph'];
+const hub=json('documents/data-hub-v1.json').records;
 const records=examples.map(e=>{
   const matches=index.cases.filter(c=>c.id===e.id);
   assert.equal(matches.length,1);
   const c=matches[0];
-  assert.equal(c.version,e.version??null);
+  if(e.approvedId){
+    const matches=hub.filter(r=>r.id===e.approvedId);
+    assert.equal(matches.length,1,e.approvedId);
+    const approved=matches[0];
+    assert.equal(c.approvedRecord,approved.id);
+    assert(approved.visibility==='public'&&approved.rights.allowedUse==='reference_metadata');
+    assert(approved.identifiers.version);
+    assert.equal(c.version,approved.identifiers.version);
+    assert.equal(scholarly.find(n=>n['@id']==='https://doi.org/'+approved.identifiers.doi)?.version,c.version);
+  }else assert.equal(c.version,null);
   assert.equal(c.reviewedLicense,e.licence??null);
   assert(/^publications\.html#output-[a-z0-9-]+$/.test(c.output));
   assert(pubs.includes('id="'+c.output.split('#')[1]+'"'));
@@ -42,7 +52,7 @@ const records=examples.map(e=>{
   if(dataArticle) assert(scholarly.some(n=>n['@id']===dataArticle.url));
   if(e.checkText) assert(report.checks.includes(e.checkText)&&c.fixture===index.softwareVerification.report);
   else assert.equal(c.fixture,null);
-  return {...e,record:c,source,dataArticle};
+  return {...e,version:c.version,record:c,source,dataArticle};
 });
 assert.equal(new Set(records.map(e=>e.record.output)).size,4);
 const title='Research Methods and Computing Evidence | Md. Razu Ahmed';
