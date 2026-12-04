@@ -1,5 +1,44 @@
 (()=> {
  const main=document.querySelector('main');
+ function enhancePortrait(portrait){
+  if(!portrait)return;
+  const stage=document.createElement('div');
+  stage.className='profile-portrait-stage';
+  portrait.before(stage);
+  stage.append(portrait);
+  const root=document.documentElement;
+  const motion=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  const allowed=()=>motion.matches && !['reduced','off'].includes(root.dataset.motion);
+  const props=['rx','ry','x','y','shine-x','shine-y'];
+  let raf=0, x=0, y=0;
+  const reset=()=>{
+   if(raf)cancelAnimationFrame(raf);
+   raf=0;delete stage.dataset.tilting;
+   for(const key of props)stage.style.removeProperty('--profile-portrait-'+key);
+  };
+  stage.addEventListener('pointermove',event=>{
+   if(event.pointerType==='touch' || !allowed())return;
+   x=event.clientX;y=event.clientY;
+   if(raf)return;
+   raf=requestAnimationFrame(()=>{
+    raf=0;
+    if(!allowed())return reset();
+    const rect=stage.getBoundingClientRect();
+    if(!rect.width || !rect.height)return;
+    const px=Math.max(0,Math.min(1,(x-rect.left)/rect.width));
+    const py=Math.max(0,Math.min(1,(y-rect.top)/rect.height));
+    const values=[((.5-py)*13).toFixed(2)+'deg',((px-.5)*15).toFixed(2)+'deg',
+     ((px-.5)*8).toFixed(2)+'px',((py-.5)*7).toFixed(2)+'px',(px*100).toFixed(1)+'%',(py*100).toFixed(1)+'%'];
+    for(const [i,key] of props.entries())stage.style.setProperty('--profile-portrait-'+key,values[i]);
+    stage.dataset.tilting='';
+   });
+  },{passive:true});
+  stage.addEventListener('pointerleave',reset);
+  stage.addEventListener('pointercancel',reset);
+  window.addEventListener('blur',reset);
+  motion.addEventListener?.('change',reset);
+  new MutationObserver(()=>{if(!allowed())reset();}).observe(root,{attributes:true,attributeFilter:['data-motion']});
+ }
  function render(){
   const copy=main.querySelector('.dossier-hero-copy');
   const nav=main.querySelector('.dossier-section-nav-inner');
@@ -12,6 +51,7 @@
   copy.querySelector('.dossier-hero-focus').textContent='I also review journal manuscripts and mentor junior researchers. Across those roles, I care about fair model comparisons, clear explanations, and results others can check.';
   copy.querySelector('.dossier-hero-affiliation p').textContent='Department of Statistics and Data Science · PUST · Pabna, Bangladesh';
   copy.querySelector('.dossier-hero-actions').innerHTML='<a href="#profile-selected-research" class="btn primary">Explore my research</a><a href="cv.html#academic-application-centre" class="btn ghost">Academic CV</a>';
+  enhancePortrait(main.querySelector('.dossier-portrait'));
   const cap=main.querySelector('.dossier-portrait figcaption');if(cap)cap.innerHTML='<a href="https://orcid.org/0009-0001-8646-1881">ORCID profile</a>';
   const roleLine=main.querySelector('.dossier-role-line');
   if(roleLine && ![...roleLine.children].some(role=>role.textContent.trim()==='Mentor')){
