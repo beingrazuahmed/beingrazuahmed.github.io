@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "phase": "22.8",
+  "preparedOnUtc": "2026-12-04",
+  "baselineRevision": "a8dcbda582c593e2d0eed2b27554cc97b1b5ac39",
+  "scope": "Public static portfolio plus reviewed local tooling and handover. Live parity is a separate post-deploy check.",
+  "roadmapCheckpoints": 101,
+  "phases": [
+    {
+      "phase": 16,
+      "checkpoints": 19
+    },
+    {
+      "phase": 17,
+      "checkpoints": 14
+    },
+    {
+      "phase": 18,
+      "checkpoints": 36
+    },
+    {
+      "phase": 19,
+      "checkpoints": 8
+    },
+    {
+      "phase": 20,
+      "checkpoints": 8
+    },
+    {
+      "phase": 21,
+      "checkpoints": 8
+    },
+    {
+      "phase": 22,
+      "checkpoints": 8
+    }
+  ],
+  "publicReferenceCount": 5,
+  "externalProviderEnabled": false,
+  "newSpendingCents": 0,
+  "newSchedules": false,
+  "automationBaseline": {
+    "verifiedAutomated": 6,
+    "scopeTotal": 8,
+    "liveParity": "manual",
+    "publicCoreRecovery": "manual"
+  },
+  "publicCoreRecovery": {
+    "files": 30,
+    "scope": "limited public text; not a full-site backup",
+    "verifiedArchiveSha256": "96acb9ea2f33b75a5fd2f7770638a013070efc4bda479d66e2d6c2673adf2bcc"
+  },
+  "browserLab": {
+    "routeVisits": 534,
+    "interactionsPassed": 90,
+    "renderedLinkFindings": 0,
+    "automatedAccessibilityRuleFindings": 0
+  },
+  "historicalEvidenceSha256": {
+    "docs/PHASE16-19-EXACT-RELEASE.md": "6210093ded65bdf9006589236ad5c949a40dc5733a8fbaac4b49d0f0ef0183cb",
+    "docs/PHASE17-14-SECURITY-REGRESSION.md": "aaad225ba1297f9bb481dc3ab00b491befcb0f266974a3e838e2b5408f3fbfff",
+    "docs/PHASE22-2-VALIDATION-ORCHESTRATION.md": "f1301c2d53824409f686479439e62e33682787e5b0eba0065f2d5d46673154ba",
+    "docs/PHASE22-5-MAINTENANCE.md": "3b9d0a43a83707a7ea9353e4a469c0a8aeecb07122aaeefb5acd996176eef1a8",
+    "quality-artifacts/phase18-36-release-acceptance.json": "fd7e2b6fb2bef3a506c24c3cd1c5dfd8f3cbfffadbdf149f85a3b26b47d390b4",
+    "quality-artifacts/phase19-8-evidence-acceptance.json": "ebc30b5f6f681bf3e6d27d036a0307a86bc6dc05558c2a532ff21d0a21155b60",
+    "quality-artifacts/phase20-8-acceptance.json": "1b18b53f492c48306d20fdc47c5df915a6e01f59f0a255eb79d2ba2f37b65bdd",
+    "quality-artifacts/phase21-8-acceptance.json": "cc968d9b7f8005841c00fe7f23a43346658cbf0e9ca1f58fbaf6bae1e1a39e48",
+    "quality-artifacts/phase22-1-workflow-inventory.json": "f8499b077951c644ccd505b948d67d1a7a20ecfd9c8105b417cef37b78b66ec8",
+    "quality-artifacts/phase22-3-data-hub-rehearsal.json": "a31133ad19fbf79e858362b018d58e2460279e64766250fb80317cc3911f2b63",
+    "quality-artifacts/phase22-4-public-index-release.json": "77bb980111c4987e5dfb5342992f520563536b0c485a7ac714c6b7fa65d3f2f7",
+    "quality-artifacts/phase22-6-recovery.json": "00b593cf215af68b558a0dbfb070506348097f4cc8f31a4ce1fef7f409ca272d",
+    "quality-artifacts/phase22-7-regression.json": "0f69e35e5eba145582f9504d7bef43706c1f9bf5c24d26d68030fbfd5fe1cd82"
+  },
+  "comparePublicFilesSha256": {
+    ".well-known/security.txt": "0e008b5388f9de6842df6cc8ee26d52ba106bfb3145e07771e01a7274855267d",
+    "ask-public-core.js": "3d6cccd0feb207867c7c47d8335b19aa286241e77a55f58801917af3b3fc3b20",
+    "ask-razu-ui.js": "b96352a331b0354da4382dbfedf6e14a74e305c48740df5d5f53cc81f49809ca",
+    "ask-razu.html": "0d77cb7d41280c2a3ffced335bd8690b7fa93792316a44620b5de5772804bac7",
+    "ats-resume.html": "854e014dc693c913616087d770851707268657a99eb6b014d5290a2589cc89d2",
+    "copyright.html": "c871682fe248de44a2f1ec301b830a55ce9ded434b2f89c06a60e4e1a152d277",
+    "cv.html": "5cf552c1d2800cb6955d1d9a282164f9f98b13be2cf329c6a1349415403d15b9",
+    "dashboard-live.html": "f9ffdda72a515b753b5728391c1df238436b5680a67f030d8cef5e96a0e614cb",
+    "docs/PHASE22-8-HANDOVER.md": "a4914801af28c0cc50e08fbe9e6826ad4461f82e5661e918e42107bd60c61a4d",
+    "docs/PORTFOLIO-4-FINAL-PLAN.md": "41b37fd5c74f816324a13d31b6baf23e47349ab9e32726592e1f7ccc70b683e8",
+    "documents/application-2026-12-03/academic-cv.docx": "4d72bc21964a2d3e41fc0f17e6fa581f5a92b41ecae5c7088c4158541703cabc",
+    "documents/application-2026-12-03/academic-cv.pdf": "f73a9c3706b4b1f6ce2bef8c13d546c7e33b2e2817776f30e4cf097b117af702",
+    "documents/application-2026-12-03/ats-resume.docx": "922434b76d0e29c41a9fcfce836f0cc1b64b5821793db738dbbc449565bc4b62",
+    "documents/application-2026-12-03/ats-resume.pdf": "3759356f258a4d9d7a1969c8bd36b5612b27d9dd60f19e88f3ecd0172f3cc48a",
+    "documents/data-hub-v1.json": "a26730ece8e77bc248356a7e012ff861532c237e88cae4b32fc33724a9b1642d",
+    "documents/research-citations.bib": "085b1dfe3a7dd2ec994c147e94ecd81530bd035322c115e601763653c50447f4",
+    "documents/research-citations.csl.json": "3e479c274acc9ae2a581b3f1ab136604c663c06ca6ff08d35df2c07f6cd30e88",
+    "documents/research-discovery-v1.json": "555d783a7cc9d60242260e3b1517da475d6ecbb8d31c46b9316d8351a7e7a295",
+    "index.html": "24f32d64660ecbf271d4fa5162458fd9383a9320961c241c99a8b065abcafce2",
+    "network.html": "fdd28ff4fa933d1c5084775aad36c0f06ee542953016ac040e8b49d7f167750f",
+    "portfolio-guide-bn.html": "10749acb23f8d33e558afa272778da52a334ec4dcdc5690523cebae6e895107e",
+    "portfolio-guide.html": "0e54aa455343b78a59d384a95158f23e7f2e4ee68ddded62bfccb97547622cbc",
+    "privacy.html": "80804b2c1c0514008574ba6b6d2354518138b2a44b19c3acd76ec9b7aaae37b7",
+    "profile.html": "132387c6eb5359afa5dc20dcdbce445afc9e21cee8f4c2ffd93b5c4e71bad7e9",
+    "publications.html": "b56aef95fb0d785b52ec174c46a3b7f71159ec1b42796d1d0ba6482b43b5d558",
+    "research-case-studies.html": "97120e0a99e5e190be0d9852507b381f5c241d96e712c2fe9ca796c45bb2bba0",
+    "research-catalogue.html": "f9f0df044df4357a61ab3178624d3cd1e1b981c6e87ce1e72be555cec542efbf",
+    "research-discovery.html": "b059718582fec853e1ceeb2cf0439c431f22a8564134d6119935c8893ca7322a",
+    "research-focus.html": "240f94faf15590165f1859af820149caac8806431171ce2288c74e8a4c900a0e",
+    "research-methods.html": "38f854ca918faa8673a31576d9d9654bbaa3991220c5ce8bbd5bd9f054773014",
+    "research.html": "c5397f46fc3b4686929e422f178e609572e89a53f8164dc53d5d0cfc1d0d3620",
+    "sitemap.xml": "f2c5def2da91c7638e414f8461e21c0165b6f7991aa5eb8a1f5272d30d53f93f",
+    "terms.html": "0264bb493dc60766d9bf7fb76e4501f5cbc1211b118fd654a19b956eff4d7058"
+  }
+}

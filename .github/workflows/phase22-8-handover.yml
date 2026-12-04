@@ -1,0 +1,37 @@
+name: Phase 22.8 final release handover
+on:
+  push:
+    branches: [main, phase-22-8-handover]
+    paths:
+      - '.github/workflows/phase22-8-handover.yml'
+      - 'docs/PHASE22-8-HANDOVER.md'
+      - 'docs/PORTFOLIO-4-FINAL-PLAN.md'
+      - 'scripts/phase22-8-release.cjs'
+      - 'quality-artifacts/phase22-8-handover.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Recheck the final handover scope and existing release gates
+        run: |
+          node scripts/phase22-8-release.cjs --check
+          node scripts/portfolio.mjs check
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node scripts/phase18-36-release-acceptance.cjs --check
+          node scripts/phase20-8-acceptance.cjs --check
+          node scripts/phase22-4-index-release.cjs --check
+          python3 -I scripts/phase22-5-maintenance.py
+          git diff --exit-code
