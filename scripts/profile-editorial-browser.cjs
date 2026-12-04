@@ -2,6 +2,13 @@
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 const axe = require.resolve('axe-core/axe.min.js');
+const fs = require('node:fs');
+const {createHash} = require('node:crypto');
+const sample='assets/academic/projects/pust-food-dataset/fig05-detection-segmentation-annotations.webp';
+const provenance=JSON.parse(fs.readFileSync('documents/research-file-provenance-2026-12-03.json'));
+assert.equal(provenance.files.find(x=>x.path===sample).sha256,createHash('sha256').update(fs.readFileSync(sample)).digest('hex'));
+assert.equal(provenance.sources.cafeteria_article_figures.article_license_url,'https://creativecommons.org/licenses/by/4.0/');
+
 const root='http://127.0.0.1:8765/';
 const scope=[[320,800,false],[390,844,true],[768,900,true],[1024,768,true],[1440,900,true],[1440,900,false]];
 const anchors=['#profile-identity','#profile-strengths','#profile-communication','#leadership-innovation','#profile-engagement','#profile-interests'];
@@ -24,10 +31,14 @@ const anchors=['#profile-identity','#profile-strengths','#profile-communication'
     assert.equal(await p.locator('main h1:visible').count(),1);
     assert.equal((await p.locator('main h1').innerText()).trim(),'Md. Razu Ahmed');
     assert.equal(await p.locator('main [data-profile-front]').count(),3);
-    assert.equal(await p.locator('.profile-plates > .profile-plate').count(),4);
+    assert.equal(await p.locator('.profile-plates > .profile-plate').count(),3);
+    const featured=p.locator('.profile-feature');
+    assert.equal(await featured.count(),1);
+    assert.equal(await featured.getByRole('link',{name:'Open dataset V2',exact:true}).getAttribute('href'),'https://data.mendeley.com/datasets/fn6yhzjz83/2');
+    assert.equal(await featured.getByRole('link',{name:'Read the paper',exact:true}).getAttribute('href'),'https://doi.org/10.1016/j.dib.2026.113262');
     const valueDates=await p.locator('.profile-mini-bars meter').evaluateAll(ms=>ms.map(x=>[x.value,x.min,x.max]));
     const gallery=await p.locator('.profile-plates a[href^="research-case-studies.html#"]').evaluateAll(xs=>xs.map(a=>a.getAttribute('href')));
-    assert.deepEqual(gallery,['research-case-studies.html#ckd','research-case-studies.html#dengue','research-case-studies.html#fastica','research-case-studies.html#cafeteria']);
+    assert.deepEqual(gallery,['research-case-studies.html#ckd','research-case-studies.html#dengue','research-case-studies.html#fastica']);
     if(width===1440&&javaScriptEnabled){
       const evidence=await ctx.newPage();
       assert((await evidence.goto(root+'research-case-studies.html')).ok());
@@ -35,9 +46,7 @@ const anchors=['#profile-identity','#profile-strengths','#profile-communication'
       const direct=evidence.locator('#dengue tbody tr').filter({hasText:'Direct national LightGBM'});
       const read=async row=>row.locator('meter').evaluate(x=>[x.value,x.min,x.max]);
       assert.deepEqual(valueDates.slice(0,2),[await read(bottomUp),await read(direct)]);
-      const training=evidence.locator('#cafeteria tbody tr').filter({hasText:'Training'});
-      const origin=Number((await training.locator('td').first().innerText()).trim());
-      assert.deepEqual(valueDates.slice(2),[[origin,0,1600],await read(training)]);
+      assert.match(await featured.locator('.profile-feature-facts').innerText(),/720[\s\S]+16|16[\s\S]+720/);
       await evidence.close();
     }
 
@@ -52,6 +61,8 @@ const anchors=['#profile-identity','#profile-strengths','#profile-communication'
     assert(await p.getByRole('link',{name:'Skip to content',exact:true}).evaluate(a=>document.activeElement===a&&a.getBoundingClientRect().top>=0));
     await p.keyboard.press('Enter');
     assert.equal(await p.evaluate(()=>document.activeElement.id),'page-content');
+    assert(await featured.locator('img').evaluate(async i=>{i.scrollIntoView();await i.decode();return i.naturalWidth===1599&&i.naturalHeight===680;}));
+    await p.evaluate(()=>scrollTo(0,0));
     if(javaScriptEnabled){
      assert(await p.locator('main.profile-editorial-mounted').count()===1);
      for(const anchor of anchors)assert.equal(await p.locator(anchor).count(),1,anchor);
@@ -66,7 +77,7 @@ const anchors=['#profile-identity','#profile-strengths','#profile-communication'
      assert(await p.locator('main details.dossier-language-details').count()===1);
      await p.locator('main .dossier-language-details summary').click();
      assert(await p.locator('main .dossier-language-details').evaluate(x=>x.open));
-     const links=await p.locator('.profile-research-index a').evaluateAll(xs=>xs.map(a=>a.getAttribute('href')));
+     const links=await p.locator('#profile-selected-work a[href^="research-case-studies.html#"]').evaluateAll(xs=>xs.map(a=>a.getAttribute('href')));
      assert.equal(links.length,4);
      for(const link of links){
       const u=new URL(link,root);
