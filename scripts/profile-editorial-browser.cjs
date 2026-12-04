@@ -12,6 +12,38 @@ assert.equal(provenance.sources.cafeteria_article_figures.article_license_url,'h
 const root='http://127.0.0.1:8765/';
 const scope=[[320,800,false],[390,844,true],[768,900,true],[1024,768,true],[1440,900,true],[1440,900,false]];
 const anchors=['#profile-identity','#profile-strengths','#profile-communication','#leadership-innovation','#profile-engagement','#profile-interests'];
+async function checkSharedThemes(browser){
+ const themeNames=['scientific','executive','quantum','mono'];
+ for(const theme of themeNames)for(const mode of ['light','dark']){
+  const c=await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'});
+  await c.route('**/*',r=>r.request().url().startsWith(root)?r.continue():r.abort());
+  await c.addInitScript(({theme,mode})=>{
+    localStorage.setItem('mra-theme',theme);
+    localStorage.setItem('mra-mode',mode);
+  },{theme,mode});
+  try{
+   const p=await c.newPage();
+   const colors=async route=>{
+    assert((await p.goto(root+route,{waitUntil:'load'})).ok());
+    return p.evaluate(()=>{
+     const body=getComputedStyle(document.body), main=getComputedStyle(document.querySelector('main'));
+     return {theme:document.documentElement.dataset.theme,mode:document.documentElement.dataset.mode,
+      image:body.backgroundImage,color:body.backgroundColor,
+      mainColor:main.backgroundColor,accent:main.getPropertyValue('--accent-2').trim()};
+    });
+   };
+   const profile=await colors('profile.html');
+   const other=await colors('experience.html');
+   assert.equal(profile.theme,theme);
+   assert.equal(profile.mode,mode);
+   assert.equal(profile.image,other.image,theme+' '+mode+' backdrop');
+   assert.equal(profile.color,other.color,theme+' '+mode+' color');
+   assert.equal(profile.accent,other.accent,theme+' '+mode+' accent');
+   assert.equal(profile.mainColor,'rgba(0, 0, 0, 0)');
+  }finally{await c.close();}
+ }
+ console.log('Profile: all four shared site themes match in light and dark.');
+}
 (async()=>{
  const b=await chromium.launch();
  try{
@@ -29,10 +61,10 @@ const anchors=['#profile-identity','#profile-strengths','#profile-communication'
     p.on('pageerror',e=>errors.push(e.message));
     assert((await p.goto(root+'profile.html',{waitUntil:'load'})).ok());
     assert.equal(await p.locator('main h1:visible').count(),1);
-    assert.match(await p.locator('.profile-research-line').innerText(),/Statistician, researcher, and teacher/);
-    assert.match(await p.locator('.profile-deck').first().innerText(),/I’m based in Pabna/);
+    assert.equal(await p.locator('.profile-research-line').innerText(),'Statistician and researcher');
+    assert.match(await p.locator('.profile-deck').first().innerText(),/I use applied statistics and interpretable machine learning/);
     assert.equal(await p.getByRole('navigation',{name:'On this profile',exact:true}).count(),1);
-    for(const route of ['#profile-selected-work','#profile-academic-record']){
+    for(const route of ['#profile-academic-record','#profile-selected-work','#profile-practice']){
      assert.equal(await p.locator('.profile-outline a[href="'+route+'"]').count(),1);
      assert.equal(await p.locator(route).count(),1);
     }
@@ -46,12 +78,13 @@ const anchors=['#profile-identity','#profile-strengths','#profile-communication'
         alignment:Math.max(...x)-Math.min(...x)
       };
     });
-    assert.notEqual(canvas.background,'rgba(0, 0, 0, 0)');
+    assert.equal(canvas.background,'rgba(0, 0, 0, 0)','must inherit the global body backdrop');
     assert.deepEqual(canvas.colored,[],width+' disconnected color bands');
     assert(canvas.alignment<=1,width+' chapters do not share a left edge');
 
     assert.equal((await p.locator('main h1').innerText()).trim(),'Md. Razu Ahmed');
-    assert.equal(await p.locator('main [data-profile-front]').count(),3);
+    assert.deepEqual(await p.locator('[data-profile-front]').evaluateAll(xs=>xs.map(x=>x.id)),
+      ['profile-top','profile-academic-record','profile-selected-work','profile-practice']);
     assert.equal(await p.locator('.profile-plates > .profile-plate').count(),3);
     const featured=p.locator('.profile-feature');
     assert.equal(await featured.count(),1);
@@ -100,6 +133,17 @@ const anchors=['#profile-identity','#profile-strengths','#profile-communication'
        assert.deepEqual(issues,[],String(width)+' '+mode);
       }
      }
+     assert.equal(await p.locator('.profile-record-group').count(),3);
+     assert.equal(await p.locator('.profile-record-group[open]').count(),0);
+     assert(await p.evaluate(()=>document.documentElement.scrollHeight < 6.5*innerHeight),'default profile too long');
+     await p.locator('[data-profile-leadership]').click();
+     assert(await p.locator('#leadership-innovation').isVisible());
+     assert.equal(await p.locator('.profile-record-group[open]').count(),1);
+     const deep=await ctx.newPage();
+     await deep.goto(root+'profile.html#profile-communication');
+     assert(await deep.locator('#profile-communication').isVisible());
+     await deep.close();
+     await p.locator('.profile-record-group').filter({has:p.locator('#profile-communication')}).locator(':scope > summary').click();
      assert(await p.locator('main details.dossier-language-details').count()===1);
      await p.locator('main .dossier-language-details summary').click();
      assert(await p.locator('main .dossier-language-details').evaluate(x=>x.open));
@@ -119,5 +163,6 @@ const anchors=['#profile-identity','#profile-strengths','#profile-communication'
    } finally {await ctx.close();}
    console.log('Profile: '+width+'px JS='+javaScriptEnabled+' identity, links, keyboard and layout passed.');
   }
+  await checkSharedThemes(b);
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
