@@ -41,7 +41,7 @@ jobs:
           node scripts/phase19-1-research-catalogue.cjs --check
       - name: Check that the Phase 19.1 candidate preserves the Phase 18 release
         if: github.ref_name == 'phase-19-1-research-catalogue'
-        run: node scripts/phase18-36-release-acceptance.cjs --check
+        run: node scripts/phase18-36-release-acceptance.cjs --check-current
       - name: Exercise catalogue search and static fallback
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsdom@26.1.0

@@ -127,7 +127,11 @@
       }
       const active = navEl.querySelector('[aria-current="page"]');
       requestAnimationFrame(() => {
-        if(active) active.scrollIntoView({behavior:'auto', inline:'center', block:'nearest'});
+        // Center the current item without changing sequential keyboard focus.
+        if(active && navEl.scrollWidth > navEl.clientWidth + 4){
+          const item=active.getBoundingClientRect(), viewport=navEl.getBoundingClientRect();
+          navEl.scrollLeft += item.left + item.width / 2 - viewport.left - navEl.clientWidth / 2;
+        }
         updateNavControls();
       });
     }
@@ -2794,8 +2798,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
     const conferenceSectionTitle=hasUpcomingAbstracts?'Conference records & abstract decisions'
       :hasWorkshops?'Conference contributions & workshops':'Shared conference contributions';
 
-    return `${pageHero('Academic Network Profile','A detailed academic profile and relationship context within this research network.')}
-      <section class="section network-profile-page">
+    return `<section class="section network-profile-page">
         <div class="container">
           <div class="network-profile-breadcrumb"><a href="network.html">Network & Impact</a><span>›</span><strong>${esc(x.name||'')}</strong></div>
 
@@ -4336,6 +4339,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
     header();
     const main=$('#page-content');
     if(!main)return;
+    if(!main.hasAttribute('tabindex'))main.setAttribute('tabindex','-1');
     const map={home,activity:latestActivity,profile,languages,research,publications,projects,academic,experience,conferences,workshops,recognition,network,'network-profile':networkProfile,resources,blogs:knowledgeView,notes:knowledgeView,reading:knowledgeView,gallery,dashboard,'ask-razu':askRazu,contact,copyright:copyrightPage};
     const announcePageRendered=()=>{window.__MRA_PAGE_RENDERED__=page;document.dispatchEvent(new CustomEvent('mra:page-rendered',{detail:{page}}));};
     const initializePageFeatures=(after=null,split=false)=>{

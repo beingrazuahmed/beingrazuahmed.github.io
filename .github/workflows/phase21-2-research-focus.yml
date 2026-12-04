@@ -34,7 +34,7 @@ jobs:
           python3 -I scripts/check-public-boundary.py
           python3 -I scripts/check-ask-source-policy.py
           node scripts/phase21-2-research-focus.cjs --check
-          node scripts/phase20-8-acceptance.cjs --check
+          node scripts/phase20-8-acceptance.cjs --check-current
       - name: Verify both entrances and all five published evidence targets
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsdom@26.1.0

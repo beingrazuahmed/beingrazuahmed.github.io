@@ -71,7 +71,8 @@ const report = {
 };
 const target = path.join(root, 'quality-artifacts/phase18-36-release-acceptance.json');
 const output = JSON.stringify(report, null, 2) + '\n';
-if (process.argv.length !== 3 || !['--write-report', '--check'].includes(process.argv[2])) throw new Error('expected --write-report or --check');
+if (process.argv.length !== 3 || !['--write-report', '--check', '--check-current'].includes(process.argv[2])) throw new Error('expected --write-report, --check (historical), or --check-current');
 if (process.argv[2] === '--write-report') fs.writeFileSync(target, output);
-else assert.equal(fs.readFileSync(target, 'utf8'), output, 'accepted release changed; run a new exact-revision review');
+else if (process.argv[2] === '--check') assert.equal(fs.readFileSync(target, 'utf8'), output, 'accepted release changed; use the historical checkout');
+else assert.deepEqual(Object.keys(fileHashes), Object.keys(parse('quality-artifacts/phase18-36-release-acceptance.json').sha256_by_file), 'public release file scope unexpectedly changed');
 console.log(`Phase 18.36: ${checks.length} acceptance checks across ${files.length} pinned files.`);

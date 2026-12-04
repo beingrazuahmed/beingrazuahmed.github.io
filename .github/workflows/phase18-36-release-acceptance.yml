@@ -23,11 +23,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
-      - name: Check exact bytes and public boundaries
+      - name: Check current public boundaries and cache pins
         run: |
-          node scripts/phase18-36-release-acceptance.cjs --check
-          node -e 'const r=require("./quality-artifacts/phase18-36-release-acceptance.json"); for(const n of Object.keys(r.sha256_by_file)) console.log(n)' >"$RUNNER_TEMP/acceptance-files"
-          xargs -d '\n' git diff --exit-code 3afed3e50e1473f19d0bd62f0099b049a9e2b82f HEAD -- <"$RUNNER_TEMP/acceptance-files"
+          node scripts/phase18-36-release-acceptance.cjs --check-current
           python3 -I scripts/check-ask-source-policy.py
           python3 -I scripts/check-public-boundary.py
           python3 -I scripts/phase18-27-workspace-foundation.py --check

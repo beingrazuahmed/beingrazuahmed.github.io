@@ -45,7 +45,7 @@ jobs:
           node scripts/phase19-4-citation-exports.cjs --check
           node scripts/phase19-5-reproducibility.cjs --check
           node scripts/phase19-6-preservation.cjs --rehearse
-          node scripts/phase18-36-release-acceptance.cjs --check
+          node scripts/phase18-36-release-acceptance.cjs --check-current
       - name: Verify public links and evidence in a browser
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1

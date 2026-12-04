@@ -4,7 +4,7 @@ body[data-page="ask-razu"] .ask-ui-head{display:flex;justify-content:space-betwe
 body[data-page="ask-razu"] .ask-ui-head>div{max-width:850px}
 body[data-page="ask-razu"] .ask-ui-eyebrow{margin:0;display:flex;align-items:center;gap:8px;letter-spacing:.095em;font-size:.66rem;font-weight:850;color:var(--accent-2)}
 body[data-page="ask-razu"] .ask-ui-eyebrow span{height:8px;width:8px;background:#319d96;border-radius:3px}
-body[data-page="ask-razu"] .ask-ui-head h2{color:var(--text);font-size:clamp(1.55rem,2.8vw,2.4rem);letter-spacing:-.032em;line-height:1.24;margin:7px 0 9px}
+body[data-page="ask-razu"] .ask-ui-head h1{color:var(--text);font-size:clamp(1.55rem,2.8vw,2.4rem);letter-spacing:-.032em;line-height:1.24;margin:7px 0 9px}
 body[data-page="ask-razu"] .ask-ui-head>div>p:not(.ask-ui-eyebrow){color:var(--muted);font-size:.85rem;line-height:1.72;margin:0}
 body[data-page="ask-razu"] .ask-ui-back{font-size:.76rem;color:var(--accent-2);font-weight:800;white-space:nowrap;margin-bottom:4px}
 body[data-page="ask-razu"] .ask-ui-shell{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(285px,.7fr);gap:16px;align-items:start}
@@ -18,7 +18,7 @@ body[data-page="ask-razu"] .ask-ui-engine{display:inline-flex;align-items:center
 body[data-page="ask-razu"] .ask-ui-engine span{width:7px;height:7px;border-radius:50%;background:#28a081}
 body[data-page="ask-razu"] .ask-ui-content{padding:25px}
 body[data-page="ask-razu"] .ask-ui-welcome-label,body[data-page="ask-razu"] .ask-ui-section-label{font-size:.65rem;letter-spacing:.082em;color:var(--accent-2);font-weight:850;line-height:1.5;margin:0 0 7px}
-body[data-page="ask-razu"] .ask-ui-welcome h3{font-size:clamp(1.3rem,2.25vw,1.89rem);letter-spacing:-.027em;line-height:1.25;color:var(--text);margin:0 0 9px}
+body[data-page="ask-razu"] .ask-ui-welcome h2{font-size:clamp(1.3rem,2.25vw,1.89rem);letter-spacing:-.027em;line-height:1.25;color:var(--text);margin:0 0 9px}
 body[data-page="ask-razu"] .ask-ui-welcome>p{color:var(--muted);font-size:.83rem;line-height:1.75;max-width:640px;margin:0 0 22px}
 body[data-page="ask-razu"] .ask-ui-form{margin-bottom:17px}
 body[data-page="ask-razu"] .ask-ui-form label{display:block;color:var(--text);font-size:.77rem;font-weight:800;margin:0 0 7px}
@@ -44,7 +44,7 @@ body[data-page="ask-razu"] .ask-ui-example{display:flex;align-items:center;justi
 body[data-page="ask-razu"] .ask-ui-example>span{color:var(--accent-2);font-weight:850}
 body[data-page="ask-razu"] .ask-ui-example:hover,body[data-page="ask-razu"] .ask-ui-example.is-picked,body[data-page="ask-razu"] .ask-ui-example:focus-visible{background:var(--surface-2);border-color:var(--accent);color:var(--accent-2)}
 body[data-page="ask-razu"] .ask-ui-aside{padding:21px}
-body[data-page="ask-razu"] .ask-ui-aside h3{font-size:1.03rem;line-height:1.45;margin:0 0 13px;color:var(--text)}
+body[data-page="ask-razu"] .ask-ui-aside h2{font-size:1.03rem;line-height:1.45;margin:0 0 13px;color:var(--text)}
 body[data-page="ask-razu"] .ask-ui-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 body[data-page="ask-razu"] .ask-ui-topic{min-height:38px;font-family:inherit;font-size:.74rem;font-weight:760;line-height:1.4;cursor:pointer;text-align:left;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 10px}
 body[data-page="ask-razu"] .ask-ui-topic:hover,body[data-page="ask-razu"] .ask-ui-topic.is-picked,body[data-page="ask-razu"] .ask-ui-topic:focus-visible{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-color:var(--accent);color:var(--accent-2)}
@@ -62,7 +62,7 @@ body[data-page="ask-razu"] .ask-ui-scope>p:not(.ask-ui-section-label){font-size:
 @media(max-width:425px){body[data-page="ask-razu"] .ask-ui-input-row{flex-direction:column}body[data-page="ask-razu"] .ask-ui-input-row button{justify-content:center}body[data-page="ask-razu"] .ask-ui-engine{font-size:.57rem;padding:5px 7px}}
 /* Command discovery and focus order for keyboard and small screens. */
 body[data-page="ask-razu"] .ask-ui-command-section{margin:16px 0}
-body[data-page="ask-razu"] .ask-ui-command-section h3{font-size:.88rem;line-height:1.4;margin:0 0 8px;color:var(--text)}
+body[data-page="ask-razu"] .ask-ui-command-section h2{font-size:.88rem;line-height:1.4;margin:0 0 8px;color:var(--text)}
 body[data-page="ask-razu"] .ask-ui-command-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:8px}
 body[data-page="ask-razu"] :is(.ask-ui-command,.ask-ui-again){border:1px solid var(--line);background:var(--surface-2);color:var(--text);font:inherit;font-size:.78rem;font-weight:700;line-height:1.4;border-radius:9px;padding:9px 11px;min-height:44px;text-align:start;overflow-wrap:anywhere;cursor:pointer}
 body[data-page="ask-razu"] .ask-ui-command code{display:block;font-size:.72rem;font-weight:500;color:var(--muted)}

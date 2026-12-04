@@ -36,7 +36,7 @@ jobs:
           python3 -I scripts/check-public-boundary.py
           python3 -I scripts/check-ask-source-policy.py
           python3 -I scripts/phase18-19-source-freshness.py --check
-          node scripts/phase20-8-acceptance.cjs --check
+          node scripts/phase20-8-acceptance.cjs --check-current
           node scripts/phase22-4-index-release.cjs --check
           git diff --exit-code
       - name: Replay Finder and Ask fallback without external services

@@ -1,0 +1,65 @@
+name: Portfolio post-release accessibility audit
+on:
+  push:
+    branches: [main, post-release-accessibility]
+    paths:
+      - '.github/workflows/post-release-accessibility.yml'
+      - 'docs/PORTFOLIO-4-POST-RELEASE-AUDIT.md'
+      - 'scripts/post-release-accessibility.cjs'
+      - 'v2-app.js'
+      - 'ask-razu-ui.js'
+      - 'ask-razu-ui.css'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [accessibility-repair, production-audit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Validate current release boundaries and static assets
+        if: matrix.suite == 'accessibility-repair'
+        run: |
+          node scripts/portfolio.mjs check
+          node scripts/portfolio-integrity.cjs
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          node scripts/phase20-8-acceptance.cjs --check-current
+          node scripts/phase22-3-data-hub-rehearsal.cjs --check
+          node scripts/phase22-4-index-release.cjs --check
+      - name: Install pinned browser test tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsdom@26.1.0 axe-core@4.10.3
+          npx playwright install --with-deps --only-shell chromium
+      - name: Verify the affected visitor journeys
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"$RUNNER_TEMP/post-release-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 8 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          case "$SUITE" in
+            accessibility-repair)
+              node scripts/post-release-accessibility.cjs
+              node scripts/phase18-36-recovery-browser.cjs
+              node scripts/phase17-5-query-privacy.cjs
+              node scripts/phase17-8-rights.cjs
+              PHASE211_REPORT="$RUNNER_TEMP/post-release-visitor.json" node scripts/phase21-1-visitor-baseline.cjs
+              node scripts/compare-visitor-benchmark.cjs quality-artifacts/phase21-8-visitor-benchmark.json "$RUNNER_TEMP/post-release-visitor.json"
+              ;;
+            production-audit) node scripts/production-browser.cjs ;;
+            *) exit 1 ;;
+          esac

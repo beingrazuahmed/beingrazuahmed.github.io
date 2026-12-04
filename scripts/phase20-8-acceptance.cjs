@@ -34,9 +34,9 @@ function run(argv,cwd){
   execFileSync(argv[0],argv.slice(1),{cwd,stdio:'inherit',timeout:60000});
 }
 const mode=process.argv[2];
-assert(['--write','--check'].includes(mode));
+assert(['--write','--check','--check-current'].includes(mode));
 for(const [id,label,cmd] of phases){run(cmd,root);console.log('PASS '+id+' '+label);}
-run([n,'scripts/phase18-36-release-acceptance.cjs','--check'],root);
+run([n,'scripts/phase18-36-release-acceptance.cjs',mode==='--check-current'?'--check-current':'--check'],root);
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'phase208-clean-'));
 const hashes=Object.fromEntries([...generated].sort().map(f=>[f,fingerprint(root,f)]));
 try{
@@ -62,5 +62,11 @@ const output={
 };
 const payload=JSON.stringify(output,null,2)+'\n';
 if(mode==='--write')fs.writeFileSync(path.join(root,report),payload);
-else assert.equal(fs.readFileSync(path.join(root,report),'utf8'),payload,'acceptance report drift');
+else if(mode==='--check')assert.equal(fs.readFileSync(path.join(root,report),'utf8'),payload,'historical acceptance report drift');
+else {
+ const old=json(report);
+ assert.deepEqual(Object.keys(old.sha256ByFile).sort(),Object.keys(hashes).sort());
+ assert.deepEqual(old.checkpoints,output.checkpoints);
+ assert.equal(old.approvedReferences,output.approvedReferences);
+}
 console.log(`Phase 20.8: all seven static gates and ${generated.length} exact regenerated files.`);

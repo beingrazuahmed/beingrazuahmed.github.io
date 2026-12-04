@@ -18,19 +18,19 @@
   }
   const markup = `<section class="section ask-ui-section" data-ask-release="public-core-v1" aria-labelledby="ask-ui-heading">
   <div class="container">
-    <header class="ask-ui-head"><div><p class="ask-ui-eyebrow"><span aria-hidden="true"></span> RESEARCH PORTFOLIO GUIDE</p><h2 id="ask-ui-heading">Explore the academic record, one question at a time.</h2><p>Ask about research methods, projects, publications or academic experience. This is a guided, browser-based assistant using curated public information—not a generative AI service.</p></div><a class="ask-ui-back" href="projects.html#ask-razu-ai-project">About this project <span aria-hidden="true">↗</span></a></header>
+    <header class="ask-ui-head"><div><p class="ask-ui-eyebrow"><span aria-hidden="true"></span> RESEARCH PORTFOLIO GUIDE</p><h1 id="ask-ui-heading">Ask Razu AI</h1><p>Explore the academic record, one question at a time. Ask about research methods, projects, publications or academic experience. This is a guided, browser-based assistant using curated public information—not a generative AI service.</p></div><a class="ask-ui-back" href="projects.html#ask-razu-ai-project">About this project <span aria-hidden="true">↗</span></a></header>
     <div class="ask-ui-shell">
       <div class="ask-ui-main">
         <div class="ask-ui-panel-top"><div class="ask-ui-brand"><span class="ask-ui-logo" aria-hidden="true">A</span><div><strong>Ask Razu AI</strong><small>Guided academic portfolio assistant</small></div></div><span class="ask-ui-engine"><span aria-hidden="true"></span> Browser only · Read-only</span></div>
         <div class="ask-ui-content">
-          <div class="ask-ui-welcome"><span class="ask-ui-welcome-label">WELCOME</span><h3>What would you like to explore?</h3><p>Use a suggested question or write your own. Supported English, Bangla and Banglish phrases return brief answers with links to public records.</p></div>
+          <div class="ask-ui-welcome"><span class="ask-ui-welcome-label">WELCOME</span><h2>What would you like to explore?</h2><p>Use a suggested question or write your own. Supported English, Bangla and Banglish phrases return brief answers with links to public records.</p></div>
           <form id="askForm" class="ask-ui-form" aria-label="Ask a portfolio question">
             <label for="askInput">Your question</label>
             <div class="ask-ui-input-row"><input id="askInput" type="search" maxlength="240" autocomplete="off" spellcheck="true" placeholder="e.g., Which studies used SHAP?" aria-describedby="askInputHelp" required><button type="submit" id="askSend" disabled>Get answer <span aria-hidden="true">↗</span></button></div>
             <p id="askInputHelp">Enter a name, journal abbreviation, DOI, or a question in your own words. Lookups are read-only and run in your browser.</p>
           </form>
           <section class="ask-ui-command-section" aria-labelledby="askCommandHeading">
-            <h3 id="askCommandHeading">Quick commands</h3>
+            <h2 id="askCommandHeading">Quick commands</h2>
             <div class="ask-ui-command-list">
               <button class="ask-ui-command" type="button" data-ask-query="/count datasets">Count datasets <code>/count datasets</code></button>
               <button class="ask-ui-command" type="button" data-ask-query="/cite bibtex">Find BibTeX export <code>/cite bibtex</code></button>
@@ -48,7 +48,7 @@
         </div>
       </div>
       <aside class="ask-ui-aside" aria-label="Guided topics and system scope">
-        <section><p class="ask-ui-section-label">EXPLORE BY TOPIC</p><h3>Nine starting points</h3><div class="ask-ui-topics"><button type="button" class="ask-ui-topic" data-ask-query="Research">Research</button><button type="button" class="ask-ui-topic" data-ask-query="Publications">Publications</button><button type="button" class="ask-ui-topic" data-ask-query="Methods">Methods</button><button type="button" class="ask-ui-topic" data-ask-query="Experience">Experience</button><button type="button" class="ask-ui-topic" data-ask-query="Collaborators">Collaborators</button><button type="button" class="ask-ui-topic" data-ask-query="Metrics">Metrics</button><button type="button" class="ask-ui-topic" data-ask-query="Coursework">Coursework</button><button type="button" class="ask-ui-topic" data-ask-query="Conferences">Conferences</button><button type="button" class="ask-ui-topic" data-ask-query="Training">Training</button></div></section>
+        <section><p class="ask-ui-section-label">EXPLORE BY TOPIC</p><h2>Nine starting points</h2><div class="ask-ui-topics"><button type="button" class="ask-ui-topic" data-ask-query="Research">Research</button><button type="button" class="ask-ui-topic" data-ask-query="Publications">Publications</button><button type="button" class="ask-ui-topic" data-ask-query="Methods">Methods</button><button type="button" class="ask-ui-topic" data-ask-query="Experience">Experience</button><button type="button" class="ask-ui-topic" data-ask-query="Collaborators">Collaborators</button><button type="button" class="ask-ui-topic" data-ask-query="Metrics">Metrics</button><button type="button" class="ask-ui-topic" data-ask-query="Coursework">Coursework</button><button type="button" class="ask-ui-topic" data-ask-query="Conferences">Conferences</button><button type="button" class="ask-ui-topic" data-ask-query="Training">Training</button></div></section>
         <section class="ask-ui-aside-divider"><p class="ask-ui-section-label">RESPONSE WORKFLOW</p><ol class="ask-ui-how"><li><span>01</span><div><strong>Question</strong><p>Enter a question or guided subject</p></div></li><li><span>02</span><div><strong>Keyword matching</strong><p>Rank matching public records</p></div></li><li><span>03</span><div><strong>Evidence-linked response</strong><p>Read record extracts and supporting links</p></div></li></ol></section>
         <section class="ask-ui-scope"><p class="ask-ui-section-label">IMPORTANT LIMITATION</p><p>This release looks up public portfolio records in your browser. Ask Razu does not store what you type, search the live web, call an AI provider, or access private research. Please do not enter confidential information. See <a href="privacy.html">Privacy</a> and <a href="copyright.html#portfolio-copyright">Copyright &amp; Reuse</a>.</p></section>
       </aside>
