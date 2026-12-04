@@ -29,6 +29,27 @@ const anchors=['#profile-identity','#profile-strengths','#profile-communication'
     p.on('pageerror',e=>errors.push(e.message));
     assert((await p.goto(root+'profile.html',{waitUntil:'load'})).ok());
     assert.equal(await p.locator('main h1:visible').count(),1);
+    assert.match(await p.locator('.profile-research-line').innerText(),/Statistician, researcher, and teacher/);
+    assert.match(await p.locator('.profile-deck').first().innerText(),/I’m based in Pabna/);
+    assert.equal(await p.getByRole('navigation',{name:'On this profile',exact:true}).count(),1);
+    for(const route of ['#profile-selected-work','#profile-academic-record']){
+     assert.equal(await p.locator('.profile-outline a[href="'+route+'"]').count(),1);
+     assert.equal(await p.locator(route).count(),1);
+    }
+    const canvas=await p.evaluate(()=>{
+      const main=document.querySelector('.profile-flow');
+      const chapters=[...main.querySelectorAll(':scope > section')];
+      const x=chapters.map(section=>section.firstElementChild.getBoundingClientRect().left);
+      return {
+        background:getComputedStyle(main).backgroundColor,
+        colored:chapters.filter(section=>getComputedStyle(section).backgroundColor!=='rgba(0, 0, 0, 0)'||getComputedStyle(section).backgroundImage!=='none').map(x=>x.id),
+        alignment:Math.max(...x)-Math.min(...x)
+      };
+    });
+    assert.notEqual(canvas.background,'rgba(0, 0, 0, 0)');
+    assert.deepEqual(canvas.colored,[],width+' disconnected color bands');
+    assert(canvas.alignment<=1,width+' chapters do not share a left edge');
+
     assert.equal((await p.locator('main h1').innerText()).trim(),'Md. Razu Ahmed');
     assert.equal(await p.locator('main [data-profile-front]').count(),3);
     assert.equal(await p.locator('.profile-plates > .profile-plate').count(),3);
@@ -66,6 +87,11 @@ const anchors=['#profile-identity','#profile-strengths','#profile-communication'
     if(javaScriptEnabled){
      assert(await p.locator('main.profile-editorial-mounted').count()===1);
      for(const anchor of anchors)assert.equal(await p.locator(anchor).count(),1,anchor);
+     assert.equal(await p.locator('main .dossier-section-nav').count(),0);
+     const more=p.locator('.profile-outline-more');
+     await more.locator('summary').click();
+     assert.deepEqual(await more.locator('a').evaluateAll(xs=>xs.map(a=>a.getAttribute('href'))), [...anchors,'recognition.html#recognition-training']);
+     await more.locator('summary').click();
      if(width===390||width===1440){
       await p.addScriptTag({path:axe});
       for(const mode of ['light','dark']){

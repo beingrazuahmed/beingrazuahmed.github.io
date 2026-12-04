@@ -103,47 +103,10 @@ html[data-mode="dark"] body[data-page="profile"] {
   .profile-actions {grid-column:1/-1;margin-top:4px}
 }
 
-/* Research gallery: source-linked cards and a high-contrast cover. */
-.profile-lead {
-  --pe-paper:#172a24;
-  --pe-ink:#fff4de;
-  --pe-muted:#e3e7d8;
-  --pe-accent:#ddedae;
-  --pe-rule:#708578;
-  --pe-mat:#294339;
-  --pe-mark:#dcecb1;
-  --pe-white:#13271e;
-  position:relative;
-  isolation:isolate;
-  overflow:clip;
-  background:
-    radial-gradient(ellipse at 94% 43%,#325244 0%,transparent 47%),
-    linear-gradient(112deg,#152921,#223d32);
-}
-html[data-mode="dark"] body[data-page="profile"] .profile-lead {
-  --pe-paper:#121f27;
-  --pe-ink:#f7f0e5;
-  --pe-muted:#d9e3df;
-  --pe-accent:#bce5d4;
-  --pe-rule:#748b88;
-  --pe-mat:#2d4347;
-  --pe-mark:#bce5d4;
-  --pe-white:#152924;
-  background:radial-gradient(ellipse at 96% 48%,#2c4746 0%,transparent 44%),#172a31;
-}
-.profile-lead::before {
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:0 0 0 56%;
-  pointer-events:none;
-  background:
-    repeating-radial-gradient(ellipse at 95% 46%,transparent 0 26px,#b3cfc03a 27px 28px,transparent 29px 37px);
-  mask-image:linear-gradient(90deg,transparent,#000 52%);
-}
-.profile-portrait-mat {box-shadow:10px 12px 0 rgba(9,25,18,.28)}
+/* The opening and every chapter share the same page canvas. */
+.profile-lead {position:relative;isolation:isolate}
+.profile-portrait-mat {box-shadow:8px 8px 0 color-mix(in srgb,var(--pe-mat) 68%,transparent)}
 .profile-mast>span:last-child {font-variant-numeric:tabular-nums}
-.profile-gallery-jump {margin-inline-start:auto}
 .profile-evidence .profile-section-caption {margin-bottom:clamp(20px,3.2vw,38px)}
 .profile-plates {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
 .profile-plates>li {
@@ -244,4 +207,83 @@ html[data-mode="dark"] body[data-page="profile"] .profile-lead {
 @media(max-width:368px) {
   .profile-feature-actions {gap:6px 10px}
   .profile-feature-facts {gap:8px}
+}
+
+/* One profile canvas, including the previously independent lower chapters. */
+body[data-page="profile"] main.profile-flow {
+  --bg:var(--pe-paper);
+  --surface:color-mix(in srgb,var(--pe-mat) 44%,var(--pe-paper));
+  --surface-2:var(--pe-mat);
+  --line:var(--pe-rule);
+  --text:var(--pe-ink);
+  --muted:var(--pe-muted);
+  --accent:var(--pe-accent);
+  --accent-2:var(--pe-accent);
+  background:var(--pe-paper);
+  color:var(--pe-ink);
+}
+.profile-flow>.profile-lead,.profile-flow>.profile-evidence,.profile-flow>.profile-trail,
+body[data-page="profile"] .profile-flow>.dossier-section,
+body[data-page="profile"] .profile-flow>.leadership-innovation-section,
+body[data-page="profile"] .profile-flow>.dossier-interests,
+body[data-page="profile"] .profile-flow>.dossier-closing {
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+.profile-flow>.profile-evidence,.profile-flow>.profile-trail {padding:0}
+.profile-flow>.profile-evidence>.profile-wrap,
+.profile-flow>.profile-trail>.profile-wrap,
+body[data-page="profile"] .profile-flow>.dossier-section,
+body[data-page="profile"] .profile-flow>.leadership-innovation-section,
+body[data-page="profile"] .profile-flow>.dossier-interests,
+body[data-page="profile"] .profile-flow>.dossier-closing {
+  padding-block:clamp(34px,5vw,68px);
+}
+.profile-flow>.profile-evidence>.profile-wrap,
+.profile-flow>.profile-trail>.profile-wrap,
+.profile-flow>:is(.dossier-section,.leadership-innovation-section,.dossier-interests,.dossier-closing) > .container {border-block-start:1px solid var(--pe-rule)}
+.profile-flow>:is(.dossier-section,.leadership-innovation-section,.dossier-interests,.dossier-closing) {padding:0!important}
+.profile-flow>:is(.dossier-section,.leadership-innovation-section,.dossier-interests,.dossier-closing)>.container {
+  box-sizing:border-box;
+  width:min(100% - clamp(32px,9vw,144px),1160px);
+  max-width:none;
+  margin-inline:auto;
+  padding:clamp(34px,5vw,68px) 0;
+}
+.profile-flow :is(.dossier-section-heading h2,.dossier-interests h2,.dossier-closing h2) {
+  font:600 clamp(1.72rem,3.5vw,3.1rem)/1.12 Georgia,serif;
+  letter-spacing:-.032em;
+}
+.profile-flow .dossier-section-heading {border-bottom:0;padding-bottom:0;margin-bottom:clamp(17px,3vw,34px)}
+.profile-flow .dossier-methods {border-top:1px solid var(--pe-rule);padding-top:15px}
+.profile-flow .leadership-innovation-card {border-radius:0;border-top:1px solid var(--pe-rule);box-shadow:none}
+.profile-flow .dossier-intro-paragraph {font-size:clamp(.98rem,1.25vw,1.12rem);line-height:1.67;margin-top:9px}
+.profile-flow .dossier-role-line span,.profile-flow .dossier-interests li {border-radius:0}
+.profile-flow .profile-trail ul {gap:12px 29px}
+.profile-flow .profile-trail a {background:transparent;border-block-start:0;border-block-end:1px solid var(--pe-rule)}
+.profile-flow .profile-deck-detail {margin-top:.58rem}
+.profile-flow .profile-affiliation {padding-block-end:12px}
+.profile-outline {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:7px 17px;
+  padding:10px 0 14px;
+  border-block-start:1px solid var(--pe-rule);
+  color:var(--pe-muted);
+  font-size:.82rem;
+}
+.profile-outline>p {margin:0;text-transform:uppercase;font-size:.68rem;font-weight:800;letter-spacing:.1em}
+.profile-outline-links,.profile-outline-detail-links {display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px}
+.profile-outline a,.profile-outline summary {color:var(--pe-accent);font-weight:750;text-decoration:underline;text-underline-offset:.18em}
+.profile-outline summary {cursor:pointer}
+.profile-outline-detail-links {padding-block:.38rem}
+.profile-outline-more[open] {flex:0 0 100%}
+.profile-outline-more[hidden] {display:none}
+.profile-flow a:focus-visible,.profile-flow summary:focus-visible {outline:2px solid var(--pe-accent);outline-offset:3px}
+@media(max-width:540px) {
+  .profile-flow .profile-deck-detail {grid-column:1/-1;grid-row:4;margin-top:0}
+  .profile-flow .profile-actions {grid-row:5}
+  .profile-flow .dossier-section-heading>p {font-size:.88rem}
 }
