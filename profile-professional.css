@@ -1,0 +1,42 @@
+body[data-page="profile"] .dossier-opening,body[data-page="profile"] .dossier-section,body[data-page="profile"] .dossier-interests,body[data-page="profile"] .dossier-closing{background:transparent}
+body[data-page="profile"] .dossier-hero{grid-template-columns:minmax(0,1fr) clamp(150px,19vw,208px);gap:clamp(20px,4.5vw,64px);align-items:start}
+body[data-page="profile"] .dossier-hero h1{font-size:clamp(2.65rem,6vw,5rem);line-height:1.03}
+body[data-page="profile"] .dossier-hero-manifesto{font:inherit;font-size:clamp(1rem,1.45vw,1.19rem);line-height:1.57;margin-top:16px;max-width:59ch}
+body[data-page="profile"] .dossier-hero-focus{font-size:.97rem;line-height:1.55}
+body[data-page="profile"] .dossier-portrait{width:100%;margin-top:16px;padding:7px;border-radius:12px;box-shadow:0 8px 26px color-mix(in srgb,var(--text) 8%,transparent)}
+body[data-page="profile"] .dossier-portrait-photo{aspect-ratio:909/1146;border-radius:6px}
+body[data-page="profile"] .dossier-portrait-photo img{object-fit:contain}
+body[data-page="profile"] .dossier-portrait figcaption{justify-content:center;padding:8px 0 3px;font-size:.81rem;text-transform:none}
+body[data-page="profile"] .dossier-hero-roles{line-height:1.6}
+.profile-studies .container{border-top:1px solid var(--line)}
+.profile-study-head{padding-top:18px;margin-bottom:12px}
+.profile-study-head h2{font:700 clamp(1.8rem,3vw,2.8rem)/1.15 Georgia,serif;margin:0;color:var(--text)}
+.profile-study-head p,.profile-study-next,.profile-study-group dd{color:var(--muted);line-height:1.55}
+.profile-study-head p,.profile-study-next{margin:.45rem 0 0}
+.profile-study-group{display:grid;grid-template-columns: minmax(200px,.65fr) minmax(0,1.6fr);gap:16px;border-top:1px solid var(--line);padding:11px 0}
+.profile-study-group h3{font-size:1rem;color:var(--text);margin:0;padding-inline-start:10px;border-inline-start:2px solid var(--accent-2);align-self:start}
+.profile-study-group dl,.profile-study-group dd{margin:0}
+.profile-study-group dl>div+div{margin-top:8px}
+.profile-study-group dt{font-weight:750}
+.profile-study-group a,.profile-practice-links a,.dossier-portrait figcaption a{color:var(--accent-2);text-decoration:underline;text-underline-offset:.17em}
+.profile-study-next{border-top:1px solid var(--line);padding-top:.6rem}
+.profile-practice-links{margin:.8rem 0 0}
+@media(max-width:760px){
+ body[data-page="profile"] .dossier-hero{grid-template-columns:minmax(0,1fr) clamp(94px,26vw,132px);gap:9px 12px;align-items:start}
+ body[data-page="profile"] .dossier-hero-copy{display:contents}
+ body[data-page="profile"] .dossier-hero-copy :is(.dossier-eyebrow,h1,.dossier-hero-roles,.dossier-hero-focus,.dossier-hero-actions,.dossier-hero-affiliation){grid-column:1/-1;margin:0}
+ body[data-page="profile"] .dossier-hero-copy .dossier-hero-manifesto{grid-column:1;grid-row:4;margin:0;font-size:1rem;line-height:1.47}
+ body[data-page="profile"] .dossier-portrait{grid-column:2;grid-row:4;align-self:start;margin:2px 0 0;padding:4px;border-radius:9px}
+ body[data-page="profile"] .dossier-portrait figcaption{padding:5px 2px 2px;white-space:normal;font-size:.73rem}
+ body[data-page="profile"] .dossier-hero-focus{font-size:.93rem}
+ body[data-page="profile"] .dossier-hero-affiliation{padding:7px 0}
+ .profile-study-group{grid-template-columns:1fr;gap:6px}
+ .profile-study-group dd{font-size:.91rem}
+}
+@media(max-width:355px){body[data-page="profile"] .dossier-hero{grid-template-columns:minmax(0,1fr) 92px}}
+
+.profile-study-group h3 svg{vertical-align:-.24em;color:var(--accent-2);margin-inline-end:.28rem}
+@media(min-width:1100px){
+ body[data-page="profile"] .dossier-hero{max-width:1120px;margin-inline:auto;grid-template-columns:minmax(0,1fr) 208px}
+ body[data-page="profile"] .dossier-hero h1{max-width:none}
+}
