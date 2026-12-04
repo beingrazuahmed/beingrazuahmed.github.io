@@ -1,0 +1,89 @@
+name: Phase 22.7 regression and portability
+on:
+  push:
+    branches: [main, phase-22-7-regression]
+    paths:
+      - '.github/workflows/phase22-7-regression.yml'
+      - '.github/actions/portfolio-integrity-v1/**'
+      - 'scripts/phase22-7-*'
+      - 'scripts/phase22-2-integrity-modes.test.cjs'
+      - 'scripts/phase22-3-data-hub-rehearsal.cjs'
+      - 'scripts/phase20-6-discovery-browser.cjs'
+      - 'scripts/phase18-36-recovery-browser.cjs'
+      - 'scripts/phase21-8-annual-link-browser.cjs'
+      - 'scripts/phase21-1-visitor-baseline.cjs'
+      - 'scripts/compare-visitor-benchmark.cjs'
+      - 'scripts/production-browser.cjs'
+      - 'docs/PHASE22-7-REGRESSION.md'
+      - 'quality-artifacts/phase22-7-regression.json'
+      - 'documents/data-hub-v1.json'
+      - 'documents/research-discovery-v1.json'
+      - 'docs/phase17-11-ask-source-policy.json'
+      - 'research-discovery.html'
+      - 'ask-razu.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Check source integrity, operational policy and reversible migration
+        run: |
+          node scripts/portfolio.mjs check
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          node scripts/phase22-2-integrity-modes.test.cjs
+          node scripts/phase22-3-data-hub-rehearsal.cjs --check
+          python3 -I scripts/phase18-21-governance.py --check
+          python3 -I scripts/phase18-25-bounded-planner.py --check
+          node scripts/phase22-4-index-release.cjs --check
+          python3 -I scripts/phase22-7-migration.py
+          git diff --exit-code
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [visitor-and-fallback, production-audit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Install pinned test-only browser tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsdom@26.1.0 axe-core@4.10.3
+          npx playwright install --with-deps --only-shell chromium
+      - name: Replay loopback checks with no requests to production
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          PORTFOLIO_GZIP_PORT=8765 node scripts/benchmark-gzip-server.cjs >"$RUNNER_TEMP/phase227-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 8 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          case "$SUITE" in
+            visitor-and-fallback)
+              PHASE211_REPORT="$RUNNER_TEMP/phase227-visitor.json" node scripts/phase21-1-visitor-baseline.cjs
+              node scripts/compare-visitor-benchmark.cjs quality-artifacts/phase21-8-visitor-benchmark.json "$RUNNER_TEMP/phase227-visitor.json"
+              node scripts/phase20-6-discovery-browser.cjs
+              node scripts/phase18-36-recovery-browser.cjs
+              node scripts/phase21-8-annual-link-browser.cjs
+              node scripts/phase22-7-transfer.cjs
+              ;;
+            production-audit)
+              node scripts/production-browser.cjs
+              ;;
+            *) exit 1 ;;
+          esac

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "phase": "22.7",
+  "checkedSourceRevision": "3485ed5d25bc3d6dbc0fb18840b989781627b194",
+  "checkedOnUtc": "2026-12-04",
+  "browserComparison": {
+    "layouts": 220,
+    "visitorTasks": 20,
+    "maximumOverflow": 0
+  },
+  "fallbackChecks": [
+    "Finder mobile without JavaScript",
+    "Finder mobile and desktop enhanced",
+    "Ask unavailable voice and core on mobile and notebook",
+    "Delayed dashboard report on mobile and notebook"
+  ],
+  "migration": {
+    "sourceSha256": "a26730ece8e77bc248356a7e012ff861532c237e88cae4b32fc33724a9b1642d",
+    "publicRecords": 5,
+    "checksPassed": [
+      "byte-identical-ordered-round-trip",
+      "reopened-and-duplicate-replay-no-op",
+      "rights-drift",
+      "duplicate-id",
+      "unknown-schema",
+      "interrupted-transaction-rolls-back",
+      "stale-competing-update",
+      "isolated-rollback-restores-original"
+    ],
+    "networkCalls": 0,
+    "canonicalStore": "unchanged JSON",
+    "sqlAdoption": "deferred"
+  },
+  "boundedLoopbackTransfer": {
+    "origin": "loopback benchmark only",
+    "concurrency": 4,
+    "requestsPassed": 24,
+    "results": [
+      {
+        "file": "research-discovery.html",
+        "identityBytes": 11144,
+        "gzipBytes": 2853
+      },
+      {
+        "file": "documents/data-hub-v1.json",
+        "identityBytes": 5197,
+        "gzipBytes": 1250
+      },
+      {
+        "file": "documents/research-discovery-v1.json",
+        "identityBytes": 5305,
+        "gzipBytes": 1346
+      }
+    ],
+    "oneSample": {
+      "identityBytes": 21646,
+      "gzipBytes": 5449,
+      "savedBytes": 16197
+    }
+  },
+  "limit": "Lab record: no production load test, active database, energy audit, new permissions or schedule.",
+  "productionBrowserLab": {
+    "routeVisits": 534,
+    "interactionsPassed": 90,
+    "renderedLinkFindings": 0,
+    "automatedAccessibilityRuleFindings": 0
+  }
+}
