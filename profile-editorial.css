@@ -346,3 +346,42 @@ body[data-page="profile"] .profile-record-group>section {background:transparent;
  .profile-flow .profile-portrait {grid-row:3;margin-top:0}
  .profile-flow .profile-deck {font-size:.92rem;line-height:1.53}
 }
+
+/* A research notebook, with one reading rail and notes in the margin. */
+.profile-flow .profile-lead-grid {grid-template-columns:minmax(0,1fr) clamp(220px,32vw,392px);gap:clamp(18px,5vw,82px)}
+.profile-flow .profile-portrait {width:min(100%,392px)}
+.profile-flow .profile-portrait-mat {padding:clamp(5px,.65vw,10px)}
+.profile-flow .profile-deck {max-width:24ch;color:var(--pe-ink);font:500 clamp(1.5rem,3.3vw,3.28rem)/1.12 Georgia,serif;letter-spacing:-.035em;text-wrap:pretty}
+.profile-flow .profile-affiliation {border-block-start:1px solid var(--line)}
+.profile-flow .profile-section-caption h2,.profile-flow .profile-practice h2 {max-width:24ch}
+.profile-flow .profile-feature {background:transparent;border:0;border-block-start:1px solid var(--line);border-radius:0;padding:clamp(12px,2.2vw,27px) 0;align-items:start;box-shadow:none}
+.profile-flow .profile-plates {display:block;margin:0}
+.profile-flow .profile-plates>li {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);align-items:start;gap:2px clamp(18px,5vw,68px);background:transparent;border:0;border-block-start:1px solid var(--line);border-radius:0;padding:clamp(12px,2.2vw,27px) 0}
+.profile-flow .profile-plates>li>p,.profile-flow .profile-plates>li>h3,.profile-flow .profile-plates>li>a {grid-column:1}
+.profile-flow .profile-plates>li>h3 {font-size:clamp(1.3rem,2.45vw,2.2rem)}
+.profile-flow .profile-plates>li>.profile-margin {grid-column:2;grid-row:1/span 4;margin-top:0}
+.profile-flow .profile-plates>li>.profile-plate-figure {grid-column:1;min-width:0}
+.profile-flow .profile-plates>li.profile-plate-coda {display:block;padding-bottom:0}
+.profile-step {display:inline-grid;place-items:center;min-width:2.1em;min-height:1.85em;border:1px solid var(--pe-accent);color:var(--pe-accent);margin-inline-end:.42rem;font-variant-numeric:tabular-nums}
+.profile-flow .profile-margin {margin:.65rem 0 .35rem;padding:.2rem 0 .2rem .68rem;border-inline-start:2px solid var(--pe-accent);color:var(--pe-muted);font-size:.84rem;line-height:1.42}
+.profile-flow .profile-margin p {margin:0;font-size:inherit;line-height:inherit}
+.profile-flow .profile-margin p+p {margin-top:.42rem}
+.profile-margin strong {display:block;color:var(--pe-ink)}
+.profile-flow .profile-plates .profile-plate-figure {margin:6px 0;padding:7px}
+.profile-flow .profile-practice-list {margin:.4rem 0}
+.profile-flow .profile-practice-list li {padding:.4rem 0}
+.profile-flow .profile-record-group>summary {padding:13px 7px}
+.profile-flow .profile-record-group>summary::marker {color:var(--pe-accent)}
+@media(max-width:900px){
+ .profile-flow .profile-plates>li {grid-template-columns:minmax(0,1fr)}
+ .profile-flow .profile-plates>li>.profile-margin {grid-column:1;grid-row:auto;margin:.38rem 0 .05rem}
+}
+@media(max-width:540px){
+ .profile-flow .profile-lead-grid {grid-template-columns:minmax(0,1fr) clamp(125px,43vw,190px);gap:8px 10px}
+ .profile-flow .profile-deck {font-size:clamp(1.15rem,5.05vw,1.6rem);letter-spacing:-.026em}
+ .profile-flow .profile-feature-actions a {min-height:29px}
+ .profile-flow .profile-practice-list {gap:1px}
+ .profile-flow .profile-feature {padding-block:9px}
+ .profile-flow .profile-plates>li {padding-block:9px}
+ .profile-flow .profile-trail a {padding-block:5px}
+}

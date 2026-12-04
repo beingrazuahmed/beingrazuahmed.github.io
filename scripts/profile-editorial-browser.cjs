@@ -64,7 +64,7 @@ async function checkSharedThemes(browser){
     assert.deepEqual(await p.locator('.profile-role-list > li').allTextContents(),[
       'Statistician','Researcher','Data Scientist','Peer Reviewer','Mentor'
     ]);
-    assert.match(await p.locator('.profile-deck').first().innerText(),/I use applied statistics and interpretable machine learning/);
+    assert.match(await p.locator('.profile-deck').first().innerText(),/I build models, then ask what the evidence lets me claim/);
     assert.equal(await p.getByRole('navigation',{name:'On this profile',exact:true}).count(),1);
     for(const route of ['#profile-academic-record','#profile-selected-work','#profile-practice']){
      assert.equal(await p.locator('.profile-outline a[href="'+route+'"]').count(),1);
@@ -86,8 +86,11 @@ async function checkSharedThemes(browser){
 
     assert.equal((await p.locator('main h1').innerText()).trim(),'Md. Razu Ahmed');
     assert.deepEqual(await p.locator('[data-profile-front]').evaluateAll(xs=>xs.map(x=>x.id)),
-      ['profile-top','profile-academic-record','profile-selected-work','profile-practice']);
+      ['profile-top','profile-selected-work','profile-practice','profile-academic-record']);
     assert.equal(await p.locator('.profile-plates > .profile-plate').count(),3);
+    assert.match(await p.locator('#profile-ckd h3').innerText(), /CKD benchmark/);
+    assert.equal(await p.locator('#profile-selected-work .profile-margin').count(),3);
+    assert.equal(await p.locator('#profile-practice a[href="network-mimosa-saha.html"]').count(),1);
     const featured=p.locator('.profile-feature');
     assert.equal(await featured.count(),1);
     assert.equal(await featured.getByRole('link',{name:'Open dataset V2',exact:true}).getAttribute('href'),'https://data.mendeley.com/datasets/fn6yhzjz83/2');
@@ -114,8 +117,8 @@ async function checkSharedThemes(browser){
      return {source:[img.naturalWidth,img.naturalHeight],display:img.getBoundingClientRect().width};
     });
     assert.deepEqual(portrait.source,[909,1146]);
-    if(width===390)assert(portrait.display>=130,'the phone portrait must be visibly larger');
-    if(width===1440)assert(portrait.display>=305,'the desktop portrait must be visibly larger');
+    if(width===390)assert(portrait.display>=150,'the phone portrait must be visibly larger');
+    if(width===1440)assert(portrait.display>=360,'the desktop portrait must be visibly larger');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'overflow at '+width);
     assert(await p.getByRole('link',{name:'Academic CV',exact:true}).evaluate(a=>a.getBoundingClientRect().bottom<innerHeight),'CV not in first screen '+width);
     assert(await p.getByRole('link',{name:'Research specializations',exact:true}).evaluate(a=>a.getBoundingClientRect().bottom<innerHeight),'research not in first screen '+width);
