@@ -385,3 +385,18 @@ body[data-page="profile"] .profile-record-group>section {background:transparent;
  .profile-flow .profile-plates>li {padding-block:9px}
  .profile-flow .profile-trail a {padding-block:5px}
 }
+
+/* Keep the same reading order in the narrower system font layouts. */
+@media(max-width:540px){
+ .profile-flow .profile-lead {padding-top:15px}
+ .profile-flow .profile-mast {padding-bottom:9px}
+ .profile-flow .profile-lead-grid {padding-block:14px}
+ .profile-flow .profile-affiliation {padding-block:10px}
+ .profile-flow .profile-outline {padding-block:7px 9px}
+ .profile-flow>.profile-evidence>.profile-wrap,
+ .profile-flow>.profile-practice>.profile-wrap,
+ .profile-flow>.profile-trail>.profile-wrap {padding-block:12px}
+ .profile-flow .profile-plates .profile-plate-figure {margin:3px 0 4px;padding:5px}
+ .profile-flow .profile-practice-list li {gap:.12rem;padding:.25rem 0}
+ .profile-flow .profile-record-group>summary {padding-block:10px}
+}
