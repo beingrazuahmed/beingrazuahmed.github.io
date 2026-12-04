@@ -1,0 +1,22 @@
+{
+  "phase": "22.6",
+  "snapshotRevision": "64c76429866767e445c0b3bc271ec79ec8df7872",
+  "archiveBytes": 159276,
+  "archiveSha256": "96acb9ea2f33b75a5fd2f7770638a013070efc4bda479d66e2d6c2673adf2bcc",
+  "filesVerified": 30,
+  "localGatesPassed": [
+    "data-hub-v1.cjs",
+    "phase19-4-citation-exports.cjs",
+    "phase22-4-index-release.cjs"
+  ],
+  "rejectedCases": [
+    "equal-size corruption",
+    "missing file",
+    "out-of-scope member",
+    "wrong detached SHA-256",
+    "existing destination",
+    "newer working snapshot"
+  ],
+  "scope": "approved public portfolio core text",
+  "productionWritesDuringDrill": 0
+}

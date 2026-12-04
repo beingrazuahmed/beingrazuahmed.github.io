@@ -1,0 +1,31 @@
+name: Phase 22.6 public core recovery
+on:
+  push:
+    branches: [main, phase-22-6-recovery]
+    paths:
+      - '.github/workflows/phase22-6-recovery.yml'
+      - 'docs/PHASE22-6-RECOVERY.md'
+      - 'quality-artifacts/phase22-6-recovery.json'
+      - 'scripts/phase22-6-recovery.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Rehearse public core recovery without publishing an archive
+        run: |
+          python3 -I scripts/check-public-boundary.py
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          sum=$(python3 -I scripts/phase22-6-recovery.py build "$PWD" "$(git rev-parse HEAD)" "$work/backup.zip")
+          python3 -I scripts/phase22-6-recovery.py rehearse "$work/backup.zip" "$sum"
+          git diff --exit-code
