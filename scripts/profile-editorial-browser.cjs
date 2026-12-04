@@ -136,7 +136,8 @@ async function checkSharedThemes(browser){
      }
      assert.equal(await p.locator('.profile-record-group').count(),3);
      assert.equal(await p.locator('.profile-record-group[open]').count(),0);
-     assert(await p.evaluate(()=>document.documentElement.scrollHeight < 6.5*innerHeight),'default profile too long');
+     const length=await p.evaluate(()=>document.documentElement.scrollHeight/innerHeight);
+     assert(length<6.5,'default profile '+length.toFixed(2)+' screens is over the 6.5-screen limit at '+width+' px');
      await p.locator('[data-profile-leadership]').click();
      assert(await p.locator('#leadership-innovation').isVisible());
      assert.equal(await p.locator('.profile-record-group[open]').count(),1);

@@ -319,3 +319,17 @@ body[data-page="profile"] .profile-record-group>section {background:transparent;
 .profile-bridge {margin:.58rem 0 .9rem;max-width:68ch;color:var(--muted);line-height:1.55;font-size:clamp(.88rem,1.25vw,1rem)}
 .profile-flow .profile-evidence .profile-section-caption {margin-bottom:6px}
 .profile-gallery-lede {margin-bottom:clamp(14px,2.5vw,26px)}
+
+@media(max-width:540px){
+ .profile-flow>.profile-evidence>.profile-wrap,
+ .profile-flow>.profile-practice>.profile-wrap {padding-block:17px}
+ .profile-flow>.profile-trail>.profile-wrap {padding-block:15px}
+ .profile-flow .profile-feature {gap:10px}
+ .profile-feature-summary,.profile-feature-role {margin-top:7px}
+ .profile-feature-figure figcaption {margin-top:5px}
+ .profile-flow .profile-plates .profile-plate-figure {margin:7px 0;padding:7px}
+ .profile-flow .profile-method-flow li {min-height:34px}
+ .profile-flow .profile-plates>li>p:not(.profile-plate-mark) {margin:.3rem 0 .45rem}
+ .profile-flow .profile-plates .profile-plate-mark {margin-bottom:5px}
+ .profile-bridge {margin-block:.36rem .62rem}
+}
