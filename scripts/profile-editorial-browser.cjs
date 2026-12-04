@@ -24,6 +24,23 @@ const anchors=['#profile-identity','#profile-strengths','#profile-communication'
     assert.equal(await p.locator('main h1:visible').count(),1);
     assert.equal((await p.locator('main h1').innerText()).trim(),'Md. Razu Ahmed');
     assert.equal(await p.locator('main [data-profile-front]').count(),3);
+    assert.equal(await p.locator('.profile-plates > .profile-plate').count(),4);
+    const valueDates=await p.locator('.profile-mini-bars meter').evaluateAll(ms=>ms.map(x=>[x.value,x.min,x.max]));
+    const gallery=await p.locator('.profile-plates a[href^="research-case-studies.html#"]').evaluateAll(xs=>xs.map(a=>a.getAttribute('href')));
+    assert.deepEqual(gallery,['research-case-studies.html#ckd','research-case-studies.html#dengue','research-case-studies.html#fastica','research-case-studies.html#cafeteria']);
+    if(width===1440&&javaScriptEnabled){
+      const evidence=await ctx.newPage();
+      assert((await evidence.goto(root+'research-case-studies.html')).ok());
+      const bottomUp=evidence.locator('#dengue tbody tr').filter({hasText:'District-informed bottom-up LightGBM'});
+      const direct=evidence.locator('#dengue tbody tr').filter({hasText:'Direct national LightGBM'});
+      const read=async row=>row.locator('meter').evaluate(x=>[x.value,x.min,x.max]);
+      assert.deepEqual(valueDates.slice(0,2),[await read(bottomUp),await read(direct)]);
+      const training=evidence.locator('#cafeteria tbody tr').filter({hasText:'Training'});
+      const origin=Number((await training.locator('td').first().innerText()).trim());
+      assert.deepEqual(valueDates.slice(2),[[origin,0,1600],await read(training)]);
+      await evidence.close();
+    }
+
     assert(!await p.locator('main .dossier-opening').count());
     assert.equal(await p.getByRole('link',{name:'Research specializations',exact:true}).count(),1);
     assert.equal(await p.getByRole('link',{name:'Academic CV',exact:true}).getAttribute('href'),'cv.html#academic-application-centre');
