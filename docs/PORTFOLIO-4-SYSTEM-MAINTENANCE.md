@@ -65,3 +65,11 @@ Maintenance definition of done: current inventory and owner; reproducible eviden
 16: ongoing performance/display/visual/accessibility maintenance, reproducible diagnostics and regression. 17: security/privacy/rights, supply chain, permission and incident policy. 18: data, model, provider/tool maintenance, quality/latency/cost, safe repair and optional admin controls. 19: canonical scholarly record maintenance, provenance and preservation. 20: discoverability, identifier/link and metadata freshness. 21: usability, professional visual quality, corrections and visitor feedback. 22.1 maintenance inventory and ownership; 22.2 orchestration and authorized operational interface; 22.3 Data Hub maintenance; 22.4 index/model/provider lifecycle; 22.5 maintenance center, observability, incident management; 22.6 independent backup and recovery; 22.7 end-to-end regressions, migration, Innovation Lab; 22.8 operational handover and recurring maintenance acceptance. Maintenance continues after 22.8 without creating additional numbered construction phases. Existing docs/MAINTENANCE.md remains the historical/runbook record; reconcile this planning annex in a verified release.
 
 Status: documented proposal only. No new operational schedules or monitoring activated; existing verified production remains unchanged. Phase 16.6 correction is next.
+
+### Phase 22.5 implementation
+
+The [maintenance check and incident decisions runbook](PHASE22-5-MAINTENANCE.md)
+implements a local, on-demand evidence summary and deduplicated manual
+triage. The original proposal above describes a broader, unactivated
+maintenance center; this release does not install a dashboard, uptime monitor,
+notification channel, billing integration, or recovery service.
