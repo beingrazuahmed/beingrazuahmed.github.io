@@ -314,3 +314,8 @@ body[data-page="profile"] .profile-record-group>section {background:transparent;
 .profile-roles {margin:.44rem 0 0;color:var(--text);font-size:clamp(.77rem,1.2vw,.95rem);font-weight:700;line-height:1.45}
 .profile-roles span {color:var(--accent-2);margin-inline:.15em}
 @media(max-width:540px){.profile-identityline {grid-column:1;grid-row:2}}
+
+/* Short transitions keep the Profile readable as one narrative. */
+.profile-bridge {margin:.58rem 0 .9rem;max-width:68ch;color:var(--muted);line-height:1.55;font-size:clamp(.88rem,1.25vw,1rem)}
+.profile-flow .profile-evidence .profile-section-caption {margin-bottom:6px}
+.profile-gallery-lede {margin-bottom:clamp(14px,2.5vw,26px)}
