@@ -8,7 +8,21 @@
   stage.append(portrait);
   const root=document.documentElement;
   const motion=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-  const allowed=()=>motion.matches && !['reduced','off'].includes(root.dataset.motion);
+  const motionEnabled=()=>!['reduced','off'].includes(root.dataset.motion);
+  const allowed=()=>motion.matches && motionEnabled();
+  const touchMotion=matchMedia('(max-width:760px) and (pointer:coarse) and (prefers-reduced-motion:no-preference)');
+  let tapAnimation;
+  const resetTap=()=>{tapAnimation?.cancel();tapAnimation=undefined;};
+  portrait.querySelector('.dossier-portrait-photo')?.addEventListener('click',event=>{
+   if(!touchMotion.matches || !motionEnabled() || !event.detail || !portrait.animate)return;
+   resetTap();
+   tapAnimation=portrait.animate([
+    {transform:'perspective(700px) rotateX(0deg) rotateY(0deg)'},
+    {transform:'perspective(700px) rotateX(4deg) rotateY(-6deg) translateY(-2px)',offset:.42},
+    {transform:'perspective(700px) rotateX(0deg) rotateY(0deg)'}
+   ],{duration:370,easing:'ease-in-out'});
+  });
+  touchMotion.addEventListener?.('change',resetTap);
   const props=['rx','ry','x','y','shine-x','shine-y'];
   let raf=0, x=0, y=0;
   const reset=()=>{
@@ -37,7 +51,7 @@
   stage.addEventListener('pointercancel',reset);
   window.addEventListener('blur',reset);
   motion.addEventListener?.('change',reset);
-  new MutationObserver(()=>{if(!allowed())reset();}).observe(root,{attributes:true,attributeFilter:['data-motion']});
+  new MutationObserver(()=>{if(!allowed())reset();if(!motionEnabled())resetTap();}).observe(root,{attributes:true,attributeFilter:['data-motion']});
  }
  function render(){
   const copy=main.querySelector('.dossier-hero-copy');
@@ -47,7 +61,13 @@
   const roles='Statistician · Researcher · Data Scientist · Peer Reviewer · Mentor';
   copy.querySelector('.dossier-eyebrow').textContent='Pabna, Bangladesh';
   copy.querySelector('.dossier-hero-roles').textContent=roles;
-  copy.querySelector('.dossier-hero-manifesto').textContent='I’m a statistician and data scientist at the DSLR Lab, Pabna University of Science and Technology. My research combines applied statistics and interpretable machine learning to study public health, speech, images, and how people in Bangladesh view AI and employment.';
+  const intro=copy.querySelector('.dossier-hero-manifesto');
+  const primary=document.createElement('span'), detail=document.createElement('span');
+  primary.className='profile-intro-primary';
+  primary.textContent='I’m a statistician and data scientist at the DSLR Lab, Pabna University of Science and Technology.';
+  detail.className='profile-intro-detail';
+  detail.textContent='My research combines applied statistics and interpretable machine learning to study public health, speech, images, and how people in Bangladesh view AI and employment.';
+  intro.replaceChildren(primary,' ',detail);
   copy.querySelector('.dossier-hero-focus').textContent='I also review journal manuscripts and mentor junior researchers. Across those roles, I care about fair model comparisons, clear explanations, and results others can check.';
   copy.querySelector('.dossier-hero-affiliation p').textContent='Department of Statistics and Data Science · PUST · Pabna, Bangladesh';
   copy.querySelector('.dossier-hero-actions').innerHTML='<a href="#profile-selected-research" class="btn primary">Explore my research</a><a href="cv.html#academic-application-centre" class="btn ghost">Academic CV</a>';

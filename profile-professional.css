@@ -105,3 +105,64 @@ body[data-page="profile"] .profile-portrait-stage{display:contents}
  }
  :root:not([data-motion="reduced"],[data-motion="off"]) body[data-page="profile"] .profile-portrait-stage[data-tilting] .dossier-portrait-photo::after{opacity:1}
 }
+
+/* On phones the portrait sits beside the roles and affiliation intro, not the full bio. */
+@media(max-width:760px){
+ body[data-page="profile"] .dossier-hero{
+  grid-template-columns:minmax(0,1fr) clamp(118px,34vw,164px);
+  grid-template-rows:auto auto max-content auto auto auto auto auto;
+  gap:10px clamp(12px,3.5vw,22px)
+ }
+ body[data-page="profile"] .dossier-hero-copy .dossier-eyebrow{grid-row:1}
+ body[data-page="profile"] .dossier-hero-copy h1{
+  grid-row:2;
+  font-size:clamp(2.34rem,9.5vw,4.2rem);
+  text-wrap:balance
+ }
+ body[data-page="profile"] .dossier-hero-copy .dossier-hero-roles{
+  grid-column:1;
+  grid-row:3;
+  align-self:end;
+  font-size:clamp(.82rem,3.25vw,.98rem);
+  line-height:1.55
+ }
+ body[data-page="profile"] .dossier-hero-copy .dossier-hero-manifesto{display:contents}
+ body[data-page="profile"] .profile-intro-primary,body[data-page="profile"] .profile-intro-detail{
+  color:var(--text);
+  font-size:1rem;
+  line-height:1.51
+ }
+ body[data-page="profile"] .profile-intro-primary{grid-column:1;grid-row:4}
+ body[data-page="profile"] .profile-intro-detail{grid-column:1/-1;grid-row:5}
+ body[data-page="profile"] .dossier-hero-copy .dossier-hero-focus{grid-row:6}
+ body[data-page="profile"] .dossier-hero-copy .dossier-hero-actions{grid-row:7}
+ body[data-page="profile"] .dossier-hero-copy .dossier-hero-affiliation{grid-row:8}
+ body[data-page="profile"] .profile-portrait-stage{
+  display:block;
+  grid-column:2;
+  grid-row:3/5;
+  align-self:center;
+  position:relative;
+  isolation:isolate;
+  padding-block-end:5px;
+  padding-inline-end:5px
+ }
+ body[data-page="profile"] .profile-portrait-stage::before{
+  content:"";
+  position:absolute;
+  inset:7px 0 0 7px;
+  z-index:-1;
+  border-radius:11px;
+  pointer-events:none;
+  border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));
+  background:var(--surface-2)
+ }
+ body[data-page="profile"] .dossier-portrait{margin:0;padding:4px;border-radius:10px}
+ body[data-page="profile"] .dossier-portrait figcaption{padding:3px 1px 0}
+ body[data-page="profile"] .dossier-portrait figcaption a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:30px
+ }
+}
