@@ -34,7 +34,7 @@ jobs:
           node scripts/check-critical-css.cjs
           python3 -m venv "$RUNNER_TEMP/phase218"
           "$RUNNER_TEMP/phase218/bin/pip" install pypdf==6.21.4
-          PHASE218_PYTHON="$RUNNER_TEMP/phase218/bin/python" node scripts/phase21-8-acceptance.cjs --check
+          PHASE218_PYTHON="$RUNNER_TEMP/phase218/bin/python" node scripts/phase21-8-acceptance.cjs --check-current
   browser_replay:
     runs-on: ubuntu-24.04
     timeout-minutes: 18

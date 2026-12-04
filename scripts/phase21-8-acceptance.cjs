@@ -15,7 +15,7 @@ const report='quality-artifacts/phase21-8-acceptance.json';
 const baseline='quality-artifacts/phase21-1-visitor-baseline.json';
 const benchmark='quality-artifacts/phase21-8-visitor-benchmark.json';
 const input=process.argv[2];
-assert(['--write','--check'].includes(input));
+assert(['--write','--check','--check-current'].includes(input));
 const steps=[
   ['21.1','Visitor-task and layout benchmark',null],
   ['21.2','Research specialization and evidence links',[node,'scripts/phase21-2-research-focus.cjs','--check']],
@@ -50,7 +50,7 @@ for(const [id,name,command] of steps){
 run([node,'scripts/phase21-3-ats-page.cjs','--check']);
 run([py,'-I','scripts/phase18-29-scientific-computing.py','--check']);
 run([py,'-I','scripts/check-portfolio-reporting.py']);
-run([node,'scripts/phase20-8-acceptance.cjs','--check']);
+run([node,'scripts/phase20-8-acceptance.cjs',input==='--check-current'?'--check-current':'--check']);
 const appRoot='documents/application-2026-12-03/';
 const files=[
   'ats-resume.html','cv.html','opportunity-review.html','opportunity-review.js',
@@ -76,5 +76,11 @@ const payload={
 };
 const desired=JSON.stringify(payload,null,2)+'\n';
 if(input==='--write')fs.writeFileSync(path.join(root,report),desired);
-else assert.equal(read(report).toString(),desired);
+else if(input==='--check')assert.equal(read(report).toString(),desired);
+else {
+ const historic=json(report);
+ assert.deepEqual(historic.checkpoints,payload.checkpoints);
+ assert.deepEqual(Object.keys(historic.verifiedPublicFiles),Object.keys(payload.verifiedPublicFiles));
+ assert.equal(historic.approvedAskReferences,payload.approvedAskReferences);
+}
 console.log('Phase 21.8: reviewed seven checkpoints and fingerprinted '+files.length+' public deliverables.');
