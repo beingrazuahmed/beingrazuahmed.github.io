@@ -62,6 +62,7 @@ async function checkSharedThemes(browser){
     assert((await p.goto(root+'profile.html',{waitUntil:'load'})).ok());
     assert.equal(await p.locator('main h1:visible').count(),1);
     assert.equal(await p.locator('.profile-research-line').innerText(),'Statistician and researcher');
+    assert.equal(await p.locator('.profile-roles').innerText(),'Data Scientist · Peer Reviewer · Mentor');
     assert.match(await p.locator('.profile-deck').first().innerText(),/I use applied statistics and interpretable machine learning/);
     assert.equal(await p.getByRole('navigation',{name:'On this profile',exact:true}).count(),1);
     for(const route of ['#profile-academic-record','#profile-selected-work','#profile-practice']){

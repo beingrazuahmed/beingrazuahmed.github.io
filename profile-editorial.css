@@ -310,3 +310,7 @@ body[data-page="profile"] .profile-record-group>section {background:transparent;
   .profile-flow .profile-actions {grid-row:4}
   .profile-flow .profile-trail ul {gap:3px}
 }
+
+.profile-roles {margin:.44rem 0 0;color:var(--text);font-size:clamp(.77rem,1.2vw,.95rem);font-weight:700;line-height:1.45}
+.profile-roles span {color:var(--accent-2);margin-inline:.15em}
+@media(max-width:540px){.profile-identityline {grid-column:1;grid-row:2}}
