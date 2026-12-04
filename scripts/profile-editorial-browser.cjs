@@ -61,8 +61,9 @@ async function checkSharedThemes(browser){
     p.on('pageerror',e=>errors.push(e.message));
     assert((await p.goto(root+'profile.html',{waitUntil:'load'})).ok());
     assert.equal(await p.locator('main h1:visible').count(),1);
-    assert.equal(await p.locator('.profile-research-line').innerText(),'Statistician and researcher');
-    assert.equal(await p.locator('.profile-roles').innerText(),'Data Scientist · Peer Reviewer · Mentor');
+    assert.deepEqual(await p.locator('.profile-role-list > li').allTextContents(),[
+      'Statistician','Researcher','Data Scientist','Peer Reviewer','Mentor'
+    ]);
     assert.match(await p.locator('.profile-deck').first().innerText(),/I use applied statistics and interpretable machine learning/);
     assert.equal(await p.getByRole('navigation',{name:'On this profile',exact:true}).count(),1);
     for(const route of ['#profile-academic-record','#profile-selected-work','#profile-practice']){
@@ -108,7 +109,13 @@ async function checkSharedThemes(browser){
     assert(!await p.locator('main .dossier-opening').count());
     assert.equal(await p.getByRole('link',{name:'Research specializations',exact:true}).count(),1);
     assert.equal(await p.getByRole('link',{name:'Academic CV',exact:true}).getAttribute('href'),'cv.html#academic-application-centre');
-    assert(await p.locator('.profile-portrait img').evaluate(async img=>{await img.decode();return img.naturalWidth===909;}));
+    const portrait=await p.locator('.profile-portrait img').evaluate(async img=>{
+     await img.decode();
+     return {source:[img.naturalWidth,img.naturalHeight],display:img.getBoundingClientRect().width};
+    });
+    assert.deepEqual(portrait.source,[909,1146]);
+    if(width===390)assert(portrait.display>=130,'the phone portrait must be visibly larger');
+    if(width===1440)assert(portrait.display>=305,'the desktop portrait must be visibly larger');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'overflow at '+width);
     assert(await p.getByRole('link',{name:'Academic CV',exact:true}).evaluate(a=>a.getBoundingClientRect().bottom<innerHeight),'CV not in first screen '+width);
     assert(await p.getByRole('link',{name:'Research specializations',exact:true}).evaluate(a=>a.getBoundingClientRect().bottom<innerHeight),'research not in first screen '+width);
