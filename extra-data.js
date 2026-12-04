@@ -1,5 +1,5 @@
 window.PORTFOLIO_EXTRA = {
-  lastUpdated: "3 December 2026",
+  lastUpdated: "4 December 2026",
   impactMetrics: [
     { label: "Google Scholar citations", value: 2, source: "Google Scholar", date: "15 September 2026" },
     { label: "ResearchGate citations", value: 5, source: "ResearchGate", date: "15 September 2026" },
@@ -22,6 +22,7 @@ window.PORTFOLIO_EXTRA = {
     ]
   },
   latestUpdates: [
+    { date: "4 Dec 2026", type: "Scholarly Service", title: "59 completed peer reviews — BSPC reaches 20", detail: "The portfolio records 59 completed invited peer reviews across five journals: PLOS ONE (25), Biomedical Signal Processing and Control (20), Engineering Applications of Artificial Intelligence (8), Array (5) and Data in Brief (1). The linked Elsevier Certificate of Reviewing confirms the BSPC total of 20.", href: "experience.html#editorial-peer-review", linkLabel: "Explore peer-review service and certificates" },
     { date: "1 Dec 2026", type: "Scholarly Service", title: "58 completed peer reviews — BSPC, EAAI and Array records expanded", detail: "The record reaches 58 completed invited peer reviews across five journals: PLOS ONE (25), Biomedical Signal Processing and Control (19), Engineering Applications of Artificial Intelligence (8), Array (5) and Data in Brief (1). The three Elsevier Certificates of Reviewing are linked in the journal-specific reviewer records and credential gallery.", href: "experience.html#editorial-peer-review", linkLabel: "View peer-review service and certificates" },
     { date: "28 Nov 2026", type: "Scholarly Service", title: "55 completed peer reviews — EAAI and Array records expanded", detail: "The record reaches 55 completed invited peer reviews across five journals: PLOS ONE (25), Biomedical Signal Processing and Control (18), Engineering Applications of Artificial Intelligence (7), Array (4) and Data in Brief (1). Updated Elsevier Certificates of Reviewing for EAAI and Array are linked in the journal-specific reviewer records and credential gallery.", href: "experience.html#editorial-peer-review", linkLabel: "View updated peer-review service and certificates" },
     {"date":"30 Nov 2026","type":"Research Infrastructure","title":"2026 year-to-date academic report introduced","detail":"Introduced a year-specific academic review with separate cumulative portfolio indicators, source-linked records, upcoming activities and a dated downloadable edition.","href":"dashboard-live.html#annual-academic-report","linkLabel":"Explore annual academic report"},

@@ -13,7 +13,7 @@ const origin='http://127.0.0.1:8765',screens=[['desktop',1440,900],['laptop',136
  await p.waitForFunction(page=>window.__MRA_PAGE_RENDERED__===page,expected,{timeout:20000});
  const c=p.locator('main .ci-shortcut'),s=p.locator('main #ssi-shortcut');
  await c.waitFor({state:'attached'});assert.equal(await c.count(),1);assert.equal(await c.locator('a').getAttribute('href'),'network.html#collaboration-intelligence');
- if(expected!=='publications'){await s.waitFor({state:'attached'});assert.equal(await s.count(),1);assert.equal(await s.locator('a').getAttribute('href'),'experience.html#scholarly-service-intelligence');assert.match(await s.innerText(),/58 completed reviews/);}
+ if(expected!=='publications'){await s.waitFor({state:'attached'});assert.equal(await s.count(),1);assert.equal(await s.locator('a').getAttribute('href'),'experience.html#scholarly-service-intelligence');assert.match(await s.innerText(),/59 completed reviews/);}
  else assert.equal(await s.count(),0);
  const before=await p.locator('main').evaluate(e=>({links:[...e.querySelectorAll('a[href]')].map(a=>[a.getAttribute('href'),a.innerText]),heading:e.querySelector('h1')?.innerText}));
  // Repeated lifecycle events are deliberately injected; no duplicate shortcuts or links.
