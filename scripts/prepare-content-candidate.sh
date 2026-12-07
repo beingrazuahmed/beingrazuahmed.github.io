@@ -18,6 +18,8 @@ if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
   exit 1
 fi
 outputs=(index.html publications.html dashboard-live.html network.html v2-app.network.optimized.js optimized-assets-manifest.json critical-css-manifest.json critical-home.css critical-publications.css critical-dashboard.css v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js v2-home-data.optimized.js v2.benchmark.optimized.css v2-extra.benchmark.optimized.css v2.home.benchmark.optimized.css v2-extra.home.benchmark.optimized.css v2.publications.benchmark.optimized.css v2-extra.publications.benchmark.optimized.css v2.dashboard.benchmark.optimized.css v2-extra.dashboard.benchmark.optimized.css)
+mapfile -d '' -t consumers < <(node scripts/refresh-content-versions.cjs --list)
+outputs+=("${consumers[@]}")
 bash scripts/regenerate-content-release.sh
 node scripts/check-owner-citations.cjs
 while IFS= read -r -d '' file; do

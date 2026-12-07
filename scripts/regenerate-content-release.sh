@@ -9,6 +9,7 @@ if ! [[ "$port" =~ ^[0-9]+$ ]] || (( port < 1024 || port > 65535 )); then
   exit 1
 fi
 export PORTFOLIO_RENDERER_CANDIDATE=1
+node scripts/refresh-content-versions.cjs
 node scripts/prepare-renderer-release.cjs
 node scripts/check-optimized-assets.cjs --required
 log="$(mktemp)"

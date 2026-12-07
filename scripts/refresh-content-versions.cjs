@@ -1,0 +1,21 @@
+#!/usr/bin/env node
+'use strict';
+// Refresh only local canonical JavaScript references, leaving optimized delivery
+// hashes to the existing renderer build. Include nested tracked public HTML.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..');
+const names=['data.js','extra-data.js','v2-data.js','v2-app.js','script.js','profile-professional.js'];
+const versions=Object.fromEntries(names.map(name=>[name,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,name))).digest('hex').slice(0,12)]));
+const pattern=/(src=["'](?:\.\.\/)*((?:data|extra-data|v2-data|v2-app|script|profile-professional)\.js))(?:\?v=[^"']*)?(["'])/g;
+const files=execFileSync('git',['ls-files','-z','--','*.html'],{cwd:root,encoding:'utf8'}).split('\0').filter(name=>name&&!/^(?:quality-artifacts|documents)\//.test(name));
+const listOnly=process.argv.includes('--list');
+let count=0;
+for(const name of files){
+ const file=path.join(root,name),before=fs.readFileSync(file,'utf8');
+ pattern.lastIndex=0;
+ if(!pattern.test(before))continue;
+ if(listOnly){process.stdout.write(name+'\0');continue;}
+ const after=before.replace(pattern,(_,prefix,asset,quote)=>prefix+'?v='+versions[asset]+quote);
+ if(after!==before){fs.writeFileSync(file,after);count++;}
+}
+if(!listOnly)console.log('Refreshed canonical asset versions in '+count+' HTML consumers.');

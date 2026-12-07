@@ -10,12 +10,15 @@ on:
       - 'extra-data.js'
       - 'coursework-data.js'
       - 'v2-data.js'
-      - 'publications.html'
+      - '**.html'
+      - 'scripts/production-browser.cjs'
+      - 'assets/recognition/*-reviewing-certificate-2026.pdf'
       - 'scripts/check-owner-citations.cjs'
       - '.github/workflows/prepare-content-candidate.yml'
       - '.github/workflows/content-release-safety.yml'
       - 'scripts/prepare-content-candidate.sh'
       - 'scripts/regenerate-content-release.sh'
+      - 'scripts/refresh-content-versions.cjs'
   workflow_dispatch:
 permissions:
   contents: read
