@@ -6,7 +6,7 @@
   const publicationLinks = {
     'ai-employment': {
       primary: [{ label: 'DOI', url: 'https://doi.org/10.3329/ijss.v26i2.95596' }, { label: 'IJSS', url: 'https://www.ru.ac.bd/stat/ijss/' }],
-      discovery: [{ label: 'Google Scholar', url: 'https://scholar.google.com/scholar?q=Perceptions%20of%20Artificial%20Intelligence%20and%20Its%20Implications%20for%20Employment%20in%20Bangladesh', identifier: 'Exact-title search; not verified indexing' }],
+      discovery: [{ label: 'SciProfiles', url: 'https://sciprofiles.com/profile/4128960/publications', identifier: 'Author-reported listing · researcher publications page; dedicated article record not independently verified' }, { label: 'Google Scholar', url: 'https://scholar.google.com/scholar?q=Perceptions%20of%20Artificial%20Intelligence%20and%20Its%20Implications%20for%20Employment%20in%20Bangladesh', identifier: 'Exact-title search; not verified indexing' }],
       social: [{ label: 'ResearchGate', url: 'https://www.researchgate.net/publication/418885486_Perceptions_of_Artificial_Intelligence_and_Its_Implications_for_Employment_in_Bangladesh', identifier: 'ResearchGate publication record · 418885486' }]
     },
     'dengue-forecast': {
@@ -2731,6 +2731,7 @@
       links: [
         { label: 'Published Article (DOI)', url: 'https://doi.org/10.3329/ijss.v26i2.95596' },
         { label: 'ResearchGate', url: 'https://www.researchgate.net/publication/418885486_Perceptions_of_Artificial_Intelligence_and_Its_Implications_for_Employment_in_Bangladesh' },
+        { label: 'SciProfiles (author profile)', url: 'https://sciprofiles.com/profile/4128960/publications' },
         { label: 'Official Journal Website', url: 'https://www.ru.ac.bd/stat/ijss/' },
         { label: 'BanglaJOL Host Page', url: 'https://www.banglajol.info/index.php/ijss' }
       ],
