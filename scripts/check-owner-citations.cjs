@@ -268,6 +268,7 @@ async function main(){
     const links=discovery[id].discovery.filter(l=>l.label==='Scilit');
     assert.equal(links.length,1,id+' must have exactly one Scilit article link');
     assert.equal(links[0].url,url,id+' Scilit record must match supplied article URL');
+    assert.equal(discovery[id].discovery.filter(l=>l.label==='SciProfiles').length,1,id+' must have one SciProfiles discovery link');
   }
   assert(app.includes("record.ongoing===false?'Completed':'Ongoing'"),
     'Completed DIB review must be labelled accurately');
