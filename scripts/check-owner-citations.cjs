@@ -111,6 +111,10 @@ async function main(){
   assert.equal(heartManuscript.submittedDate,'2 November 2026','Preserve the original submission date');
   assert.equal(heartManuscript.role,'Second Author');
   assert(heartManuscript.highlight.includes('7 November 2026'),'The editorial status date must be shown');
+  const icps=(dataContext.window.PORTFOLIO_DATA.upcomingConferenceSubmissions||[]).filter(p=>p.event==='ICPS 2026');
+  assert.equal(icps.length,2);
+  for(const [id,file] of Object.entries({'238':'assets/academic/conferences/icps-2026/presentations/icps-2026-heart-disease-presentation.pdf','454':'assets/academic/conferences/icps-2026/presentations/icps-2026-sentiment-fusion-presentation.pdf'})){const paper=icps.find(p=>p.paperId===id);assert.equal(paper.presentationPdf,file);assert(fs.existsSync(file),'Uploaded presentation PDF must exist: '+file);assert(fs.readFileSync(file).subarray(0,5).toString()==='%PDF-','Expected PDF signature: '+file);assert.equal(paper.status,'Accepted for Oral Presentation');assert(paper.note.includes('presentation has not yet taken place'));}
+  assert(text('v2-app.js').includes('prepared presentation decks'),'Upcoming conference must preview prepared decks');
   const icrast=(dataContext.window.PORTFOLIO_DATA.conferences||[]).find(c=>c.id==='icrast-2025');
   assert(icrast,'ICRAST 2025 conference record must exist');
   assert.equal(icrast.papers.find(p=>p.paperId==='440').relatedOutputId,'ai-employment');

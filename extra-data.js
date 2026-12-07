@@ -1,5 +1,5 @@
 window.PORTFOLIO_EXTRA = {
-  lastUpdated: "7 December 2026",
+  lastUpdated: "8 December 2026",
   impactMetrics: [
     { label: "Google Scholar citations", value: 2, source: "Google Scholar", date: "15 September 2026" },
     { label: "ResearchGate citations", value: 5, source: "ResearchGate", date: "15 September 2026" },
@@ -22,6 +22,7 @@ window.PORTFOLIO_EXTRA = {
     ]
   },
   latestUpdates: [
+    { date: "8 Dec 2026", type: "Conference", title: "ICPS 2026 presentation decks", detail: "Prepared PDFs for accepted oral abstracts 238 (heart disease) and 454 (sentiment fusion) are connected to the conference record. Presentation delivery remains pending.", href: "conferences.html#conference-upcoming-icps-2026", linkLabel: "View presentation decks" },
     { date: "7 Dec 2026", type: "Research Discovery", title: "SciProfiles connections across all five journal articles", detail: "The author-provided SciProfiles Publications screenshot displays AI employment, dengue forecasting, Data in Brief and FastICA with blue verification badges. The CKD exact-title search link is retained; the CKD listing itself is not visible in the screenshot. Profile and search links are discovery references, not separate publications or citation claims.", href: "https://sciprofiles.com/profile/4128960", linkLabel: "Explore SciProfiles publications" },
     { date: "7 Dec 2026", type: "Research Discovery", title: "Scilit article links connected across all five journal publications", detail: "The author supplied article-specific Scilit links for AI employment, CKD, FastICA and the Data in Brief article. The existing dengue forecasting record is retained. These are discovery links for the same articles, not additional publications or citations.", href: "publications.html?status=published", linkLabel: "Explore published articles and discovery links" },
     { date: "7 Dec 2026", type: "Research Discovery", title: "AI-employment article — SciProfiles discovery link", detail: "The author-provided screenshot displays the IJSS article in the SciProfiles Publications tab. The link opens the researcher profile; a dedicated article URL has not been independently verified. This is not a new publication, citation, or indexing claim.", href: "https://sciprofiles.com/profile/4128960", linkLabel: "View SciProfiles publications" },
