@@ -21,8 +21,8 @@
       <div class="compact-output-top"><span class="compact-output-status">${a(i.status||i.bucket||"Research")}</span><span class="compact-output-arrow" aria-hidden="true">\u2197</span></div>
       <h4>${a(i.title||"Untitled research output")}</h4>
       <p>${a(i.journal||i.venue||"")}${i.bucket==="under-review"&&i.publisher?` <span class="compact-output-publisher">\xB7 ${a(i.publisher)}</span>`:""}</p>
-    </a>`}function se(i){const M=String(i||"").match(/(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{4})/);if(!M)return 0;const z=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"].indexOf(M[2].slice(0,3).toLowerCase());return z<0?0:Date.UTC(Number(M[3]),z,Number(M[1]))}function re(){return[...I.latestUpdates||[]].sort((i,M)=>se(M.date)-se(i.date))}function de(i){const M=function(H){const T=String(H.type||"").toLowerCase();return T.includes("scholarly service")||T.includes("peer review")?"Scholarly Service":T.includes("conference")?"Conferences":T.includes("media coverage")?"Media Coverage":T.includes("publication")?"Publications":T.includes("dataset")?"Datasets":T.includes("manuscript")||T.includes("submission")?"Manuscripts":"Other Updates"}(i),z=[i.date,i.title||i.label].join("-").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");return`<article class="timeline-item activity-entry" id="activity-${a(z)}" data-activity-category="${a(M)}">
-      <div class="activity-entry-top"><strong class="activity-date">${a(i.date||"")}</strong><span class="badge activity-tag">${a(i.type||"Research milestone")}</span></div>
+    </a>`}function se(i){const M=String(i||"").match(/(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{4})/);if(!M)return 0;const z=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"].indexOf(M[2].slice(0,3).toLowerCase());return z<0?0:Date.UTC(Number(M[3]),z,Number(M[1]))}function re(){return[...I.latestUpdates||[]].sort((i,M)=>se(M.date)-se(i.date))}function de(i){const M=function(H){const T=String(H.type||"").toLowerCase();return T.includes("scholarly service")||T.includes("peer review")?"Scholarly Service":T.includes("conference")?"Conferences":T.includes("media coverage")?"Media Coverage":T.includes("publication")?"Publications":T.includes("dataset")?"Datasets":T.includes("manuscript")||T.includes("submission")?"Manuscripts":"Other Updates"}(i),z=[i.date,i.title||i.label].join("-").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");return`<article class="activity-entry milestone-card" id="activity-${a(z)}" data-activity-category="${a(M)}">
+      <div class="milestone-meta"><span class="milestone-category">${a(M)}</span><time>${a(i.date||"")}</time></div>
       <h3>${a(i.title||i.label||"Research update")}</h3>
       <p>${a(i.detail||i.description||"")}</p>
       ${i.href?`<a class="timeline-milestone-link" href="${a(i.href)}">${a(i.linkLabel||"View related record")} <span aria-hidden="true">\u2192</span></a>`:""}
@@ -323,8 +323,8 @@
     </div></section>
 
     <section class="section alt"><div class="container">
-      ${W("Latest activity","Recent research updates","Recent public milestones across publications, submissions, conferences and research development.")}
-      <div class="timeline">${re().slice(0,6).map(de).join("")}</div><div class="section-action"><a class="section-text-link" href="latest-activity.html">View all ${re().length} activities \u2192</a></div>
+      ${W("Latest activity","Academic highlights","Selected publications, research achievements and scholarly contributions.")}
+      <div class="milestone-grid milestone-home-grid">${re().slice(0,3).map(de).join("")}</div><div class="section-action"><a class="section-text-link" href="latest-activity.html">View all ${re().length} activities \u2192</a></div>
     </div></section>
 
     <section class="section"><div class="container">

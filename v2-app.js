@@ -886,13 +886,13 @@
     if(type.includes('conference'))return 'Conferences';
     if(type.includes('media coverage'))return 'Media Coverage';
     if(type.includes('publication'))return 'Publications';
-    if(type.includes('dataset'))return 'Datasets';
+    if(type.includes('dataset')||type.includes('research data'))return 'Datasets';
     if(type.includes('manuscript')||type.includes('submission'))return 'Manuscripts';
     return 'Other Updates';
   }
   function activityDateValue(label){
     const match=String(label||'').match(/(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{4})/);
-    if(!match)return 0;
+    if(!match)return /^\d{4}$/.test(String(label||''))?Date.UTC(Number(label),0,1):0;
     const months=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
     const month=months.indexOf(match[2].slice(0,3).toLowerCase());
     return month<0?0:Date.UTC(Number(match[3]),month,Number(match[1]));
@@ -900,11 +900,11 @@
   function activityFeed(){
     return [...(D.latestUpdates||[])].sort((a,b)=>activityDateValue(b.date)-activityDateValue(a.date));
   }
-  function activityCard(item){
+  function activityCard(item,featured=false){
     const kind=activityCategory(item);
     const slug=[item.date,item.title||item.label].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-    return `<article class="timeline-item activity-entry" id="activity-${esc(slug)}" data-activity-category="${esc(kind)}">
-      <div class="activity-entry-top"><strong class="activity-date">${esc(item.date||'')}</strong><span class="badge activity-tag">${esc(item.type||'Research milestone')}</span></div>
+    return `<article class="activity-entry milestone-card${featured?' milestone-featured':''}" id="activity-${esc(slug)}" data-activity-category="${esc(kind)}">
+      <div class="milestone-meta"><span class="milestone-category">${esc(kind)}</span><time>${esc(item.date||'')}</time></div>
       <h3>${esc(item.title||item.label||'Research update')}</h3>
       <p>${esc(item.detail||item.description||'')}</p>
       ${item.href?`<a class="timeline-milestone-link" href="${esc(item.href)}">${esc(item.linkLabel||'View related record')} <span aria-hidden="true">→</span></a>`:''}
@@ -944,29 +944,20 @@
     const updates=activityFeed();
     const kinds=['Publications','Media Coverage','Manuscripts','Conferences','Datasets','Scholarly Service','Other Updates'];
     const categories=[['All Activities',updates.length],...kinds.map(name=>[name,updates.filter(x=>activityCategory(x)===name).length]).filter(x=>x[1]>0)];
-    const years=updates.map(x=>Number(String(x.date||'').match(/\d{4}/)?.[0]||0)).filter(Boolean);
-    const yearRange=years.length?(Math.min(...years)===Math.max(...years)?String(years[0]):Math.min(...years)+'–'+Math.max(...years)):'—';
-    return `${pageHero('Latest Activity','A curated timeline of substantive research and academic milestones, publications, conferences, datasets and scholarly service.')}
-    ${peerReviewMilestoneCard()}
-    <section class="section activity-directory"><div class="container">
-      ${sectionHead('Research milestones','Recent research updates','Browse selected academic milestones; the homepage highlights the latest six.')}
-      <div class="activity-overview">
-        <div><strong>${updates.length}</strong><span>Recorded milestones</span></div>
-        <div><strong>${categories.length-1}</strong><span>Activity categories</span></div>
-        <div><strong>${yearRange}</strong><span>Current archive coverage</span></div>
-      </div>
-      <div class="activity-controls">
-        <div class="search-wrap activity-search-wrap"><label class="activity-search-label" for="activitySearch">Search activity history</label><input type="search" class="search-input" id="activitySearch" placeholder="Search milestone, conference, journal or date…" autocomplete="off"></div>
-        <div class="activity-filter-list" role="group" aria-label="Filter activities by category">
-          ${categories.map(([name,count])=>`<button type="button" class="activity-filter${name==='All Activities'?' is-active':''}" data-activity-filter="${esc(name)}" aria-pressed="${name==='All Activities'?'true':'false'}">${esc(name)} <span>${count}</span></button>`).join('')}
-        </div>
-        <div class="activity-results-row"><p id="activityCount" aria-live="polite">Showing all ${updates.length} milestones</p><button type="button" class="activity-clear" id="activityReset">Clear filters</button></div>
-      </div>
-      <div class="timeline activity-timeline" id="activityTimeline">${updates.map(activityCard).join('')}</div>
+    const published=(D.outputs||[]).filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length;
+    const reviews=(D.service||[]).reduce((n,x)=>n+Number(x.reviews||0),0);
+    const conferenceCount=(D.upcomingConferenceSubmissions||[]).filter(p=>/accepted for oral presentation/i.test(String(p.decisionStatus||p.status||''))).length;
+    const featured=updates.find(x=>activityCategory(x)==='Publications');
+    const cards=featured?[featured,...updates.filter(x=>x!==featured)]:updates;
+    return `${pageHero('Latest Activity','Selected research achievements, scholarly contributions and academic milestones.')}
+    <section class="section milestone-showcase"><div class="container">
+      <div class="milestone-intro"><div><span class="section-kicker">Research in progress and impact</span><h2>Academic highlights</h2><p>Publications, scientific dissemination and contributions to the research community.</p></div><div class="milestone-impact"><a href="publications.html?status=published"><strong>${published}</strong><span>Journal articles</span></a><a href="experience.html#editorial-peer-review"><strong>${reviews}</strong><span>Peer reviews</span></a><a href="conferences.html#conference-upcoming-icps-2026"><strong>${conferenceCount}</strong><span>Accepted oral abstracts</span></a></div></div>
+      <div class="milestone-toolbar"><div class="activity-filter-list" role="group" aria-label="Filter milestones by category">${categories.map(([name,count])=>`<button type="button" class="activity-filter${name==='All Activities'?' is-active':''}" data-activity-filter="${esc(name)}" aria-pressed="${name==='All Activities'?'true':'false'}">${esc(name==='All Activities'?'All milestones':name)}</button>`).join('')}</div><div class="milestone-search"><label class="activity-search-label" for="activitySearch">Search milestones</label><input type="search" class="search-input" id="activitySearch" placeholder="Search milestones…" autocomplete="off"></div></div>
+      <div class="activity-results-row milestone-results"><p id="activityCount" aria-live="polite">Showing ${updates.length} milestones</p><button type="button" class="activity-clear" id="activityReset">Clear filters</button></div>
+      <div class="activity-timeline milestone-grid" id="activityTimeline">${cards.map(item=>activityCard(item,item===featured)).join('')}</div>
       <p class="activity-empty" id="activityEmpty" hidden>No matching milestones. Try another keyword or category.</p>
-      <div class="activity-bottom-link"><a class="section-text-link" href="#academic-record-timeline">Explore academic record timeline ↓</a></div>
-    </div></section>
-    ${academicRecordTimeline()}`;
+      <details class="milestone-archive"><summary>Explore the complete academic record <span aria-hidden="true">+</span></summary><div>${academicRecordTimeline()}</div></details>
+    </div></section>`;
   }
 
   function academicIdentityCards(){
@@ -1159,8 +1150,8 @@
     </div></section>
 
     <section class="section alt"><div class="container">
-      ${sectionHead('Latest activity','Recent research updates','Recent public milestones across publications, submissions, conferences and research development.')}
-      <div class="timeline">${activityFeed().slice(0,6).map(activityCard).join('')}</div><div class="section-action"><a class="section-text-link" href="latest-activity.html">View all ${activityFeed().length} activities →</a></div>
+      ${sectionHead('Latest activity','Academic highlights','Selected publications, research achievements and scholarly contributions.')}
+      <div class="milestone-grid milestone-home-grid">${activityFeed().slice(0,3).map(item=>activityCard(item)).join('')}</div><div class="section-action"><a class="section-text-link" href="latest-activity.html">View all ${activityFeed().length} activities →</a></div>
     </div></section>
 
     <section class="section"><div class="container">
@@ -2337,7 +2328,7 @@
                 ${paper.correspondingAuthor?`<p class="conference-submission-correspondence"><strong>Corresponding author:</strong> ${esc(paper.correspondingAuthor)}${paper.correspondingEmail?` · <a href="mailto:${esc(paper.correspondingEmail)}">${esc(paper.correspondingEmail)}</a>`:''}</p>`:''}
                 ${paper.submittedDate?`<p class="conference-submission-paper-date"><strong>Submitted:</strong> ${esc(paper.submittedDate)}</p>`:''}
                 <p class="conference-submission-paper-note">${esc(paper.note||'Abstract status to be confirmed.')}</p>
-                ${paper.presentationHref?`<div class="conference-group-actions"><a class="btn small ghost" href="${esc(paper.presentationHref)}" target="_blank" rel="noopener noreferrer" aria-label="Open presentation PDF for Paper ${esc(paper.paperId||'')}">Presentation PDF ↗</a></div>`:''}
+                ${paper.presentationHref?`<div class="icps-deck-preview"><div class="icps-deck-head"><div><span class="section-kicker">Presentation deck · Paper ${esc(paper.paperId||'')}</span><h5>Research presentation</h5></div><a class="btn small ghost" href="${esc(paper.presentationHref)}" target="_blank" rel="noopener noreferrer" aria-label="Open full presentation PDF for Paper ${esc(paper.paperId||'')}">Open presentation ↗</a></div><div class="efast-presentation-frame-wrap icps-deck-frame"><object class="efast-presentation-frame" data="${esc(paper.presentationHref)}#page=1&view=FitH" type="application/pdf" aria-label="Presentation preview for Paper ${esc(paper.paperId||'')}"><div class="icps-deck-fallback"><strong>Presentation PDF</strong><p>Open the full deck if your browser does not support embedded PDF viewing.</p><a class="btn small" href="${esc(paper.presentationHref)}" target="_blank" rel="noopener noreferrer">View PDF ↗</a></div></object></div><p class="icps-deck-caption">Prepared presentation deck · Accepted for oral presentation</p></div>`:''}
               </section>`).join('')}
             </div>
             ${submission.flyerAsset?`<section class="conference-submission-flyer" aria-label="Official conference flyer">
