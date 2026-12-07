@@ -242,14 +242,16 @@ async function main(){
   const eaaiGallery=allGallery.find(g=>g.id==='eaai-reviewing-certificate-2026');
   assert(arrayGallery?.verified && /five completed manuscript reviews/.test(arrayGallery.caption));
   assert(eaaiGallery?.verified && /eight completed manuscript reviews/.test(eaaiGallery.caption));
-  assert((extra.latestUpdates||[])[0]?.title?.includes('59 completed peer reviews'));
+  assert((extra.latestUpdates||[]).some(item=>item.title?.includes('59 completed peer reviews')),'Retain the 59-review milestone in activity history');
+  assert((extra.latestUpdates||[]).some(item=>item.title?.includes('AI')&&/publish/i.test(item.title)),'Published AI article must appear in activity history');
   const reviewFolder='assets/academic/journals/data-in-brief/README.md';
   assert(fs.existsSync(reviewFolder) && text(reviewFolder).includes('3 November 2026'));
     for(const [id,doi] of [
     ['fastica','10.1002/eng2.70575'],
     ['ckd','10.3329/ijss.v25i2.85732'],
     ['dib','10.1016/j.dib.2026.113262'],
-    ['dengue-forecast','10.1186/s12889-026-30204-3']
+    ['dengue-forecast','10.1186/s12889-026-30204-3'],
+    ['ai-employment','10.3329/ijss.v26i2.95596']
   ]){
     const p=pubs.find(x=>x.id===id);
     assert(p&&p.citationAPA&&p.citationIEEE,`Missing canonical published citations for ${id}`);
