@@ -113,6 +113,8 @@ async function main(){
   assert(heartManuscript.highlight.includes('7 November 2026'),'The editorial status date must be shown');
   const icrast=(dataContext.window.PORTFOLIO_DATA.conferences||[]).find(c=>c.id==='icrast-2025');
   assert(icrast,'ICRAST 2025 conference record must exist');
+  assert.equal(icrast.papers.find(p=>p.paperId==='440').relatedOutputId,'ai-employment');
+  assert(!icrast.papers.find(p=>p.paperId==='461').relatedOutputId,'Separate ICRAST contribution must not inherit the AI article link');
   assert.equal(icrast.eventLogo,'assets/academic/conferences/icrast-2025-faculty-science-logo-original.jpeg','Preserve the existing ICRAST logo');
   assert.equal(icrast.hostLogo,'assets/academic/journals/ijss/ru-logo.webp','Display RU logo beside ICRAST logo');
   assert(fs.existsSync(icrast.eventLogo)&&fs.existsSync(icrast.hostLogo),'Both conference logos must exist');

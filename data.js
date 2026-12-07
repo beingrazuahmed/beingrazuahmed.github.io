@@ -580,7 +580,7 @@ window.PORTFOLIO_DATA = {
       url: "https://csa.ru.ac.bd/science/conf2nd/", flyerUrl: "https://www.ru.ac.bd/wp-content/uploads/2025/08/CFP.pdf", flyerLabel: "Official call for papers / conference flyer",
       papers: [
         {
-          paperId: "440",
+          paperId: "440", relatedOutputId: "ai-employment",
           title: "Measuring Attitudes toward AI’s Impact on the Job Market in Bangladesh: A Study at Pabna University of Science and Technology",
           authors: "Md. Razu Ahmed, Md. Abdur Rakib, Abu Bakar Shiddik, Md. Shamim Reza",
           page: "p. 120", presentation: "Oral Presentation", role: "Presenting Author", presentedBy: "Md. Razu Ahmed",

@@ -1377,6 +1377,12 @@
     </section>`;
   }
 
+  function conferenceJournalProgression(id,compact=false){
+    const p=(D.outputs||[]).find(x=>x.id===id&&x.bucket==='published');
+    if(!p)return '';
+    return `<section class="journal-progression" aria-label="Related published journal article"><div class="section-kicker">Research progression · Published journal article</div><p><strong>${esc(p.title)}</strong></p><p>${esc(p.venue||p.journal||'')} · ${esc(p.role||'')} · Published online ${esc(p.publishedDate||'')}</p><p>The conference abstract and subsequent journal article are distinct records of the same research progression.</p>${compact?'':`<div class="link-row publication-link-row" role="group" aria-label="Related journal publication links">${publicationBrandLinks(D.publicationLinks?.[id]||{})}</div>`}<div class="link-row"><a href="publications.html#output-${esc(id)}">Full journal record ↗</a> · <a href="academic.html#academic-fieldwork">Statistical Field Survey ↗</a> · <a href="projects.html#field-survey-project">Research project ↗</a></div>${compact?'':`<details class="citation-details"><summary>Journal article · APA & IEEE citation</summary>${dualAcademicCitation(p.citationAPA,p.citationIEEE)}</details>`}</section>`;
+  }
+
   function fieldSurveyCard(){
     const f=D.fieldSurvey||{}, c=f.conference||{};
     const academicCitationMode=page==='academic';
@@ -2384,6 +2390,7 @@
                 ${p.presentedBy?`<p class="conference-presented-by"><strong>Presented by:</strong> ${esc(p.presentedBy)}</p>`:''}
                 ${(p.evidence||[]).length?`<div class="conference-paper-evidence-links">${p.evidence.map(conferenceEvidenceItem).join('')}${p.evidence.filter(ev=>ev.galleryHref&&!(/certificate/i.test(String(ev.type||''))&&ev.asset&&ev.href&&ev.asset!==ev.href)).map(ev=>`<a class="is-gallery-link" href="${esc(ev.galleryHref)}">Gallery evidence →</a>`).join('')}${p.evidence.filter(ev=>ev.officialHref).map(ev=>`<a class="is-official-link" href="${esc(ev.officialHref)}" target="_blank" rel="noopener noreferrer">Official source ↗</a>`).join('')}</div>`:''}
                 ${p.citation&&p.citationIEEE?`<details class="citation-details conference-list-citation"><summary>APA & IEEE citation</summary>${dualAcademicCitation(p.citation,p.citationIEEE)}</details>`:''}
+                ${p.relatedOutputId?conferenceJournalProgression(p.relatedOutputId):''}
               </article>`).join('')}
             </div>
             ${g.id==='efast-2026'?`<section class='efast-presentation-showcase' aria-label='EFAST 2026 presentation highlights'>
@@ -2493,14 +2500,14 @@
             </section>`:''}
                         ${g.id==='icrast-2025'?`<section class='icrast-presentation-showcase' aria-label='ICRAST 2025 presentation highlights'>
               <div class='icrast-presentation-showcase-head'>
-                <div><div class='section-kicker'>Presentation highlight</div><h4>ICRAST 2025 Research Presentation</h4><p>Paper 440 is previewed directly from the uploaded presentation PDF, with its proceedings and certificate linked alongside the co-authored Paper 461 contribution.</p></div>
+                <div><div class='section-kicker'>Presentation highlight</div><h4>ICRAST 2025 Research Presentation</h4><p>Paper 440 is previewed directly from the original presentation PDF and connected to its subsequent published IJSS journal article. Its proceedings and certificate remain distinct from the co-authored Paper 461 contribution.</p></div>
                 <span class='paper-id-chip'>2 conference contributions</span>
               </div>
               <div class='icrast-presentation-grid'>
                 <article class='icrast-presentation-card is-featured'>
                   <div class='icrast-presentation-card-head'><div><span class='paper-id-chip'>Paper ID 440</span><span class='badge'>Oral Presentation</span><span class='badge'>Presenting Author</span></div><strong>Featured presentation</strong></div>
                   <div class='icrast-presentation-frame-wrap'><object class='icrast-presentation-frame' data='assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-440-presentation.pdf#page=1&view=FitH' type='application/pdf' aria-label='Preview of ICRAST 2025 Paper 440 presentation'><a href='assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-440-presentation.pdf' target='_blank' rel='noopener noreferrer'>Open Paper 440 presentation PDF ↗</a></object></div>
-                  <div class='icrast-presentation-card-body'><h5>Measuring Attitudes toward AI’s Impact on the Job Market in Bangladesh: A Study at Pabna University of Science and Technology</h5><p><strong>Md. Razu Ahmed</strong>, Md. Abdur Rakib, Abu Bakar Shiddik, Md. Shamim Reza · p. 120</p><div class='icrast-presentation-actions'><a class='btn small' href='assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-440-presentation.pdf' target='_blank' rel='noopener noreferrer'>Open Presentation ↗</a><a class='btn small ghost' href='assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-440-proceedings.pdf' target='_blank' rel='noopener noreferrer'>Proceedings ↗</a><a class='btn small ghost' href='assets/academic/conferences/icrast-2025/icrast-2025-paper-440-certificate.pdf' target='_blank' rel='noopener noreferrer'>Certificate ↗</a><a class='btn small ghost' href='assets/academic/conferences/icrast-2025/icrast-2025-paper-440-certificate-handover.jpg' target='_blank' rel='noopener noreferrer'>Handover Photo ↗</a></div></div>
+                  <div class='icrast-presentation-card-body'><h5>Measuring Attitudes toward AI’s Impact on the Job Market in Bangladesh: A Study at Pabna University of Science and Technology</h5><p><strong>Md. Razu Ahmed</strong>, Md. Abdur Rakib, Abu Bakar Shiddik, Md. Shamim Reza · p. 120</p><div class='icrast-presentation-actions'><a class='btn small' href='assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-440-presentation.pdf' target='_blank' rel='noopener noreferrer'>Open Presentation ↗</a><a class='btn small ghost' href='assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-440-proceedings.pdf' target='_blank' rel='noopener noreferrer'>Proceedings ↗</a><a class='btn small ghost' href='assets/academic/conferences/icrast-2025/icrast-2025-paper-440-certificate.pdf' target='_blank' rel='noopener noreferrer'>Certificate ↗</a><a class='btn small ghost' href='assets/academic/conferences/icrast-2025/icrast-2025-paper-440-certificate-handover.jpg' target='_blank' rel='noopener noreferrer'>Handover Photo ↗</a></div>${conferenceJournalProgression('ai-employment',true)}</div>
                 </article>
                 <article class='icrast-presentation-card'>
                   <div class='icrast-presentation-card-head'><div><span class='paper-id-chip'>Paper ID 461</span><span class='badge'>Oral Presentation</span><span class='badge'>Co-author</span></div><strong>Co-authored contribution</strong></div>
