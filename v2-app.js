@@ -2337,6 +2337,7 @@
                 ${paper.correspondingAuthor?`<p class="conference-submission-correspondence"><strong>Corresponding author:</strong> ${esc(paper.correspondingAuthor)}${paper.correspondingEmail?` · <a href="mailto:${esc(paper.correspondingEmail)}">${esc(paper.correspondingEmail)}</a>`:''}</p>`:''}
                 ${paper.submittedDate?`<p class="conference-submission-paper-date"><strong>Submitted:</strong> ${esc(paper.submittedDate)}</p>`:''}
                 <p class="conference-submission-paper-note">${esc(paper.note||'Abstract status to be confirmed.')}</p>
+                ${paper.presentationHref?`<div class="conference-group-actions"><a class="btn small ghost" href="${esc(paper.presentationHref)}" target="_blank" rel="noopener noreferrer" aria-label="Open presentation PDF for Paper ${esc(paper.paperId||'')}">Presentation PDF ↗</a></div>`:''}
               </section>`).join('')}
             </div>
             ${submission.flyerAsset?`<section class="conference-submission-flyer" aria-label="Official conference flyer">
