@@ -443,6 +443,9 @@ async function main(){
     'Field survey heading must use the final official published article title');
   assert(/<link\b[^>]*href="field-survey-project\.css\?v=[\w-]+"[^>]*>/.test(projects),
     'Field survey stylesheet must be loaded with a cache version');
+  assert(!app.includes('progressed to an oral conference presentation and an accepted journal article.'),'Fieldwork summary must reflect publication');
+  assert(app.includes('Field survey journal publication links'),'Field survey must expose canonical publication links');
+  assert(app.includes("publishedProjectCitationPanel('ai-employment')"),'Field survey project must include journal citations');
   const surveyCss=text('field-survey-project.css');
   assert(/\.survey-project-head h2\s*\{[^}]*font-size:clamp\(/.test(surveyCss),
     'Field survey heading must retain its responsive typography');

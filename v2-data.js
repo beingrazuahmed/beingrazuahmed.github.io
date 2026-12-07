@@ -2707,7 +2707,10 @@
     article: {
       title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh',
       status: 'Published',
+      role: 'First Author',
+      receivedDate: '28 February 2026',
       acceptedDate: '2 September 2026',
+      productionDate: '30 November 2026',
       publishedDate: '6 December 2026',
       issue: 'Volume 26, Issue 2 · November 2026 · pp. 133–152',
       doi: 'https://doi.org/10.3329/ijss.v26i2.95596',
@@ -2731,7 +2734,7 @@
       links: [
         { label: 'Published Article (DOI)', url: 'https://doi.org/10.3329/ijss.v26i2.95596' },
         { label: 'ResearchGate', url: 'https://www.researchgate.net/publication/418885486_Perceptions_of_Artificial_Intelligence_and_Its_Implications_for_Employment_in_Bangladesh' },
-        { label: 'SciProfiles (author profile)', url: 'https://sciprofiles.com/profile/4128960/publications' },
+        { label: 'SciProfiles (author profile)', url: 'https://sciprofiles.com/profile/4128960' },
         { label: 'Scilit', url: 'https://www.scilit.com/publications/84c65de49f3b36a1c6fa849f1f923a76' },
         { label: 'Official Journal Website', url: 'https://www.ru.ac.bd/stat/ijss/' },
         { label: 'BanglaJOL Host Page', url: 'https://www.banglajol.info/index.php/ijss' }

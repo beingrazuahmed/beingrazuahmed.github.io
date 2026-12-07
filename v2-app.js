@@ -1111,7 +1111,7 @@
     </div></section>
 
     <section class="section"><div class="container">
-      ${sectionHead('Academic research & fieldwork','Statistical Field Survey','A supervised B.Sc. field-research component that progressed to an oral conference presentation and an accepted journal article.')}
+      ${sectionHead('Academic research & fieldwork','Statistical Field Survey','A supervised B.Sc. field-research component that progressed to an oral conference presentation and a published first-author journal article.')}
       ${fieldSurveyCard()}
     </div></section>
 
@@ -1424,7 +1424,7 @@
           <div><span>Role</span><strong>${esc(c.role||'Presenting Author')}</strong></div>
           <div><span>Record</span><strong>${esc(c.source||'Book of Abstracts')}${c.page?` · ${esc(c.page)}`:''}</strong></div>
         </div>
-        <div class="academic-progression-line" aria-label="Academic research progression"><span>Field Survey</span><i aria-hidden="true">→</i><span>ICRAST Presentation</span><i aria-hidden="true">→</i><span>Journal Article</span></div>
+        <div class="academic-progression-line" aria-label="Academic research progression"><span>Field Survey</span><i aria-hidden="true">→</i><span>ICRAST Presentation</span><i aria-hidden="true">→</i><span>Published Journal Article</span></div>
         <div class="field-survey-conference-actions">
           <a class="btn small" href="conferences.html?v=20260919-logosvg17#icrast-2025">View Full Conference Profile</a>
           <a class="btn small ghost academic-certificate-link" href="assets/academic/conferences/icrast-2025/icrast-2025-paper-440-certificate.pdf" target="_blank" rel="noopener noreferrer">Certificate PDF ↗</a>
@@ -1440,7 +1440,7 @@
             <h4>${esc(f.article.title||'')}</h4>
             <p class="journal-name"><strong>${esc(f.article.journal||'')}</strong></p>
           </div>
-          <span class="badge journal-status">${esc(f.article.status||'')}</span>
+          <span class="badge journal-status">${esc(f.article.status||'')} · ${esc(f.article.role||'First Author')}</span>
         </div>
         <div class="journal-identity-panel journal-identity-ijss">
           <div class="journal-cover-shell">
@@ -1457,13 +1457,15 @@
           </div>
         </div>
         <div class="journal-meta-strip">
+          ${f.article.receivedDate?`<span><strong>Received</strong>${esc(f.article.receivedDate)}</span>`:'' }
           ${f.article.acceptedDate?`<span><strong>Accepted</strong>${esc(f.article.acceptedDate)}</span>`:''}
           ${f.article.publishedDate?`<span><strong>Published online</strong>${esc(f.article.publishedDate)}</span>`:''}
           ${f.article.issue?`<span><strong>Issue</strong>${esc(f.article.issue)}</span>`:''}
           ${f.article.issn?`<span><strong>ISSN</strong>${esc(f.article.issn)}</span>`:''}
           ${f.article.abbreviatedJournal?`<span><strong>Abbrev.</strong>${esc(f.article.abbreviatedJournal)}</span>`:''}
         </div>
-        <div class="journal-links">${(f.article.links||[]).map(x=>ext(x.url,x.label)).join(' · ')}</div>
+        <div class="link-row publication-link-row" role="group" aria-label="Field survey journal publication links">${publicationBrandLinks(D.publicationLinks?.['ai-employment']||{})}</div>
+        <div class="journal-links"><a href="publications.html#output-ai-employment">Full publication record ↗</a> · <a href="projects.html#field-survey-project">Research project ↗</a> · ${(f.article.links||[]).filter(x=>x.label==='BanglaJOL Host Page').map(x=>ext(x.url,x.label)).join(' · ')}</div>
         <details class="journal-details">
           <summary>Publication record & journal profile</summary>
           ${f.article.citation?`<div class="journal-detail-block"><span class="detail-label">${academicCitationMode?'Citation formats':'Reference'}</span>${academicCitationMode?dualAcademicCitation(f.article.citation,f.article.citationIEEE):`<p>${esc(f.article.citation)}</p>`}</div>`:''}
@@ -1877,7 +1879,7 @@
     </div></section>
 
     <section class="section alt" id="academic-fieldwork"><div class="container">
-      ${sectionHead('Academic research & fieldwork','B.Sc. Statistical Field Survey','A supervised field-based research component within the B.Sc. (Hons.) curriculum.')}
+      ${sectionHead('Academic research & fieldwork','B.Sc. Statistical Field Survey','A supervised B.Sc. fieldwork component developed into an ICRAST 2025 oral presentation and a first-author journal publication.')}
       ${fieldSurveyCard()}
     </div></section>
 
@@ -3376,13 +3378,16 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
             </div>
           </div>
           <div>
-            <h4>Journal progression</h4>
+            <h4>Published journal article</h4>
+            <p><span class="badge">${esc(article.status||'Published')} · ${esc(article.role||'First Author')}</span></p>
             <p><strong>${esc(article.title||'')}</strong></p>
             <p>${esc(article.journal||'')}${article.acceptedDate?` · Accepted ${esc(article.acceptedDate)}`:''}</p>
             <p>Published online ${esc(article.publishedDate||'')}. ${esc(article.issue||'')}. This is the final journal article title; the earlier field-survey and ICRAST presentation were stages of the same research programme.</p>
-            <div class="survey-project-links"><a href="publications.html#output-ai-employment">Related publication ↗</a><a href="https://doi.org/10.3329/ijss.v26i2.95596" target="_blank" rel="noopener noreferrer">Published article (DOI) ↗</a><a href="https://www.researchgate.net/publication/418885486_Perceptions_of_Artificial_Intelligence_and_Its_Implications_for_Employment_in_Bangladesh" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>${(D.publicationLinks?.['ai-employment']?.discovery||[]).filter(l=>l.label==='Scilit'||l.label==='SciProfiles').map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`).join('')}<a href="https://www.ru.ac.bd/stat/ijss/" target="_blank" rel="noopener noreferrer">Journal website ↗</a></div>
+            <div class="link-row publication-link-row" role="group" aria-label="Field survey journal publication links">${publicationBrandLinks(D.publicationLinks?.['ai-employment']||{})}</div>
+            <div class="survey-project-links"><a href="publications.html#output-ai-employment">Full publication record ↗</a></div>
           </div>
         </div>
+        ${publishedProjectCitationPanel('ai-employment')}
         <footer class="survey-project-footer">
           <p><strong>Research progression:</strong> Undergraduate statistical field survey → ICRAST 2025 oral presentation → published peer-reviewed article. Descriptive sample statistics are presented as documented study characteristics, not as nationally representative estimates.</p>
           <a class="btn primary" href="academic.html#academic-fieldwork">View complete survey evidence <span aria-hidden="true">↗</span></a>
