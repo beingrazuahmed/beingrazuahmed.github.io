@@ -38,9 +38,9 @@
     {
       "route": "publications.html",
       "file": "critical-publications.css",
-      "bytes": 59653,
-      "sha256": "790e3e3d11064b9dd9d8eeb1b3c4e3cb51b4f15bd1b50f6a1a8a450de18fe488",
-      "matchedRules": 478,
+      "bytes": 59296,
+      "sha256": "1a51d12acc449f27fb85ffc77eb5c42a37d931214653d99268abba4789b78735",
+      "matchedRules": 475,
       "sourceBytes": 465071,
       "viewports": [
         "mobile",
@@ -48,10 +48,10 @@
         "tablet-landscape"
       ],
       "delivery": "inline",
-      "unminifiedBytes": 67776,
-      "whitespaceBytes": 61487,
-      "whitespaceGzipBytes": 11304,
-      "syntaxGzipBytes": 11105,
+      "unminifiedBytes": 67383,
+      "whitespaceBytes": 61126,
+      "whitespaceGzipBytes": 11236,
+      "syntaxGzipBytes": 11042,
       "prunedSelectorBranches": 35
     },
     {
