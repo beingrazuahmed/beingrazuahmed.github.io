@@ -286,7 +286,8 @@ async function main(){
     'Active publication renderer must retain the verified GitHub brand icon');
   assert(!v2DataSource.includes("{ value: '44', label: 'Completed Peer Reviews' }"),
     'At-a-glance metric must derive from the current editorial records');
-  assert(app.includes('20 for Biomedical Signal Processing and Control'),'BSPC assistant text must say 20');
+  assert(app.includes('21 for Biomedical Signal Processing and Control'),'BSPC assistant text must say 21');
+  assert(app.includes('6 for Array'),'Array assistant text must say 6');
   assert(app.includes('data-in-brief-reviewing-certificate-2026.pdf'),
     'DIB certificate PDF must be connected in the public gallery');
 
