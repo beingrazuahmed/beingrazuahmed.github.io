@@ -266,6 +266,8 @@ async function main(){
   const discoveryContext={window:{}};
   for(const f of ['data.js','extra-data.js','coursework-data.js','v2-data.js'])vm.runInNewContext(text(f),discoveryContext,{filename:f});
   const discovery=discoveryContext.window.MRA_V2.publicationLinks;
+  assert.deepEqual(Array.from(['primary','discovery','social'].flatMap(k=>discovery['ai-employment'][k]||[]),l=>l.label),['DOI','Scilit','SciProfiles','ResearchGate'],'AI article links must exclude generic IJSS and unconfirmed Google Scholar search');
+  assert(!discoveryContext.window.MRA_V2.fieldSurvey.article.links.some(l=>l.url==='https://www.ru.ac.bd/stat/ijss/'),'Do not reintroduce generic IJSS site via field survey');
   for(const o of discoveryContext.window.MRA_V2.outputs.filter(o=>o.bucket==='published'))assert.deepEqual(JSON.stringify(o.links),JSON.stringify(discovery[o.id]),o.id+' canonical links must survive optimized projection');
   assert(app.includes("cls:'is-scilit'"),'Scilit must have an explicit publication icon');
   for(const [id,url] of Object.entries({"ai-employment":"https://www.scilit.com/publications/84c65de49f3b36a1c6fa849f1f923a76","ckd":"https://www.scilit.com/publications/c2356fba6ebf70ea3a33c33e96d97484","fastica":"https://www.scilit.com/publications/70c053707d2608ee10798b3c28985f62","dib":"https://www.scilit.com/publications/cea42b6e1a8c66341e4f72f0e19b551b","dengue-forecast":"https://www.scilit.com/publications/c2e3902090e85d1727725ad7014fb061"})){

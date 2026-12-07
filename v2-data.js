@@ -5,8 +5,8 @@
 
   const publicationLinks = {
     'ai-employment': {
-      primary: [{ label: 'DOI', url: 'https://doi.org/10.3329/ijss.v26i2.95596' }, { label: 'IJSS', url: 'https://www.ru.ac.bd/stat/ijss/' }],
-      discovery: [{ label: 'Scilit', url: 'https://www.scilit.com/publications/84c65de49f3b36a1c6fa849f1f923a76', identifier: 'Article-specific discovery link supplied by the author; not independently verified as registry metadata or indexing' }, { label: 'SciProfiles', url: 'https://sciprofiles.com/profile/4128960', identifier: 'Article visible in the author-provided SciProfiles Publications screenshot on 7 December 2026; researcher profile link, not a dedicated article URL' }, { label: 'Google Scholar', url: 'https://scholar.google.com/scholar?q=Perceptions%20of%20Artificial%20Intelligence%20and%20Its%20Implications%20for%20Employment%20in%20Bangladesh', identifier: 'Exact-title search; not verified indexing' }],
+      primary: [{ label: 'DOI', url: 'https://doi.org/10.3329/ijss.v26i2.95596' }],
+      discovery: [{ label: 'Scilit', url: 'https://www.scilit.com/publications/84c65de49f3b36a1c6fa849f1f923a76', identifier: 'Article-specific discovery link supplied by the author; not independently verified as registry metadata or indexing' }, { label: 'SciProfiles', url: 'https://sciprofiles.com/profile/4128960', identifier: 'Article visible in the author-provided SciProfiles Publications screenshot on 7 December 2026; researcher profile link, not a dedicated article URL' }],
       social: [{ label: 'ResearchGate', url: 'https://www.researchgate.net/publication/418885486_Perceptions_of_Artificial_Intelligence_and_Its_Implications_for_Employment_in_Bangladesh', identifier: 'ResearchGate publication record · 418885486' }]
     },
     'dengue-forecast': {
@@ -2736,7 +2736,6 @@
         { label: 'ResearchGate', url: 'https://www.researchgate.net/publication/418885486_Perceptions_of_Artificial_Intelligence_and_Its_Implications_for_Employment_in_Bangladesh' },
         { label: 'SciProfiles (author profile)', url: 'https://sciprofiles.com/profile/4128960' },
         { label: 'Scilit', url: 'https://www.scilit.com/publications/84c65de49f3b36a1c6fa849f1f923a76' },
-        { label: 'Official Journal Website', url: 'https://www.ru.ac.bd/stat/ijss/' },
         { label: 'BanglaJOL Host Page', url: 'https://www.banglajol.info/index.php/ijss' }
       ],
       contact: {
