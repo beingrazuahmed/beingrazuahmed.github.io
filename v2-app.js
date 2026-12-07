@@ -1373,6 +1373,7 @@
         ${doi?`<a href="${esc(doi)}" target="_blank" rel="noopener noreferrer">Official publication DOI <span aria-hidden="true">↗</span></a>`:''}
       </div>
       ${dualAcademicCitation(p.citationAPA,p.citationIEEE)}
+      ${publicationBrandLinks({discovery:(D.publicationLinks?.[id]?.discovery||[]).filter(l=>l.label==='Scilit'||l.label==='SciProfiles')})}
     </section>`;
   }
 
@@ -3379,7 +3380,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
             <p><strong>${esc(article.title||'')}</strong></p>
             <p>${esc(article.journal||'')}${article.acceptedDate?` · Accepted ${esc(article.acceptedDate)}`:''}</p>
             <p>Published online ${esc(article.publishedDate||'')}. ${esc(article.issue||'')}. This is the final journal article title; the earlier field-survey and ICRAST presentation were stages of the same research programme.</p>
-            <div class="survey-project-links"><a href="publications.html#output-ai-employment">Related publication ↗</a><a href="https://doi.org/10.3329/ijss.v26i2.95596" target="_blank" rel="noopener noreferrer">Published article (DOI) ↗</a><a href="https://www.researchgate.net/publication/418885486_Perceptions_of_Artificial_Intelligence_and_Its_Implications_for_Employment_in_Bangladesh" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a><a href="https://www.ru.ac.bd/stat/ijss/" target="_blank" rel="noopener noreferrer">Journal website ↗</a></div>
+            <div class="survey-project-links"><a href="publications.html#output-ai-employment">Related publication ↗</a><a href="https://doi.org/10.3329/ijss.v26i2.95596" target="_blank" rel="noopener noreferrer">Published article (DOI) ↗</a><a href="https://www.researchgate.net/publication/418885486_Perceptions_of_Artificial_Intelligence_and_Its_Implications_for_Employment_in_Bangladesh" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>${(D.publicationLinks?.['ai-employment']?.discovery||[]).filter(l=>l.label==='Scilit'||l.label==='SciProfiles').map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`).join('')}<a href="https://www.ru.ac.bd/stat/ijss/" target="_blank" rel="noopener noreferrer">Journal website ↗</a></div>
           </div>
         </div>
         <footer class="survey-project-footer">

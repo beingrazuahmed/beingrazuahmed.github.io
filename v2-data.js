@@ -31,7 +31,7 @@
         { label: 'Engineering Reports', url: 'https://onlinelibrary.wiley.com/journal/25778196' },
         { label: 'GitHub', url: 'https://github.com/beingrazuahmed/fastica-audio-source-separation', identifier: 'Research code and reproducibility' }
       ],
-      discovery: [{ label: 'Scilit', url: 'https://www.scilit.com/publications/70c053707d2608ee10798b3c28985f62', identifier: 'Article-specific discovery link supplied by the author; not independently verified as registry metadata or indexing' }, 
+      discovery: [{ label: 'Scilit', url: 'https://www.scilit.com/publications/70c053707d2608ee10798b3c28985f62', identifier: 'Article-specific discovery link supplied by the author; not independently verified as registry metadata or indexing' },
         { label: 'Scopus', url: 'https://www.scopus.com/pages/publications/105026452579' },
         { label: 'Google Scholar', url: 'https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q=Sophisticated+Audio+Source+Separation%3A+A+Statistical+Exploration+of+Clarity+and+Precision+With+FastICA&btnG=' },
         { label: 'ProQuest', url: 'https://www.proquest.com/docview/3287936051?fromopenview=true&pq-origsite=gscholar&sourcetype=Scholarly%20Journals' },
@@ -47,7 +47,7 @@
         { label: 'DOI', url: 'https://doi.org/10.3329/ijss.v25i2.85732' },
         { label: 'GitHub', url: 'https://github.com/beingrazuahmed/ckd-risk-factors-stacking-ml', identifier: 'Research code and notebooks' }
       ],
-      discovery: [{ label: 'Scilit', url: 'https://www.scilit.com/publications/c2356fba6ebf70ea3a33c33e96d97484', identifier: 'Article-specific discovery link supplied by the author; not independently verified as registry metadata or indexing' }, 
+      discovery: [{ label: 'Scilit', url: 'https://www.scilit.com/publications/c2356fba6ebf70ea3a33c33e96d97484', identifier: 'Article-specific discovery link supplied by the author; not independently verified as registry metadata or indexing' },
         { label: 'Google Scholar', url: 'https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q=Identification+of+predisposing+risk+factors+for+chronic+kidney+disease+and+optimizing+disease+prediction+using+a+stacking+machine+learning+algorithm&btnG=' },
         { label: 'Semantic Scholar', url: 'https://www.semanticscholar.org/paper/Identification-of-Predisposing-Risk-Factors-for-and-Ahmed-Rakib/082c2aa146d1761f8e6fc26dbf3be592f98490b3' },
         { label: 'SciProfiles', url: 'https://sciprofiles.com/search?tab=publications&q=Identification+of+Predisposing+Risk+Factors+for+Chronic+Kidney+Disease+and+Optimizing+Disease+Prediction+Using+a+Stacking+Machine+Learning+Algorithm&page=1&order=relevant' }
@@ -62,7 +62,7 @@
         { label: 'DOI', url: 'https://doi.org/10.1016/j.dib.2026.113262' },
         { label: 'Mendeley Data', url: 'https://doi.org/10.17632/fn6yhzjz83.2' }
       ],
-      discovery: [{ label: 'Scilit', url: 'https://www.scilit.com/publications/cea42b6e1a8c66341e4f72f0e19b551b', identifier: 'Article-specific discovery link supplied by the author; not independently verified as registry metadata or indexing' }, 
+      discovery: [{ label: 'Scilit', url: 'https://www.scilit.com/publications/cea42b6e1a8c66341e4f72f0e19b551b', identifier: 'Article-specific discovery link supplied by the author; not independently verified as registry metadata or indexing' },
         { label: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/42824703/', identifier: 'PMID: 42824703' },
         { label: 'PubMed Central', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13629197/', identifier: 'PMCID: PMC13629197' },
         { label: 'Scopus', url: 'https://www.scopus.com/pages/publications/105051233565' },

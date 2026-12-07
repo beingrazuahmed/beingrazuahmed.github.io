@@ -56,6 +56,7 @@
               <a class="btn ghost" href="${PAPER}" target="_blank" rel="noopener noreferrer">Data Article DOI <span aria-hidden="true">↗</span></a>
               <a class="btn ghost" href="https://github.com/beingrazuahmed/beingrazuahmed.github.io/tree/main/assets/academic/projects/pust-food-dataset" target="_blank" rel="noopener noreferrer">Published figures · GitHub <span aria-hidden="true">↗</span></a>
               <a class="btn ghost" href="publications.html#output-dib">Publication record <span aria-hidden="true">↗</span></a>
+              <a class="btn ghost" href="https://www.scilit.com/publications/cea42b6e1a8c66341e4f72f0e19b551b" target="_blank" rel="noopener noreferrer">Scilit article <span aria-hidden="true">↗</span></a>
             </div>
             <div class="dib-index-links" aria-label="PubMed article identifiers">
               <a href="${PUBMED}" target="_blank" rel="noopener noreferrer" aria-label="View PubMed record, PMID 42824703"><img src="https://www.google.com/s2/favicons?sz=128&domain=pubmed.ncbi.nlm.nih.gov" alt="" loading="lazy" decoding="async"><span>PubMed <small>PMID: 42824703</small></span><span class="dib-index-ext" aria-hidden="true">↗</span></a>
