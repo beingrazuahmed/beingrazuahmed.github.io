@@ -384,6 +384,7 @@
       'draconitic research': {src:'assets/academic/logos/vendor/draconitic-research-custom.svg', cls:'is-draconitic'},
       'github': {src:'assets/academic/logos/contact/github.svg', cls:'is-github'},
       'sciprofiles': {src:'assets/academic/logos/contact/sciprofiles-logo.jpg', cls:'is-sciprofiles'},
+      'scilit': {src:'https://cdn.brandfetch.io/idB-yNw5GN/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1755858646981', cls:'is-scilit'},
       'researchgate': {src:'assets/academic/logos/contact/researchgate-teal-brand-v2.svg', cls:'is-researchgate'},
       'sciencedirect': {src:favicon('sciencedirect.com'), cls:'is-sciencedirect'},
       'dataset': {src:favicon('data.mendeley.com'), cls:'is-mendeley'},
@@ -415,8 +416,12 @@
     }
     const meta=publicationBrandMeta(label);
     return `<a class="publication-brand-link ${esc(meta.cls||'')}" href="${esc(item.url||'#')}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(label)}${item.identifier?` · ${esc(item.identifier)}`:''}" title="${esc(label)}${item.identifier?` · ${esc(item.identifier)}`:''}" data-label="${esc(label)}">
-      <span class="publication-brand-logo"><img src="${esc(meta.src)}" alt="" loading="lazy" decoding="async"></span>
+      <span class="publication-brand-logo"><img src="${esc(meta.src)}" alt="" loading="lazy" decoding="async"${key==='scilit'?' onerror="this.onerror=null;this.src=&quot;https://www.google.com/s2/favicons?sz=128&amp;domain=scilit.com&quot;"':''}></span>
     </a>`;
+  }
+
+  function outputDiscoveryLinks(id){
+    return (D.outputs||[]).find(x=>x.id===id)?.links||D.publicationLinks?.[id]||{};
   }
 
   function publicationBrandLinks(obj={}){
@@ -1373,14 +1378,14 @@
         ${doi?`<a href="${esc(doi)}" target="_blank" rel="noopener noreferrer">Official publication DOI <span aria-hidden="true">↗</span></a>`:''}
       </div>
       ${dualAcademicCitation(p.citationAPA,p.citationIEEE)}
-      ${publicationBrandLinks({discovery:(D.publicationLinks?.[id]?.discovery||[]).filter(l=>l.label==='Scilit'||l.label==='SciProfiles')})}
+      ${publicationBrandLinks({discovery:(outputDiscoveryLinks(id).discovery||[]).filter(l=>l.label==='Scilit'||l.label==='SciProfiles')})}
     </section>`;
   }
 
   function conferenceJournalProgression(id,compact=false){
     const p=(D.outputs||[]).find(x=>x.id===id&&x.bucket==='published');
     if(!p)return '';
-    return `<section class="journal-progression" aria-label="Related published journal article"><div class="section-kicker">Research progression · Published journal article</div><p><strong>${esc(p.title)}</strong></p><p>${esc(p.venue||p.journal||'')} · ${esc(p.role||'')} · Published online ${esc(p.publishedDate||'')}</p><p>The conference abstract and subsequent journal article are distinct records of the same research progression.</p>${compact?'':`<div class="link-row publication-link-row" role="group" aria-label="Related journal publication links">${publicationBrandLinks(D.publicationLinks?.[id]||{})}</div>`}<div class="link-row"><a href="publications.html#output-${esc(id)}">Full journal record ↗</a> · <a href="academic.html#academic-fieldwork">Statistical Field Survey ↗</a> · <a href="projects.html#field-survey-project">Research project ↗</a></div>${compact?'':`<details class="citation-details"><summary>Journal article · APA & IEEE citation</summary>${dualAcademicCitation(p.citationAPA,p.citationIEEE)}</details>`}</section>`;
+    return `<section class="journal-progression" aria-label="Related published journal article"><div class="section-kicker">Research progression · Published journal article</div><p><strong>${esc(p.title)}</strong></p><p>${esc(p.venue||p.journal||'')} · ${esc(p.role||'')} · Published online ${esc(p.publishedDate||'')}</p><p>The conference abstract and subsequent journal article are distinct records of the same research progression.</p><div class="link-row publication-link-row" role="group" aria-label="Related journal publication links">${publicationBrandLinks(outputDiscoveryLinks(id))}</div><div class="link-row"><a href="publications.html#output-${esc(id)}">Full journal record ↗</a> · <a href="academic.html#academic-fieldwork">Statistical Field Survey ↗</a> · <a href="projects.html#field-survey-project">Research project ↗</a></div>${compact?'':`<details class="citation-details"><summary>Journal article · APA & IEEE citation</summary>${dualAcademicCitation(p.citationAPA,p.citationIEEE)}</details>`}</section>`;
   }
 
   function fieldSurveyCard(){
@@ -1470,7 +1475,7 @@
           ${f.article.issn?`<span><strong>ISSN</strong>${esc(f.article.issn)}</span>`:''}
           ${f.article.abbreviatedJournal?`<span><strong>Abbrev.</strong>${esc(f.article.abbreviatedJournal)}</span>`:''}
         </div>
-        <div class="link-row publication-link-row" role="group" aria-label="Field survey journal publication links">${publicationBrandLinks(D.publicationLinks?.['ai-employment']||{})}</div>
+        <div class="link-row publication-link-row" role="group" aria-label="Field survey journal publication links">${publicationBrandLinks(outputDiscoveryLinks('ai-employment'))}</div>
         <div class="journal-links"><a href="publications.html#output-ai-employment">Full publication record ↗</a> · <a href="projects.html#field-survey-project">Research project ↗</a> · ${(f.article.links||[]).filter(x=>x.label==='BanglaJOL Host Page').map(x=>ext(x.url,x.label)).join(' · ')}</div>
         <details class="journal-details">
           <summary>Publication record & journal profile</summary>
@@ -3390,7 +3395,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
             <p><strong>${esc(article.title||'')}</strong></p>
             <p>${esc(article.journal||'')}${article.acceptedDate?` · Accepted ${esc(article.acceptedDate)}`:''}</p>
             <p>Published online ${esc(article.publishedDate||'')}. ${esc(article.issue||'')}. This is the final journal article title; the earlier field-survey and ICRAST presentation were stages of the same research programme.</p>
-            <div class="link-row publication-link-row" role="group" aria-label="Field survey journal publication links">${publicationBrandLinks(D.publicationLinks?.['ai-employment']||{})}</div>
+            <div class="link-row publication-link-row" role="group" aria-label="Field survey journal publication links">${publicationBrandLinks(outputDiscoveryLinks('ai-employment'))}</div>
             <div class="survey-project-links"><a href="publications.html#output-ai-employment">Full publication record ↗</a></div>
           </div>
         </div>
