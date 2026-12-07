@@ -10,6 +10,8 @@ on:
       - 'extra-data.js'
       - 'coursework-data.js'
       - 'v2-data.js'
+      - 'publications.html'
+      - 'scripts/check-owner-citations.cjs'
       - '.github/workflows/prepare-content-candidate.yml'
       - '.github/workflows/content-release-safety.yml'
       - 'scripts/prepare-content-candidate.sh'

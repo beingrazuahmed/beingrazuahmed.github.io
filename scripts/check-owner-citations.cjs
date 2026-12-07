@@ -157,7 +157,8 @@ async function main(){
   assert(intel.rank('AI Navigator').some(x=>/AI Navigator/i.test(x.title)));
   assert(intel.answer('How many certificates?').answer.includes('25 documented certificates'));
   assert(intel.answer('Show first-author papers').answer.includes('FastICA'));
-  assert.equal(intel.citations().length,5);
+  assert.equal(intel.citations().length,snapshot.published+snapshot.datasets);
+  assert(intel.citations().some(p=>p.id==='ai-employment'),'Published IJSS article must be included in citation exports');
   for(const paper of intel.citations()){
     for(const f of ['APA','IEEE','BibTeX','RIS'])assert(intel.citation(paper,f).length>30);
     assert(intel.citation(paper,'RIS').includes('ER  -'));
@@ -426,7 +427,7 @@ async function main(){
   assert(text('v2-app.js').includes('AI &amp; Employment · Field Survey'),
     'Projects submenu must identify the AI employment field-survey study');
   assert(text('v2-app.js').includes("esc(article.title||'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh')"),
-    'Field survey heading must use the final official accepted article title');
+    'Field survey heading must use the final official published article title');
   assert(/<link\b[^>]*href="field-survey-project\.css\?v=[\w-]+"[^>]*>/.test(projects),
     'Field survey stylesheet must be loaded with a cache version');
   const surveyCss=text('field-survey-project.css');
