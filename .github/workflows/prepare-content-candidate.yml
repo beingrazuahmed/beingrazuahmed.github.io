@@ -120,7 +120,7 @@ jobs:
           from PIL import Image
 
           expected = [
-              ('bspc', 19, 'Biomedical Signal Processing and Control'),
+              ('bspc', 20, 'Biomedical Signal Processing and Control'),
               ('eaai', 8, 'Engineering Applications of Artificial Intelligence'),
               ('array', 5, 'Array')
           ]
