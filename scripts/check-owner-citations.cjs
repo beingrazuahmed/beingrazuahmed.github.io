@@ -261,6 +261,14 @@ async function main(){
   }
 
   const app=text('v2-app.js');
+  const discoveryContext={window:{}};
+  for(const f of ['data.js','extra-data.js','coursework-data.js','v2-data.js'])vm.runInNewContext(text(f),discoveryContext,{filename:f});
+  const discovery=discoveryContext.window.MRA_V2.publicationLinks;
+  for(const [id,url] of Object.entries({"ai-employment":"https://www.scilit.com/publications/84c65de49f3b36a1c6fa849f1f923a76","ckd":"https://www.scilit.com/publications/c2356fba6ebf70ea3a33c33e96d97484","fastica":"https://www.scilit.com/publications/70c053707d2608ee10798b3c28985f62","dib":"https://www.scilit.com/publications/cea42b6e1a8c66341e4f72f0e19b551b","dengue-forecast":"https://www.scilit.com/publications/c2e3902090e85d1727725ad7014fb061"})){
+    const links=discovery[id].discovery.filter(l=>l.label==='Scilit');
+    assert.equal(links.length,1,id+' must have exactly one Scilit article link');
+    assert.equal(links[0].url,url,id+' Scilit record must match supplied article URL');
+  }
   assert(app.includes("record.ongoing===false?'Completed':'Ongoing'"),
     'Completed DIB review must be labelled accurately');
   assert(app.includes('editorial-journal-grid--five'),

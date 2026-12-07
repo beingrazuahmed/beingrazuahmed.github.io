@@ -6,7 +6,7 @@
   const publicationLinks = {
     'ai-employment': {
       primary: [{ label: 'DOI', url: 'https://doi.org/10.3329/ijss.v26i2.95596' }, { label: 'IJSS', url: 'https://www.ru.ac.bd/stat/ijss/' }],
-      discovery: [{ label: 'SciProfiles', url: 'https://sciprofiles.com/profile/4128960/publications', identifier: 'Author-reported listing · researcher publications page; dedicated article record not independently verified' }, { label: 'Google Scholar', url: 'https://scholar.google.com/scholar?q=Perceptions%20of%20Artificial%20Intelligence%20and%20Its%20Implications%20for%20Employment%20in%20Bangladesh', identifier: 'Exact-title search; not verified indexing' }],
+      discovery: [{ label: 'Scilit', url: 'https://www.scilit.com/publications/84c65de49f3b36a1c6fa849f1f923a76', identifier: 'Article-specific discovery link supplied by the author; not independently verified as registry metadata or indexing' }, { label: 'SciProfiles', url: 'https://sciprofiles.com/profile/4128960/publications', identifier: 'Author-reported listing · researcher publications page; dedicated article record not independently verified' }, { label: 'Google Scholar', url: 'https://scholar.google.com/scholar?q=Perceptions%20of%20Artificial%20Intelligence%20and%20Its%20Implications%20for%20Employment%20in%20Bangladesh', identifier: 'Exact-title search; not verified indexing' }],
       social: [{ label: 'ResearchGate', url: 'https://www.researchgate.net/publication/418885486_Perceptions_of_Artificial_Intelligence_and_Its_Implications_for_Employment_in_Bangladesh', identifier: 'ResearchGate publication record · 418885486' }]
     },
     'dengue-forecast': {
@@ -31,7 +31,7 @@
         { label: 'Engineering Reports', url: 'https://onlinelibrary.wiley.com/journal/25778196' },
         { label: 'GitHub', url: 'https://github.com/beingrazuahmed/fastica-audio-source-separation', identifier: 'Research code and reproducibility' }
       ],
-      discovery: [
+      discovery: [{ label: 'Scilit', url: 'https://www.scilit.com/publications/70c053707d2608ee10798b3c28985f62', identifier: 'Article-specific discovery link supplied by the author; not independently verified as registry metadata or indexing' }, 
         { label: 'Scopus', url: 'https://www.scopus.com/pages/publications/105026452579' },
         { label: 'Google Scholar', url: 'https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q=Sophisticated+Audio+Source+Separation%3A+A+Statistical+Exploration+of+Clarity+and+Precision+With+FastICA&btnG=' },
         { label: 'ProQuest', url: 'https://www.proquest.com/docview/3287936051?fromopenview=true&pq-origsite=gscholar&sourcetype=Scholarly%20Journals' },
@@ -47,7 +47,7 @@
         { label: 'DOI', url: 'https://doi.org/10.3329/ijss.v25i2.85732' },
         { label: 'GitHub', url: 'https://github.com/beingrazuahmed/ckd-risk-factors-stacking-ml', identifier: 'Research code and notebooks' }
       ],
-      discovery: [
+      discovery: [{ label: 'Scilit', url: 'https://www.scilit.com/publications/c2356fba6ebf70ea3a33c33e96d97484', identifier: 'Article-specific discovery link supplied by the author; not independently verified as registry metadata or indexing' }, 
         { label: 'Google Scholar', url: 'https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q=Identification+of+predisposing+risk+factors+for+chronic+kidney+disease+and+optimizing+disease+prediction+using+a+stacking+machine+learning+algorithm&btnG=' },
         { label: 'Semantic Scholar', url: 'https://www.semanticscholar.org/paper/Identification-of-Predisposing-Risk-Factors-for-and-Ahmed-Rakib/082c2aa146d1761f8e6fc26dbf3be592f98490b3' },
         { label: 'SciProfiles', url: 'https://sciprofiles.com/search?tab=publications&q=Identification+of+Predisposing+Risk+Factors+for+Chronic+Kidney+Disease+and+Optimizing+Disease+Prediction+Using+a+Stacking+Machine+Learning+Algorithm&page=1&order=relevant' }
@@ -62,7 +62,7 @@
         { label: 'DOI', url: 'https://doi.org/10.1016/j.dib.2026.113262' },
         { label: 'Mendeley Data', url: 'https://doi.org/10.17632/fn6yhzjz83.2' }
       ],
-      discovery: [
+      discovery: [{ label: 'Scilit', url: 'https://www.scilit.com/publications/cea42b6e1a8c66341e4f72f0e19b551b', identifier: 'Article-specific discovery link supplied by the author; not independently verified as registry metadata or indexing' }, 
         { label: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/42824703/', identifier: 'PMID: 42824703' },
         { label: 'PubMed Central', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13629197/', identifier: 'PMCID: PMC13629197' },
         { label: 'Scopus', url: 'https://www.scopus.com/pages/publications/105051233565' },
@@ -2732,6 +2732,7 @@
         { label: 'Published Article (DOI)', url: 'https://doi.org/10.3329/ijss.v26i2.95596' },
         { label: 'ResearchGate', url: 'https://www.researchgate.net/publication/418885486_Perceptions_of_Artificial_Intelligence_and_Its_Implications_for_Employment_in_Bangladesh' },
         { label: 'SciProfiles (author profile)', url: 'https://sciprofiles.com/profile/4128960/publications' },
+        { label: 'Scilit', url: 'https://www.scilit.com/publications/84c65de49f3b36a1c6fa849f1f923a76' },
         { label: 'Official Journal Website', url: 'https://www.ru.ac.bd/stat/ijss/' },
         { label: 'BanglaJOL Host Page', url: 'https://www.banglajol.info/index.php/ijss' }
       ],
