@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     { label: "Accepted / Forthcoming", value: 0, note: "Peer-reviewed journal articles" },
     { label: "Conference Contributions", value: 8, note: "3 presentations delivered" },
     { label: "Public Dataset", value: 1, note: "Mendeley Data" },
-    { label: "Completed Peer Reviews", value: 59, note: "Across 5 journals" }
+    { label: "Completed Peer Reviews", value: 61, note: "Across 5 journals" }
   ],
 
   interests: {
@@ -851,14 +851,14 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "bspc", journal: "Biomedical Signal Processing and Control", publisher: "Elsevier",
-      label: "BSPC", initials: "BSPC", artwork: "assets/academic/journals/bspc/bspc-cover.jpeg", artworkType: "cover", publisherLogo: "assets/academic/journals/publishers/elsevier-logo-color.png", reviews: 20, since: "July 2026",
+      label: "BSPC", initials: "BSPC", artwork: "assets/academic/journals/bspc/bspc-cover.jpeg", artworkType: "cover", publisherLogo: "assets/academic/journals/publishers/elsevier-logo-color.png", reviews: 21, since: "July 2026",
       startDate: "2026-07-22", startLabel: "22 July 2026", role: "Peer Reviewer",
       journalUrl: "https://www.sciencedirect.com/journal/biomedical-signal-processing-and-control", issn: "1746-8094",
       scope: "Completed 20 invited manuscript reviews, assessing biomedical signal-processing and machine-learning methods, validation strategies, interpretation of results, and scientific reporting.",
-      recognition: "Elsevier Certificate of Reviewing recognizing 20 completed reviews.",
-      evidenceAsset: "assets/gallery/bspc-reviewing-certificate-2026.webp?v=bspc-review20-b5c4a84acf30",
+      recognition: "Elsevier Certificate of Reviewing recognizing 21 completed reviews.",
+      evidenceAsset: "assets/gallery/bspc-reviewing-certificate-2026.webp?v=bspc-review21-5f1333a183d0",
       evidenceHref: "gallery.html#bspc-reviewing-certificate-2026",
-      evidencePdf: "assets/recognition/bspc-reviewing-certificate-2026.pdf?v=bspc-review20-b5c4a84acf30",
+      evidencePdf: "assets/recognition/bspc-reviewing-certificate-2026.pdf?v=bspc-review21-5f1333a183d0",
       evidenceLabel: "Certificate of Reviewing · PDF"
     },
     {
@@ -875,14 +875,14 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "array", journal: "Array", publisher: "Elsevier",
-      label: "Array", initials: "ARRAY", artwork: "assets/academic/journals/array/array-cover.jpg", artworkType: "cover", publisherLogo: "assets/academic/journals/publishers/elsevier-logo-color.png", reviews: 5, since: "October 2026",
+      label: "Array", initials: "ARRAY", artwork: "assets/academic/journals/array/array-cover.jpg", artworkType: "cover", publisherLogo: "assets/academic/journals/publishers/elsevier-logo-color.png", reviews: 6, since: "October 2026",
       startDate: "2026-10-12", startLabel: "12 October 2026", role: "Peer Reviewer",
       journalUrl: "https://www.sciencedirect.com/journal/array", issn: "2590-0056",
       scope: "Completed 5 invited manuscript reviews, evaluating research methodology, analysis, interpretation, and scientific reporting.",
-      recognition: "Elsevier Certificate of Reviewing recognizing 5 completed reviews.",
-      evidenceAsset: "assets/gallery/array-reviewing-certificate-2026.webp?v=20261201-array5-certificate",
+      recognition: "Elsevier Certificate of Reviewing recognizing 6 completed reviews.",
+      evidenceAsset: "assets/gallery/array-reviewing-certificate-2026.webp?v=20261207-array6-certificate",
       evidenceHref: "gallery.html#array-reviewing-certificate-2026",
-      evidencePdf: "assets/recognition/array-reviewing-certificate-2026.pdf?v=20261201-array5-certificate",
+      evidencePdf: "assets/recognition/array-reviewing-certificate-2026.pdf?v=20261207-array6-certificate",
       evidenceLabel: "Certificate of Reviewing · PDF"
     },
     {
@@ -976,9 +976,9 @@ window.PORTFOLIO_DATA = {
     { id: "ms-medium-of-instruction-english-pust-2025", title: "M.S. Medium of Instruction (English) — PUST", category: "Academic Documentation", evidenceType: "Academic Document", date: "2025", issuer: "Pabna University of Science and Technology (PUST)", caption: "Official Medium of Instruction document confirming English as the language of instruction for the M.S. in Statistics programme.", asset: "assets/gallery/originals/ms-medium-of-instruction-english-pust-2025.jpg", href: "assets/gallery/originals/ms-medium-of-instruction-english-pust-2025.jpg", fileType: "JPG", related: "languages.html", verified: true, sourceFile: "MS MOI (English).jpeg" },
     { id: "bangladesh-scouts-upazila-rally-2011", title: "Bangladesh Scouts — 2nd Upazila Scout Rally 2011", category: "Leadership & Engagement", evidenceType: "Participation Record", date: "22–25 January 2011", issuer: "Bangladesh Scouts · Paba, Rajshahi", caption: "Participation record from the 2nd Upazila Scout Rally held at Baya School and College ground, Paba, Rajshahi.", asset: "assets/gallery/originals/bangladesh-scouts-upazila-rally-certificate-2011.jpg", href: "assets/gallery/originals/bangladesh-scouts-upazila-rally-certificate-2011.jpg", fileType: "JPG", related: "profile.html", verified: true, sourceFile: "Scouts Certificate.jpeg" },
     { id: "bteb-computer-office-application-certificate", title: "Computer Office Application — National Skill Standard Basic Course", category: "Professional Development", evidenceType: "Certificate", date: "2020–2021", issuer: "Bangladesh Technical Education Board (BTEB), Dhaka", caption: "Certificate for successful completion of the 360-hour Computer Office Application course through Path Finder Computer Training Institute, Pabna, with Grade A+.", asset: "assets/gallery/bteb-computer-office-application-certificate.webp", href: "assets/gallery/bteb-computer-office-application-certificate.webp", related: "recognition.html", verified: true, sourceFile: "User-provided BTEB training certificate" },
-    { id: "bspc-reviewing-certificate-2026", title: "Biomedical Signal Processing and Control — Certificate of Reviewing", category: "Scholarly Service", evidenceType: "Certificate", date: "2026", issuer: "Biomedical Signal Processing and Control · Elsevier", caption: "Elsevier Certificate of Reviewing awarded to Md. Razu Ahmed in recognition of 20 completed manuscript reviews for Biomedical Signal Processing and Control.", asset: "assets/gallery/bspc-reviewing-certificate-2026.webp?v=bspc-review20-b5c4a84acf30", href: "assets/recognition/bspc-reviewing-certificate-2026.pdf?v=bspc-review20-b5c4a84acf30", fileType: "PDF", documentPages: 1, related: "experience.html#reviewer-bspc", verified: true, sourceFile: "bspc-reviewing-certificate-2026.pdf" },
+    { id: "bspc-reviewing-certificate-2026", title: "Biomedical Signal Processing and Control — Certificate of Reviewing", category: "Scholarly Service", evidenceType: "Certificate", date: "2026", issuer: "Biomedical Signal Processing and Control · Elsevier", caption: "Elsevier Certificate of Reviewing awarded to Md. Razu Ahmed in recognition of 21 completed manuscript reviews for Biomedical Signal Processing and Control.", asset: "assets/gallery/bspc-reviewing-certificate-2026.webp?v=bspc-review21-5f1333a183d0", href: "assets/recognition/bspc-reviewing-certificate-2026.pdf?v=bspc-review21-5f1333a183d0", fileType: "PDF", documentPages: 1, related: "experience.html#reviewer-bspc", verified: true, sourceFile: "bspc-reviewing-certificate-2026.pdf" },
     { id: "data-in-brief-reviewing-certificate-2026", title: "Data in Brief — Certificate of Reviewing", category: "Scholarly Service", evidenceType: "Certificate", date: "November 2026", issuer: "Data in Brief · Elsevier", caption: "Elsevier Certificate of Reviewing awarded to Md. Razu Ahmed for one completed manuscript review for Data in Brief. Reviewer service commenced on 3 November 2026.", asset: "assets/gallery/data-in-brief-reviewing-certificate-2026.webp?v=dib-20261106-review1", href: "assets/academic/journals/data-in-brief/data-in-brief-reviewing-certificate-2026.pdf?v=dib-20261106-review1", fileType: "PDF", documentPages: 1, related: "experience.html#reviewer-data-in-brief", verified: true, sourceFile: "data-in-brief-reviewing-certificate-2026.pdf" },
-    { id: "array-reviewing-certificate-2026", title: "Array — Certificate of Reviewing", category: "Scholarly Service", evidenceType: "Certificate", date: "November 2026", issuer: "Array · Elsevier", caption: "Elsevier Certificate of Reviewing awarded to Md. Razu Ahmed in recognition of five completed manuscript reviews for Array.", asset: "assets/gallery/array-reviewing-certificate-2026.webp?v=20261201-array5-certificate", href: "assets/recognition/array-reviewing-certificate-2026.pdf?v=20261201-array5-certificate", fileType: "PDF", documentPages: 1, related: "experience.html#reviewer-array", verified: true, sourceFile: "array-reviewing-certificate-2026.pdf" },
+    { id: "array-reviewing-certificate-2026", title: "Array — Certificate of Reviewing", category: "Scholarly Service", evidenceType: "Certificate", date: "December 2026", issuer: "Array · Elsevier", caption: "Elsevier Certificate of Reviewing awarded to Md. Razu Ahmed in recognition of six completed manuscript reviews for Array.", asset: "assets/gallery/array-reviewing-certificate-2026.webp?v=20261207-array6-certificate", href: "assets/recognition/array-reviewing-certificate-2026.pdf?v=20261207-array6-certificate", fileType: "PDF", documentPages: 1, related: "experience.html#reviewer-array", verified: true, sourceFile: "array-reviewing-certificate-2026.pdf" },
     { id: "eaai-reviewing-certificate-2026", title: "Engineering Applications of Artificial Intelligence — Certificate of Reviewing", category: "Scholarly Service", evidenceType: "Certificate", date: "November 2026", issuer: "Engineering Applications of Artificial Intelligence · Elsevier", caption: "Elsevier Certificate of Reviewing awarded to Md. Razu Ahmed for eight completed manuscript reviews for Engineering Applications of Artificial Intelligence.", asset: "assets/gallery/eaai-reviewing-certificate-2026.webp?v=20261201-eaai8-certificate", href: "assets/recognition/eaai-reviewing-certificate-2026.pdf?v=20261201-eaai8-certificate", fileType: "PDF", documentPages: 1, related: "experience.html#reviewer-eaai", verified: true, sourceFile: "eaai-reviewing-certificate-2026.pdf" },
     { id: "elsevier-research-data-management-2026", title: "Research Data Management — Certificate of Completion", category: "Professional Development", evidenceType: "Certificate", date: "13 August 2026", issuer: "Researcher Academy · Elsevier", caption: "Certificate of completion for Research Data Management (4 hours 55 minutes).", asset: "assets/gallery/elsevier-research-data-management-certificate-2026.webp", href: "assets/recognition/elsevier-research-data-management-certificate-2026.pdf", fileType: "PDF", documentPages: 1, related: "recognition.html", verified: true, sourceFile: "research-data-management-certificate_2(1).pdf" },
     { id: "elsevier-research-design-2026", title: "Research Design — Certificate of Completion", category: "Professional Development", evidenceType: "Certificate", date: "13 August 2026", issuer: "Researcher Academy · Elsevier", caption: "Certificate of completion for Research Design (3 hours 50 minutes).", asset: "assets/gallery/elsevier-research-design-certificate-2026.webp?v=rd-c7664bf6a341", href: "assets/recognition/elsevier-research-design-certificate-2026.pdf?v=rd-c7664bf6a341", fileType: "PDF", documentPages: 1, related: "recognition.html", verified: true, sourceFile: "elsevier-research-design-certificate-2026.pdf" },

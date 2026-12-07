@@ -49,9 +49,9 @@ jobs:
           from PIL import Image
 
           expected = [
-              ('bspc', 20, 'Biomedical Signal Processing and Control'),
+              ('bspc', 21, 'Biomedical Signal Processing and Control'),
               ('eaai', 8, 'Engineering Applications of Artificial Intelligence'),
-              ('array', 5, 'Array')
+              ('array', 6, 'Array')
           ]
           for journal, count, title in expected:
               txt = Path(f'/tmp/{journal}-certificate.txt').read_text(encoding='utf-8')
@@ -83,17 +83,17 @@ jobs:
           vm.runInNewContext(fs.readFileSync('data.js', 'utf8'), ctx);
           const data = ctx.window.PORTFOLIO_DATA;
           const counts = Object.fromEntries(data.service.map(x => [x.id, x.reviews]));
-          assert.equal(counts.bspc, 20);
+          assert.equal(counts.bspc, 21);
           assert.equal(counts.eaai, 8);
-          assert.equal(counts.array, 5);
-          assert.equal(data.service.reduce((n, x) => n + x.reviews, 0), 59);
-          assert.equal(data.metrics.find(x => x.label === 'Completed Peer Reviews').value, 59);
+          assert.equal(counts.array, 6);
+          assert.equal(data.service.reduce((n, x) => n + x.reviews, 0), 61);
+          assert.equal(data.metrics.find(x => x.label === 'Completed Peer Reviews').value, 61);
           for (const id of ['bspc','eaai','array']) {
             const review = data.service.find(x => x.id === id);
             const gallery = data.gallery.find(x => x.id === id + '-reviewing-certificate-2026');
             assert(gallery && review && review.evidencePdf && gallery.href && gallery.asset);
           }
-          console.log('Review records and certificate links validated: 59 total.');
+          console.log('Review records and certificate links validated: 61 total.');
           JS
           if node scripts/portfolio.mjs check; then
             echo 'Full portfolio check passed.'
@@ -105,7 +105,7 @@ jobs:
           git add assets/gallery/bspc-reviewing-certificate-2026.webp assets/gallery/eaai-reviewing-certificate-2026.webp assets/gallery/array-reviewing-certificate-2026.webp
           if ! git diff --cached --quiet; then
             git diff --cached --check
-            git commit -m 'Refresh verified BSPC 20, EAAI 8 and Array 5 certificate previews'
+            git commit -m 'Refresh verified BSPC 21, EAAI 8 and Array 6 certificate previews'
             git pull --rebase origin main
             git push origin HEAD:main
           else
