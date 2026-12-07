@@ -148,7 +148,7 @@ async function main(){
     vm.runInNewContext(text(file),intelligenceContext,{filename:file});
   }
   const intel=intelligenceContext.window.MRA_INTELLIGENCE, snapshot=intel.snapshot();
-  assert.equal(snapshot.published,4);assert.equal(snapshot.datasets,1);assert.equal(snapshot.certificates,25);
+  assert.equal(snapshot.published,5);assert.equal(snapshot.datasets,1);assert.equal(snapshot.certificates,25);
   assert.equal(snapshot.reviews,59);assert.equal(snapshot.contributions,8);assert.equal(snapshot.presentations,3);
   assert(intel.rank('LightGBM').some(x=>/dengue/i.test(x.title)));
   assert(intel.rank('AI Navigator',{type:'Certificate'}).some(x=>/AI Navigator/.test(x.title)));
@@ -495,11 +495,11 @@ async function main(){
   assert.equal(work('dengue-forecast').participants.length,7);
   assert(work('dengue-forecast').participants.some(p=>p.id==='md-feroz-ali'&&p.position===4&&p.corresponding));
   assert.equal(person('md-feroz-ali').profilePage,'network-feroz-ali.html');
-  assert.equal(work('ai-employment').category,'accepted');
+  assert.equal(work('ai-employment').category,'published');
   assert.equal(work('ai-employment').authors.length,6);
   assert.equal(work('ai-employment').participants.length,5);
   assert.equal(work('pust-cafeteria-dataset').category,'dataset');
-  assert.equal(ci.works.filter(w=>w.category==='published').length,4);
+  assert.equal(ci.works.filter(w=>w.category==='published').length,5);
   assert.equal(ci.works.filter(w=>w.category==='conference').length,8);
   assert.equal(ci.works.filter(w=>w.category==='upcoming').length,2);
   assert.equal(work('bazarbondhu-ai').category,'innovation');
@@ -533,9 +533,9 @@ async function main(){
   assert.equal(ciDoc.querySelectorAll('#ciMap g[data-ci-person]').length,ci.summary.people);
   ciDoc.querySelector('#ciMap').closest('details').open=true;
   const ciNode=ciDoc.querySelector('#ciMap g[data-ci-person="protiva-rani-kundu"]');assert(ciNode);ciNode.dispatchEvent(new ciDom.window.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));assert(/Protiva Rani Kundu/.test(ciDoc.querySelector('#ciDetail').textContent));
-  const ciSelect=ciDoc.querySelector('#ciCategory');ciSelect.value='accepted';ciSelect.dispatchEvent(new ciDom.window.Event('change'));
+  const ciSelect=ciDoc.querySelector('#ciCategory');ciSelect.value='published';ciSelect.dispatchEvent(new ciDom.window.Event('change'));
   assert(/AI & employment/.test(ciDoc.querySelector('#ciMatrix').textContent));
-  assert(!/Dengue forecasting/.test(ciDoc.querySelector('#ciMatrix').textContent));
+  assert(/Dengue forecasting/.test(ciDoc.querySelector('#ciMatrix').textContent));
   ciDoc.querySelector('#ciReset').click();
   assert(/Shamim Reza/.test(ciDoc.querySelector('#ciDetail').textContent));
   ciDom.window.close();
@@ -564,7 +564,7 @@ async function main(){
   const arContext={window:{}};
   for(const f of ['data.js','extra-data.js','coursework-data.js','v2-data.js','annual-report-data.js'])vm.runInNewContext(text(f),arContext,{filename:f});
   const ar=arContext.window.MRA_ANNUAL_REPORT.build(),am=Object.fromEntries(ar.metrics),ac=Object.fromEntries(ar.cumulative);
-  assert(ar.dateValid);assert.equal(am['Published journal articles'],3);assert.equal(ac['Published journal articles'],4);assert.equal(am['Conference contributions'],4);assert.equal(am['Presentations delivered'],1);assert.equal(am['Upcoming accepted abstracts'],2);assert.equal(am['Completed review assignments'],59);assert.equal(am['Public dataset releases'],1);assert.equal(am['Accepted / forthcoming articles'],1);
+  assert(ar.dateValid);assert.equal(am['Published journal articles'],4);assert.equal(ac['Published journal articles'],5);assert.equal(am['Conference contributions'],4);assert.equal(am['Presentations delivered'],1);assert.equal(am['Upcoming accepted abstracts'],2);assert.equal(am['Completed review assignments'],59);assert.equal(am['Public dataset releases'],1);assert.equal(am['Accepted / forthcoming articles'],0);
   assert.equal(ac['Conference contributions'],8);assert.equal(ac['Documented certificates'],25);assert(am['Dated certificate records']<=25);
   console.log('PASS annual report metrics: '+JSON.stringify(am));
   console.log('PASS collaboration: '+ci.summary.people+' people; '+ci.summary.works+' records; '+ci.summary.coauthors+' named contributors; '+ci.summary.profiles+' full profiles');

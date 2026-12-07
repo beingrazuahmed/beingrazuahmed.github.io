@@ -4,6 +4,11 @@
   const coursework = window.COURSEWORK_DATA || {};
 
   const publicationLinks = {
+    'ai-employment': {
+      primary: [{ label: 'DOI', url: 'https://doi.org/10.3329/ijss.v26i2.95596' }, { label: 'IJSS', url: 'https://www.ru.ac.bd/stat/ijss/' }],
+      discovery: [{ label: 'Google Scholar', url: 'https://scholar.google.com/scholar?q=Perceptions%20of%20Artificial%20Intelligence%20and%20Its%20Implications%20for%20Employment%20in%20Bangladesh', identifier: 'Exact-title search; not verified indexing' }],
+      social: [{ label: 'ResearchGate', url: 'https://www.researchgate.net/publication/418885486_Perceptions_of_Artificial_Intelligence_and_Its_Implications_for_Employment_in_Bangladesh', identifier: 'ResearchGate publication record · 418885486' }]
+    },
     'dengue-forecast': {
       primary: [
         { label: 'DOI', url: 'https://doi.org/10.1186/s12889-026-30204-3' },
@@ -123,8 +128,7 @@
       } ,
       collaborationOverview: 'Their joint scholarship spans statistical audio source separation, CKD prediction, food-image data, clinical machine learning and survey analysis. The detailed outputs are categorized by publication and editorial status.',
       collaborationStats: [
-        { value: '3', label: 'Published journal articles' },
-        { value: '1', label: 'Accepted / forthcoming article' },
+        { value: '4', label: 'Published journal articles' },
         { value: '1', label: 'Public research dataset' },
         { value: '7', label: 'Conference contributions' },
         { value: '6', label: 'Manuscripts in editorial process' }
@@ -132,11 +136,10 @@
       sharedPublications: [
         { title: 'Sophisticated Audio Source Separation: A Statistical Exploration of Clarity and Precision With FastICA', venue: 'Engineering Reports, 8(1), e70575 (2026)', doi: 'https://doi.org/10.1002/eng2.70575' },
         { title: 'Identification of Predisposing Risk Factors for Chronic Kidney Disease and Optimizing Disease Prediction Using a Stacking Machine Learning Algorithm', venue: 'International Journal of Statistical Sciences, 25(2), 1–32 (2025)', doi: 'https://doi.org/10.3329/ijss.v25i2.85732' },
-        { title: 'PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations', venue: 'Data in Brief, 69, Article 113262 (2026)', doi: 'https://doi.org/10.1016/j.dib.2026.113262', scopus: 'https://www.scopus.com/pages/publications/105051233565' }
+        { title: 'PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations', venue: 'Data in Brief, 69, Article 113262 (2026)', doi: 'https://doi.org/10.1016/j.dib.2026.113262', scopus: 'https://www.scopus.com/pages/publications/105051233565' },
+        { title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh', venue: 'International Journal of Statistical Sciences, 26(2), 133–152 (2026)', doi: 'https://doi.org/10.3329/ijss.v26i2.95596', detail: 'Published online 6 December 2026.' }
       ],
-      sharedAccepted: [
-        { title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh', venue: 'International Journal of Statistical Sciences, 26(2), forthcoming November 2026', detail: 'Accepted 2 September 2026; submitted for print and production on 30 November 2026.' }
-      ],
+      sharedAccepted: [],
       sharedDataset: [
         { title: 'PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations (Version 2)', venue: 'Mendeley Data', doi: 'https://doi.org/10.17632/fn6yhzjz83.2', detail: 'Published 28 August 2026.' }
       ],
@@ -323,16 +326,13 @@
         'Ongoing Research Collaboration'
       ],
       collaborationStats: [
-        { value: '1', label: 'Accepted / forthcoming article' },
+        { value: '1', label: 'Published journal article' },
         { value: '1', label: 'Manuscript in editorial process' }
       ],
-      sharedAccepted: [
-        {
-          title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh',
-          venue: 'International Journal of Statistical Sciences, Volume 26, Issue 2 · forthcoming November 2026',
-          detail: 'Accepted 2 September 2026; submitted for print and production on 30 November 2026.'
-        }
+      sharedPublications: [
+        { title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh', venue: 'International Journal of Statistical Sciences, 26(2), 133–152 (2026)', doi: 'https://doi.org/10.3329/ijss.v26i2.95596', detail: 'Published online 6 December 2026.' }
       ],
+      sharedAccepted: [],
       sharedEditorial: [
         { title: 'BS-CCFS: Bootstrap-Stable Consensus Feature Selection Across Multiple Causal Discovery Algorithms for Interpretable Heart Disease Prediction', journal: 'PLOS ONE', publisher: 'PLOS', detail: 'Submitted 2 November 2026 · Status: Editor Invited (7 November 2026) · Md. Razu Ahmed is second author; peer review not yet confirmed.' }
       ],
@@ -985,8 +985,7 @@
         'Continuing statistical, biomedical-AI & machine-learning collaboration'
       ],
       collaborationStats: [
-        { value: '2', label: 'Published journal articles' },
-        { value: '1', label: 'Accepted / forthcoming' },
+        { value: '3', label: 'Published journal articles' },
         { value: '1', label: 'Public research dataset' },
         { value: '3', label: 'Conference contributions' },
         { value: '6', label: 'Manuscripts in editorial process' }
@@ -1001,15 +1000,10 @@
           title: 'PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations',
           venue: 'Data in Brief, 69, Article 113262 (2026)',
           doi: 'https://doi.org/10.1016/j.dib.2026.113262', scopus: 'https://www.scopus.com/pages/publications/105051233565'
-        }
+        },
+        { title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh', venue: 'International Journal of Statistical Sciences, 26(2), 133–152 (2026)', doi: 'https://doi.org/10.3329/ijss.v26i2.95596', detail: 'Published online 6 December 2026.' }
       ],
-      sharedAccepted: [
-        {
-          title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh',
-          venue: 'International Journal of Statistical Sciences, Volume 26, Issue 2 · forthcoming November 2026',
-          detail: 'Accepted 2 September 2026; submitted for print and production on 30 November 2026.'
-        }
-      ],
+      sharedAccepted: [],
       sharedDataset: [
         {
           title: 'PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations (Version 2)',
@@ -1188,8 +1182,7 @@
       ],
       collaborationOverview: 'Rakib and Md. Razu Ahmed have worked on survey-based analysis, chronic kidney disease risk prediction and dimensionality-reduction methods for facial-emotion recognition. Their shared research brings statistical modelling and machine learning to health, employment and computer-vision questions.',
       collaborationStats: [
-        { value: '1', label: 'Published journal article' },
-        { value: '1', label: 'Accepted / forthcoming' },
+        { value: '2', label: 'Published journal articles' },
         { value: '2', label: 'Conference contributions' }
       ],
       sharedPublications: [
@@ -1197,15 +1190,10 @@
           title: 'Identification of Predisposing Risk Factors for Chronic Kidney Disease and Optimizing Disease Prediction Using a Stacking Machine Learning Algorithm',
           venue: 'International Journal of Statistical Sciences, 25(2), 1–32 (2025)',
           doi: 'https://doi.org/10.3329/ijss.v25i2.85732'
-        }
+        },
+        { title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh', venue: 'International Journal of Statistical Sciences, 26(2), 133–152 (2026)', doi: 'https://doi.org/10.3329/ijss.v26i2.95596', detail: 'Published online 6 December 2026.' }
       ],
-      sharedAccepted: [
-        {
-          title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh',
-          venue: 'International Journal of Statistical Sciences, Volume 26, Issue 2 · forthcoming November 2026',
-          detail: 'Accepted 2 September 2026; submitted for print and production on 30 November 2026.'
-        }
-      ],
+      sharedAccepted: [],
       sharedConferences: [
         {
           event: '2nd International Conference on Recent Advances in Science and Technology 2025 (ICRAST 2025)',
@@ -1467,8 +1455,7 @@
   ],
   collaborationOverview: 'Shiddik and Md. Razu Ahmed have collaborated on statistical analysis and prediction for chronic kidney disease, survey research on AI and employment, and dimensionality-reduction approaches to facial-emotion recognition. Their work spans biomedical, social and computational applications of statistics.',
   collaborationStats: [
-    { value: '1', label: 'Published journal article' },
-    { value: '1', label: 'Accepted / forthcoming article' },
+    { value: '2', label: 'Published journal articles' },
     { value: '2', label: 'ICRAST 2025 conference papers' }
   ],
 
@@ -1477,16 +1464,11 @@
       title: 'Identification of Predisposing Risk Factors for Chronic Kidney Disease and Optimizing Disease Prediction Using a Stacking Machine Learning Algorithm',
       venue: 'International Journal of Statistical Sciences, 25(2), 1–32 (2025)',
       doi: 'https://doi.org/10.3329/ijss.v25i2.85732'
-    }
+    },
+        { title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh', venue: 'International Journal of Statistical Sciences, 26(2), 133–152 (2026)', doi: 'https://doi.org/10.3329/ijss.v26i2.95596', detail: 'Published online 6 December 2026.' }
   ],
 
-  sharedAccepted: [
-    {
-      title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh',
-      venue: 'International Journal of Statistical Sciences, Volume 26, Issue 2 (2026)',
-      detail: 'Accepted 2 September 2026; submitted for print and production on 30 November 2026.'
-    }
-  ],
+  sharedAccepted: [],
 
   sharedConferences: [
     {
@@ -2724,14 +2706,16 @@
     },
     article: {
       title: 'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh',
-      status: 'Accepted — In Production',
+      status: 'Published',
       acceptedDate: '2 September 2026',
-      forthcoming: 'Volume 26, Issue 2 · November 2026',
+      publishedDate: '6 December 2026',
+      issue: 'Volume 26, Issue 2 · November 2026 · pp. 133–152',
+      doi: 'https://doi.org/10.3329/ijss.v26i2.95596',
       journal: 'International Journal of Statistical Sciences',
       abbreviatedJournal: 'Int. j. stat. sci.',
       issn: '1683-5603',
-      citation: 'Ahmed, M. R., Rakib, M. A., Shiddik, A. B., Mauya, J., Hoque, M. A., & Reza, M. S. (2026). Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh. International Journal of Statistical Sciences. Accepted 2 September 2026; in production from 30 November 2026; forthcoming in Volume 26, Issue 2, November 2026.',
-      citationIEEE: 'M. R. Ahmed, M. A. Rakib, A. B. Shiddik, J. Mauya, M. A. Hoque, and M. S. Reza, “Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh,” International Journal of Statistical Sciences, vol. 26, no. 2, forthcoming Nov. 2026.',
+      citation: "Ahmed, M. R., Rakib, M. A., Shiddik, A. B., Mauya, J., Hoque, M. A., & Reza, M. S. (2026). Perceptions of artificial intelligence and its implications for employment in Bangladesh. International Journal of Statistical Sciences, 26(2), 133–152. https://doi.org/10.3329/ijss.v26i2.95596",
+      citationIEEE: "M. R. Ahmed, M. A. Rakib, A. B. Shiddik, J. Mauya, M. A. Hoque, and M. S. Reza, “Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh,” International Journal of Statistical Sciences, vol. 26, no. 2, pp. 133–152, 2026, doi: 10.3329/ijss.v26i2.95596.",
       publisher: 'Department of Statistics and Data Science, University of Rajshahi, Rajshahi, Bangladesh',
       publicationModel: 'Peer-reviewed · Open access · Published biannually, with special issues when applicable',
       license: 'Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)',
@@ -2745,6 +2729,8 @@
         'Bangladesh National Scientific and Technical Documentation Centre (BANSDOC)'
       ],
       links: [
+        { label: 'Published Article (DOI)', url: 'https://doi.org/10.3329/ijss.v26i2.95596' },
+        { label: 'ResearchGate', url: 'https://www.researchgate.net/publication/418885486_Perceptions_of_Artificial_Intelligence_and_Its_Implications_for_Employment_in_Bangladesh' },
         { label: 'Official Journal Website', url: 'https://www.ru.ac.bd/stat/ijss/' },
         { label: 'BanglaJOL Host Page', url: 'https://www.banglajol.info/index.php/ijss' }
       ],
@@ -2753,7 +2739,7 @@
         email: 'ijss@ru.ac.bd'
       }
     },
-    progression: ['B.Sc. Statistical Field Survey', '2nd ICRAST 2025 oral presentation', 'Accepted journal article', 'Print and production']
+    progression: ['B.Sc. Statistical Field Survey', '2nd ICRAST 2025 oral presentation', 'Accepted journal article', 'Print and production', 'Published online · 6 December 2026']
   };
 
   const education = [

@@ -13,8 +13,8 @@ window.PORTFOLIO_DATA = {
   },
 
   metrics: [
-    { label: "Published / Online", value: 4, note: "Peer-reviewed journal articles" },
-    { label: "Accepted / Forthcoming", value: 1, note: "Peer-reviewed journal article" },
+    { label: "Published / Online", value: 5, note: "Peer-reviewed journal articles" },
+    { label: "Accepted / Forthcoming", value: 0, note: "Peer-reviewed journal articles" },
     { label: "Conference Contributions", value: 8, note: "3 presentations delivered" },
     { label: "Public Dataset", value: 1, note: "Mendeley Data" },
     { label: "Completed Peer Reviews", value: 59, note: "Across 5 journals" }
@@ -209,10 +209,15 @@ window.PORTFOLIO_DATA = {
       visual: "assets/manuscripts/dengue-forecasting/workflow.png"
     },
     {
-      id: "ai-employment", type: "Journal Article", status: "Accepted — In Production", year: 2026, role: "First Author",
-      acceptedDate: "2 September 2026", productionDate: "30 November 2026",
+      id: "ai-employment", type: "Journal Article", status: "Published", year: 2026, role: "First Author",
+      receivedDate: "28 February 2026", acceptedDate: "2 September 2026", productionDate: "30 November 2026", publishedDate: "6 December 2026",
       title: "Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh",
-      venue: "International Journal of Statistical Sciences", citation: "Forthcoming in 26(2), November 2026",
+      venue: "International Journal of Statistical Sciences", citation: "International Journal of Statistical Sciences, 26(2), 133–152 (November 2026)",
+      citationAPA: "Ahmed, M. R., Rakib, M. A., Shiddik, A. B., Mauya, J., Hoque, M. A., & Reza, M. S. (2026). Perceptions of artificial intelligence and its implications for employment in Bangladesh. International Journal of Statistical Sciences, 26(2), 133–152. https://doi.org/10.3329/ijss.v26i2.95596",
+      citationIEEE: "M. R. Ahmed, M. A. Rakib, A. B. Shiddik, J. Mauya, M. A. Hoque, and M. S. Reza, “Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh,” International Journal of Statistical Sciences, vol. 26, no. 2, pp. 133–152, 2026, doi: 10.3329/ijss.v26i2.95596.",
+      doi: "https://doi.org/10.3329/ijss.v26i2.95596",
+      journalUrl: "https://doi.org/10.3329/ijss.v26i2.95596",
+      researchgate: "https://www.researchgate.net/publication/418885486_Perceptions_of_Artificial_Intelligence_and_Its_Implications_for_Employment_in_Bangladesh",
       publicationAuthors: [
         {"name":"Md. Razu Ahmed","affiliation":1,"orcid":"https://orcid.org/0009-0001-8646-1881"},
         {"name":"Md. Abdur Rakib","affiliation":1,"orcid":"https://orcid.org/0009-0000-7625-0442"},
@@ -235,7 +240,7 @@ window.PORTFOLIO_DATA = {
       ],
       tags: ["AI Perception", "Employment", "PCA", "Correspondence Analysis"],
       summary: "A survey-based study of perceptions of AI and employment implications in Bangladesh using multivariate statistical methods.",
-      highlight: "Accepted 2 September 2026; submitted for print and production on 30 November 2026; 370 respondents and a 33-item instrument.",
+      highlight: "Accepted 2 September 2026; published online 6 December 2026 in volume 26(2), pp. 133–152; 370 respondents and a 33-item instrument.",
       visual: "assets/publications/ai-employment/methodology.png"
     }
   ],

@@ -92,7 +92,7 @@
    </div>
    <div class="profile-study-group">
     <h3><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14v10H9l-4 3zM9 11h6m-6 3h4"/></svg> AI &amp; society</h3>
-    <dl><div><dt><a href="publications.html#output-ai-employment">Perceptions of AI and employment in Bangladesh</a></dt><dd>First author · Accepted, in production. A survey-based study of how people perceive AI’s implications for work.</dd></div></dl>
+    <dl><div><dt><a href="publications.html#output-ai-employment">Perceptions of AI and employment in Bangladesh</a></dt><dd>First author · Published online 6 December 2026 · IJSS 26(2), 133–152. A survey-based study of how people perceive AI’s implications for work.</dd></div></dl>
    </div>
    <p class="profile-study-next">The methods differ, but the habit is the same: check what the data support before drawing a conclusion. That carries into how I review, mentor, and collaborate.</p>
   </div></section>`);

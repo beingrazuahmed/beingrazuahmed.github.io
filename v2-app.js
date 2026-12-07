@@ -1457,7 +1457,8 @@
         </div>
         <div class="journal-meta-strip">
           ${f.article.acceptedDate?`<span><strong>Accepted</strong>${esc(f.article.acceptedDate)}</span>`:''}
-          ${f.article.forthcoming?`<span><strong>Forthcoming</strong>${esc(f.article.forthcoming)}</span>`:''}
+          ${f.article.publishedDate?`<span><strong>Published online</strong>${esc(f.article.publishedDate)}</span>`:''}
+          ${f.article.issue?`<span><strong>Issue</strong>${esc(f.article.issue)}</span>`:''}
           ${f.article.issn?`<span><strong>ISSN</strong>${esc(f.article.issn)}</span>`:''}
           ${f.article.abbreviatedJournal?`<span><strong>Abbrev.</strong>${esc(f.article.abbreviatedJournal)}</span>`:''}
         </div>
@@ -3320,9 +3321,9 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
     };
     return `<section class="section field-survey-project-section" id="field-survey-project"><div class="container">
       <header class="survey-project-head">
-        <div><span class="section-kicker">STATISTICAL FIELD SURVEY · FIRST-AUTHOR ACCEPTED RESEARCH</span>
+        <div><span class="section-kicker">STATISTICAL FIELD SURVEY · FIRST-AUTHOR PUBLISHED RESEARCH</span>
           <h2>${esc(article.title||'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh')}</h2>
-          <p class="survey-project-official-note"><strong>Official accepted journal article title.</strong> Developed from a supervised B.Sc. statistical field survey, presented at ICRAST 2025 and accepted by the <em>International Journal of Statistical Sciences</em> on 2 September 2026.</p>
+          <p class="survey-project-official-note"><strong>Official published journal article title.</strong> Developed from a supervised B.Sc. statistical field survey, presented at ICRAST 2025 and accepted by the <em>International Journal of Statistical Sciences</em> on 2 September 2026; published online 6 December 2026.</p>
         </div>
         <a class="btn ghost" href="academic.html#academic-fieldwork">Full academic record <span aria-hidden="true">↗</span></a>
       </header>
@@ -3377,12 +3378,12 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
             <h4>Journal progression</h4>
             <p><strong>${esc(article.title||'')}</strong></p>
             <p>${esc(article.journal||'')}${article.acceptedDate?` · Accepted ${esc(article.acceptedDate)}`:''}</p>
-            <p>Currently recorded as ${esc(article.status||'accepted / forthcoming')}. This is the final journal article title; the earlier field-survey and ICRAST presentation were stages of the same research programme.</p>
-            <div class="survey-project-links"><a href="publications.html#output-ai-employment">Related publication ↗</a><a href="https://www.ru.ac.bd/stat/ijss/" target="_blank" rel="noopener noreferrer">Journal website ↗</a></div>
+            <p>Published online ${esc(article.publishedDate||'')}. ${esc(article.issue||'')}. This is the final journal article title; the earlier field-survey and ICRAST presentation were stages of the same research programme.</p>
+            <div class="survey-project-links"><a href="publications.html#output-ai-employment">Related publication ↗</a><a href="https://doi.org/10.3329/ijss.v26i2.95596" target="_blank" rel="noopener noreferrer">Published article (DOI) ↗</a><a href="https://www.researchgate.net/publication/418885486_Perceptions_of_Artificial_Intelligence_and_Its_Implications_for_Employment_in_Bangladesh" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a><a href="https://www.ru.ac.bd/stat/ijss/" target="_blank" rel="noopener noreferrer">Journal website ↗</a></div>
           </div>
         </div>
         <footer class="survey-project-footer">
-          <p><strong>Research progression:</strong> Undergraduate statistical field survey → ICRAST 2025 oral presentation → accepted peer-reviewed article. Descriptive sample statistics are presented as documented study characteristics, not as nationally representative estimates.</p>
+          <p><strong>Research progression:</strong> Undergraduate statistical field survey → ICRAST 2025 oral presentation → published peer-reviewed article. Descriptive sample statistics are presented as documented study characteristics, not as nationally representative estimates.</p>
           <a class="btn primary" href="academic.html#academic-fieldwork">View complete survey evidence <span aria-hidden="true">↗</span></a>
         </footer>
       </article>
@@ -4330,7 +4331,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
       });
     }
     if(typeof window.MRA_ASK_ACTIVATE==='function')window.MRA_ASK_ACTIVATE();
-    else { const ask=$('#askInput'), ans=$('#askAnswer'); if(ask&&ans){const reply=q=>{const s=q.toLowerCase();let out='';if(s.includes('shap'))out='SHAP appears in the CKD, HCV and public-health / explainability research records where public-approved details are available.';else if(s.includes('first-author'))out='First-author published/accepted works include the FastICA source-separation study, CKD prediction study and accepted AI-employment perceptions article.';else if(s.includes('course')||s.includes('machine learning coursework'))out='Relevant coursework includes Data Mining, Machine Learning, Deep Learning for Computer Vision, Programming with Python and R, Numerical Analysis and Simulation, and supporting statistics/mathematics courses.';else if(s.includes('dengue'))out='The public dengue portfolio includes nationwide forecasting and decision-oriented preparedness research, including collaborations with Md. Ziaul Haque and other co-authors.';else if(s.includes('review'))out='Md. Razu Ahmed has completed 59 invited peer reviews: 25 for PLOS ONE, 20 for Biomedical Signal Processing and Control, 8 for Engineering Applications of Artificial Intelligence, 5 for Array, and 1 for Data in Brief.';else out='I can answer from the public portfolio about research, publications, methods, coursework, conferences, collaborators, training and scholarly metrics. Confidential research is intentionally excluded.';ans.textContent=out;}; ask.addEventListener('keydown',e=>{if(e.key==='Enter')reply(ask.value)}); $$('.askPrompt').forEach(b=>b.addEventListener('click',()=>{ask.value=b.dataset.q;reply(b.dataset.q)}));} }
+    else { const ask=$('#askInput'), ans=$('#askAnswer'); if(ask&&ans){const reply=q=>{const s=q.toLowerCase();let out='';if(s.includes('shap'))out='SHAP appears in the CKD, HCV and public-health / explainability research records where public-approved details are available.';else if(s.includes('first-author'))out='First-author published works include the FastICA source-separation study, CKD prediction study and AI-employment perceptions article.';else if(s.includes('course')||s.includes('machine learning coursework'))out='Relevant coursework includes Data Mining, Machine Learning, Deep Learning for Computer Vision, Programming with Python and R, Numerical Analysis and Simulation, and supporting statistics/mathematics courses.';else if(s.includes('dengue'))out='The public dengue portfolio includes nationwide forecasting and decision-oriented preparedness research, including collaborations with Md. Ziaul Haque and other co-authors.';else if(s.includes('review'))out='Md. Razu Ahmed has completed 59 invited peer reviews: 25 for PLOS ONE, 20 for Biomedical Signal Processing and Control, 8 for Engineering Applications of Artificial Intelligence, 5 for Array, and 1 for Data in Brief.';else out='I can answer from the public portfolio about research, publications, methods, coursework, conferences, collaborators, training and scholarly metrics. Confidential research is intentionally excluded.';ans.textContent=out;}; ask.addEventListener('keydown',e=>{if(e.key==='Enter')reply(ask.value)}); $$('.askPrompt').forEach(b=>b.addEventListener('click',()=>{ask.value=b.dataset.q;reply(b.dataset.q)}));} }
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.06}); document.querySelectorAll('.card,.timeline-item').forEach(e=>{e.classList.add('reveal');io.observe(e)});
   }
 
