@@ -2,6 +2,9 @@
 const assert=require('node:assert/strict'), fs=require('node:fs/promises');
 const {chromium}=require('playwright');
 const root='http://127.0.0.1:8765/';
+const {execFileSync}=require('node:child_process');
+const snapshot=JSON.parse(execFileSync(process.execPath,['scripts/phase21-3-application-data.cjs'],{encoding:'utf8'}));
+const packageDir='documents/application-'+new Date(snapshot.date+' UTC').toISOString().slice(0,10)+'/';
 const checks=[['Academic CV PDF','academic-cv.pdf'],['Academic CV DOCX','academic-cv.docx'],
   ['Résumé PDF','ats-resume.pdf'],['Résumé DOCX','ats-resume.docx']];
 (async()=>{
@@ -18,7 +21,7 @@ const checks=[['Academic CV PDF','academic-cv.pdf'],['Academic CV DOCX','academi
     await current.getByRole('link',{name,exact:true}).press('Enter');
     const dl=await waiting;
     assert.equal(dl.suggestedFilename(),file);
-    assert((await fs.readFile(await dl.path())).equals(await fs.readFile('documents/application-2026-12-03/'+file)));
+    assert((await fs.readFile(await dl.path())).equals(await fs.readFile(packageDir+file)));
    }
    const review=p.locator('#application-review');
    await review.locator('summary').press('Enter');
@@ -31,9 +34,9 @@ const checks=[['Academic CV PDF','academic-cv.pdf'],['Academic CV DOCX','academi
    }
    await current.getByRole('link',{name:'Online résumé',exact:true}).press('Enter');
    await p.waitForURL(root+'ats-resume.html');
-   assert.match(await p.locator('main').innerText(),/3 December 2026/);
+   assert.match(await p.locator('main').innerText(),new RegExp(snapshot.date));
    assert(await p.getByRole('heading',{name:'Accepted / forthcoming (not yet published)',exact:true}).isVisible());
-   assert.equal(await p.locator('main a[href^="https://doi.org/"]').count(),5);
+   assert.equal(await p.locator('main a[href^="https://doi.org/"]').count(),snapshot.dois.length);
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await p.close();
    console.log(`Phase 21.3: ${width}px, JS=${js}, four exact downloads, checked archive/review, and current online résumé.`);

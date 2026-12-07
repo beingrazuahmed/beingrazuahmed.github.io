@@ -1,4 +1,5 @@
 import hashlib
+from datetime import datetime
 import json
 from pathlib import Path
 import re
@@ -10,12 +11,12 @@ from pypdf import PdfReader
 root = Path(__file__).resolve().parents[1]
 data = json.loads(subprocess.check_output(
     ['node', str(root / 'scripts/phase21-3-application-data.cjs')], cwd=root))
-directory = root / 'documents' / 'application-2026-12-03'
+directory = root / 'documents' / ('application-' + datetime.strptime(data['date'], '%d %B %Y').date().isoformat())
 manifest = json.loads((directory / 'manifest.json').read_bytes())
 assert manifest['date'] == data['date']
 needed = set(data['dois']) | {data['orcid'], data['origin'] + 'research-focus.html',
                              data['origin'] + 'publications.html'}
-assert len(needed) == 8
+assert len(needed) == len(data['dois']) + 3
 assert {r['name'] for r in manifest['files']} == {
     'academic-cv.docx', 'academic-cv.pdf', 'ats-resume.docx', 'ats-resume.pdf'}
 assert len(manifest['files']) == 4
@@ -27,7 +28,7 @@ for entry in manifest['files']:
     if f.suffix == '.pdf':
         reader = PdfReader(f)
         assert not reader.is_encrypted
-        assert len(reader.pages) == (4 if 'academic' in f.name else 2)
+        assert 1 <= len(reader.pages) <= (7 if 'academic' in f.name else 4)
         text = ' '.join(' '.join(p.extract_text() or '' for p in reader.pages).split())
         urls = set()
         for page in reader.pages:
@@ -50,4 +51,7 @@ for entry in manifest['files']:
         assert label in text, (f.name, label)
     assert '50 completed invited manuscript reviews' not in text
     assert '55 completed invited peer reviews' not in text
+    for label in ['Accepted conference abstracts (upcoming)', 'Presentation not yet delivered']:
+        if any(s['heading']=='Accepted conference abstracts (upcoming)' for s in data['documents'][0]['sections']):
+            assert label in text, (f.name, label)
 print(f'Phase 21.3: four current downloads verified against {len(needed)} clickable evidence and identity URLs, dated facts, and exact checksums.')

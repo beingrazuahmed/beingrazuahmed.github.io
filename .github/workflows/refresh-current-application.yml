@@ -1,0 +1,67 @@
+name: Refresh current academic CV and résumé
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/phase21-3-application-data.cjs'
+      - '.github/workflows/refresh-current-application.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: current-academic-application-refresh
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install document tools
+        run: |
+          python -m pip install python-docx pypdf
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libreoffice-writer fonts-liberation poppler-utils
+      - name: Build and validate the current dated application files
+        run: |
+          node --check scripts/phase21-3-application-data.cjs
+          python scripts/phase21-3-build-application.py
+          python scripts/phase21-3-check-application.py
+          node scripts/phase21-3-ats-page.cjs --write
+          node scripts/phase21-3-ats-page.cjs --check
+          node scripts/build-academic-cv.cjs
+          python - <<'PY'
+          from pathlib import Path
+          import json, subprocess, datetime, re
+          data=json.loads(subprocess.check_output(['node','scripts/phase21-3-application-data.cjs']))
+          day=datetime.datetime.strptime(data['date'],'%d %B %Y').date().isoformat()
+          folder=Path('documents/application-'+day)
+          assert len(json.loads((folder/'manifest.json').read_text())['files'])==4
+          cv=Path('cv.html')
+          s=cv.read_text()
+          s=re.sub(r'documents/application-\d{4}-\d{2}-\d{2}/(?=(?:academic-cv|ats-resume|manifest))',str(folder)+'/',s)
+          s=re.sub(r'(<article class="card application-file"><span class="badge">)\d{1,2} \w+ \d{4}(</span><h3>(?:Academic CV|Professional résumé)</h3>)',lambda m:m[1]+data['date']+m[2],s)
+          s=re.sub(r'<p id="application-current-note" class="cv-muted">.*?</p>','<p id="application-current-note" class="cv-muted">Current dated application files, generated from the public portfolio record and checked for content and evidence links.</p>',s,count=1)
+          cv.write_text(s)
+          Path('application-previews').mkdir(exist_ok=True)
+          for pdf in folder.glob('*.pdf'):
+              subprocess.run(['pdftoppm','-scale-to','1200','-png',str(pdf),'application-previews/'+pdf.stem],check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: refreshed-application-previews
+          path: application-previews/
+      - name: Publish verified document set and links
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- cv.html ats-resume.html 'documents/Md. Razu Ahmed CV.pdf' documents/application-*/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish refreshed current academic CV and résumé"
+          git push origin HEAD:main
