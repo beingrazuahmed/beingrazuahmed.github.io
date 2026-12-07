@@ -459,6 +459,7 @@ window.PORTFOLIO_DATA = {
       partnerLogo: "assets/academic/conferences/efast-2026/logos/unimap-logo.png",
       flyerAsset: "assets/academic/conferences/efast-2026/media/efast-2026-flyer.jpeg",
       flyerUrl: "assets/academic/conferences/efast-2026/media/efast-2026-flyer.jpeg",
+      url: "https://efast.pust.ac.bd/",
       flyerLabel: "EFAST 2026 conference flyer",
       coverHref: "assets/academic/conferences/efast-2026/media/efast-2026-cover.pdf",
       proceedingsEbookUrl: "https://drive.google.com/file/d/1wyWax-P-MAePa4C5xI1YTfXSEDtRDJ4_/view",
@@ -533,6 +534,7 @@ window.PORTFOLIO_DATA = {
       hostLogo: "assets/academic/conferences/icasds-2025/logos/university-of-dhaka-logo-clean.svg",
       flyerAsset: "assets/academic/conferences/icasds-2025/media/icasds-2025-flyer.jpg",
       flyerUrl: "assets/academic/conferences/icasds-2025/documents/icasds-2025-flyer.pdf",
+      url: "https://icasds2025.isrt.ac.bd/",
       flyerLabel: "Official ICASDS 2025 conference flyer",
       papers: [
         {
