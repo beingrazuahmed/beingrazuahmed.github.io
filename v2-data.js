@@ -6,7 +6,7 @@
   const publicationLinks = {
     'ai-employment': {
       primary: [{ label: 'DOI', url: 'https://doi.org/10.3329/ijss.v26i2.95596' }],
-      discovery: [{ label: 'Scilit', url: 'https://www.scilit.com/publications/84c65de49f3b36a1c6fa849f1f923a76', identifier: 'Article-specific discovery link supplied by the author; not independently verified as registry metadata or indexing' }, { label: 'SciProfiles', url: 'https://sciprofiles.com/profile/4128960', identifier: 'Article visible in the author-provided SciProfiles Publications screenshot on 7 December 2026; researcher profile link, not a dedicated article URL' }],
+      discovery: [{ label: 'Scilit', url: 'https://www.scilit.com/publications/84c65de49f3b36a1c6fa849f1f923a76', identifier: 'Article-specific discovery link supplied by the author; not independently verified as registry metadata or indexing' }, { label: 'SciProfiles', url: 'https://sciprofiles.com/search?tab=publications&q=Perceptions+of+Artificial+Intelligence+and+Its+Implications+for+Employment+in+Bangladesh&page=1&order=relevant', identifier: 'Publication search supplied by the author; not a dedicated article record or evidence of indexing' }],
       social: [{ label: 'ResearchGate', url: 'https://www.researchgate.net/publication/418885486_Perceptions_of_Artificial_Intelligence_and_Its_Implications_for_Employment_in_Bangladesh', identifier: 'ResearchGate publication record · 418885486' }]
     },
     'dengue-forecast': {
@@ -18,7 +18,7 @@
       ],
       discovery: [
         { label: 'Scilit', url: 'https://www.scilit.com/publications/c2e3902090e85d1727725ad7014fb061', identifier: 'Verified dedicated article-discovery record · DOI 10.1186/s12889-026-30204-3; not evidence of Scopus/PubMed indexing' },
-        { label: 'SciProfiles', url: 'https://sciprofiles.com/profile/razu', identifier: 'Researcher profile · dengue article visible in the author-provided SciProfiles Publications screenshot on 7 December 2026; not a dedicated article URL or evidence of Scopus/PubMed indexing' },
+        { label: 'SciProfiles', url: 'https://sciprofiles.com/search?tab=publications&q=Nationwide+evaluation+of+district-informed+bottom-up&page=1&order=relevant', identifier: 'Publication search supplied by the author; not a dedicated article record or evidence of indexing' },
         { label: 'Google Scholar', url: 'https://scholar.google.com/scholar?hl=en&q=nationwide+evaluation+of+district-informed+bottom-up+and+direct+national+approaches+for+one-week-ahead+forecasting+of+dengue+hospital+admissions+in+bangladesh&as_sdt=0', identifier: 'Exact-title search for the published article; not a unique publication record or verified indexing confirmation' },
         { label: 'Semantic Scholar', url: 'https://www.semanticscholar.org/paper/Nationwide-evaluation-of-district-informed-and-for-Haque-Ahmed/83db4da67e40ce4f5180e5a8cb9fd4e26fb6a38e', identifier: 'Semantic Scholar article record · 83db4da67e40ce4f5180e5a8cb9fd4e26fb6a38e' },
         { label: 'Draconitic Research', url: 'https://research.draconitic.com/paper/dgr1tq7hbjrpe', identifier: 'Research-discovery listing of BMC Public Health article; title, authors and 9 November 2026 publication date displayed' }
@@ -62,7 +62,7 @@
         { label: 'DOI', url: 'https://doi.org/10.1016/j.dib.2026.113262' },
         { label: 'Mendeley Data', url: 'https://doi.org/10.17632/fn6yhzjz83.2' }
       ],
-      discovery: [{ label: 'SciProfiles', url: 'https://sciprofiles.com/profile/4128960', identifier: 'Researcher profile · Data in Brief article visible in the author-provided SciProfiles Publications screenshot on 7 December 2026; not a dedicated article URL' }, { label: 'Scilit', url: 'https://www.scilit.com/publications/cea42b6e1a8c66341e4f72f0e19b551b', identifier: 'Article-specific discovery link supplied by the author; not independently verified as registry metadata or indexing' },
+      discovery: [{ label: 'SciProfiles', url: 'https://sciprofiles.com/search?tab=publications&q=PUST+Cafeteria+Food+Image+Dataset&page=1&order=relevant', identifier: 'Publication search supplied by the author; not a dedicated article record or evidence of indexing' }, { label: 'Scilit', url: 'https://www.scilit.com/publications/cea42b6e1a8c66341e4f72f0e19b551b', identifier: 'Article-specific discovery link supplied by the author; not independently verified as registry metadata or indexing' },
         { label: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/42824703/', identifier: 'PMID: 42824703' },
         { label: 'PubMed Central', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13629197/', identifier: 'PMCID: PMC13629197' },
         { label: 'Scopus', url: 'https://www.scopus.com/pages/publications/105051233565' },
@@ -2734,7 +2734,7 @@
       links: [
         { label: 'Published Article (DOI)', url: 'https://doi.org/10.3329/ijss.v26i2.95596' },
         { label: 'ResearchGate', url: 'https://www.researchgate.net/publication/418885486_Perceptions_of_Artificial_Intelligence_and_Its_Implications_for_Employment_in_Bangladesh' },
-        { label: 'SciProfiles (author profile)', url: 'https://sciprofiles.com/profile/4128960' },
+        { label: 'SciProfiles', url: 'https://sciprofiles.com/search?tab=publications&q=Perceptions+of+Artificial+Intelligence+and+Its+Implications+for+Employment+in+Bangladesh&page=1&order=relevant' },
         { label: 'Scilit', url: 'https://www.scilit.com/publications/84c65de49f3b36a1c6fa849f1f923a76' },
         { label: 'BanglaJOL Host Page', url: 'https://www.banglajol.info/index.php/ijss' }
       ],
