@@ -1,9 +1,9 @@
 window.PORTFOLIO_EXTRA = {
-  lastUpdated: "7 December 2026",
+  lastUpdated: "8 December 2026",
   impactMetrics: [
     { label: "Google Scholar citations", value: 2, source: "Google Scholar", date: "15 September 2026" },
     { label: "ResearchGate citations", value: 5, source: "ResearchGate", date: "15 September 2026" },
-    { label: "Research Interest Score", value: 15.9, source: "ResearchGate", date: "3 December 2026" },
+    { label: "Research Interest Score", value: 16.1, source: "ResearchGate", date: "8 December 2026" },
     { label: "h-index", value: 1, source: "Google Scholar / ResearchGate", date: "15 September 2026" },
     { label: "Usage", value: 1269, source: "Mendeley Data", date: "3 December 2026" },
     { label: "Views", value: 385, source: "Mendeley Data", date: "3 December 2026" },
