@@ -28,6 +28,7 @@ const ds=[
  'd771d17760c9656a1b96a37cb221e0bf2aa45f69','dacf072411f069874d7435b9823897a4270a0453',
  '9bbf4a95b7801e8c457354f8af850ddfb872ba16','0c0e86c95fbead4509cab7a2fccace59da5395cd',
  '25a7e2be9a6f91ceeee811f9ec68508f3e7366ea',
+ 'cc5a8d1af0fbf4a29854e42d6d81074a0f0b7a9b',
 ];
 const editions=[
  ['2026-11-30','8c80c4a3dbdf8fe559cf728bd8a6eb97489c5c40'],
@@ -124,9 +125,11 @@ assert.equal(score.at(-1).date,currentScore.date);assert.equal(score.at(-1).valu
 assert.deepEqual(usage(publicMetrics,ds.at(-1)),dataset.at(-1));
 const recent=JSON.parse(read(prefix+editions.at(-1)[0]+'/report-data.json')).impactSnapshot.dataset;
 assert.equal(recent.doi,doi);
+const reportObservation=dataset.find(r=>r.date===editions.at(-1)[0]);
+assert(reportObservation,'missing dated report observation');
 assert.deepEqual(
  ['usage','views','downloads'].map(key=>recent[key].value),
- ['total','views','downloads'].map(key=>dataset.at(-1)[key]));
+ ['total','views','downloads'].map(key=>reportObservation[key]));
 assert.throws(()=>iso('30 February 2026'));
 assert.throws(()=>pick({impactMetrics:[{label:'Usage',source:'Another platform',value:1,date:'3 December 2026'}]},'Usage','Mendeley Data'));
 assert.throws(()=>usage({impactMetrics:['Usage','Views','Downloads'].map(label=>({label,source:'Mendeley Data',value:1,date:'3 December 2026'}))},ds[0]));
@@ -135,7 +138,7 @@ const payload={
  note:'Dated observations previously recorded in the portfolio; not a current platform scan, growth-rate prediction or cross-platform comparison.',
  researchInterest:{source:'ResearchGate',unit:'score points (not citations)',points:score,sameDateSuperseded:retired},
  cafeteriaUsage:{source:'Mendeley Data, as recorded in the portfolio',doi,version:'2',unit:'events, not unique visitors',points:dataset,
-  latestReportingChannel:recent.reportingSource},
+  latestReportingChannel:recent.reportingSource,latestReportingDoi:'10.17632/fn6yhzjz83',latestScopeNote:'PlumX reports the unversioned dataset DOI; usage is not established as version-2-only.'},
  peerReview:{source:'2026 dated public academic reports',unit:'completed review assignments year-to-date',points:review},
 };
 const value=(n,decimal=false)=>decimal?n.toFixed(1):formatInt.format(n);
@@ -203,11 +206,11 @@ ${chart(score,'value','ResearchGate interest score','Research Interest Score, po
 <caption>Recorded score observations</caption><thead><tr><th scope="col">Date</th><th scope="col">Score</th><th scope="col">Evidence</th></tr></thead><tbody>${scoreRows}</tbody></table></div>
 </section>
 <section class="trend-section" id="dataset-usage">
-<h2>Cafeteria image dataset v2 usage</h2>
+<h2>Cafeteria image dataset usage</h2>
 <p><strong>${value(dataset[0].total)} to ${value(last(dataset).total)} (${change(dataset[0],last(dataset),'total')} events)</strong> between ${dateCell(dataset[0].date)} and ${dateCell(last(dataset).date)}. Usage equals views plus downloads, not unique visitors.</p>
-<p>Source: Mendeley Data as recorded in the portfolio. The latest snapshot was reported via PlumX. <a href="research-catalogue.html#mra:cafeteria-dataset-v2">Dataset v2 record</a>.</p>
+<p>Source: Mendeley Data as recorded in the portfolio. The latest observation was reported via PlumX for DOI 10.17632/fn6yhzjz83 (unversioned); these totals are not established as version-2-only. <a href="research-catalogue.html#mra:cafeteria-dataset-v2">Dataset v2 record</a>.</p>
 ${chart(dataset,'total','Cafeteria dataset usage','Total recorded views and downloads',Math.ceil(Math.max(...dataset.map(r=>r.total))/500)*500)}
-<div class="trend-table" tabindex="0" role="region" aria-label="Dataset usage table"><table><caption>Recorded dataset v2 events</caption><thead><tr><th scope="col">Date</th><th scope="col">Usage</th><th scope="col">Views</th><th scope="col">Downloads</th><th scope="col">Evidence</th></tr></thead><tbody>${usageRows}</tbody></table></div>
+<div class="trend-table" tabindex="0" role="region" aria-label="Dataset usage table"><table><caption>Recorded dataset usage events</caption><thead><tr><th scope="col">Date</th><th scope="col">Usage</th><th scope="col">Views</th><th scope="col">Downloads</th><th scope="col">Evidence</th></tr></thead><tbody>${usageRows}</tbody></table></div>
 </section>
 <section class="trend-section" id="review-service">
 <h2>Completed peer-review assignments</h2>

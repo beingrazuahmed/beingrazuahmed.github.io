@@ -138,9 +138,18 @@
         "views": 385,
         "downloads": 884,
         "revision": "25a7e2be9a6f91ceeee811f9ec68508f3e7366ea"
+      },
+      {
+        "date": "2026-12-08",
+        "total": 1477,
+        "views": 439,
+        "downloads": 1038,
+        "revision": "cc5a8d1af0fbf4a29854e42d6d81074a0f0b7a9b"
       }
     ],
-    "latestReportingChannel": "PlumX Metrics, reporting Mendeley Data activity"
+    "latestReportingChannel": "PlumX Metrics, reporting Mendeley Data activity",
+    "latestReportingDoi": "10.17632/fn6yhzjz83",
+    "latestScopeNote": "PlumX reports the unversioned dataset DOI; usage is not established as version-2-only."
   },
   "peerReview": {
     "source": "2026 dated public academic reports",
