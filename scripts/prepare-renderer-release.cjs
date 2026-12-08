@@ -45,7 +45,7 @@ async function main(){
  const homeDataHash=hash(homeDataCode);
  manifest.homeData={output:homeDataFile,sha256:homeDataHash,outputBytes:Buffer.byteLength(homeDataCode),sourceBytes:originalDataBytes,profileCount:D.people.length,renderParity:true,collaborationParity:true,modelParity:Object.keys(reference),routes:routes.map(r=>r[0])};
  for(const name of [...rawDataFiles,...modelFiles])manifest.sources[name]=hashFile(name);
- const dataTags=/<script src="data\.js\?v=[^"]+"[^>]*><\/script>\s*<script src="extra-data\.js\?v=[^"]+"[^>]*><\/script>\s*<script src="coursework-data\.js\?v=[^"]+"[^>]*><\/script>\s*<script src="v2-data\.js\?v=[^"]+"[^>]*><\/script>|<script src="v2-home-data\.optimized\.js\?v=[a-f0-9]+"[^>]*><\/script>/;
+ const dataTags=/<script src="data\.js\?v=[^"]+"[^>]*><\/script>\s*<script src="extra-data\.js\?v=[^"]+"[^>]*><\/script>\s*<script src="coursework-data\.js\?v=[^"]+"[^>]*><\/script>\s*<script src="v2-data\.js\?v=[^"]+"[^>]*><\/script>|<script src="v2-home-data\.optimized\.js\?v=[A-Za-z0-9._-]+"[^>]*><\/script>/;
  for(const [html] of routes){
   let delivery=read(html);assert(dataTags.test(delivery),'Route data delivery anchor missing: '+html);
   delivery=delivery.replace(dataTags,()=>'<script src="'+homeDataFile+'?v='+homeDataHash.slice(0,12)+'" defer></script>');write(html,delivery);
@@ -189,7 +189,7 @@ async function main(){
   Object.assign(entry,{sourceBytes:Buffer.byteLength(source),esbuildOnlyBytes:Buffer.byteLength(baseline.code),deepPrune:true,portableFeatureYield:page==='publications'||page==='dashboard',outputBytes:Buffer.byteLength(result.code),sha256:hash(result.code),warnings:result.warnings.map(w=>w.text)});
   assert.equal(entry.warnings.length,0,'Renderer warnings '+page);
   let markup=read(html);
-  const re=new RegExp('(<script src=")'+output.replace(/\./g,'\\.')+'\\?v=[a-f0-9]+(" defer fetchpriority="high"></script>)');
+  const re=new RegExp('(<script src=")'+output.replace(/\./g,'\\.')+'\\?v=[A-Za-z0-9._-]+(" defer fetchpriority="high"></script>)');
   assert(re.test(markup),'Expected exactly one optimized renderer reference in '+html);
   markup=markup.replace(re,'$1'+output+'?v='+entry.sha256.slice(0,12)+'$2');
   write(html,markup);
