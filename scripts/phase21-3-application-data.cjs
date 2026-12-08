@@ -38,6 +38,12 @@ if(upcoming.length){
 const reviewTotal=(live.service||[]).reduce((n,r)=>n+Number(r.reviews||0),0);
 assert(D.record.includes(journals.length+' published journal articles'));
 assert(D.record.includes(reviewTotal+' completed invited peer reviews'));
+const pi=require('../publication-intelligence.js').build(live);
+const quartileSummary=pi.total+' published journal articles: '+pi.counts.Q1+' SJR Q1, '+pi.counts.Q2+' SJR Q2, '+pi.counts.Q3+' SJR Q3, '+pi.counts.Q4+' SJR Q4, '+pi.counts['Other indexed']+' other indexed, '+pi.counts['Not classified']+' not classified. Rankings use 2025 SCImago SJR; IJSS has journal-reported discovery coverage and no established quartile.';
+for(const spec of [cv,ats]){
+ const i=spec.sections.findIndex(s=>s.heading==='Published journal articles');
+ spec.sections.splice(i+1,0,{heading:'Journal standing',items:[{text:quartileSummary},{text:'Source-linked journal analytics: '+D.origin+'dashboard-live.html#publication-intelligence'}]});
+}
 for(const spec of [cv,ats]){
  spec.sections.push({heading:'Evidence and academic identity',items:[
    {text:'Research specializations: '+D.origin+'research-focus.html'},
