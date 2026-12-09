@@ -3,6 +3,9 @@ on:
   push:
     branches: [main, phase-20-1-discovery-v2]
     paths:
+      - 'documents/research-preservation-manifest-v1.json'
+      - 'documents/research-downloads-sha256.txt'
+      - 'scripts/phase19-6-preservation.cjs'
       - '**.html'
       - 'sitemap.xml'
       - 'robots.txt'
