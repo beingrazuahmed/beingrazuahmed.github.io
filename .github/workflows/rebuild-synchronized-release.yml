@@ -34,6 +34,31 @@ jobs:
           node scripts/check-optimized-assets.cjs --required
           node scripts/check-critical-css.cjs --required
           git diff --check
+      - name: Regenerate reviewed public evidence and check exact parity
+        run: |
+          node scripts/data-hub-v1.cjs --write
+          node scripts/phase19-1-research-catalogue.cjs --write
+          node scripts/phase19-2-editorial-status.cjs --write-report
+          node scripts/phase19-3-research-relationships.cjs --write
+          node scripts/phase19-4-citation-exports.cjs --write
+          node scripts/phase19-5-reproducibility.cjs --write
+          node scripts/phase19-6-preservation.cjs --write
+          node scripts/phase20-2-identifiers.cjs
+          node scripts/phase20-3-scholarly-metadata.cjs --check
+          node scripts/phase20-4-evidence-graph.cjs --write
+          node scripts/data-hub-v1.cjs --check
+          node scripts/phase19-1-research-catalogue.cjs --check
+          node scripts/phase19-2-editorial-status.cjs --check
+          node scripts/phase19-3-research-relationships.cjs --check
+          node scripts/phase19-4-citation-exports.cjs --check
+          node scripts/phase19-5-reproducibility.cjs --check
+          node scripts/phase19-6-preservation.cjs --check
+          node scripts/phase19-7-impact-trends.cjs --check
+          node scripts/phase20-4-evidence-graph.cjs --check
+          python3 -I scripts/phase20-5-crawler.py
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          git diff --check
       - name: Restrict the generated release to known outputs
         shell: bash
         run: |
@@ -41,6 +66,7 @@ jobs:
           while IFS= read -r -d '' f; do
             case "$f" in
               *.html|optimized-assets-manifest.json|critical-css-manifest.json|critical-home.css|critical-publications.css|critical-dashboard.css|v2-home-data.optimized.js|v2-app.home.optimized.js|v2-app.publications.optimized.js|v2-app.dashboard.optimized.js|v2-app.network.optimized.js|v2*.benchmark.optimized.css) git add -- "$f" ;;
+              documents/data-hub-v1.json|documents/research-citations.bib|documents/research-citations.csl.json|documents/research-catalogue.csv|documents/reproducibility-index-v1.json|documents/research-preservation-manifest-v1.json|documents/research-downloads-sha256.txt|documents/research-evidence-graph-v1.json|quality-artifacts/phase19-2-editorial-status.json) git add -- "$f" ;;
               quality-artifacts/critical-css-extraction.json) ;;
               *) echo "Unexpected generated change: $f"; exit 1 ;;
             esac
@@ -55,7 +81,7 @@ jobs:
           if git diff --cached --quiet; then echo 'No generated changes required'; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Rebuild validated production bundles and content hashes"
+          git commit -m "Rebuild validated production bundles and public research evidence"
           git push origin HEAD:refs/heads/main
       - uses: actions/upload-artifact@v4
         if: always()

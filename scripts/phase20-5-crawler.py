@@ -97,7 +97,7 @@ def main():
     assert all(r['visibility'] == 'public' and r['rights']['allowedUse']=='reference_metadata' for r in hub['records'])
     work_ids = {n['@id'] for n in metadata['@graph'] if n['@id'].startswith('https://doi.org/')}
     graph_ids = {n['canonical'] for n in evidence['nodes'] if n.get('canonical','').startswith('https://doi.org/')}
-    assert graph_ids == work_ids and len(work_ids) == 6
+    assert graph_ids == work_ids and len(work_ids) == 7
     assert {r['identifiers']['doi'] for r in hub['records'] if r['identifiers']['doi']}.issubset(
         {v.removeprefix('https://doi.org/') for v in graph_ids})
     node_ids = {n['id'] for n in evidence['nodes']}

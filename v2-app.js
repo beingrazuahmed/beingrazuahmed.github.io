@@ -898,7 +898,7 @@
     return month<0?0:Date.UTC(Number(match[3]),month,Number(match[1]));
   }
   function activityFeed(){
-    return [...(D.latestUpdates||[])].sort((a,b)=>activityDateValue(b.date)-activityDateValue(a.date));
+    return [...(D.latestUpdates||[])].filter(item=>!item.archiveOnly).sort((a,b)=>activityDateValue(b.date)-activityDateValue(a.date));
   }
   function activityCard(item,featured=false){
     const kind=activityCategory(item);

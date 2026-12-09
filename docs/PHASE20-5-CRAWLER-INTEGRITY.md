@@ -18,7 +18,7 @@ shell shows labelled links to Blog, Notes and Research Data Hub rather
 than an empty page. Individual article bodies still require JavaScript.
 
 The machine-readable Data Hub, scholarly JSON-LD and graph are linked
-from their respective pages and checked against each other. The six exact
+from their respective pages and checked against each other. The seven exact
 work identities agree across JSON-LD and graph; the public five-reference
 Data Hub remains unchanged. Metadata artifacts are linked and downloadable,
 not treated as pages in the sitemap.

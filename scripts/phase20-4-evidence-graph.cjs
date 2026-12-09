@@ -90,6 +90,9 @@ for(const [id,label,methodId,resourceId,articleLabel] of opts) {
   } else assert.equal(resource.output,method.output);
   cases.push({id,label,listed});
 }
+// Include the independently reconciled fifth publication as byline evidence only.
+// No project, method, companion or contribution claim is inferred for this article.
+work('ai-employment','AI perceptions and employment article','ScholarlyArticle');
 for(const [id,p] of nodes) {
   if(!['ScholarlyArticle','Dataset'].includes(p.kind))continue;
   const n=one(graph,'@id',p.canonical);
@@ -98,8 +101,8 @@ for(const [id,p] of nodes) {
   assert.equal(positions.length,1,id);
   edge(id,'creditsContributor',ownerNode,[ref(p.url,'Public output byline'),ref(p.canonical,'Bibliographic record')],positions[0]);
 }
-assert.equal(nodes.size,15);
-assert.equal(edges.length,15);
+assert.equal(nodes.size,16);
+assert.equal(edges.length,16);
 assert(!edges.some(r=>r.from==='work-forecast-code'&&r.type==='creditsContributor'));
 assert.throws(()=>edge('unknown','usesMethod','method-signal',[]));
 assert.throws(()=>edge('project-fastica','usesMethod','method-signal',[ref(site,'duplicate')]));
@@ -108,7 +111,7 @@ const result={schemaVersion:1,scope:'Selected portfolio records and explicit evi
 const got={};
 got[download]=JSON.stringify(result,null,2)+'\n';
 const title='Research Evidence Graph | Md. Razu Ahmed';
-const desc='Browse documented links from four research projects to their methods, articles, dataset, code deposit, and owner byline evidence.';
+const desc='Browse documented links from four research projects to their methods, articles, dataset and code deposit, plus verified byline evidence for published works.';
 const hash=createHash('sha256').update(read('research-catalogue.css')).digest('hex').slice(0,12);
 const nodeLink=id=>{const n=nodes.get(id);return `<a href="${esc(n.url)}">${esc(n.label)}</a>`;};
 const ownerScript=read('resources.html').match(/src="(owner-emphasis\.js\?v=[a-z0-9-]+)"/i)?.[1];
