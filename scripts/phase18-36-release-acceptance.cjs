@@ -74,5 +74,20 @@ const output = JSON.stringify(report, null, 2) + '\n';
 if (process.argv.length !== 3 || !['--write-report', '--check', '--check-current'].includes(process.argv[2])) throw new Error('expected --write-report, --check (historical), or --check-current');
 if (process.argv[2] === '--write-report') fs.writeFileSync(target, output);
 else if (process.argv[2] === '--check') assert.equal(fs.readFileSync(target, 'utf8'), output, 'accepted release changed; use the historical checkout');
-else assert.deepEqual(Object.keys(fileHashes), Object.keys(parse('quality-artifacts/phase18-36-release-acceptance.json').sha256_by_file), 'public release file scope unexpectedly changed');
+else {
+  // Preserve the historical acceptance artifact. Only the three reviewed
+  // public journal-analytics assets are added to the current entry scope.
+  const historical = Object.keys(parse('quality-artifacts/phase18-36-release-acceptance.json').sha256_by_file);
+  const reviewedAdditions = [
+    'publication-intelligence-ui.js',
+    'publication-intelligence.css',
+    'publication-intelligence.js',
+  ];
+  assert.deepEqual(Object.keys(fileHashes), [...new Set([...historical, ...reviewedAdditions])].sort(),
+    'public release file scope unexpectedly changed');
+  // Require each approved addition to be directly referenced by the public entry.
+  for (const file of reviewedAdditions) {
+    assert(tagged.some(asset => asset.split('?')[0] === file), 'missing reviewed public asset: ' + file);
+  }
+}
 console.log(`Phase 18.36: ${checks.length} acceptance checks across ${files.length} pinned files.`);
