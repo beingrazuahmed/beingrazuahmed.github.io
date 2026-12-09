@@ -2279,6 +2279,11 @@
       map.get(key).push(submission);
       return map;
     },new Map()).values()];
+    // One visual event sequence; accepted records remain separate in the data model.
+    const displayGroups=[...upcomingConferenceGroups.map(papers=>{
+      const first=papers[0];
+      return {...first,id:'conference-upcoming-'+String(first.event||first.full||'conference').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),url:first.officialUrl,flyerUrl:first.flyerAsset,meta:'Accepted oral contributions · '+(first.format||'Conference'),papers,acceptedConference:true};
+    }),...groups];
     const conferencePapers=groups.flatMap(g=>g.papers||g.items||[]);
     const acceptedUpcoming=upcomingSubmissions.filter(p=>/^accepted for oral presentation$/i.test(String(p.decisionStatus||p.status||'').trim()));
     const conferenceEventCount=groups.length+upcomingConferenceGroups.length;
@@ -2299,80 +2304,19 @@
     const icasdsWorkshops=(D.workshopsAndSeminars||[]).filter(w=>String(w.id||'').startsWith('icasds-2025-workshop-'));
     return `${pageHero('Conferences','Research dissemination, conference publications, presentations and documentary evidence.')}
     <nav class="academic-jump-nav sectional-jump-nav" data-section-jump-nav aria-label="Conference page sections"><div class="container academic-jump-nav-inner">
-      ${upcomingSubmissions.length?`<a href="#conference-upcoming">Upcoming &amp; Decisions</a>`:''}
-      <a href="#conference-overview">Completed Conferences</a>
-      ${groups.map((g,gi)=>`<a href="#${esc(g.id||'conference-'+gi)}">${esc(g.event||g.full||'Conference '+(gi+1))}</a>`).join('')}
+      <a href="#conference-overview">Conference portfolio</a>
+      ${displayGroups.map((g,gi)=>`<a href="#${esc(g.id||'conference-'+gi)}">${esc(g.event||g.full||'Conference '+(gi+1))}</a>`).join('')}
     </div></nav>
-      ${upcomingSubmissions.length?`<section class="section conference-upcoming-section" id="conference-upcoming" aria-label="Upcoming conferences and submitted abstracts"><div class="container">
-        ${sectionHead('Upcoming & decisions','Upcoming conference abstracts & decisions','Accepted oral abstracts are recorded here before the conference takes place. They are not counted as completed presentations or published proceedings.')}
-        <div class="conference-submission-grid">
-          ${upcomingConferenceGroups.map((submissions,gi)=>{
-            const submission=submissions[0];
-            const oralAccepted=submissions.filter(p=>/accepted for oral presentation/i.test(String(p.decisionStatus||p.status||''))).length;
-            const waitlisted=submissions.filter(p=>/waitlist|waiting list/i.test(String(p.decisionStatus||p.status||''))).length;
-            const statusSummary=[oralAccepted?`${oralAccepted} oral acceptance${oralAccepted===1?'':'s'}`:'',waitlisted?`${waitlisted} waitlisted`:''].filter(Boolean).join(' · ')||'Decisions pending';
-            return `<article class="card conference-submission-card" id="conference-upcoming-${esc((submission.event||submission.full||'conference').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))}">
-            <span class="conference-record-number" aria-hidden="true">${String(gi+1).padStart(2,'0')}</span>
-            <div class="conference-submission-head">
-              <div class="conference-submission-brands" aria-label="Conference and host institution logos">
-                ${submission.eventLogo?`<span class="conference-submission-logo-frame conference-submission-logo-event"><img src="${esc(versionedAsset(submission.eventLogo))}" alt="${esc(submission.event||'Conference')} official logo" loading="eager" decoding="async"></span>`:`<span class="conference-submission-mark" aria-hidden="true">${esc(submission.event||'ICPS')}</span>`}
-                ${submission.hostLogo?`<span class="conference-submission-logo-frame conference-submission-logo-host"><img src="${esc(versionedAsset(submission.hostLogo))}" alt="Shahjalal University of Science and Technology (SUST) official logo" loading="eager" decoding="async"></span>`:''}
-              </div>
-              <div class="conference-submission-heading">
-                <span class="section-kicker">${esc(submission.event||'Upcoming conference')}</span>
-                <h3>${esc(submission.full||'Conference')}</h3>
-                <p>${esc(submission.theme||'')}</p>
-              </div>
-              <span class="conference-submission-status">${submissions.length} ${submissions.length===1?'abstract':'abstracts'} · ${esc(statusSummary)}</span>
-            </div>
-            <div class="conference-submission-meta">
-              <div><span>Dates</span><strong>${esc(submission.date||'')}</strong></div>
-              <div><span>Venue</span><strong>${esc(submission.venue||'')}</strong></div>
-              <div><span>Organized by</span><strong>${esc(submission.organizer||'')}</strong></div>
-              <div><span>Format</span><strong>${esc(submission.format||'')}</strong></div>
-            </div>
-            <div class="conference-submission-abstracts" aria-label="Research abstracts and decisions">
-              <div class="conference-submission-abstracts-heading"><strong>Research abstracts &amp; current decisions</strong><span>${esc(statusSummary)}</span></div>
-              ${submissions.map((paper,index)=>`<section class="conference-submission-abstract" id="${esc(paper.id||'upcoming-submission-'+index)}" aria-label="Paper ID ${esc(paper.paperId||String(index+1))}">
-                <div class="conference-submission-chips"><span class="paper-id-chip">Paper ID ${esc(paper.paperId||'')}</span><span class="badge">${esc(paper.role||'Co-author')}</span><span class="badge">${esc(paper.decisionStatus||paper.status||'Decision Pending')}</span></div>
-                <h4>${esc(paper.title||'Submitted abstract')}</h4>
-                <p class="conference-authors">${authorLine(paper.authors)}</p>
-                <div class="conference-submission-affiliations">${(paper.affiliations||[]).map(aff=>`<p>${esc(aff)}</p>`).join('')}</div>
-                ${(paper.authorEmails||[]).length?`<p class="conference-submission-correspondence"><strong>Author emails:</strong> ${paper.authorEmails.map(author=>`<a href="mailto:${esc(author.email||'')}">${esc(author.name||'Author')}: ${esc(author.email||'')}</a>`).join(' · ')}</p>`:''}
-                ${paper.correspondingAuthor?`<p class="conference-submission-correspondence"><strong>Corresponding author:</strong> ${esc(paper.correspondingAuthor)}${paper.correspondingEmail?` · <a href="mailto:${esc(paper.correspondingEmail)}">${esc(paper.correspondingEmail)}</a>`:''}</p>`:''}
-                ${paper.submittedDate?`<p class="conference-submission-paper-date"><strong>Submitted:</strong> ${esc(paper.submittedDate)}</p>`:''}
-                <p class="conference-submission-paper-note">${esc(paper.note||'Abstract status to be confirmed.')}</p>
-                ${paper.presentationHref?`<div class="icps-deck-preview"><div class="icps-deck-head"><div><span class="section-kicker">Presentation deck · Paper ${esc(paper.paperId||'')}</span><h5>Research presentation</h5></div><a class="btn small ghost" href="${esc(paper.presentationHref)}" target="_blank" rel="noopener noreferrer" aria-label="Open full presentation PDF for Paper ${esc(paper.paperId||'')}">Open presentation ↗</a></div><div class="efast-presentation-frame-wrap icps-deck-frame"><object class="efast-presentation-frame" data="${esc(paper.presentationHref)}#page=1&view=FitH" type="application/pdf" aria-label="Presentation preview for Paper ${esc(paper.paperId||'')}"><div class="icps-deck-fallback"><strong>Presentation PDF</strong><p>Open the full deck if your browser does not support embedded PDF viewing.</p><a class="btn small" href="${esc(paper.presentationHref)}" target="_blank" rel="noopener noreferrer">View PDF ↗</a></div></object></div><p class="icps-deck-caption">Prepared presentation deck · Accepted for oral presentation</p></div>`:''}
-              </section>`).join('')}
-            </div>
-            ${submission.flyerAsset?`<section class="conference-submission-flyer" aria-label="Official conference flyer">
-              <a class="conference-submission-flyer-preview" href="${esc(versionedAsset(submission.flyerAsset))}" target="_blank" rel="noopener noreferrer" aria-label="Open full official ICPS 2026 conference flyer">
-                <img src="${esc(versionedAsset(submission.flyerAsset))}" alt="Official ICPS 2026 conference flyer showing conference dates, venue, submission schedule, and research themes" loading="lazy" decoding="async">
-              </a>
-              <div class="conference-submission-flyer-info">
-                <span class="section-kicker">Official conference document</span>
-                <h4>${esc(submission.flyerLabel||'Conference flyer')}</h4>
-                <p>Conference dates, venue, important deadlines and thematic areas from the organizing committee. This flyer is conference information, not evidence of abstract acceptance.</p>
-                <a class="btn small ghost" href="${esc(versionedAsset(submission.flyerAsset))}" target="_blank" rel="noopener noreferrer">View full flyer ↗</a>
-              </div>
-            </section>`:''}
-            <div class="conference-submission-footer">
-              <span><strong>Portfolio status updated:</strong> ${esc(submission.statusUpdated||'Not specified')}</span>
-              ${submission.officialUrl?`<a class="btn small" href="${esc(submission.officialUrl)}" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-3px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg> Official conference website ↗</a>`:''}
-            </div>
-          </article>`}).join('')}
-        </div>
-      </div></section>`:''}
       <section class="section conference-profile-section" id="conference-overview"><div class="container">
         ${sectionHead('Conference portfolio','Research dissemination & scholarly communication','Conference activity is organized by event, authorship role and source evidence so each contribution remains easy to verify and explore.')}
         <div class="conference-profile-stats" aria-label="Conference portfolio summary">
-          <article><strong>${conferenceEventCount}</strong><span>Conference events</span><small>${groups.length} completed · ${upcomingConferenceGroups.length} upcoming</small></article>
+          <article><strong>${conferenceEventCount}</strong><span>Conference events</span><small>${groups.length} previous · ${upcomingConferenceGroups.length} scheduled</small></article>
           <article><strong>${conferenceContributionCount}</strong><span>Contributions</span><small>${conferencePapers.length} prior · ${acceptedUpcoming.length} accepted abstracts</small></article>
           <article><strong>${presentedWorks.length}</strong><span>Presented works</span><small>Completed · presenting author</small></article>
           <article><strong>${conferenceAwards}</strong><span>Conference award</span><small>JSR poster recognition</small></article>
         </div>
         <div class="conference-groups conference-groups-professional">
-          ${groups.map((g,gi)=>`<article class="card conference-group-card ${['efast-2026','icrast-2025','icasds-2025'].includes(g.id)?'conference-group-featured':''}" id="${esc(g.id||'conference-'+gi)}"><span class="conference-record-number" aria-hidden="true">${String(upcomingConferenceGroups.length+gi+1).padStart(2,'0')}</span>
+          ${displayGroups.map((g,gi)=>`<article class="card conference-group-card conference-group-featured" id="${esc(g.id||'conference-'+gi)}">${g.acceptedConference?'<span id="conference-upcoming" class="conference-anchor-alias" aria-hidden="true"></span><span id="icps-2026" class="conference-anchor-alias" aria-hidden="true"></span>':''}<span class="conference-record-number" aria-hidden="true">${String(gi+1).padStart(2,'0')}</span>
             <div class="conference-group-head">
               <div class="conference-group-identity">${g.eventLogo?`<img class="conference-event-logo" src="${esc(versionedAsset(g.eventLogo))}" alt="${esc(g.event||'Conference')} logo" loading="eager" decoding="async">${g.hostLogo?`<img class="conference-brand-logo-exact" src="${esc(versionedAsset(g.hostLogo))}" alt="${esc(g.organizer||g.host||'Host institution')} logo" loading="eager" decoding="async">`:''}${g.partnerLogo?`<img class="conference-brand-logo-exact" src="${esc(versionedAsset(g.partnerLogo))}" alt="Partner institution logo" loading="eager" decoding="async">`:''}`:g.id==='icrast-2025'?'<img class="conference-event-logo" src="assets/academic/conferences/icrast-2025-faculty-science-logo-original.jpeg?v=20260919-icrast-logo25" alt="Faculty of Science, University of Rajshahi logo" loading="eager" decoding="async">':`<span class="conference-event-monogram" aria-hidden="true">${esc((g.event||'CONF').replace(/\s+\d{4}$/,''))}</span>`}<div><div class="section-kicker">${esc(g.event||'Conference')}</div><h3>${esc(g.full||g.event||'')}</h3>${g.theme?`<p class="conference-group-theme">${esc(g.theme)}</p>`:''}</div></div>
               <div class="conference-group-actions">
@@ -2388,6 +2332,28 @@
               ${g.venue?`<span><strong>Venue</strong>${esc(g.venue)}</span>`:''}
               <span><strong>Record</strong>${esc(g.meta||'')}</span>
             </div>
+            ${g.acceptedConference?`<div class="conference-submission-abstracts" aria-label="Research contributions">
+              <div class="conference-submission-abstracts-heading"><strong>Research contributions</strong><span>${g.papers.length} accepted oral contributions</span></div>
+              ${g.papers.map((paper,index)=>`<section class="conference-submission-abstract" id="${esc(paper.id||'upcoming-submission-'+index)}" aria-label="Paper ID ${esc(paper.paperId||String(index+1))}">${paper.paperId==='238'?'<span id="icps-2026-submission-238" class="conference-anchor-alias" aria-hidden="true"></span>':''}
+                <div class="conference-submission-chips"><span class="paper-id-chip">Paper ID ${esc(paper.paperId||'')}</span><span class="badge">${esc(paper.role||'Co-author')}</span><span class="badge">${esc(paper.decisionStatus||paper.status||'Decision Pending')}</span></div>
+                <h4>${esc(paper.title||'Submitted abstract')}</h4>
+                <p class="conference-authors">${authorLine(paper.authors)}</p>
+                ${paper.citation&&paper.citationIEEE?`<details class="citation-details conference-list-citation"><summary>APA & IEEE citation</summary>${dualAcademicCitation(paper.citation,paper.citationIEEE)}</details>`:''}
+                ${paper.presentationHref?`<div class="icps-deck-preview"><div class="icps-deck-head"><div><span class="section-kicker">Presentation deck · Paper ${esc(paper.paperId||'')}</span><h5>Research presentation</h5></div><a class="btn small ghost" href="${esc(paper.presentationHref)}" target="_blank" rel="noopener noreferrer" aria-label="Open full presentation PDF for Paper ${esc(paper.paperId||'')}">Open presentation ↗</a></div><div class="efast-presentation-frame-wrap icps-deck-frame"><object class="efast-presentation-frame" data="${esc(paper.presentationHref)}#page=1&view=FitH" type="application/pdf" aria-label="Presentation preview for Paper ${esc(paper.paperId||'')}"><div class="icps-deck-fallback"><strong>Presentation PDF</strong><p>Open the full deck if your browser does not support embedded PDF viewing.</p><a class="btn small" href="${esc(paper.presentationHref)}" target="_blank" rel="noopener noreferrer">View PDF ↗</a></div></object></div><p class="icps-deck-caption">Prepared presentation deck · Accepted for oral presentation</p></div>`:''}
+              </section>`).join('')}
+            </div>
+            ${g.flyerAsset?`<section class="conference-submission-flyer" aria-label="Official conference flyer">
+              <a class="conference-submission-flyer-preview" href="${esc(versionedAsset(g.flyerAsset))}" target="_blank" rel="noopener noreferrer" aria-label="Open full official ICPS 2026 conference flyer">
+                <img src="${esc(versionedAsset(g.flyerAsset))}" alt="Official ICPS 2026 conference flyer showing conference dates, venue, submission schedule, and research themes" loading="lazy" decoding="async">
+              </a>
+              <div class="conference-submission-flyer-info">
+                <span class="section-kicker">Official conference document</span>
+                <h4>${esc(g.flyerLabel||'Conference flyer')}</h4>
+                <p>Conference dates, venue, important deadlines and thematic areas from the organizing committee. Official event information from the organizing committee.</p>
+                <a class="btn small ghost" href="${esc(versionedAsset(g.flyerAsset))}" target="_blank" rel="noopener noreferrer">View full flyer ↗</a>
+              </div>
+            </section>`:''}
+            `:`
             <div class="conference-paper-list">
               ${(g.papers||g.items||[]).map(p=>`<article class="conference-paper-item ${['440','341','108'].includes(String(p.paperId||''))?'is-presented-paper':''}">
                 <div class="conference-paper-meta">
@@ -2404,6 +2370,7 @@
                 ${p.relatedOutputId?conferenceJournalProgression(p.relatedOutputId):''}
               </article>`).join('')}
             </div>
+            `}
             ${g.id==='efast-2026'?`<section class='efast-presentation-showcase' aria-label='EFAST 2026 presentation highlights'>
               <div class='efast-presentation-showcase-head'>
                 <div><div class='section-kicker'>Presentation decks</div><h4>EFAST 2026 Research Presentations</h4><p>All four uploaded presentation decks are connected below. Paper 108 is highlighted as Md. Razu Ahmed’s oral presentation.</p></div>
@@ -2413,7 +2380,7 @@
                 <article class='efast-presentation-card is-featured'>
                   <div class='efast-presentation-card-head'><div><span class='paper-id-chip'>Paper ID 108</span><span class='badge'>Oral Presentation</span><span class='badge'>Presenting Author</span></div><strong>Featured presentation</strong></div>
                   <div class='efast-presentation-frame-wrap'><object class='efast-presentation-frame' data='assets/academic/conferences/efast-2026/presentations/efast-2026-paper-108-presentation.pdf#page=1&view=FitH' type='application/pdf' aria-label='Preview of EFAST 2026 Paper 108 presentation'><a href='assets/academic/conferences/efast-2026/presentations/efast-2026-paper-108-presentation.pdf' target='_blank' rel='noopener noreferrer'>Open Paper 108 presentation PDF ↗</a></object></div>
-                  <div class='efast-presentation-card-body'><h5>Automated Five-Stage Diabetic Retinopathy Grading Using a Leak-Safe and Explainable Deep-Handcrafted Fusion Framework</h5><p><strong>Md. Razu Ahmed</strong>, Jannatul Mauya, Md. Shamim Reza · p. 173</p><div class='efast-presentation-actions'><a class='btn small' href='assets/academic/conferences/efast-2026/presentations/efast-2026-paper-108-presentation.pdf' target='_blank' rel='noopener noreferrer'>Open Presentation ↗</a><a class='btn small ghost' href='assets/academic/conferences/efast-2026/proceedings/efast-2026-paper-108-proceedings.pdf' target='_blank' rel='noopener noreferrer'>Proceedings ↗</a><a class='btn small ghost' href='assets/academic/conferences/efast-2026-paper-108-oral-presentation-certificate.pdf' target='_blank' rel='noopener noreferrer'>Certificate PDF ↗</a></div></div>
+                  <div class='efast-presentation-card-body'><h5>Automated Five-Stage Diabetic Retinopathy Grading Using a Leak-Safe and Explainable Deep-Handcrafted Fusion Framework</h5><p><strong>Md. Razu Ahmed</strong>, Jannatul Mauya, Md. Shamim Reza · p. 173</p><div class='efast-presentation-actions'><a class='btn small' href='assets/academic/conferences/efast-2026/presentations/efast-2026-paper-108-presentation.pdf' target='_blank' rel='noopener noreferrer'>Open Presentation ↗</a><a class='btn small ghost' href='assets/academic/conferences/efast-2026/proceedings/efast-2026-paper-108-proceedings.pdf' target='_blank' rel='noopener noreferrer'>Proceedings ↗</a></div></div>
                 </article>
                 <article class='efast-presentation-card'>
                   <div class='efast-presentation-card-head'><div><span class='paper-id-chip'>Paper ID 107</span><span class='badge'>Co-author</span></div><strong>Presentation deck</strong></div>
@@ -2434,23 +2401,15 @@
             </section>
             <section class='conference-source-hub efast-source-hub' aria-label='EFAST 2026 source documents'>
               <div class='conference-source-hub-head'>
-                <div><div class='section-kicker'>Source documents</div><h4>EFAST 2026 evidence library</h4><p>The official flyer, proceedings cover, four paper-specific proceedings records, four presentation decks, the Paper 108 oral-presentation certificate, and the certificate-handover group photograph are connected here.</p></div>
-                <span class='paper-id-chip'>4 papers · 12 source records</span>
+                <div><div class='section-kicker'>Source documents</div><h4>EFAST 2026 evidence library</h4><p>Additional event evidence: official flyer, proceedings cover, oral-presentation certificate and handover photograph. Paper-specific proceedings and decks are available in the presentation showcase above.</p></div>
+                <span class='paper-id-chip'>4 additional source records</span>
               </div>
               <div class='conference-source-grid'>
                 <article class='conference-source-card source-visual source-brochure'><a href='assets/academic/conferences/efast-2026/media/efast-2026-flyer.jpeg' target='_blank' rel='noopener noreferrer'><span class='conference-source-preview'><img src='assets/academic/conferences/efast-2026/media/efast-2026-flyer.jpeg' alt='EFAST 2026 conference flyer' loading='lazy' decoding='async'></span><span class='conference-source-copy'><small>Conference document</small><strong>EFAST 2026 Flyer</strong><span>PUST · UniMAP · 27–28 June 2026</span></span></a></article>
                 <article class='conference-source-card source-visual source-certificate is-verified-document conference-source-paired'>${verifiedCornerRibbon()}<div class='conference-source-unified'><a class='conference-source-preview' href='assets/academic/conferences/efast-2026-paper-108-oral-presentation-certificate.jpg' target='_blank' rel='noopener noreferrer' aria-label='Open EFAST 2026 Paper 108 certificate image'><img src='assets/academic/conferences/efast-2026-paper-108-oral-presentation-certificate.jpg' alt='EFAST 2026 Paper 108 oral presentation certificate' loading='lazy' decoding='async'></a><span class='conference-source-copy'><small>Certificate · Paper 108</small><strong>Oral Presentation Certificate</strong><span>One verified record · image preview + original PDF</span><span class='conference-version-actions'><a href='assets/academic/conferences/efast-2026-paper-108-oral-presentation-certificate.jpg' target='_blank' rel='noopener noreferrer'>View image ↗</a><a href='assets/academic/conferences/efast-2026-paper-108-oral-presentation-certificate.pdf' target='_blank' rel='noopener noreferrer'>Open PDF ↗</a></span></span></div></article>
                 <article class='conference-source-card source-visual source-photo is-verified-document'><a href='assets/academic/conferences/efast-2026/media/efast-2026-certificate-handover-group-photo.jpg' target='_blank' rel='noopener noreferrer'><span class='conference-source-preview'><img src='assets/academic/conferences/efast-2026/media/efast-2026-certificate-handover-group-photo.jpg' alt='EFAST 2026 certificate handover group photograph' loading='lazy' decoding='async'></span><span class='conference-source-copy'><small>Conference photograph</small><strong>Certificate Handover Group Photograph</strong><span>EFAST 2026 · PUST</span></span></a></article>
                 <article class='conference-source-card source-pdf'><a href='assets/academic/conferences/efast-2026/media/efast-2026-cover.pdf' target='_blank' rel='noopener noreferrer'><span class='conference-source-pdfmark'>PDF</span><span class='conference-source-copy'><small>Proceedings document</small><strong>EFAST 2026 Cover</strong><span>Conference proceedings · ISBN 978-984-37-0635-5</span></span></a></article>
-                <article class='conference-source-card source-pdf'><a href='assets/academic/conferences/efast-2026/proceedings/efast-2026-paper-108-proceedings.pdf' target='_blank' rel='noopener noreferrer'><span class='conference-source-pdfmark'>PDF</span><span class='conference-source-copy'><small>Proceedings · Paper 108</small><strong>Conference Proceedings</strong><span>Paper ID 108 · p. 173</span></span></a></article>
-                <article class='conference-source-card source-pdf'><a href='assets/academic/conferences/efast-2026/proceedings/efast-2026-paper-107-proceedings.pdf' target='_blank' rel='noopener noreferrer'><span class='conference-source-pdfmark'>PDF</span><span class='conference-source-copy'><small>Proceedings · Paper 107</small><strong>Conference Proceedings</strong><span>Paper ID 107 · p. 172</span></span></a></article>
-                <article class='conference-source-card source-pdf'><a href='assets/academic/conferences/efast-2026/proceedings/efast-2026-paper-115-proceedings.pdf' target='_blank' rel='noopener noreferrer'><span class='conference-source-pdfmark'>PDF</span><span class='conference-source-copy'><small>Proceedings · Paper 115</small><strong>Conference Proceedings</strong><span>Paper ID 115 · p. 174</span></span></a></article>
-                <article class='conference-source-card source-pdf'><a href='assets/academic/conferences/efast-2026/proceedings/efast-2026-paper-238-proceedings.pdf' target='_blank' rel='noopener noreferrer'><span class='conference-source-pdfmark'>PDF</span><span class='conference-source-copy'><small>Proceedings · Paper 238</small><strong>Conference Proceedings</strong><span>Paper ID 238 · p. 298</span></span></a></article>
-                <article class='conference-source-card source-pdf'><a href='assets/academic/conferences/efast-2026/presentations/efast-2026-paper-108-presentation.pdf' target='_blank' rel='noopener noreferrer'><span class='conference-source-pdfmark'>PDF</span><span class='conference-source-copy'><small>Presentation · Paper 108</small><strong>Presentation Deck</strong><span>Oral presentation · Presenting Author</span></span></a></article>
-                <article class='conference-source-card source-pdf'><a href='assets/academic/conferences/efast-2026/presentations/efast-2026-paper-107-presentation.pdf' target='_blank' rel='noopener noreferrer'><span class='conference-source-pdfmark'>PDF</span><span class='conference-source-copy'><small>Presentation · Paper 107</small><strong>Presentation Deck</strong><span>Sugarcane leaf disease study</span></span></a></article>
-                <article class='conference-source-card source-pdf'><a href='assets/academic/conferences/efast-2026/presentations/efast-2026-paper-115-presentation.pdf' target='_blank' rel='noopener noreferrer'><span class='conference-source-pdfmark'>PDF</span><span class='conference-source-copy'><small>Presentation · Paper 115</small><strong>Presentation Deck</strong><span>HCV missing-data study</span></span></a></article>
-                <article class='conference-source-card source-pdf'><a href='assets/academic/conferences/efast-2026/presentations/efast-2026-paper-238-presentation.pdf' target='_blank' rel='noopener noreferrer'><span class='conference-source-pdfmark'>PDF</span><span class='conference-source-copy'><small>Presentation · Paper 238</small><strong>Presentation Deck</strong><span>Cesarean-delivery determinants study</span></span></a></article>
-              </div>
+                </div>
             </section>`:''}
             ${g.id==='icasds-2025'&&icasdsWorkshops.length?`<section class="conference-workshop-links" aria-label="ICASDS 2025 associated pre-conference workshops">
               <div><div class="section-kicker">Associated professional development</div><h4>Pre-Conference Workshops · 27 December 2025</h4><p>Full workshop details, resource persons, learning topics and certificate-handover evidence are available in the dedicated Workshops & Seminars section.</p></div>
@@ -2458,8 +2417,8 @@
             </section>`:''}
             ${g.id==='icasds-2025'?`<section class='conference-source-hub' aria-label='ICASDS 2025 source documents'>
               <div class='conference-source-hub-head'>
-                <div><div class='section-kicker'>Source documents</div><h4>ICASDS 2025 evidence library</h4><p>The official flyer, both paper-specific proceedings records, both conference posters, the Paper 341 presentation and JSR award certificates, and the Paper 341 poster-presentation photograph are linked directly here.</p></div>
-                <span class='paper-id-chip'>2 papers · 8 source records</span>
+                <div><div class='section-kicker'>Source documents</div><h4>ICASDS 2025 evidence library</h4><p>Both posters and their proceedings are linked in the showcase. The distinct event flyer, presentation certificate, award certificate, photograph and awardees-list evidence appear below.</p></div>
+                <span class='paper-id-chip'>4 visual records · awardees list</span>
               </div>
               <section class='icasds-poster-showcase' aria-label='ICASDS 2025 poster highlights'>
                 <div class='icasds-poster-showcase-head'>
@@ -2470,7 +2429,7 @@
                   <article class='icasds-poster-card is-featured'>
                     <div class='icasds-poster-card-head'><div><span class='paper-id-chip'>Paper ID 341</span><span class='badge'>Poster Presentation</span><span class='badge'>Presenting Author</span><span class='badge'>JSR Award</span></div><strong>Featured poster</strong></div>
                     <div class='icasds-poster-frame-wrap'><object class='icasds-poster-frame' data='assets/academic/conferences/icasds-2025/documents/icasds-2025-poster-341.pdf#page=1&view=FitH' type='application/pdf' aria-label='Preview of ICASDS 2025 Paper 341 poster'><a href='assets/academic/conferences/icasds-2025/documents/icasds-2025-poster-341.pdf' target='_blank' rel='noopener noreferrer'>Open Paper 341 poster PDF ↗</a></object></div>
-                    <div class='icasds-poster-card-body'><h5>A Deep Learning and Handcrafted Feature Fusion Framework for Automated Diabetic Retinopathy Grading from Retinal Fundus Images</h5><p><strong>Md. Razu Ahmed</strong>, Md. Shamim Reza · p. 200</p><div class='icasds-poster-actions'><a class='btn small' href='assets/academic/conferences/icasds-2025/documents/icasds-2025-poster-341.pdf' target='_blank' rel='noopener noreferrer'>Open Poster PDF ↗</a><a class='btn small ghost' href='assets/academic/conferences/icasds-2025/documents/icasds-2025-paper-341-proceedings.pdf' target='_blank' rel='noopener noreferrer'>Proceedings ↗</a><a class='btn small ghost' href='assets/academic/conferences/icasds-2025-poster-presentation-certificate.pdf' target='_blank' rel='noopener noreferrer'>Certificate ↗</a><a class='btn small ghost' href='assets/recognition/jsr-award-icasds-2025.pdf' target='_blank' rel='noopener noreferrer'>JSR Award ↗</a><a class='btn small ghost' href='assets/academic/conferences/icasds-2025/media/icasds-2025-paper-341-poster-presentation-photo.jpg' target='_blank' rel='noopener noreferrer'>Presentation Photo ↗</a></div></div>
+                    <div class='icasds-poster-card-body'><h5>A Deep Learning and Handcrafted Feature Fusion Framework for Automated Diabetic Retinopathy Grading from Retinal Fundus Images</h5><p><strong>Md. Razu Ahmed</strong>, Md. Shamim Reza · p. 200</p><div class='icasds-poster-actions'><a class='btn small' href='assets/academic/conferences/icasds-2025/documents/icasds-2025-poster-341.pdf' target='_blank' rel='noopener noreferrer'>Open Poster PDF ↗</a><a class='btn small ghost' href='assets/academic/conferences/icasds-2025/documents/icasds-2025-paper-341-proceedings.pdf' target='_blank' rel='noopener noreferrer'>Proceedings ↗</a></div></div>
                   </article>
                   <article class='icasds-poster-card'>
                     <div class='icasds-poster-card-head'><div><span class='paper-id-chip'>Paper ID 315</span><span class='badge'>Poster</span><span class='badge'>Co-author</span></div><strong>Co-authored poster</strong></div>
@@ -2494,19 +2453,7 @@
                   ${verifiedCornerRibbon()}
                   <a href='assets/recognition/jsr-award-icasds-2025.pdf' target='_blank' rel='noopener noreferrer'><span class='conference-source-preview'><img src='assets/gallery/icasds-2025-jsr-poster-award-certificate.webp' alt='ICASDS 2025 JSR poster competition award certificate' loading='lazy' decoding='async'></span><span class='conference-source-copy'><small>Award certificate · Paper 341</small><strong>JSR Poster Competition Award</strong><span>Paper ID 341 · Certificate ID ICASDS-253411</span></span></a>
                 </article>
-                <article class='conference-source-card source-pdf'>
-                  <a href='assets/academic/conferences/icasds-2025/documents/icasds-2025-paper-341-proceedings.pdf' target='_blank' rel='noopener noreferrer'><span class='conference-source-pdfmark'>PDF</span><span class='conference-source-copy'><small>Proceedings · Paper 341</small><strong>Programme & Abstract Book</strong><span>Paper ID 341 · p. 200</span></span></a>
-                </article>
-                <article class='conference-source-card source-pdf'>
-                  <a href='assets/academic/conferences/icasds-2025/documents/icasds-2025-poster-341.pdf' target='_blank' rel='noopener noreferrer'><span class='conference-source-pdfmark'>PDF</span><span class='conference-source-copy'><small>Poster · Paper 341</small><strong>Conference Poster</strong><span>Diabetic-retinopathy grading study</span></span></a>
-                </article>
-                <article class='conference-source-card source-pdf'>
-                  <a href='assets/academic/conferences/icasds-2025/documents/icasds-2025-paper-315-proceedings.pdf' target='_blank' rel='noopener noreferrer'><span class='conference-source-pdfmark'>PDF</span><span class='conference-source-copy'><small>Proceedings · Paper 315</small><strong>Programme & Abstract Book</strong><span>Paper ID 315 · p. 199</span></span></a>
-                </article>
-                <article class='conference-source-card source-pdf'>
-                  <a href='assets/academic/conferences/icasds-2025/documents/icasds-2025-poster-315.pdf' target='_blank' rel='noopener noreferrer'><span class='conference-source-pdfmark'>PDF</span><span class='conference-source-copy'><small>Poster · Paper 315</small><strong>Conference Poster</strong><span>Diabetes-mellitus grading study</span></span></a>
-                </article>
-              </div>
+                </div>
               <div class='conference-source-actions'><a class='btn small ghost' href='gallery.html#jsr-award-icasds-2025-evidence'>View JSR awardees-list evidence →</a></div>
             </section>`:''}
                         ${g.id==='icrast-2025'?`<section class='icrast-presentation-showcase' aria-label='ICRAST 2025 presentation highlights'>
@@ -2518,19 +2465,19 @@
                 <article class='icrast-presentation-card is-featured'>
                   <div class='icrast-presentation-card-head'><div><span class='paper-id-chip'>Paper ID 440</span><span class='badge'>Oral Presentation</span><span class='badge'>Presenting Author</span></div><strong>Featured presentation</strong></div>
                   <div class='icrast-presentation-frame-wrap'><object class='icrast-presentation-frame' data='assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-440-presentation.pdf#page=1&view=FitH' type='application/pdf' aria-label='Preview of ICRAST 2025 Paper 440 presentation'><a href='assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-440-presentation.pdf' target='_blank' rel='noopener noreferrer'>Open Paper 440 presentation PDF ↗</a></object></div>
-                  <div class='icrast-presentation-card-body'><h5>Measuring Attitudes toward AI’s Impact on the Job Market in Bangladesh: A Study at Pabna University of Science and Technology</h5><p><strong>Md. Razu Ahmed</strong>, Md. Abdur Rakib, Abu Bakar Shiddik, Md. Shamim Reza · p. 120</p><div class='icrast-presentation-actions'><a class='btn small' href='assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-440-presentation.pdf' target='_blank' rel='noopener noreferrer'>Open Presentation ↗</a><a class='btn small ghost' href='assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-440-proceedings.pdf' target='_blank' rel='noopener noreferrer'>Proceedings ↗</a><a class='btn small ghost' href='assets/academic/conferences/icrast-2025/icrast-2025-paper-440-certificate.pdf' target='_blank' rel='noopener noreferrer'>Certificate ↗</a><a class='btn small ghost' href='assets/academic/conferences/icrast-2025/icrast-2025-paper-440-certificate-handover.jpg' target='_blank' rel='noopener noreferrer'>Handover Photo ↗</a></div>${conferenceJournalProgression('ai-employment',true)}</div>
+                  <div class='icrast-presentation-card-body'><h5>Measuring Attitudes toward AI’s Impact on the Job Market in Bangladesh: A Study at Pabna University of Science and Technology</h5><p><strong>Md. Razu Ahmed</strong>, Md. Abdur Rakib, Abu Bakar Shiddik, Md. Shamim Reza · p. 120</p><div class='icrast-presentation-actions'><a class='btn small' href='assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-440-presentation.pdf' target='_blank' rel='noopener noreferrer'>Open Presentation ↗</a><a class='btn small ghost' href='assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-440-proceedings.pdf' target='_blank' rel='noopener noreferrer'>Proceedings ↗</a></div>${conferenceJournalProgression('ai-employment',true)}</div>
                 </article>
                 <article class='icrast-presentation-card'>
                   <div class='icrast-presentation-card-head'><div><span class='paper-id-chip'>Paper ID 461</span><span class='badge'>Oral Presentation</span><span class='badge'>Co-author</span></div><strong>Co-authored contribution</strong></div>
                   <div class='icrast-presentation-frame-wrap'><object class='icrast-presentation-frame' data='assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-461-proceedings.pdf#page=1&view=FitH' type='application/pdf' aria-label='Preview of ICRAST 2025 Paper 461 proceedings'><a href='assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-461-proceedings.pdf' target='_blank' rel='noopener noreferrer'>Open Paper 461 proceedings PDF ↗</a></object></div>
-                  <div class='icrast-presentation-card-body'><h5>Facial Emotion Recognition with Dimensionality Reduction: A Comparative Study of PCA, FA, and Combined PCA–FA with a CNN Baseline</h5><p>Md. Abdur Rakib, <strong>Md. Razu Ahmed</strong>, Abu Bakar Shiddik, Md. Shamim Reza · p. 126 · Presented by Md. Abdur Rakib</p><div class='icrast-presentation-actions'><a class='btn small' href='assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-461-proceedings.pdf' target='_blank' rel='noopener noreferrer'>Open Proceedings ↗</a><a class='btn small ghost' href='assets/academic/conferences/icrast-2025-brochure.jpg' target='_blank' rel='noopener noreferrer'>Conference Brochure ↗</a></div></div>
+                  <div class='icrast-presentation-card-body'><h5>Facial Emotion Recognition with Dimensionality Reduction: A Comparative Study of PCA, FA, and Combined PCA–FA with a CNN Baseline</h5><p>Md. Abdur Rakib, <strong>Md. Razu Ahmed</strong>, Abu Bakar Shiddik, Md. Shamim Reza · p. 126 · Presented by Md. Abdur Rakib</p><div class='icrast-presentation-actions'><a class='btn small' href='assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-461-proceedings.pdf' target='_blank' rel='noopener noreferrer'>Open Proceedings ↗</a></div></div>
                 </article>
               </div>
             </section>`:''}
 ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAST 2025 source documents">
               <div class="conference-source-hub-head">
-                <div><div class="section-kicker">Source documents</div><h4>ICRAST 2025 evidence library</h4><p>Paper 440 and Paper 461 remain separate verified records. The Paper 440 presentation deck is previewed above, while the certificate, certificate-handover photograph, brochure and paper-specific proceedings files are linked below.</p></div>
-                <span class="paper-id-chip">2 papers · 6 source records</span>
+                <div><div class="section-kicker">Source documents</div><h4>ICRAST 2025 evidence library</h4><p>The presentation and both paper-specific proceedings records are available in the showcase above. Additional evidence includes the certificate, handover photograph and event brochure.</p></div>
+                <span class="paper-id-chip">3 additional source records</span>
               </div>
               <div class="conference-source-grid">
                 <article class="conference-source-card source-visual source-certificate is-verified-document">
@@ -2539,15 +2486,6 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
                 </article>
                 <article class="conference-source-card source-visual source-photo is-verified-document">
                   <a href="assets/academic/conferences/icrast-2025/icrast-2025-paper-440-certificate-handover.jpg" target="_blank" rel="noopener noreferrer"><span class="conference-source-preview"><img src="assets/academic/conferences/icrast-2025/icrast-2025-paper-440-certificate-handover.jpg" alt="ICRAST 2025 Paper 440 certificate handover photograph" loading="lazy" decoding="async"></span><span class="conference-source-copy"><small>Conference photograph · Paper 440</small><strong>Certificate Handover</strong><span>ICRAST 2025 · University of Rajshahi</span></span></a>
-                </article>
-                <article class="conference-source-card source-pdf">
-                  <a href="assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-440-proceedings.pdf" target="_blank" rel="noopener noreferrer"><span class="conference-source-pdfmark">PDF</span><span class="conference-source-copy"><small>Proceedings · Paper 440</small><strong>Book of Abstracts</strong><span>Paper ID 440 · p. 120</span></span></a>
-                </article>
-                <article class="conference-source-card source-pdf">
-                  <a href="assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-461-proceedings.pdf" target="_blank" rel="noopener noreferrer"><span class="conference-source-pdfmark">PDF</span><span class="conference-source-copy"><small>Proceedings · Paper 461</small><strong>Book of Abstracts</strong><span>Paper ID 461 · p. 126</span></span></a>
-                </article>
-                <article class="conference-source-card source-pdf">
-                  <a href="assets/academic/conferences/icrast-2025-documents/icrast-2025-paper-440-presentation.pdf" target="_blank" rel="noopener noreferrer"><span class="conference-source-pdfmark">PDF</span><span class="conference-source-copy"><small>Presentation · Paper 440</small><strong>Presentation Deck</strong><span>Md. Razu Ahmed · 14 November 2025</span></span></a>
                 </article>
                 <article class="conference-source-card source-visual source-brochure">
                   <a href="assets/academic/conferences/icrast-2025-brochure.jpg" target="_blank" rel="noopener noreferrer"><span class="conference-source-preview"><img src="assets/academic/conferences/icrast-2025-brochure.jpg" alt="ICRAST 2025 conference brochure" loading="lazy" decoding="async"></span><span class="conference-source-copy"><small>Conference document</small><strong>ICRAST 2025 Brochure</strong><span>Faculty of Science · University of Rajshahi</span></span></a>
