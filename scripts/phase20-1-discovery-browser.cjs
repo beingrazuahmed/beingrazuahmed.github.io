@@ -23,7 +23,6 @@ async function main() {
   const executablePath = process.env.PHASE201_CHROMIUM;
   const browser = await chromium.launch(executablePath ? { executablePath } : {});
   try {
-    const desktopNavExceptions = [];
     for (const [width, height] of [[390, 844], [1440, 900]]) {
       for (const javaScriptEnabled of [false, true]) {
         const context = await browser.newContext({
@@ -46,16 +45,7 @@ async function main() {
           const focused = () => skip.evaluate(a => document.activeElement === a);
           assert.equal(await skip.evaluate(a => document.links[0] === a), true, route);
           await page.keyboard.press('Tab');
-          if (!(await focused()) && width === 1440 && javaScriptEnabled) {
-            // On desktop the shared nav auto-centers its active link via scrollIntoView.
-            // Chromium can start Tab there instead; check that the skip link still works,
-            // and report the remaining first-Tab gap rather than certifying it as fixed.
-            desktopNavExceptions.push(route);
-            for (let previous = 0; previous < 24 && !(await focused()); previous++) {
-              await page.keyboard.press('Shift+Tab');
-            }
-          }
-          assert.equal(await focused(), true, route + ': skip link not reachable');
+          assert.equal(await focused(), true, route + ': first Tab must focus the skip link (' + width + 'px, JavaScript ' + javaScriptEnabled + ')');
           assert((await page.locator('a.skip').boundingBox()).y >= 0, route);
           await page.keyboard.press('Enter');
           assert.equal(await page.evaluate(() => document.activeElement.id), 'page-content', route);
@@ -83,7 +73,7 @@ async function main() {
         await context.close();
       }
     }
-    console.log('Desktop JavaScript first-Tab exceptions: ' + (desktopNavExceptions.join(', ') || 'none'));
+    console.log('First-Tab skip-link focus: all 20 keyboard/render combinations passed without exceptions.');
     const context = await browser.newContext({ serviceWorkers: 'block' });
     await context.route('**/*', r => r.request().url().startsWith(base) ? r.continue() : r.abort());
     const page = await context.newPage();
