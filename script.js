@@ -10,7 +10,10 @@
   setText('#availabilityText', D.profile.availability);
 
   const metricsGrid = $('#metricsGrid');
-  D.metrics.forEach(m => {
+  const priorConferencePapers=(D.conferences||[]).flatMap(g=>g.papers||g.items||[]);
+  const acceptedConferenceAbstracts=(D.upcomingConferenceSubmissions||[]).filter(p=>/^accepted for oral presentation$/i.test(String(p.decisionStatus||p.status||'').trim()));
+  D.metrics.forEach(record => {
+    const m=record.label==='Conference Contributions'?{...record,value:priorConferencePapers.length+acceptedConferenceAbstracts.length,note:priorConferencePapers.length+' prior · '+acceptedConferenceAbstracts.length+' accepted abstracts'}:record;
     const el = document.createElement('div');
     el.className = 'metric-card reveal';
     el.innerHTML = `<strong>${esc(m.value)}</strong><span>${esc(m.label)}</span>${m.note ? `<small>${esc(m.note)}</small>` : ''}`;
@@ -209,7 +212,7 @@
     if (sensitive.some(k=>q.includes(k))) return privacyResponse;
     if (q.includes('main research') || q.includes('research area') || q.includes('research interest')) return `Razu’s core methodological interests include statistical learning, machine learning, deep learning, explainable AI, multivariate and multimodal analysis, forecasting, and causal inference. Major application areas include public health, biomedical data science, medical imaging, infectious-disease forecasting, NLP, food computing, signal processing, and emerging genomics/bioinformatics work.`;
     if (q.includes('first-author') || q.includes('first author')) return `Public first-author journal outputs currently include: ${firstAuthorTitles.join('; ')}. His active first-authored research also includes the diabetic-retinopathy grading manuscript.`;
-    if (q.includes('conference') || q.includes('presentation')) return `Razu has 8 published conference contributions and delivered 3 presentations: oral presentations at EFAST 2026 and ICRAST 2025, and a poster presentation at ICASDS 2025. The ICASDS poster received the Journal of Statistical Research Award for Poster Competition.`;
+    if (q.includes('conference') || q.includes('presentation')) return `Razu has ${priorConferencePapers.length+acceptedConferenceAbstracts.length} conference contributions (${priorConferencePapers.length} prior and ${acceptedConferenceAbstracts.length} accepted oral abstracts) and delivered ${priorConferencePapers.filter(p=>p.presentedBy==='Md. Razu Ahmed').length} presentations. Accepted abstracts are not counted as delivered presentations. The ICASDS poster received the Journal of Statistical Research Award for Poster Competition.`;
     if (q.includes('certificate') || q.includes('training') || q.includes('course')) return `Verified professional development includes Elsevier Research Data Management and Research Design, Nature Masterclasses training in Publication Ethics and Peer Review, ICASDS workshops on causal inference and applied ML deployment, a 360-hour SICIP IT Support Service programme, BTEB Computer Office Application training, and selected Coursera courses.`;
     if (q.includes('award') || q.includes('honor') || q.includes('recognition')) return `Razu received the Journal of Statistical Research Award for Poster Competition at ICASDS 2025 for his diabetic-retinopathy grading research. He also received a Talent Pool Scholarship from Bangladesh’s Ministry of Primary and Mass Education in 2008.`;
     if (q.includes('medical imaging') || q.includes('retin') || q.includes('fundus')) return `Razu’s medical-imaging work includes automated diabetic-retinopathy grading from retinal fundus images using leak-safe validation, deep representations, handcrafted descriptors, feature fusion, XGBoost and Grad-CAM++-based explainability. The research was presented at ICASDS 2025 and EFAST 2026.`;

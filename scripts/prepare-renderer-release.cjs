@@ -108,7 +108,7 @@ async function main(){
  manifest.routeStyles=routeStyles;
  console.log(JSON.stringify({routeStyles},null,2));
 
- const chips=[[outputs.filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length,'Published / Online'],[outputs.filter(x=>x.bucket==='accepted').length,'Accepted / Forthcoming'],[(D.service||[]).reduce((sum,item)=>sum+Number(item.reviews||0),0),'Peer Reviews'],[(D.conferences||[]).reduce((sum,event)=>sum+(event.papers||[]).length,0),'Conference Contributions']];
+ const chips=[[outputs.filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length,'Published / Online'],[outputs.filter(x=>x.bucket==='accepted').length,'Accepted / Forthcoming'],[(D.service||[]).reduce((sum,item)=>sum+Number(item.reviews||0),0),'Peer Reviews'],[(D.conferences||[]).reduce((sum,event)=>sum+(event.papers||event.items||[]).length,0)+(D.upcomingConferenceSubmissions||[]).filter(p=>/^accepted for oral presentation$/i.test(String(p.decisionStatus||p.status||'').trim())).length,'Conference Contributions']];
  const homeMarkup=read('index.html');
  // Match the complete existing metric container, including any previously generated chips.
  const impactStart=homeMarkup.indexOf('<div class="hero-impact" '),impactEnd=homeMarkup.indexOf('</div>\n<div class="portrait-stage',impactStart);

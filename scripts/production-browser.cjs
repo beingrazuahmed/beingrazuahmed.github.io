@@ -118,6 +118,25 @@ async function main(){
     assert.equal(await profile.count(),1);
     await verify(profile,'/scholars/');
    });
+   await test('Current conference counts agree across visitor surfaces',async()=>{
+    await go('index.html','#homeHero');
+    const chip=page.locator('#homeHero .impact-chip').filter({hasText:'Conference Contributions'});
+    assert.equal(await chip.locator('strong').innerText(),'10');
+    await go('academic.html','#academic-conferences');
+    const stats=await page.locator('.academic-conference-metrics>div strong').allTextContents();
+    assert.deepEqual(stats,['4','10','3','1']);
+    assert.match(await page.locator('.academic-conference-list>article').first().innerText(),/ICPS 2026/);
+    await go('dashboard-live.html','#page-content');
+    const dashboard=page.locator('article.card').filter({has:page.getByRole('heading',{name:'Conference record',exact:true})});
+    await dashboard.waitFor();
+    assert.match(await dashboard.innerText(),/10 contributions \(8 prior \+ 2 accepted abstracts\) · 3 presentations/);
+    await go('cv.html','#cvResearchRecord');
+    assert.match(await page.locator('#cvResearchRecord').innerText(),/10 conference contributions \(8 prior \+ 2 accepted upcoming oral abstracts\)/);
+    await go('ask-razu.html','#askInput');
+    await page.locator('#askInput').fill('How many conference contributions?');
+    await page.locator('#askForm').evaluate(f=>f.requestSubmit());
+    assert.match(await page.locator('#askAnswer').innerText(),/10 conference contributions/);
+   });
    await test('Continuous conference record order with upcoming ICPS first',async()=>{
     await go('conferences.html','#conference-upcoming-icps-2026');
     const records=await page.locator('.conference-submission-card, .conference-groups-professional .conference-group-card').evaluateAll(cards=>cards.map(card=>({id:card.id,number:card.querySelector(':scope>.conference-record-number')?.textContent.trim()})));

@@ -81,10 +81,10 @@ const published=allOutputs.filter(x=>x.bucket==='published'&&x.outputKind!=='dat
 const accepted=allOutputs.filter(x=>x.bucket==='accepted');
 const datasets=D.datasets||[];
 const peerReviews=(D.service||[]).reduce((sum,x)=>sum+Number(x.reviews||0),0);
-const conferenceContributions=(D.quickProfile||[]).find(x=>x.label==='Conference Contributions')?.value||'8';
+const conferenceContributions=(D.conferences||[]).flatMap(g=>g.papers||g.items||[]).length;
 const upcoming=(D.upcomingConferenceSubmissions||[]).filter(x=>/accepted for oral presentation/i.test(String(x.decisionStatus||x.status||'')));
 const metric=(D.impactMetrics||[]).find(x=>x.label==='Research Interest Score');
-const record=[`${published.length} published journal articles`,`${accepted.length} accepted/forthcoming`,`${(D.manuscripts||[]).length} in editorial process`,`${(D.ongoing||[]).length} in preparation`,`${conferenceContributions} conference contributions`,`${upcoming.length} accepted upcoming oral abstracts`,`${datasets.length} public dataset${datasets.length===1?'':'s'}`,`${peerReviews} completed invited peer reviews across ${(D.service||[]).length} journals`];
+const record=[`${published.length} published journal articles`,`${accepted.length} accepted/forthcoming`,`${(D.manuscripts||[]).length} in editorial process`,`${(D.ongoing||[]).length} in preparation`,`${conferenceContributions+upcoming.length} conference contributions (${conferenceContributions} prior + ${upcoming.length} accepted upcoming oral abstracts)`,`${datasets.length} public dataset${datasets.length===1?'':'s'}`,`${peerReviews} completed invited peer reviews across ${(D.service||[]).length} journals`];
 document.getElementById('cvResearchRecord').textContent=record.join(' · ')+'.';
 document.getElementById('cvUpdateDate').textContent=D.lastUpdated||'18 November 2026';
 if(metric)document.getElementById('cvResearchImpact').textContent=`ResearchGate Research Interest Score: ${metric.value} (recorded ${metric.date}). Source-specific metric; not a citation count.`;
