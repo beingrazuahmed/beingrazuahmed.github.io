@@ -15,6 +15,11 @@ on:
       - 'critical-css-manifest.json'
       - '.github/workflows/content-release-safety.yml'
       - 'scripts/regenerate-content-release.sh'
+      - 'scripts/refresh-content-versions.cjs'
+      - 'scripts/prepare-content-candidate.sh'
+      - 'scripts/phase19-6-preservation.cjs'
+      - 'documents/research-preservation-manifest-v1.json'
+      - 'documents/research-downloads-sha256.txt'
       - 'scripts/prepare-renderer-release.cjs'
       - 'scripts/check-optimized-assets.cjs'
       - 'v2*.benchmark.optimized.css'
@@ -45,13 +50,14 @@ jobs:
       - name: Rebuild independently and compare exact output bytes
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/content-release"
-          git archive HEAD | tar -x -C "$RUNNER_TEMP/content-release"
+          # Use an isolated detached worktree: regeneration enumerates tracked HTML.
+          git worktree add --detach "$RUNNER_TEMP/content-release" HEAD
           ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/content-release/node_modules"
           cd "$RUNNER_TEMP/content-release"
           bash scripts/regenerate-content-release.sh
           node scripts/check-owner-citations.cjs
-          for file in index.html publications.html dashboard-live.html network.html v2-app.network.optimized.js optimized-assets-manifest.json critical-css-manifest.json critical-home.css critical-publications.css critical-dashboard.css v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js v2-home-data.optimized.js v2.benchmark.optimized.css v2-extra.benchmark.optimized.css v2.home.benchmark.optimized.css v2-extra.home.benchmark.optimized.css v2.publications.benchmark.optimized.css v2-extra.publications.benchmark.optimized.css v2.dashboard.benchmark.optimized.css v2-extra.dashboard.benchmark.optimized.css; do
+          mapfile -d '' -t consumers < <(node scripts/refresh-content-versions.cjs --list)
+          for file in "${consumers[@]}" documents/research-preservation-manifest-v1.json documents/research-downloads-sha256.txt index.html publications.html dashboard-live.html network.html v2-app.network.optimized.js optimized-assets-manifest.json critical-css-manifest.json critical-home.css critical-publications.css critical-dashboard.css v2-app.home.optimized.js v2-app.publications.optimized.js v2-app.dashboard.optimized.js v2-home-data.optimized.js v2.benchmark.optimized.css v2-extra.benchmark.optimized.css v2.home.benchmark.optimized.css v2-extra.home.benchmark.optimized.css v2.publications.benchmark.optimized.css v2-extra.publications.benchmark.optimized.css v2.dashboard.benchmark.optimized.css v2-extra.dashboard.benchmark.optimized.css; do
             cmp "$GITHUB_WORKSPACE/$file" "$file"
             echo "REPRODUCIBLE $file"
           done
@@ -89,3 +95,9 @@ jobs:
             ${{ runner.temp }}/stale-source.log
             ${{ runner.temp }}/stale-output.log
           if-no-files-found: warn
+      - name: Remove isolated worktree
+        if: always()
+        run: |
+          if [ -e "$RUNNER_TEMP/content-release/.git" ]; then
+            git worktree remove --force "$RUNNER_TEMP/content-release"
+          fi
