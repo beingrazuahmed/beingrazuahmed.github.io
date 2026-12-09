@@ -22,6 +22,7 @@ const dates={
   '10.3329/ijss.v25i2.85732':'2025-12-17',
   '10.1016/j.dib.2026.113262':'2026-08',
   '10.1186/s12889-026-30204-3':'2026-11-09',
+  '10.3329/ijss.v26i2.95596':'2026-12-06',
   '10.17632/fn6yhzjz83.2':'2026-08-28',
   '10.5281/zenodo.23928401':'2026-11-04',
 };
@@ -50,19 +51,26 @@ const doiOf=url=>{
 };
 function record(doiUrl,type,name,anchor) {
   const doi=doiOf(doiUrl);
-  assert(source.dois[doi],doi);
+  assert(source.dois[doi]||source.pendingDois?.[doi],doi);
   assert.match(dates[doi],/^\d{4}-\d{2}(-\d{2})?$/);
   return {'@id':doiUrl,'@type':type,name,url:doiUrl,
     identifier:{'@type':'PropertyValue',propertyID:'DOI',value:doi},
     datePublished:dates[doi],mainEntityOfPage:site+anchor};
 }
 const published=d.outputs.filter(r=>r.bucket==='published');
-assert.equal(published.length,5);
+assert.equal(published.length,6);
 const works=published.map(o=>{
   const dataset=o.outputKind==='dataset';
   const type=dataset?'Dataset':'ScholarlyArticle';
   const doi=doiOf(o.doi);
-  assert.equal(source.dois[doi].type,dataset?'Dataset':'journal-article');
+  const evidence=source.dois[doi]??source.pendingDois?.[doi];
+  assert.equal(evidence?.type,dataset?'Dataset':'journal-article');
+  if(source.pendingDois?.[doi]){
+    assert.equal(evidence.verification,'pending-independent-registry-check');
+    assert.equal(evidence.source,site+'publications.html#output-'+o.id);
+    assert.equal(evidence.title,o.title);
+    assert.deepEqual(evidence.authors.map(a=>a.name),Array.from(o.publicationAuthors??o.authors,a=>a.name));
+  }
   const current=original.find(n=>n['@id']===o.doi);
   assert.equal(current?.['@type'],type,o.id);
   assert.equal(current.name,o.title,o.id);
@@ -80,6 +88,7 @@ const works=published.map(o=>{
   } else {
     assert.equal(current.isPartOf.name,o.venue);
     Object.assign(n,{author:byline(o.publicationAuthors??o.authors),isPartOf:current.isPartOf});
+    if(source.pendingDois?.[doi])n.description='Author-supplied publication metadata; independent DOI registry verification pending.';
   }
   return n;
 });
@@ -97,11 +106,11 @@ Object.assign(code,{version:codeSource.version,license:'https://opensource.org/l
 works.push(code);
 const graph={'@context':ctx,'@graph':[person,...works]};
 const ids=works.map(r=>r.identifier.value);
-assert.equal(new Set(ids).size,6);
+assert.equal(new Set(ids).size,7);
 assert.deepEqual([...ids].sort(),Object.keys(dates).sort());
 assert(!ids.includes('10.24432/c5d612'),'third-party UCI dataset is a citation, not our output');
 assert.equal(works.filter(r=>r['@type']==='Dataset').length,1);
-assert.equal(works.filter(r=>r['@type']==='ScholarlyArticle').length,4);
+assert.equal(works.filter(r=>r['@type']==='ScholarlyArticle').length,5);
 assert(!('creator' in code)&&!('author' in code),'do not substitute the companion article byline for the code');
 assert.equal(graph['@graph'][1].datePublished,'2025-12-29');
 const payload=JSON.stringify(graph,null,2)+'\n';
@@ -109,4 +118,4 @@ const mode=process.argv[2];
 assert(['--write','--check'].includes(mode));
 if(mode==='--write')fs.writeFileSync(path.join(root,file),payload);
 else assert.equal(read(file),payload,'metadata drift: review sources before regenerating');
-console.log('Phase 20.3: exact JSON-LD contract for four articles, one dataset, one code release and the owner ORCID.');
+console.log('Phase 20.3: exact JSON-LD contract for five articles, one dataset, one code release and the owner ORCID.');

@@ -33,3 +33,7 @@ The regression test rejects identifier drift, wrong people and invalid
 check digits. It checks the current release separately from the historical
 Phase 19 snapshot. Public registries were read, not edited. No schedules,
 paid services, credentials, or private sources were added.
+
+## 9 December 2026 — publication addition
+
+The portfolio records the fifth journal article, [Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh](https://doi.org/10.3329/ijss.v26i2.95596), with an online publication date of 6 December 2026. Its author-supplied metadata is included separately under `pendingDois` until an independent Crossref response agrees with the title, DOI, article type and ordered byline. The original 3 December receipt and all previous registry observations are retained. The strict identifier gate reports pending evidence as a failure, not a pass. No new ORCID associations are claimed to have been deposited by Crossref.

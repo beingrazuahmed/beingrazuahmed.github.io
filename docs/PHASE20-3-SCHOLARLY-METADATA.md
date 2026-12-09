@@ -8,7 +8,7 @@ Schema.org [ScholarlyArticle](https://schema.org/ScholarlyArticle),
 and Person. Its inline context allows expansion and RDF conversion without
 fetching a remote context.
 
-The export lists four public articles, the portfolio’s cafeteria dataset
+The export lists five public articles, the portfolio’s cafeteria dataset
 (version 2), and the separate Zenodo deposit (version 1.0.0). Each work uses
 its exact DOI URL as its stable identifier, and links to its portfolio record.
 Byline order in JSON is derived from the public publication records;
@@ -24,6 +24,7 @@ This is not an addition to the five-reference Ask Razu policy.
 | CKD | 2025-12-17, published online | [Crossref deposit](https://api.crossref.org/works/10.3329/ijss.v25i2.85732) |
 | Data in Brief | 2026-08, month only | [Crossref deposit](https://api.crossref.org/works/10.1016/j.dib.2026.113262) |
 | BMC Public Health | 2026-11-09 | [Publisher](https://link.springer.com/article/10.1186/s12889-026-30204-3) |
+| AI employment | 2026-12-06 | [Author-supplied portfolio publication record](../publications.html#output-ai-employment); independent DOI reconciliation tracked in the identifier receipt |
 | Cafeteria dataset, v2 | 2026-08-28 | [DataCite deposit](https://api.datacite.org/dois/10.17632/fn6yhzjz83.2) |
 | Code deposit, v1.0.0 | 2026-11-04 | [DataCite deposit](https://api.datacite.org/dois/10.5281/zenodo.23928401) |
 

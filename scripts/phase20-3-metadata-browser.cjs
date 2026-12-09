@@ -13,16 +13,19 @@ async function main(){
   const blocked={documentLoader:async()=>{throw Error('unexpected remote context');}};
   const expanded=await jsonld.expand(input,blocked);
   const byId=new Map(expanded.map(n=>[n['@id'],n]));
-  assert.equal(byId.size,7);
+  assert.equal(byId.size,8);
   const type=s=>schema+s;
   assert.deepEqual(expanded.map(n=>n['@type'][0]).sort(),[
-    type('Person'),...Array(4).fill(type('ScholarlyArticle')),type('Dataset'),type('SoftwareSourceCode'),
+    type('Person'),...Array(5).fill(type('ScholarlyArticle')),type('Dataset'),type('SoftwareSourceCode'),
   ].sort());
   const owner=byId.get('https://beingrazuahmed.github.io/#person');
   assert.equal(owner[type('sameAs')][0]['@id'],'https://orcid.org/0009-0001-8646-1881');
   const fastica=byId.get('https://doi.org/10.1002/eng2.70575');
   assert(fastica[type('author')].some(p=>p['@id']===owner['@id']));
   assert.equal(fastica[type('datePublished')][0]['@value'],'2025-12-29');
+  const ai=byId.get('https://doi.org/10.3329/ijss.v26i2.95596');
+  assert(ai[type('author')].some(p=>p['@id']===owner['@id']));
+  assert.equal(ai[type('datePublished')][0]['@value'],'2026-12-06');
   const dataset=byId.get('https://doi.org/10.17632/fn6yhzjz83.2');
   assert.equal(dataset[type('version')][0]['@value'],'2');
   assert.equal(dataset[type('license')][0]['@id'],'https://creativecommons.org/licenses/by/4.0/');

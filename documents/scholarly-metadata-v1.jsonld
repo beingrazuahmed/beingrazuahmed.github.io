@@ -197,6 +197,54 @@
       }
     },
     {
+      "@id": "https://doi.org/10.3329/ijss.v26i2.95596",
+      "@type": "ScholarlyArticle",
+      "name": "Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh",
+      "url": "https://doi.org/10.3329/ijss.v26i2.95596",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.3329/ijss.v26i2.95596"
+      },
+      "datePublished": "2026-12-06",
+      "mainEntityOfPage": "https://beingrazuahmed.github.io/publications.html#output-ai-employment",
+      "author": [
+        {
+          "@id": "https://beingrazuahmed.github.io/#person"
+        },
+        {
+          "@id": "https://orcid.org/0009-0000-7625-0442",
+          "@type": "Person",
+          "name": "Md. Abdur Rakib"
+        },
+        {
+          "@id": "https://orcid.org/0009-0008-2799-9404",
+          "@type": "Person",
+          "name": "Abu Bakar Shiddik"
+        },
+        {
+          "@id": "https://orcid.org/0009-0005-7294-1306",
+          "@type": "Person",
+          "name": "Jannatul Mauya"
+        },
+        {
+          "@id": "https://orcid.org/0000-0003-1214-256X",
+          "@type": "Person",
+          "name": "Md. Aminul Hoque"
+        },
+        {
+          "@id": "https://orcid.org/0000-0002-3699-0494",
+          "@type": "Person",
+          "name": "Md. Shamim Reza"
+        }
+      ],
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "International Journal of Statistical Sciences"
+      },
+      "description": "Author-supplied publication metadata; independent DOI registry verification pending."
+    },
+    {
       "@id": "https://doi.org/10.17632/fn6yhzjz83.2",
       "@type": "Dataset",
       "name": "PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations",

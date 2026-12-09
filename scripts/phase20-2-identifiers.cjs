@@ -25,7 +25,9 @@ const top = fs.readdirSync(root).filter(p=>/\.(html|js)$/.test(p)).map(read);
 const hub = JSON.parse(read('documents/data-hub-v1.json'));
 const currentDois = new Set(top.flatMap(text=>text.match(/https:\/\/doi\.org\/10\.\d{4,9}\/[\w./()-]+/gi)||[]).map(doi));
 const currentOrcids = new Set(top.flatMap(text=>text.match(/https:\/\/orcid\.org\/\d{4}-\d{4}-\d{4}-\d{3}[\dX]/g)||[]).map(orcid));
-assert.deepEqual([...currentDois].sort(), Object.keys(receipt.dois).sort(),'DOI scope changed; verify new registry evidence');
+const pending=receipt.pendingDois??{};
+assert(Object.keys(pending).every(id=>!Object.hasOwn(receipt.dois,id)),'DOI cannot be pending and independently verified');
+assert.deepEqual([...currentDois].sort(), [...Object.keys(receipt.dois),...Object.keys(pending)].sort(),'DOI scope changed; verify new registry evidence');
 assert.deepEqual([...currentOrcids].sort(),Object.keys(names).sort(),'ORCID scope changed; verify new registry evidence');
 const owner = data.profiles.filter(p=>p.label==='ORCID');
 assert.equal(owner.length,1);
@@ -40,7 +42,7 @@ for (const p of data.people) for(const l of p.links??[]) {
 }
 let ordered=0, deposited=0;
 for (const work of data.outputs.filter(x=>x.bucket==='published')) {
-  const recorded = receipt.dois[doi(work.doi)];
+  const recorded = receipt.dois[doi(work.doi)]??pending[doi(work.doi)];
   assert(recorded, work.id);
   assert.equal(norm(work.title),norm(recorded.title),work.id);
   const orderedNames = work.publicationAuthors ?? work.authors;
@@ -77,4 +79,5 @@ assert(read('hcv-project.js').includes('Dataset DOI · 10.24432/C5D612'));
 assert(!hub.records.some(r=>r.identifiers.doi==='10.24432/c5d612'),'external reference is not a portfolio output');
 assert.throws(()=>checkName('Unrelated Researcher',ownerId));
 assert.throws(()=>checkName(data.profile.name,ownerId.slice(0,-1)+'0'));
+assert.equal(Object.keys(pending).length,0,'Independent registry verification pending: '+Object.keys(pending).join(', '));
 console.log(`Phase 20.2: ${currentDois.size} DOI and ${currentOrcids.size} ORCID records; ${ordered} ordered bylines, ${deposited} registry-linked author ORCIDs and exact deposit versions verified against the dated receipt.`);

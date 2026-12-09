@@ -1,0 +1,48 @@
+name: Reconcile new scholarly DOI
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/reconcile-new-scholarly-doi.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: reconcile-new-scholarly-doi
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Validate current public metadata without claiming registry verification
+        run: |
+          node scripts/portfolio.mjs check
+          node scripts/phase20-3-scholarly-metadata.cjs --check
+          node scripts/phase19-1-research-catalogue.cjs --check
+      - name: Independently reconcile the exact new DOI
+        run: |
+          node scripts/reconcile-ai-employment-doi.cjs
+          node scripts/phase20-2-identifiers.cjs
+          node scripts/phase20-3-scholarly-metadata.cjs --write
+          node scripts/phase20-3-scholarly-metadata.cjs --check
+          git diff --check
+      - name: Publish verified receipt and metadata only if main is unchanged
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          git add -- quality-artifacts/phase20-2-identifier-receipt.json documents/scholarly-metadata-v1.jsonld
+          git diff --cached --check
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Record independently verified AI employment DOI metadata"
+          git push origin HEAD:refs/heads/main
