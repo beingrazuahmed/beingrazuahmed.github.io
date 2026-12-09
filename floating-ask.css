@@ -1,0 +1,17 @@
+.mra-floating-ask{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:65;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:8px 15px;border:1px solid #89b3d4;border-radius:999px;background:#153c57;color:#fff;text-decoration:none;font:700 .88rem/1.25 system-ui,sans-serif;box-shadow:0 4px 18px #102d4933}
+.mra-floating-ask svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mra-floating-ask-panel:not([open]){display:none}
+.mra-floating-ask-panel{box-sizing:border-box;width:min(440px,calc(100% - 28px));max-height:calc(100% - 28px);max-height:calc(100dvh - 28px);margin:auto;padding:20px;border:1px solid #7896ac;border-radius:18px;background:var(--surface,#fff);color:var(--text,#192738);overflow:auto;overscroll-behavior:contain;font:inherit;box-shadow:0 18px 60px #102d4959}
+.mra-floating-ask-panel::backdrop{background:#0b182bbb}
+.mra-floating-ask-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.mra-floating-ask-header p{font:700 .72rem/1.3 system-ui,sans-serif;letter-spacing:.09em;margin:0 0 4px}
+.mra-floating-ask-header h2{font-size:1.45rem;line-height:1.3;margin:0;color:inherit}
+.mra-floating-ask-header button{min-width:44px;min-height:44px;border:1px solid #7896ac;border-radius:12px;background:transparent;color:inherit;font:600 1.5rem/1 system-ui,sans-serif;cursor:pointer}
+.mra-floating-ask-panel p{margin:12px 0;line-height:1.5}
+.mra-floating-ask-panel nav{display:grid;gap:8px;margin:16px 0}
+.mra-floating-ask-panel nav a{display:flex;align-items:center;min-height:44px;border:1px solid #7896ac;border-radius:10px;padding:8px 12px;color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.mra-floating-ask-primary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:10px 14px;border-radius:10px;background:#153c57;color:#fff;text-decoration:none;font-weight:700}
+.mra-floating-ask-note{font-size:.8rem}
+.mra-floating-ask:focus-visible,.mra-floating-ask-panel a:focus-visible,.mra-floating-ask-panel button:focus-visible{outline:3px solid #d69b24;outline-offset:3px}
+@media(max-width:480px){.mra-floating-ask{padding:10px 12px;max-width:calc(100% - 130px)}.mra-floating-ask-panel{padding:15px}}
+@media print{.mra-floating-ask,.mra-floating-ask-panel{display:none!important}}
