@@ -1,16 +1,20 @@
 # Phase 21.3: Evidence-linked CV and application review
 
 The [Academic Application Centre](../cv.html#academic-application-centre)
-now links a **3 December 2026** Academic CV and professional résumé, both
+now links a **8 December 2026** Academic CV and professional résumé, both
 in PDF and editable DOCX. The current [online résumé](../ats-resume.html)
-uses the same application data. The 30 November package and 18 November
-premium files remain historical editions, not current downloads.
+uses the same application data. The earlier dated packages and premium files remain historical editions,
+not current downloads.
 
-The documents distinguish four published journal articles, one versioned
-dataset, one accepted or forthcoming article, and 58 completed invited
-reviews. They link to the five published records, the public research
-specializations, the publications page and ORCID. Named contributions
-and statuses follow the existing public source data.
+The 8 December snapshot records five published journal articles, one separate
+versioned research dataset, no accepted or forthcoming journal articles, and
+61 completed invited peer reviews across five journals. The five articles
+include two SJR Q1, one SJR Q2 and two other indexed articles, using the
+2025 SCImago SJR classification; IJSS has no established SJR quartile.
+The documents link to the published records, journal analytics, public
+research specializations, the publications page and ORCID. Accepted ICPS
+2026 oral abstracts are distinguished from delivered presentations.
+Named contributions and statuses follow the existing public source data.
 
 The application centre includes a review checklist for tailoring the
 documents, checking evidence and attachments, and verifying the intended
