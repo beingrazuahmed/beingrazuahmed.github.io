@@ -84,19 +84,7 @@ jobs:
             done
             # Test the actual URL without appending a synthetic release query:
             # a stale CDN cache on the user's versioned link must fail verification.
-            while IFS=
-              echo "PASS: ${#files[@]} selected deployed files exactly match checkout $GITHUB_SHA"
-              echo "PASS: both exact ICPS presentation URLs also match the checked-out PDFs"
-              echo "Scope: selected file bytes and conference URLs only; not a full-site or Pages deployment-ID certification."
-              git diff --exit-code
-              exit 0
-            fi
-            printf 'Attempt %s: unverified %s\n' "$attempt" "${mismatches[*]}"
-            if (( attempt < 5 )); then sleep 20; fi
-          done
-          echo "::error::Selected deployed bytes could not be verified against $GITHUB_SHA"
-          exit 1
-\t' read -r file link; do
+            while IFS=$'\t' read -r file link; do
               if curl --fail --silent --show-error --compressed --max-time 10 \
                 --proto '=https' --output "$temp/live" \
                 "https://beingrazuahmed.github.io/$link" \
@@ -108,7 +96,8 @@ jobs:
             done < "$temp/presentation-links"
             if (( ${#mismatches[@]} == 0 )); then
               echo "PASS: ${#files[@]} selected deployed files exactly match checkout $GITHUB_SHA"
-              echo "Scope: selected file bytes only; not a full-site or Pages deployment-ID certification."
+              echo "PASS: both exact ICPS presentation URLs also match the checked-out PDFs"
+              echo "Scope: selected file bytes and conference URLs only; not a full-site or Pages deployment-ID certification."
               git diff --exit-code
               exit 0
             fi
