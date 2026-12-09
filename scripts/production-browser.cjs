@@ -92,6 +92,32 @@ async function main(){
    await test('Direct collaborator selection',async()=>{await go('network.html?person=md-feroz-ali','#ciDetail');await page.locator('#ciDetail h3').waitFor({state:'visible'});assert.match(await page.locator('#ciDetail').innerText(),/Feroz Ali/);});
    await test('Publisher filter and CSV download',async()=>{await go('experience.html','#ssiPublisher');await page.locator('#ssiPublisher').selectOption('Elsevier');assert.match(await page.locator('#ssiCount').innerText(),/36 completed reviews/);const [download]=await Promise.all([page.waitForEvent('download',{predicate:d=>d.suggestedFilename()==='razu-peer-review-journal-summary.csv',timeout:12000}),page.locator('#ssiExport').click()]);assert.equal(await download.failure(),null);});
    await test('Annual report filter and download manifest',async()=>{await go('dashboard-live.html','#arFilter');await page.locator('#arFilter').selectOption('2');assert.equal(await page.locator('[data-ar-group]:visible').count(),1);await page.locator('#arFiles a').first().waitFor({timeout:12000});assert.equal(await page.locator('#arFiles a').count(),3);});
+   await test('Official Scilit artwork decodes on publication and contact links',async()=>{
+    const official='/assets/academic/logos/contact/scilit-official-icon.ico';
+    const verify=async(locator,expectedPathPrefix)=>{
+      const result=await locator.evaluate(async img=>{
+        img.loading='eager';
+        await img.decode();
+        const url=new URL(img.currentSrc||img.src),link=new URL(img.closest('a').href);
+        const rect=img.getBoundingClientRect();
+        return {source:url.pathname,local:url.origin===location.origin,width:img.naturalWidth,height:img.naturalHeight,visible:rect.width>0&&rect.height>0,host:link.hostname,link:link.pathname};
+      });
+      assert.equal(result.source,official,'Legacy or unexpected Scilit artwork');
+      assert(result.local,'Scilit artwork must remain local');
+      assert.equal(result.width,32);assert.equal(result.height,32);
+      assert(result.visible,'Scilit artwork is not visible');
+      assert.equal(result.host,'www.scilit.com');
+      assert(result.link.startsWith(expectedPathPrefix),'Unexpected Scilit link destination');
+    };
+    await go('publications.html','.publication-brand-link.is-scilit img');
+    const images=page.locator('.publication-brand-link.is-scilit img');
+    assert.equal(await images.count(),5,'Current five article-specific Scilit links');
+    for(const img of await images.all())await verify(img,'/publications/');
+    await go('contact.html','.contact-brand-scilit img');
+    const profile=page.locator('.contact-brand-scilit img');
+    assert.equal(await profile.count(),1);
+    await verify(profile,'/scholars/');
+   });
    await test('Official conference theme parity and provenance',async()=>{
     await go('conferences.html','#icasds-2025');
     const theme=page.locator('#icasds-2025 .conference-group-identity .conference-group-theme');
