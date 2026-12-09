@@ -384,7 +384,7 @@
       'draconitic research': {src:'assets/academic/logos/vendor/draconitic-research-custom.svg', cls:'is-draconitic'},
       'github': {src:'assets/academic/logos/contact/github.svg', cls:'is-github'},
       'sciprofiles': {src:'assets/academic/logos/contact/sciprofiles-logo.jpg', cls:'is-sciprofiles'},
-      'scilit': {src:'https://cdn.brandfetch.io/idB-yNw5GN/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1755858646981', cls:'is-scilit'},
+      'scilit': {src:'assets/academic/logos/contact/scilit-discovery-mark.svg', cls:'is-scilit'},
       'researchgate': {src:'assets/academic/logos/contact/researchgate-teal-brand-v2.svg', cls:'is-researchgate'},
       'sciencedirect': {src:favicon('sciencedirect.com'), cls:'is-sciencedirect'},
       'dataset': {src:favicon('data.mendeley.com'), cls:'is-mendeley'},
@@ -416,7 +416,7 @@
     }
     const meta=publicationBrandMeta(label);
     return `<a class="publication-brand-link ${esc(meta.cls||'')}" href="${esc(item.url||'#')}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(label)}${item.identifier?` · ${esc(item.identifier)}`:''}" title="${esc(label)}${item.identifier?` · ${esc(item.identifier)}`:''}" data-label="${esc(label)}">
-      <span class="publication-brand-logo"><img src="${esc(meta.src)}" alt="" loading="lazy" decoding="async"${key==='scilit'?' onerror="this.onerror=null;this.src=&quot;https://www.google.com/s2/favicons?sz=128&amp;domain=scilit.com&quot;"':''}></span>
+      <span class="publication-brand-logo"><img src="${esc(meta.src)}" alt="" loading="lazy" decoding="async"></span>
     </a>`;
   }
 
@@ -3689,7 +3689,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
   // Match Academic and Network profile logos. Prefer shared local assets and
   // the same brand favicons already used by the portfolio's scholarly profiles.
   // Use crisp local brand vectors. Shared academic assets stay consistent.
-  const academicShared={'Scopus':'assets/academic/logos/scopus-circle.png','Web of Science':'assets/academic/journals/engineering-reports/web-of-science.webp','SciProfiles':'assets/academic/logos/contact/sciprofiles-logo.jpg','Scilit':'https://cdn.brandfetch.io/idB-yNw5GN/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1755858646981','ResearchGate':'assets/academic/logos/contact/researchgate-teal-brand-v2.svg'};
+  const academicShared={'Scopus':'assets/academic/logos/scopus-circle.png','Web of Science':'assets/academic/journals/engineering-reports/web-of-science.webp','SciProfiles':'assets/academic/logos/contact/sciprofiles-logo.jpg','Scilit':'assets/academic/logos/contact/scilit-discovery-mark.svg','ResearchGate':'assets/academic/logos/contact/researchgate-teal-brand-v2.svg'};
   const icon=name=>{
     const id=brands[name];
     const brandSrc=academicShared[name]||(id?'assets/academic/logos/contact/'+id+'.svg':'');

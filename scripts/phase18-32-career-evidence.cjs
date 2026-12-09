@@ -109,7 +109,7 @@ const claims = ids.map(id => {
   });
   return claim;
 });
-const [fastica, ckd, dataset, accepted, editorial] = claims;
+const [fastica, ckd, dataset, aiEmployment, editorial] = claims;
 check('published work has exact DOI evidence', () => {
   assert.equal(fastica.doi, 'https://doi.org/10.1002/eng2.70575');
   assert.equal(ckd.doi, 'https://doi.org/10.3329/ijss.v25i2.85732');
@@ -122,12 +122,12 @@ check('versioned dataset stays separate from articles and preserves contributor 
   assert.equal(profile.datasets.filter(row => row.id === dataset.id && row.doi === dataset.doi &&
     String(row.version) === dataset.version).length, 1);
 });
-check('accepted and editorial work are never counted as published', () => {
-  assert.equal(accepted.bucket, 'accepted');
+check('published AI employment and editorial work have distinct evidence', () => {
+  assert.equal(aiEmployment.bucket, 'published');
+  assert.equal(aiEmployment.doi, 'https://doi.org/10.3329/ijss.v26i2.95596');
   assert.equal(editorial.bucket, 'under-review');
-  assert.equal(accepted.doi, null);
   assert.equal(editorial.doi, null);
-  assert.equal(claims.filter(c => c.bucket === 'published' && c.kind === 'article').length, 2);
+  assert.equal(claims.filter(c => c.bucket === 'published' && c.kind === 'article').length, 3);
 });
 for (const [name, edit] of Object.entries({
   'inflated author role': { role: 'Lead Researcher' },
@@ -142,8 +142,8 @@ for (const [name, edit] of Object.entries({
 }
 check('reject dataset version drift', () => assert.throws(() =>
   evidence(dataset.id, { ...sources.get(dataset.id), version: '3' }, cards.get(dataset.id))));
-check('reject accepted item reclassified as published', () => assert.throws(() =>
-  evidence(accepted.id, { ...sources.get(accepted.id), bucket: 'published' }, cards.get(accepted.id))));
+check('reject editorial item reclassified as published', () => assert.throws(() =>
+  evidence(editorial.id, { ...sources.get(editorial.id), bucket: 'published' }, cards.get(editorial.id))));
 
 const today = '2031-03-10';
 const sample = { source: 'fictional-reviewed-fixture', state: 'open', kind: 'collaboration',

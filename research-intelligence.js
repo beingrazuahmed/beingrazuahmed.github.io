@@ -27,7 +27,13 @@
     arr(d.experience).forEach(x=>add('Experience',x.title||x.role||arr(x.appointments)[0]?.title,text(x.period,x.organization,x.description,arr(x.appointments).map(a=>a.title)),'experience.html#'+x.id));
     arr(d.tools).forEach(g=>arr(g.items).forEach(x=>add('Tool',x.name,text(g.group,x.detail),'resources.html#research-toolkit')));
     arr(d.coursework?.categories||d.coursework?.groups).forEach(g=>arr(g.courses||g.items).forEach(c=>add('Coursework',typeof c==='string'?c:c.name||c.title,text(g.name,g.title),'academic.html#academic-curriculum')));
-    arr(d.latestUpdates).forEach(x=>add('Activity',x.title,text(x.date,x.detail),x.href||'latest-activity.html',x.type));
+    // Keep activity retrieval citations on the public portfolio, not external navigations.
+    // The linked portfolio records retain their user-initiated DOI links.
+    arr(d.latestUpdates).forEach(x=>{
+      const href=x.href||'latest-activity.html';
+      const local=/^https?:\/\//i.test(href)?(href.includes('10.5281/zenodo.23928401')?'resources.html#open-science':href.includes('10.17632/fn6yhzjz83.2')?'publications.html#output-pust-cafeteria-dataset':'latest-activity.html'):href;
+      add('Activity',x.title,text(x.date,x.detail),local,x.type);
+    });
     const collaboration=window.MRA_COLLABORATION?.build(d);if(collaboration)collaboration.people.forEach(p=>add('Collaboration',p.name,text(p.group,p.affiliation,p.works.map(id=>collaboration.works.find(w=>w.id===id)?.title)),'network.html?person='+encodeURIComponent(p.id)+'#collaboration-intelligence','Documented connection',text(p.roles,p.publicationAffiliations,p.orcid)));
     const ar=window.MRA_ANNUAL_REPORT?.build(d);if(ar)add('Academic report','2026 Year-to-Date Academic Report',ar.scope,'dashboard-live.html#annual-academic-report','Dated annual review',ar.metrics.map(x=>x.join(' ')).join(' '));
     arr(d.mediaCoverage).forEach(x=>add('Media & press',x.source+' — '+x.title,text(x.detail,x.date),'resources.html#research-media',x.group));

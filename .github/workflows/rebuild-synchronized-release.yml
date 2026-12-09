@@ -56,6 +56,10 @@ jobs:
           node scripts/phase19-7-impact-trends.cjs --check
           node scripts/phase20-4-evidence-graph.cjs --check
           python3 -I scripts/phase20-5-crawler.py
+          node scripts/phase18-32-career-evidence.cjs --write-report
+          node scripts/phase18-32-career-evidence.cjs --check
+          node scripts/phase18-33-multimodal-fallbacks.cjs --check
+          python3 scripts/phase17-3-dependency-inventory.py --check
           python3 -I scripts/check-public-boundary.py
           python3 -I scripts/check-ask-source-policy.py
           git diff --check
@@ -66,7 +70,7 @@ jobs:
           while IFS= read -r -d '' f; do
             case "$f" in
               *.html|optimized-assets-manifest.json|critical-css-manifest.json|critical-home.css|critical-publications.css|critical-dashboard.css|v2-home-data.optimized.js|v2-app.home.optimized.js|v2-app.publications.optimized.js|v2-app.dashboard.optimized.js|v2-app.network.optimized.js|v2*.benchmark.optimized.css) git add -- "$f" ;;
-              documents/data-hub-v1.json|documents/research-citations.bib|documents/research-citations.csl.json|documents/research-catalogue.csv|documents/reproducibility-index-v1.json|documents/research-preservation-manifest-v1.json|documents/research-downloads-sha256.txt|documents/research-evidence-graph-v1.json|quality-artifacts/phase19-2-editorial-status.json) git add -- "$f" ;;
+              documents/data-hub-v1.json|documents/research-citations.bib|documents/research-citations.csl.json|documents/research-catalogue.csv|documents/reproducibility-index-v1.json|documents/research-preservation-manifest-v1.json|documents/research-downloads-sha256.txt|documents/research-evidence-graph-v1.json|quality-artifacts/phase19-2-editorial-status.json|quality-artifacts/phase18-32-career-evidence.json) git add -- "$f" ;;
               quality-artifacts/critical-css-extraction.json) ;;
               *) echo "Unexpected generated change: $f"; exit 1 ;;
             esac
