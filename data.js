@@ -383,7 +383,7 @@ window.PORTFOLIO_DATA = {
       "statusUpdated": "4 November 2026",
       "status": "Accepted for Oral Presentation",
       "decisionStatus": "Accepted for Oral Presentation",
-      "presentationHref": "assets/academic/conferences/icps-2026/presentations/icps-2026-sentiment-fusion-presentation.pdf",
+      "presentationHref": "assets/academic/conferences/icps-2026/presentations/icps-2026-sentiment-fusion-presentation.pdf?v=ec9f7ed9abb2",
       "paperId": "454",
       "role": "Second Author",
       "title": "Weighted RNN–BiLSTM Probability Fusion for Sentiment Classification of Airline Tweets and IMDb Reviews",
