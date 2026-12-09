@@ -109,7 +109,7 @@ async function main(){
       assert.equal(result.host,'www.scilit.com');
       assert(result.link.startsWith(expectedPathPrefix),'Unexpected Scilit link destination');
     };
-    await go('publications.html','.publication-brand-link.is-scilit img');
+    await go('publications.html','#output-fastica .publication-brand-link.is-scilit img');
     const images=page.locator('.publication-brand-link.is-scilit img');
     assert.equal(await images.count(),5,'Current five article-specific Scilit links');
     for(const img of await images.all())await verify(img,'/publications/');
