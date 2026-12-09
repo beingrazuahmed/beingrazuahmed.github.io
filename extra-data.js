@@ -3,7 +3,7 @@ window.PORTFOLIO_EXTRA = {
   impactMetrics: [
     { label: "Google Scholar citations", value: 2, source: "Google Scholar", date: "15 September 2026" },
     { label: "ResearchGate citations", value: 5, source: "ResearchGate", date: "15 September 2026" },
-    { label: "Research Interest Score", value: 16.1, source: "ResearchGate", date: "8 December 2026" },
+    { label: "Research Interest Score", value: 16.7, source: "ResearchGate", date: "9 December 2026" },
     { label: "h-index", value: 1, source: "Google Scholar / ResearchGate", date: "15 September 2026" },
     { label: "Usage", value: 1477, source: "Mendeley Data", date: "8 December 2026" },
     { label: "Views", value: 439, source: "Mendeley Data", date: "8 December 2026" },
