@@ -5,14 +5,22 @@ on:
     paths:
       - '.github/workflows/phase21-4-opportunity-review.yml'
       - 'cv.html'
+      - 'ats-resume.html'
+      - 'documents/application-*/**'
+      - 'scripts/phase21-3-application-browser.cjs'
       - 'opportunity-review.html'
       - 'opportunity-review.js'
       - 'scripts/phase21-4-*.cjs'
+  workflow_run:
+    workflows: ['Refresh current academic CV and résumé']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   opportunity_review:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:

@@ -9,12 +9,21 @@ on:
       - 'scripts/phase21-6-cases-browser.cjs'
       - 'scripts/compare-visitor-benchmark.cjs'
       - 'scripts/production-browser.cjs'
+      - 'cv.html'
+      - 'ats-resume.html'
+      - 'documents/application-*/**'
+      - 'scripts/phase21-3-*'
       - 'quality-artifacts/phase21-8-*.json'
+  workflow_run:
+    workflows: ['Refresh current academic CV and résumé']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   release_evidence:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -36,6 +45,7 @@ jobs:
           "$RUNNER_TEMP/phase218/bin/pip" install pypdf==6.21.4
           PHASE218_PYTHON="$RUNNER_TEMP/phase218/bin/python" node scripts/phase21-8-acceptance.cjs --check-current
   browser_replay:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     strategy:

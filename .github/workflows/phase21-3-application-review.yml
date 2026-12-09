@@ -6,14 +6,19 @@ on:
       - 'cv.html'
       - 'ats-resume.html'
       - 'application-centre.js'
-      - 'documents/application-2026-12-03/**'
+      - 'documents/application-*/**'
       - 'scripts/phase21-3-*'
       - '.github/workflows/phase21-3-application-review.yml'
+  workflow_run:
+    workflows: ['Refresh current academic CV and résumé']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   application_review:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
