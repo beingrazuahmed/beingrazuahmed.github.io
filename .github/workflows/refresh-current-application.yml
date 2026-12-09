@@ -3,7 +3,13 @@ on:
   push:
     branches: [main]
     paths:
-      - 'scripts/phase21-3-application-data.cjs'
+      - 'data.js'
+      - 'extra-data.js'
+      - 'coursework-data.js'
+      - 'v2-data.js'
+      - 'publication-intelligence.js'
+      - 'scripts/application-data.cjs'
+      - 'scripts/phase21-3-*'
       - '.github/workflows/refresh-current-application.yml'
   workflow_dispatch:
 permissions:
@@ -32,7 +38,6 @@ jobs:
         run: |
           node --check scripts/phase21-3-application-data.cjs
           python scripts/phase21-3-build-application.py
-          python scripts/phase21-3-check-application.py
           node scripts/phase21-3-ats-page.cjs --write
           node scripts/phase21-3-ats-page.cjs --check
           node scripts/build-academic-cv.cjs
@@ -48,11 +53,20 @@ jobs:
           s=re.sub(r'documents/application-\d{4}-\d{2}-\d{2}/(?=(?:academic-cv|ats-resume|manifest))',str(folder)+'/',s)
           s=re.sub(r'(<article class="card application-file"><span class="badge">)\d{1,2} \w+ \d{4}(</span><h3>(?:Academic CV|Professional résumé)</h3>)',lambda m:m[1]+data['date']+m[2],s)
           s=re.sub(r'<p id="application-current-note" class="cv-muted">.*?</p>','<p id="application-current-note" class="cv-muted">Current dated application files, generated from the public portfolio record and checked for content and evidence links.</p>',s,count=1)
+          assert f'href="{folder}/manifest.json"' in s
+          for name in ('academic-cv.pdf','academic-cv.docx','ats-resume.pdf','ats-resume.docx'):
+              assert f'href="{folder}/{name}"' in s
           cv.write_text(s)
           Path('application-previews').mkdir(exist_ok=True)
           for pdf in folder.glob('*.pdf'):
               subprocess.run(['pdftoppm','-scale-to','1200','-png',str(pdf),'application-previews/'+pdf.stem],check=True)
           PY
+      - name: Validate synchronized files and online résumé before publishing
+        run: |
+          python scripts/phase21-3-check-application.py
+          node scripts/phase21-3-ats-page.cjs --check
+          node scripts/portfolio.mjs check
+          git diff --check
       - uses: actions/upload-artifact@v4
         with:
           name: refreshed-application-previews
