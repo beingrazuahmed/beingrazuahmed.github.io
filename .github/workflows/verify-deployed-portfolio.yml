@@ -18,6 +18,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
       - name: Compare selected public files with the checked-out revision
         shell: bash
         run: |
@@ -45,6 +48,29 @@ jobs:
             git ls-files --error-unmatch -- "$file" >/dev/null
             test -f "$file" && test ! -L "$file"
           done
+          # Read the exact presentation URLs used by the conference renderer.
+          # Allow only the two reviewed local PDF paths and an optional hex cache key.
+          node <<'NODE' > "$temp/presentation-links"
+          const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
+          const context = {window: {}};
+          vm.runInNewContext(fs.readFileSync('data.js', 'utf8'), context, {timeout: 1000});
+          const records = context.window.PORTFOLIO_DATA.upcomingConferenceSubmissions;
+          for (const [id, filename] of [
+            ['454', 'icps-2026-sentiment-fusion-presentation.pdf'],
+            ['238', 'icps-2026-heart-disease-presentation.pdf']
+          ]) {
+            const matches = records.filter(record => String(record.paperId) === id);
+            assert.equal(matches.length, 1, 'Missing or duplicate ICPS paper ' + id);
+            const file = 'assets/academic/conferences/icps-2026/presentations/' + filename;
+            const link = matches[0].presentationHref;
+            const [pathname, query, ...rest] = link.split('?');
+            assert.equal(pathname, file, 'Unexpected presentation path for ' + id);
+            assert.equal(rest.length, 0);
+            if (query !== undefined) assert.match(query, /^v=[a-f0-9]{7,64}$/);
+            assert(fs.statSync(file).isFile());
+            console.log(file + '\t' + link);
+          }
+          NODE
           # A bounded retry accommodates normal Pages/CDN propagation.
           # Fail closed on unreachable, missing or mismatched files.
           for attempt in 1 2 3 4 5; do
@@ -56,6 +82,30 @@ jobs:
                 mismatches+=("$file")
               fi
             done
+            # Test the actual URL without appending a synthetic release query:
+            # a stale CDN cache on the user's versioned link must fail verification.
+            while IFS=
+              echo "PASS: ${#files[@]} selected deployed files exactly match checkout $GITHUB_SHA"
+              echo "PASS: both exact ICPS presentation URLs also match the checked-out PDFs"
+              echo "Scope: selected file bytes and conference URLs only; not a full-site or Pages deployment-ID certification."
+              git diff --exit-code
+              exit 0
+            fi
+            printf 'Attempt %s: unverified %s\n' "$attempt" "${mismatches[*]}"
+            if (( attempt < 5 )); then sleep 20; fi
+          done
+          echo "::error::Selected deployed bytes could not be verified against $GITHUB_SHA"
+          exit 1
+\t' read -r file link; do
+              if curl --fail --silent --show-error --compressed --max-time 10 \
+                --proto '=https' --output "$temp/live" \
+                "https://beingrazuahmed.github.io/$link" \
+                && cmp -s "$file" "$temp/live"; then
+                echo "MATCH conference link $link"
+              else
+                mismatches+=("$link")
+              fi
+            done < "$temp/presentation-links"
             if (( ${#mismatches[@]} == 0 )); then
               echo "PASS: ${#files[@]} selected deployed files exactly match checkout $GITHUB_SHA"
               echo "Scope: selected file bytes only; not a full-site or Pages deployment-ID certification."
