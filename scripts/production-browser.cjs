@@ -119,17 +119,24 @@ async function main(){
     await verify(profile,'/scholars/');
    });
    await test('Current portfolio date agrees across rendered surfaces',async()=>{
+    let canonicalDate;
     for(const route of ['index.html','profile.html','conferences.html','dashboard-live.html','academic.html']){
-      await go(route,'#site-footer footer .tiny');
+      await go(route,'#site-footer footer p.tiny');
       const date=await page.evaluate(()=>window.MRA_V2.lastUpdated);
       assert.match(date,/^\d{1,2} [A-Za-z]+ 20\d{2}$/);
-      // Read the authored text, not CSS-dependent innerText (text-transform and line breaks).
-      const footerDate=await page.locator('#site-footer footer .tiny').filter({hasText:'Last updated'}).textContent();
-      assert(footerDate.replace(/\s+/g,' ').trim().endsWith('Last updated '+date),route+' footer date: '+footerDate);
+      canonicalDate??=date;
+      assert.equal(date,canonicalDate,route+' canonical date');
+      // Select the date paragraph only, not the copyright div sharing its class.
+      const footer=page.locator('#site-footer footer p.tiny').filter({hasText:'Last updated'});
+      await footer.waitFor({state:'visible',timeout:12000});
+      assert.equal(await footer.count(),1,route+' unique date paragraph');
+      const footerDate=await footer.textContent();
+      assert(footerDate.replace(/\s+/g,' ').trim().endsWith('Last updated '+canonicalDate),route+' footer date: '+footerDate);
     }
     await go('cv.html','#cvUpdateDate');
     await page.waitForFunction(()=>window.MRA_V2?.lastUpdated && document.getElementById('cvUpdateDate')?.textContent.trim()===window.MRA_V2.lastUpdated,null,{timeout:12000});
-    assert.equal((await page.locator('#cvUpdateDate').textContent()).trim(),await page.evaluate(()=>window.MRA_V2.lastUpdated));
+    assert.equal(await page.evaluate(()=>window.MRA_V2.lastUpdated),canonicalDate,'CV canonical date');
+    assert.equal((await page.locator('#cvUpdateDate').textContent()).trim(),canonicalDate,'CV visible date');
    });
    await test('Current conference counts agree across visitor surfaces',async()=>{
     await go('index.html','#homeHero');
