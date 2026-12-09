@@ -5,6 +5,8 @@ on:
     paths:
       - 'floating-ask.js'
       - 'floating-ask.css'
+      - 'ask-razu-ui.js'
+      - 'ask-razu.html'
       - 'scripts/phase23-1-floating-ask.cjs'
       - '.github/workflows/phase23-1-floating-ask.yml'
       - 'index.html'

@@ -26,15 +26,35 @@ const sizes=[[390,844],[768,1024],[1024,768],[1280,720],[1366,768],[1440,900]];
     assert(bounds.x>=0&&bounds.y>=0&&bounds.x+bounds.width<=width+1&&bounds.y+bounds.height<=height+1);
     assert.equal(await panel.locator('input,textarea,form,iframe').count(),0);
     assert.deepEqual(await panel.locator('a').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['ask-razu.html#topic=shap','ask-razu.html#command=datasets','ask-razu.html#command=dengue','ask-razu.html#command=bibtex','ask-razu.html']);
-    await p.keyboard.press('Escape');await panel.waitFor({state:'hidden'});
-    assert.equal(await launch.getAttribute('aria-expanded'),'false');
-    assert(await launch.evaluate(e=>e===document.activeElement));
-    await launch.click();await close.click();await panel.waitFor({state:'hidden'});
+    const assertClosed=async()=>{
+      await panel.waitFor({state:'hidden'});
+      await p.waitForFunction(()=>{const a=document.getElementById('floatingAskLaunch');return a?.getAttribute('aria-expanded')==='false'&&document.activeElement===a;});
+      assert.equal(await launch.getAttribute('aria-expanded'),'false');
+      assert(await launch.evaluate(e=>e===document.activeElement));
+    };
+    await p.keyboard.press('Escape');await assertClosed();
+    await launch.click();await close.click();await assertClosed();
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    }
    await p.close();
    console.log('PASS: five entry pages at '+width+'x'+height);
   }
+  const prompts=[['topic=shap','Which studies used SHAP?',/SHAP/i],['command=datasets','/count datasets',/public dataset/i],['command=dengue','/search dengue',/dengue/i],['command=bibtex','/cite bibtex',/For BibTeX, open the export centre/]];
+  const deep=await b.newPage({viewport:{width:390,height:844}});
+  await deep.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  for(const [fragment,prompt,answer] of prompts){
+    await deep.goto(base+'index.html');
+    await deep.locator('#floatingAskLaunch').click();
+    const target='ask-razu.html#'+fragment;
+    await deep.locator('#floatingAskPanel a[href="'+target+'"]').click();
+    await deep.waitForURL(base+target);
+    await deep.locator('#askAnswerPanel.has-answer').waitFor({state:'visible',timeout:12000});
+    assert.equal(await deep.locator('#askInput').inputValue(),prompt);
+    assert.match(await deep.locator('#askAnswer').innerText(),answer);
+    assert.equal(await deep.locator('[id="'+fragment+'"]').count(),1);
+  }
+  await deep.close();
+  console.log('PASS: four fixed prompts return expected public answers');
   const nojs=await b.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
   await nojs.goto(base+'index.html');
   await nojs.locator('#floatingAskLaunch').click();
