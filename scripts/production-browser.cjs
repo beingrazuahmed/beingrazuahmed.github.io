@@ -118,6 +118,25 @@ async function main(){
     assert.equal(await profile.count(),1);
     await verify(profile,'/scholars/');
    });
+   await test('Continuous conference record order with upcoming ICPS first',async()=>{
+    await go('conferences.html','#conference-upcoming-icps-2026');
+    const records=await page.locator('.conference-submission-card, .conference-groups-professional .conference-group-card').evaluateAll(cards=>cards.map(card=>({id:card.id,number:card.querySelector(':scope>.conference-record-number')?.textContent.trim()})));
+    assert.deepEqual(records,[
+      {id:'conference-upcoming-icps-2026',number:'01'},
+      {id:'efast-2026',number:'02'},
+      {id:'icasds-2025',number:'03'},
+      {id:'icrast-2025',number:'04'}
+    ]);
+    assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-submission-abstract').count(),2);
+    assert.match(await page.locator('#conference-upcoming-icps-2026 .conference-submission-status').innerText(),/2 oral acceptances/);
+    assert.equal(await page.locator('#conference-overview .conference-group-card').count(),3);
+    const overlap=await page.locator('#conference-upcoming-icps-2026').evaluate(card=>{
+      const n=card.querySelector(':scope>.conference-record-number').getBoundingClientRect();
+      const others=[...card.querySelectorAll('.conference-submission-brands img,.conference-submission-heading h3,.conference-submission-status')];
+      return others.some(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&n.left<r.right-1&&n.right>r.left+1&&n.top<r.bottom-1&&n.bottom>r.top+1;});
+    });
+    assert(!overlap,'ICPS record number must not overlap logos, title or status');
+   });
    await test('Official conference theme parity and provenance',async()=>{
     await go('conferences.html','#icasds-2025');
     const theme=page.locator('#icasds-2025 .conference-group-identity .conference-group-theme');

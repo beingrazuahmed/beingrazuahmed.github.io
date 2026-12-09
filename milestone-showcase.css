@@ -118,3 +118,13 @@
 .conference-groups-professional .conference-group-theme{
   margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.5;overflow-wrap:break-word
 }
+
+/* One continuous sequence across upcoming and completed conference records. */
+.conference-submission-card{position:relative}
+.conference-submission-card>.conference-record-number{z-index:1}
+@media(min-width:761px){
+  .conference-submission-card .conference-submission-head{padding-right:76px}
+}
+@media(max-width:760px){
+  .conference-submission-card .conference-submission-brands{padding-right:54px;max-width:100%;box-sizing:border-box}
+}
