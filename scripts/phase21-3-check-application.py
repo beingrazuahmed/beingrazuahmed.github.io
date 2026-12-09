@@ -21,6 +21,22 @@ assert {r['name'] for r in manifest['files']} == {
     'academic-cv.docx', 'academic-cv.pdf', 'ats-resume.docx', 'ats-resume.pdf'}
 assert len(manifest['files']) == 4
 record = re.search(r'\d+ completed invited peer reviews across \d+ journals', data['record'])[0]
+# Check the entire canonical snapshot and journal classifications, not only reviews.
+standing = [next(s for s in spec['sections'] if s['heading'] == 'Journal standing')
+            for spec in data['documents']]
+assert standing[0] == standing[1], 'CV and résumé journal standing differs'
+standing_summary = standing[0]['items'][0]['text']
+analytics_url = data['origin'] + 'dashboard-live.html#publication-intelligence'
+needed.add(analytics_url)
+current = (root / 'cv.html').read_text(encoding='utf-8')
+online = (root / 'ats-resume.html').read_text(encoding='utf-8')
+relative_dir = directory.relative_to(root).as_posix()
+for entry in manifest['files']:
+    assert f'href="{relative_dir}/{entry["name"]}"' in current, entry['name']
+assert f'href="{relative_dir}/manifest.json"' in current
+for label in [data['date'], data['record'], standing_summary, analytics_url]:
+    assert label in online, ('ats-resume.html', label)
+
 for entry in manifest['files']:
     f = directory / entry['name']
     raw = f.read_bytes()
@@ -46,7 +62,8 @@ for entry in manifest['files']:
             relationships = ET.fromstring(package.read('word/_rels/document.xml.rels'))
             urls = {r.get('Target') for r in relationships if r.get('Type','').endswith('/hyperlink')}
     assert needed.issubset(urls), (f.name, needed-urls)
-    for label in [data['name'], data['date'], record, 'Published journal articles',
+    for label in [data['name'], data['date'], record, data['record'], standing_summary,
+                  'Journal standing', 'Published journal articles',
                   'Published research dataset', 'Accepted / forthcoming (not yet published)']:
         assert label in text, (f.name, label)
     assert '50 completed invited manuscript reviews' not in text
@@ -54,4 +71,4 @@ for entry in manifest['files']:
     for label in ['Accepted conference abstracts (upcoming)', 'Presentation not yet delivered']:
         if any(s['heading']=='Accepted conference abstracts (upcoming)' for s in data['documents'][0]['sections']):
             assert label in text, (f.name, label)
-print(f'Phase 21.3: four current downloads verified against {len(needed)} clickable evidence and identity URLs, dated facts, and exact checksums.')
+print(f'Phase 21.3: four current downloads verified against {len(needed)} clickable evidence and identity URLs, dated facts, journal standing, online résumé and download-link parity, and exact checksums.')
