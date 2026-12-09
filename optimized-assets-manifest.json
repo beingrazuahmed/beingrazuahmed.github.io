@@ -5,7 +5,7 @@
     "terser": "5.39.0"
   },
   "sources": {
-    "v2-app.js": "815b4dadf2bd3bd4a3237cfda8995df8b71785355920930c81dc2e44b459d503",
+    "v2-app.js": "2ca603a5d24c7b4675a2e8b8284c47cd14c26524c82e444460db443ef4a3d1b3",
     "v2.css": "31ffc14f7b2984d34e47ef7f59f1997313587c7721256a44d80c8c24d9277490",
     "v2-extra.css": "47ee4f832efeb875e6f4586b3597157cc9bf1453c760fc31669b0b3657202018",
     "scripts/optimization-experiment.cjs": "fd500dea64fac49507dbffdd79cc756dae868c28d747f3e16c3c3728686351de",
@@ -42,8 +42,8 @@
       "source": "v2-app.js",
       "route": "index.html",
       "output": "v2-app.home.optimized.js",
-      "sourceBytes": 401522,
-      "esbuildOnlyBytes": 357740,
+      "sourceBytes": 402124,
+      "esbuildOnlyBytes": 358068,
       "deepPrune": true,
       "outputBytes": 93542,
       "sha256": "a1e080439c25287df77020237644467e5382e262f4857bc7da9ff440133705f1",
@@ -54,8 +54,8 @@
       "source": "v2-app.js",
       "route": "publications.html",
       "output": "v2-app.publications.optimized.js",
-      "sourceBytes": 401522,
-      "esbuildOnlyBytes": 358158,
+      "sourceBytes": 402124,
+      "esbuildOnlyBytes": 358486,
       "deepPrune": true,
       "outputBytes": 66602,
       "sha256": "29a42330a291f7c6332ece29f10e7573571856f210432d5f641449fba1d3d20a",
@@ -66,8 +66,8 @@
       "source": "v2-app.js",
       "route": "dashboard-live.html",
       "output": "v2-app.dashboard.optimized.js",
-      "sourceBytes": 401522,
-      "esbuildOnlyBytes": 358155,
+      "sourceBytes": 402124,
+      "esbuildOnlyBytes": 358483,
       "deepPrune": true,
       "outputBytes": 58676,
       "sha256": "fecc8bb0531e855dd98493f3e50b353f7f6c795bbaa839b96b44472d59f5fcca",
@@ -207,9 +207,9 @@
     "source": "v2-app.js",
     "output": "v2-app.network.optimized.js",
     "sha256": "d9a76a54a1095fd9d85e72675ba0bc9d9c67c1ce5c1d5fb2af4e3e4066fcd3c3",
-    "sourceBytes": 401522,
+    "sourceBytes": 402124,
     "outputBytes": 47566,
-    "sourceGzipBytes": 98879,
+    "sourceGzipBytes": 98957,
     "gzipBytes": 15837
   }
 }
