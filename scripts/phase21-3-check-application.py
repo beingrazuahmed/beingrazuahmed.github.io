@@ -1,4 +1,5 @@
 import hashlib
+from html import unescape
 from datetime import datetime
 import json
 from pathlib import Path
@@ -37,6 +38,43 @@ assert f'href="{relative_dir}/manifest.json"' in current
 for label in [data['date'], data['record'], standing_summary, analytics_url]:
     assert label in online, ('ats-resume.html', label)
 
+# Verify each canonical output in its correct online section. The dataset and
+# its companion journal article can share a title, but never a primary DOI.
+ats = next(spec for spec in data['documents'] if spec['id'] == 'ats-resume')
+publications = (root / 'publications.html').read_text(encoding='utf-8')
+cards = re.findall(r'<article\b([^>]*)>([\s\S]*?)</article>', publications, re.I)
+published_cards = [(attrs, body) for attrs, body in cards
+                   if 'data-output-bucket="published"' in attrs]
+doi_pattern = r'https://doi\.org/[^\s<>"\']+'
+def links(fragment):
+    return re.findall(r'href="(' + doi_pattern + ')"', fragment)
+
+all_expected = set()
+for heading, kind in [('Published journal articles', 'journal article'),
+                      ('Published research dataset', 'dataset')]:
+    spec = next(s for s in ats['sections'] if s['heading'] == heading)
+    sections = re.findall(r'<section><h2>' + re.escape(heading) +
+                          r'</h2>([\s\S]*?)</section>', online)
+    assert len(sections) == 1, heading
+    expected = []
+    matching_cards = [body for attrs, body in published_cards
+                      if f'data-output-kind="{kind}"' in attrs]
+    for item in spec['items']:
+        found = re.findall(doi_pattern, item['text'])
+        assert len(found) == 1, (heading, item)
+        doi = found[0]
+        assert doi not in all_expected, ('duplicate primary DOI', doi)
+        all_expected.add(doi)
+        expected.append(doi)
+        title = item['text'].split(' · ', 1)[0]
+        matches = [body for body in matching_cards
+                   if doi in links(body) and
+                   any(unescape(h) == title for h in re.findall(r'<h3>([^<]+)</h3>', body))]
+        assert len(matches) == 1, (heading, title, doi)
+    assert links(sections[0]) == expected, ('online DOI sequence', heading)
+    assert len(matching_cards) == len(expected), ('published card count', kind)
+assert all_expected == set(data['dois']), 'incomplete canonical publication coverage'
+
 for entry in manifest['files']:
     f = directory / entry['name']
     raw = f.read_bytes()
@@ -71,4 +109,4 @@ for entry in manifest['files']:
     for label in ['Accepted conference abstracts (upcoming)', 'Presentation not yet delivered']:
         if any(s['heading']=='Accepted conference abstracts (upcoming)' for s in data['documents'][0]['sections']):
             assert label in text, (f.name, label)
-print(f'Phase 21.3: four current downloads verified against {len(needed)} clickable evidence and identity URLs, dated facts, journal standing, online résumé and download-link parity, and exact checksums.')
+print(f'Phase 21.3: four current downloads verified against {len(needed)} clickable evidence and identity URLs, dated facts, journal standing, complete publication-card, online résumé and download-link parity, and exact checksums.')
