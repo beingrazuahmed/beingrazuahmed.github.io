@@ -29,3 +29,16 @@ handler without native navigation. The stylesheet is pinned by its actual
 SHA-256 fingerprint and the release refresh helper updates that pin.
 The browser suite covers both submission paths, forbidden native form
 permissions and unchanged URL, storage and request state.
+
+## First visual review and correction
+
+All candidate workflows passed at e0b36419bc80f61ca9c7693f4bcd5a21ace134b8.
+Review of mobile and desktop answer screenshots showed that focusing the
+answer scrolled the composer out of view and repeated quick commands inside
+the already guided dialog. The embedded view now omits those duplicated
+sections, retains a stationary labelled question composer, and gives the
+answer its own scrollable region. The full assistant is unchanged. Reserve
+more room for the outer controls and scope notice at mobile heights. Test
+composer visibility after each answer, contained answer bounds, zero document
+scroll and capture both ready and answered states. New screenshots and all
+exact-revision tests must pass before production acceptance.

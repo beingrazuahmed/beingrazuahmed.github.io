@@ -51,3 +51,8 @@
 .mra-ask-frame{display:block;width:100%;height:clamp(220px,calc(100dvh - 300px),470px);border:1px solid var(--line,#bacbd6);border-radius:15px;background:var(--bg,#f7fbff)}
 .mra-ask-back{width:100%;min-height:44px;border:1px solid var(--line,#bacbd6);border-radius:12px;background:var(--surface-2,#eef7ff);color:inherit;font:700 .78rem/1.4 system-ui,sans-serif;cursor:pointer;margin-top:8px}
 @media(max-width:480px){.mra-floating-ask-panel.is-conversation{width:calc(100% - 16px)}}
+
+/* Reserve space for the parent controls and scope notice on small screens. */
+.mra-floating-ask-panel.is-conversation .mra-ask-frame{height:clamp(180px,calc(100dvh - 335px),490px)}
+.mra-floating-ask-panel.is-conversation .mra-floating-ask-header{padding-bottom:12px}
+.mra-floating-ask-panel.is-conversation .mra-floating-ask-note{margin-top:8px}

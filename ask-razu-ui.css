@@ -98,3 +98,15 @@ html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-welcome{margin:0
 html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-welcome h2{font-size:1.05rem}
 html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-command-list{grid-template-columns:1fr}
 html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-answer-panel{scroll-margin-top:8px}
+
+/* Embedded conversation: keep the composer stationary, scroll answers only.
+   The parent already offers suggested topics; the full page retains every section. */
+html[data-ask-embedded=true] body[data-page="ask-razu"] :is(.ask-ui-welcome,.ask-ui-command-section,.ask-ui-example-wrap){display:none!important}
+html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-content{box-sizing:border-box;display:flex;flex-direction:column;gap:10px;height:100vh;height:100dvh;padding:12px;min-height:0;overflow:hidden}
+html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-form{flex:0 0 auto;margin:0}
+html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-input-row{flex-direction:row;gap:7px}
+html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-input-row input{padding:8px 10px;min-width:0}
+html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-input-row button{padding:8px 10px;background:#164b6b;color:#fff}
+html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-answer-panel{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-margin:0;padding:12px;scrollbar-width:thin}
+html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-answer-panel:focus{outline-offset:-3px}
+@media(max-height:230px){html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-content{height:auto;min-height:100vh;overflow:visible}html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-answer-panel{flex:none}}

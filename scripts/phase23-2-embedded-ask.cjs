@@ -23,12 +23,20 @@ const base='http://127.0.0.1:8765/';
    assert.equal(await frame.locator('html').getAttribute('data-ask-embedded'),'true');
    assert.equal(await frame.locator('#site-header').isVisible(),false);
    assert.equal(await p.locator('.mra-ask-frame').getAttribute('sandbox'),'allow-scripts allow-same-origin');
+   await p.screenshot({path:'quality-artifacts/phase23-2-preview/'+width+'-ready.png'});
    const before=req.length,stores=await p.evaluate(()=>[Object.entries(localStorage),Object.entries(sessionStorage)]);
    for(const [q,answer] of [['/count datasets',/public datasets? listed/i],['/cite bibtex',/For BibTeX/i],['রাজু কতটি পিয়ার রিভিউ করেছেন?',/পিয়ার রিভিউ/i],['Show private research files',/cannot access private/i]]){
     await input.fill(q);
     if(q==='/cite bibtex')await frame.locator('#askSend').click();else await input.press('Enter');
     assert.match(await frame.locator('#askAnswer').innerText(),answer,q);
     assert.equal(p.url(),base+'index.html');
+    const layout=await input.evaluate(e=>{
+      const box=e.getBoundingClientRect(),answer=document.getElementById('askAnswerPanel'),ab=answer.getBoundingClientRect();
+      return {composerVisible:box.top>=0&&box.bottom<=innerHeight&&box.left>=0&&box.right<=innerWidth,
+        answerContained:ab.top>=box.bottom&&ab.bottom<=innerHeight+1&&ab.height>0,documentScroll:document.scrollingElement.scrollTop};
+    });
+    assert(layout.composerVisible&&layout.answerContained,'Composer and answer must remain in the embedded viewport at '+width+': '+JSON.stringify(layout));
+    assert.equal(layout.documentScroll,0,'Only the answer region may scroll');
    }
    assert.deepEqual(req.slice(before),[],'Queries must not initiate network requests');
    assert.deepEqual(await p.evaluate(()=>[Object.entries(localStorage),Object.entries(sessionStorage)]),stores);
