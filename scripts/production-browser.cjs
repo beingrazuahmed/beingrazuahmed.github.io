@@ -106,6 +106,26 @@ async function main(){
      await img.evaluate(async i=>{await i.decode();if(!i.naturalWidth)throw Error('GitHub icon did not load');});
     }
    });
+   await test('Publication Intelligence stable mount, filters and CSV',async()=>{
+    await go('dashboard-live.html','#publication-intelligence');
+    const section=page.locator('#publication-intelligence');
+    assert.equal(await section.count(),1);
+    assert(await page.evaluate(()=>{const main=document.querySelector('main'),s=document.getElementById('publication-intelligence');return s.parentElement===main&&main.firstElementChild!==s&&main.firstElementChild.classList.contains('hero');}));
+    const filter=section.locator('.pi-filter');
+    await filter.selectOption('Q1');
+    assert.equal(await section.locator('.pi-paper:visible').count(),2);
+    await filter.selectOption('Q2');
+    assert.equal(await section.locator('.pi-paper:visible').count(),1);
+    await filter.selectOption('');
+    const year=section.locator('.pi-year');
+    assert(await year.locator('option').count()>=2);
+    const [download]=await Promise.all([page.waitForEvent('download',{timeout:12000}),section.locator('.pi-export').click()]);
+    assert.equal(download.suggestedFilename(),'publication-intelligence.csv');
+    assert.equal(await download.failure(),null);
+    await go('publications.html','#publication-intelligence');
+    assert.equal(await page.locator('#publication-intelligence').count(),1);
+    assert.equal(await page.locator('#publication-intelligence .pi-paper').count(),5);
+   });
    await test('Citation export',async()=>{await go('publications.html','#citationPreview');await page.locator('#citationRecord').selectOption('dengue-forecast');assert.match(await page.locator('#citationPreview').inputValue(),/10\.1186\/s12889-026-30204-3/);const dl=page.waitForEvent('download');await page.locator('#citationDownload').click();assert((await dl).suggestedFilename().length>0);});
    await test('Global search',async()=>{await go('search.html','#q');await page.locator('#q').fill('AI Navigator');assert.match(await page.locator('#results').innerText(),/AI Navigator/);await page.locator('#q').fill('zzzz-no-such-research-record');assert.match(await page.locator('#results').innerText(),/No matching public record/);});
    await test('Search shortcuts open Ask Razu responses',async()=>{verifiedAskLinksByViewport.set(screen.name,await verifySearchAskLinks(page,base));});
