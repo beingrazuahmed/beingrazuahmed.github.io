@@ -12,11 +12,11 @@
   },
   "sources": {
     "coursework-data.js": "66aa23a384f333e0429bcfe6c6f5206fb53143ceba502d7a719e2b94733f2135",
-    "data.js": "e560239bd829e0979f668a57855c6d88c9ba2edcc330bf25722f6e5ca741a359",
+    "data.js": "886fad20391bbda72cf846dbf929eb181e0e63a62890b32e9da763d21215db37",
     "docs/phase17-11-ask-source-policy.json": "b5bbb859d8fef6b05d8feaf33ab48853c3f0a6193ce16505b27744dbd1ffe92e",
     "documents/data-hub-v1.json": "a26730ece8e77bc248356a7e012ff861532c237e88cae4b32fc33724a9b1642d",
     "extra-data.js": "da6fb2e5983fac6ccde8505cc3fbad4d636a9a8d07152da661624bd200f330f8",
-    "publications.html": "7f0440b18a8a6a926eedd15ee40ea205c6587b4ecfe720fc2c0b5e210d745a92",
+    "publications.html": "fab04a49f15517a8a9de56eb950c556bd22a1dcd3136dfaa84b20ad261545545",
     "quality-artifacts/phase18-29-scientific-computing.json": "e5305a2aafaed7e55169023120d0f582dcb1a65fd1bc94b2fb81fc786a8329d4",
     "scripts/data-hub-v1.cjs": "3533958c5bc1521a858cf94e3cf536a5e53ab812f9e507208558b285c1e5ed23",
     "scripts/phase18-29-scientific-computing.py": "afd0ff4f45b7c736f63b5b04d29b7c6ecc284911bc0ead6c56783d2eace17028",
