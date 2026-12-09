@@ -30,3 +30,14 @@ Capture light and dark previews at desktop and mobile widths. Automated checks
 cover containment, icon presence, reduced motion and prior behavior; visual
 review of the actual screenshots is still required before acceptance. This
 remains a guided launcher, not an embedded conversation or hosted model.
+
+### First screenshot review
+
+The Phase 23.1 visual preview artifact from run 48336944017 was inspected
+in all four mobile/desktop and light/dark combinations. The topic hierarchy,
+readability and theme consistency were acceptable in those captures. The
+mobile sheet had an asymmetric right gutter because its explicit width was
+constrained by the dialog's default maximum width. Remove that unintended
+constraint and require symmetric 8px mobile insets in the screenshot tests.
+Review the corrected captures before production acceptance; the previous
+images are not evidence of the corrected revision.

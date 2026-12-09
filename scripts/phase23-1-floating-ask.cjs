@@ -55,6 +55,11 @@ const sizes=[[390,844],[768,1024],[1024,768],[1280,720],[1366,768],[1440,900]];
       assert.equal(await panel.locator('.mra-ask-topic-icon').count(),4);
       assert.equal(await panel.evaluate(e=>getComputedStyle(e).animationName),'none');
       assert(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+      if(width<=480){
+        const rect=await panel.boundingBox();
+        assert(Math.abs(rect.x-(width-rect.x-rect.width))<=2,'mobile sheet must have equal side margins');
+        assert(rect.x>=7&&rect.x<=9,'mobile sheet uses intended 8px inset');
+      }
       await p.screenshot({path:'quality-artifacts/phase23-1-preview/'+width+'-'+mode+'.png'});
       await p.close();
     }

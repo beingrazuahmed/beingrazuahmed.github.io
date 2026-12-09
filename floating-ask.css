@@ -10,7 +10,7 @@
 .mra-ask-launch-copy small{color:#b7cfdf;font-size:.65rem;font-weight:600}
 .mra-ask-launch-arrow{color:#a9ddf4;font-size:1rem}
 .mra-floating-ask-panel:not([open]){display:none}
-.mra-floating-ask-panel{box-sizing:border-box;width:min(460px,calc(100% - 32px));max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);position:fixed;inset:auto auto max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));margin:0;padding:22px;border:1px solid var(--line,#bacbd6);border-radius:24px;background:var(--bg,#f7fbff);color:var(--text,#102033);overflow:auto;overscroll-behavior:contain;font:inherit;box-shadow:0 24px 80px #06172966;animation:mra-ask-enter .24s ease both}
+.mra-floating-ask-panel{box-sizing:border-box;width:min(460px,calc(100% - 32px));max-width:none;max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);position:fixed;inset:auto auto max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));margin:0;padding:22px;border:1px solid var(--line,#bacbd6);border-radius:24px;background:var(--bg,#f7fbff);color:var(--text,#102033);overflow:auto;overscroll-behavior:contain;font:inherit;box-shadow:0 24px 80px #06172966;animation:mra-ask-enter .24s ease both}
 .mra-floating-ask-panel::backdrop{background:#07142499}
 .mra-floating-ask-header{display:flex;align-items:center;gap:12px;padding-bottom:17px;border-bottom:1px solid var(--line,#bacbd6)}
 .mra-floating-ask-header .mra-ask-orb{width:48px;height:48px}
