@@ -3,6 +3,9 @@ on:
   push:
     branches: [main, phase-20-3-scholarly-metadata]
     paths:
+      - 'documents/research-preservation-manifest-v1.json'
+      - 'documents/research-downloads-sha256.txt'
+      - 'scripts/phase19-6-preservation.cjs'
       - 'data.js'
       - 'v2-data.js'
       - 'publications.html'
