@@ -16,6 +16,7 @@ async function visual(p,route){
  const m=await p.evaluate(()=>({
    overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),
    mainHeadings:[...document.querySelectorAll('main h1')].filter(h=>h.getBoundingClientRect().height>0&&getComputedStyle(h).visibility!=='hidden').length,
+   headingLocations:[...document.querySelectorAll('main h1')].filter(h=>h.getBoundingClientRect().height>0&&getComputedStyle(h).visibility!=='hidden').map(h=>({parentTag:h.parentElement.tagName,parentClass:h.parentElement.className,sectionClass:h.closest('section')?.className||'',articleClass:h.closest('article')?.className||''})),
  }));
  assert(m.overflow<=2,route+' overflows by '+m.overflow);
  if(route==='ask-razu.html')assert(m.mainHeadings<=1,route);
@@ -84,11 +85,17 @@ async function tasks(p){
    await context.route('**/*',r=>r.request().url().startsWith(home)?r.continue():r.abort());
    const p=await context.newPage();
    let tested=0, noH1=0, multiH1=0, maxOverflow=0;
-   for(const f of staticRoutes){const m=await visual(p,f);tested++;maxOverflow=Math.max(maxOverflow,m.overflow);noH1+=Number(!m.mainHeadings);multiH1+=Number(m.mainHeadings>1);}
+   const headingFindings=[];
+   for(const f of staticRoutes){
+    const m=await visual(p,f);tested++;maxOverflow=Math.max(maxOverflow,m.overflow);
+    noH1+=Number(!m.mainHeadings);multiH1+=Number(m.mainHeadings>1);
+    if(m.mainHeadings!==1)headingFindings.push({route:f||'/',count:m.mainHeadings,locations:m.headingLocations});
+   }
+   console.log('Phase 21.1 heading diagnostics: '+JSON.stringify({profile:id,findings:headingFindings}));
    const checks=await tasks(p);
    await context.close();
    console.log(`Phase 21.1: ${id}, ${tested} page layouts, ${checks.length} visitor tasks, ${maxOverflow}px maximum document overflow.`);
-   return {id,width,height,tested,noH1,multiH1,maxOverflow,taskActions:Object.fromEntries(checks)};
+   return {id,width,height,tested,noH1,multiH1,maxOverflow,headingFindings,taskActions:Object.fromEntries(checks)};
   }));
   if(resultPath)fs.writeFileSync(resultPath,JSON.stringify({scope:'Local Chromium lab, static sitemap routes and scripted visitor tasks; not field user testing.',profiles:results},null,2)+'\n');
  }finally{await b.close();}
