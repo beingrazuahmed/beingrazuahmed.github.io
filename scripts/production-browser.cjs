@@ -118,6 +118,35 @@ async function main(){
     assert.equal(await profile.count(),1);
     await verify(profile,'/scholars/');
    });
+   await test('Continuous conference record order with upcoming ICPS first',async()=>{
+    await go('conferences.html','#conference-upcoming-icps-2026');
+    const records=await page.locator('.conference-submission-card, .conference-groups-professional .conference-group-card').evaluateAll(cards=>cards.map(card=>({id:card.id,number:card.querySelector(':scope>.conference-record-number')?.textContent.trim()})));
+    assert.deepEqual(records,[
+      {id:'conference-upcoming-icps-2026',number:'01'},
+      {id:'efast-2026',number:'02'},
+      {id:'icasds-2025',number:'03'},
+      {id:'icrast-2025',number:'04'}
+    ]);
+    assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-submission-abstract').count(),2);
+    assert.match(await page.locator('#conference-upcoming-icps-2026 .conference-submission-status').innerText(),/2 oral acceptances/);
+    assert.equal(await page.locator('#conference-overview .conference-group-card').count(),3);
+    const stats=await page.locator('.conference-profile-stats article').evaluateAll(cards=>cards.map(c=>({label:c.querySelector('span').textContent.trim(),value:c.querySelector('strong').textContent.trim(),detail:c.querySelector('small').textContent.trim()})));
+    assert.deepEqual(stats.map(({label,value})=>({label,value})),[
+      {label:'Conference events',value:'4'},
+      {label:'Contributions',value:'10'},
+      {label:'Presented works',value:'3'},
+      {label:'Conference award',value:'1'}
+    ]);
+    assert.equal(stats[0].detail,'3 completed · 1 upcoming');
+    assert.equal(stats[1].detail,'8 prior · 2 accepted abstracts');
+    assert.match(stats[2].detail,/Completed/);
+    const overlap=await page.locator('#conference-upcoming-icps-2026').evaluate(card=>{
+      const n=card.querySelector(':scope>.conference-record-number').getBoundingClientRect();
+      const others=[...card.querySelectorAll('.conference-submission-brands img,.conference-submission-heading h3,.conference-submission-status')];
+      return others.some(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&n.left<r.right-1&&n.right>r.left+1&&n.top<r.bottom-1&&n.bottom>r.top+1;});
+    });
+    assert(!overlap,'ICPS record number must not overlap logos, title or status');
+   });
    await test('Official conference theme parity and provenance',async()=>{
     await go('conferences.html','#icasds-2025');
     const theme=page.locator('#icasds-2025 .conference-group-identity .conference-group-theme');
