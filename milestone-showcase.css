@@ -128,3 +128,14 @@
 @media(max-width:760px){
   .conference-submission-card .conference-submission-brands{padding-right:54px;max-width:100%;box-sizing:border-box}
 }
+
+/* Unified ICPS record: retain historical anchors and the validated two-column deck grid. */
+#conference-upcoming-icps-2026 .conference-group-head{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 76px 18px 24px;align-items:start}
+#conference-upcoming-icps-2026 .conference-group-identity{display:grid;grid-template-columns:repeat(2,max-content) minmax(0,1fr);gap:12px;min-width:0;align-items:center;padding:0;width:100%}
+#conference-upcoming-icps-2026 .conference-group-identity>img{width:78px!important;height:78px!important;object-fit:contain!important}
+#conference-upcoming-icps-2026 .conference-group-identity>div{min-width:0}
+#conference-upcoming-icps-2026 .conference-group-actions{justify-content:flex-start;flex-wrap:wrap;width:100%;min-width:0}
+#conference-upcoming-icps-2026 .conference-submission-abstracts-heading{margin-inline:0}
+#conference-upcoming-icps-2026 .conference-list-citation{margin:12px 0}
+.conference-anchor-alias{display:block;height:0;scroll-margin-top:100px}
+@media(max-width:760px){#conference-upcoming-icps-2026 .conference-group-head{padding:16px 18px;gap:13px}#conference-upcoming-icps-2026 .conference-group-identity{grid-template-columns:repeat(2,minmax(0,64px)) minmax(0,1fr);gap:9px}#conference-upcoming-icps-2026 .conference-group-identity>img{width:64px!important;height:64px!important}#conference-upcoming-icps-2026 .conference-group-identity>div{grid-column:1/-1;width:100%}}

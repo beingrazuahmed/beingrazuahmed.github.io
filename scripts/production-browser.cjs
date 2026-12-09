@@ -137,9 +137,9 @@ async function main(){
     await page.locator('#askForm').evaluate(f=>f.requestSubmit());
     assert.match(await page.locator('#askAnswer').innerText(),/10 conference contributions/);
    });
-   await test('Continuous conference record order with upcoming ICPS first',async()=>{
+   await test('Unified conference record order with ICPS first',async()=>{
     await go('conferences.html','#conference-upcoming-icps-2026');
-    const records=await page.locator('.conference-submission-card, .conference-groups-professional .conference-group-card').evaluateAll(cards=>cards.map(card=>({id:card.id,number:card.querySelector(':scope>.conference-record-number')?.textContent.trim()})));
+    const records=await page.locator('.conference-groups-professional .conference-group-card').evaluateAll(cards=>cards.map(card=>({id:card.id,number:card.querySelector(':scope>.conference-record-number')?.textContent.trim()})));
     assert.deepEqual(records,[
       {id:'conference-upcoming-icps-2026',number:'01'},
       {id:'efast-2026',number:'02'},
@@ -147,8 +147,11 @@ async function main(){
       {id:'icrast-2025',number:'04'}
     ]);
     assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-submission-abstract').count(),2);
-    assert.match(await page.locator('#conference-upcoming-icps-2026 .conference-submission-status').innerText(),/2 oral acceptances/);
-    assert.equal(await page.locator('#conference-overview .conference-group-card').count(),3);
+    assert.match(await page.locator('#conference-upcoming-icps-2026 .conference-submission-abstracts-heading').innerText(),/2 accepted oral contributions/);
+    assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-list-citation').count(),2);
+    assert.equal(await page.locator('.conference-upcoming-section').count(),0);
+    assert.equal(await page.locator('#icps-2026-submission-238').count(),1);
+    assert.equal(await page.locator('#conference-overview .conference-group-card').count(),4);
     const stats=await page.locator('.conference-profile-stats article').evaluateAll(cards=>cards.map(c=>({label:c.querySelector('span').textContent.trim(),value:c.querySelector('strong').textContent.trim(),detail:c.querySelector('small').textContent.trim()})));
     assert.deepEqual(stats.map(({label,value})=>({label,value})),[
       {label:'Conference events',value:'4'},
@@ -156,15 +159,28 @@ async function main(){
       {label:'Presented works',value:'3'},
       {label:'Conference award',value:'1'}
     ]);
-    assert.equal(stats[0].detail,'3 completed · 1 upcoming');
+    assert.equal(stats[0].detail,'3 previous · 1 scheduled');
     assert.equal(stats[1].detail,'8 prior · 2 accepted abstracts');
     assert.match(stats[2].detail,/Completed/);
     const overlap=await page.locator('#conference-upcoming-icps-2026').evaluate(card=>{
       const n=card.querySelector(':scope>.conference-record-number').getBoundingClientRect();
-      const others=[...card.querySelectorAll('.conference-submission-brands img,.conference-submission-heading h3,.conference-submission-status')];
+      const others=[...card.querySelectorAll('.conference-group-identity img,.conference-group-identity h3')];
       return others.some(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&n.left<r.right-1&&n.right>r.left+1&&n.top<r.bottom-1&&n.bottom>r.top+1;});
     });
     assert(!overlap,'ICPS record number must not overlap logos, title or status');
+   });
+   await test('Conference source libraries contain only additional evidence',async()=>{
+    await go('conferences.html','#conference-overview');
+    for(const [id,showcase,count] of [['efast-2026','.efast-presentation-showcase',4],['icasds-2025','.icasds-poster-showcase',4],['icrast-2025','.icrast-presentation-showcase',3]]){
+      const result=await page.locator('#'+id).evaluate((card,selector)=>{
+        const path=u=>new URL(u,location.href).pathname;
+        const featured=new Set([...card.querySelectorAll(selector+' a[href],'+selector+' object[data]')].map(a=>path(a.getAttribute('href')||a.getAttribute('data'))));
+        const sources=[...card.querySelectorAll('.conference-source-grid .conference-source-card')];
+        return {count:sources.length,duplicates:sources.flatMap(c=>[...c.querySelectorAll('a[href]')].map(a=>path(a.getAttribute('href')))).filter(p=>featured.has(p))};
+      },showcase);
+      assert.equal(result.count,count,id);
+      assert.deepEqual(result.duplicates,[],id+' source library duplicates');
+    }
    });
    await test('Official conference theme parity and provenance',async()=>{
     await go('conferences.html','#icasds-2025');
@@ -173,7 +189,7 @@ async function main(){
     assert.equal((await theme.innerText()).trim(),'Data-driven Solutions: Unlocking New Possibilities');
     assert(await theme.isVisible());
     assert.equal(await page.locator('#efast-2026 .conference-group-theme, #icrast-2025 .conference-group-theme').count(),0);
-    assert.match(await page.locator('#conference-upcoming-icps-2026 .conference-submission-heading').innerText(),/Fundamental Insights to Global Impact/);
+    assert.match(await page.locator('#conference-upcoming-icps-2026 .conference-group-identity').innerText(),/Fundamental Insights to Global Impact/);
     const record=await page.evaluate(()=>window.PORTFOLIO_DATA.conferences.find(g=>g.id==='icasds-2025'));
     assert.equal(record.themeSource,'https://icasds2025.isrt.ac.bd/');
     assert.equal(record.theme,(await theme.innerText()).trim());
