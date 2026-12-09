@@ -3,6 +3,9 @@ on:
   push:
     branches: [main, phase-22-7-regression]
     paths:
+      - 'quality-artifacts/phase22-4-public-index-release.json'
+      - 'quality-artifacts/phase20-2-identifier-receipt.json'
+      - 'scripts/phase22-4-index-release.cjs'
       - 'documents/research-preservation-manifest-v1.json'
       - 'documents/research-downloads-sha256.txt'
       - 'scripts/phase19-6-preservation.cjs'
