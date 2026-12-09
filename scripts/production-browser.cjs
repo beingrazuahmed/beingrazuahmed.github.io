@@ -92,6 +92,31 @@ async function main(){
    await test('Direct collaborator selection',async()=>{await go('network.html?person=md-feroz-ali','#ciDetail');await page.locator('#ciDetail h3').waitFor({state:'visible'});assert.match(await page.locator('#ciDetail').innerText(),/Feroz Ali/);});
    await test('Publisher filter and CSV download',async()=>{await go('experience.html','#ssiPublisher');await page.locator('#ssiPublisher').selectOption('Elsevier');assert.match(await page.locator('#ssiCount').innerText(),/36 completed reviews/);const [download]=await Promise.all([page.waitForEvent('download',{predicate:d=>d.suggestedFilename()==='razu-peer-review-journal-summary.csv',timeout:12000}),page.locator('#ssiExport').click()]);assert.equal(await download.failure(),null);});
    await test('Annual report filter and download manifest',async()=>{await go('dashboard-live.html','#arFilter');await page.locator('#arFilter').selectOption('2');assert.equal(await page.locator('[data-ar-group]:visible').count(),1);await page.locator('#arFiles a').first().waitFor({timeout:12000});assert.equal(await page.locator('#arFiles a').count(),3);});
+   await test('EFAST conference header identity and action layout',async()=>{
+    await go('conferences.html','#efast-2026');
+    const card=page.locator('#efast-2026');
+    const header=card.locator('.conference-group-head');
+    assert.equal(await header.locator('.conference-group-identity>img').count(),3);
+    assert.equal(await header.locator('.conference-group-actions>a').count(),4);
+    const m=await header.evaluate(el=>{
+      const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom};};
+      const identity=el.querySelector('.conference-group-identity');
+      return {header:rect(el),identity:rect(identity),title:rect(identity.querySelector('h3')),
+        logos:[...identity.querySelectorAll(':scope>img')].map(rect),
+        actions:rect(el.querySelector('.conference-group-actions')),
+        links:[...el.querySelectorAll('.conference-group-actions>a')].map(rect)};
+    });
+    assert(m.logos.every(x=>Math.abs(x.y-m.logos[0].y)<2),'EFAST logos must share one row');
+    assert(m.actions.y>=m.identity.bottom-1,'Action row must follow identity');
+    assert(m.links.every(x=>x.x>=m.header.x-1&&x.right<=m.header.right+1),'Action buttons must fit header');
+    if(screen.width>760){
+      assert(m.title.x>=m.logos[2].right-1,'Desktop title must follow logos');
+      assert(m.title.w>=m.identity.w*.46,'Title width is unnecessarily restricted');
+    }else{
+      assert(m.title.y>=m.logos[0].bottom-1,'Mobile title must follow logo row');
+      assert(m.title.w>=m.identity.w*.9,'Mobile title must use full width');
+    }
+   });
    await test('ICPS presentation cards match responsive conference layout',async()=>{
     await go('conferences.html','#conference-upcoming-icps-2026');
     const group=page.locator('#conference-upcoming-icps-2026');
