@@ -11,6 +11,8 @@ on:
       - 'scripts/data-hub-v1.cjs'
       - 'scripts/phase19-*.cjs'
       - 'scripts/phase20-2-identifiers*.cjs'
+      - 'scripts/phase18-36-release-acceptance.cjs'
+      - 'publication-intelligence.css'
       - 'quality-artifacts/phase20-2-identifier-receipt.json'
       - '.github/workflows/phase20-2-identifiers.yml'
   workflow_dispatch:
