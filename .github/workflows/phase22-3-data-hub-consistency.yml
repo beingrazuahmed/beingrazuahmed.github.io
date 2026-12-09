@@ -3,6 +3,11 @@ on:
   push:
     branches: [main, phase-22-3-data-hub-consistency]
     paths:
+      - 'documents/research-preservation-manifest-v1.json'
+      - 'documents/research-downloads-sha256.txt'
+      - 'scripts/phase19-6-preservation.cjs'
+      - 'scripts/phase20-8-acceptance.cjs'
+      - 'scripts/phase18-36-release-acceptance.cjs'
       - '.github/workflows/phase22-3-data-hub-consistency.yml'
       - 'scripts/phase22-3-data-hub-rehearsal.cjs'
       - 'scripts/phase20-6-public-discovery.cjs'
