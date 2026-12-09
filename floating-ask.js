@@ -39,7 +39,7 @@
       if(frame)return;
       conversation.hidden=false;intro.hidden=true;topics.hidden=true;start.hidden=true;
       panel.classList.add('is-conversation');
-      status.textContent='Loading the private, browser-based question interface…';
+      status.textContent='Loading the browser-based question interface…';
       back.focus({preventScroll:true});
       const child=document.createElement('iframe');
       child.title='Ask Razu AI — portfolio questions';
@@ -78,6 +78,21 @@
           },true);
           const form=doc.getElementById('askForm');
           if(!form||form.dataset.ready!=='true')throw Error('Assistant not ready');
+          // Keep native form submission prohibited by the sandbox. Forward only
+          // user-initiated local UI events to the validated submit listener.
+          const input=doc.getElementById('askInput');
+          const send=doc.getElementById('askSend');
+          if(!input||!send||send.disabled)throw Error('Question controls not ready');
+          const reply=event=>{
+            if(!event.isTrusted)return;
+            event.preventDefault();
+            if(!form.reportValidity())return;
+            form.dispatchEvent(new child.contentWindow.Event('submit',{bubbles:true,cancelable:true}));
+          };
+          send.addEventListener('click',reply);
+          input.addEventListener('keydown',event=>{
+            if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229)reply(event);
+          });
           clearTimeout(watchdog);watchdog=null;
           status.textContent='Ready. Answers use public portfolio records only.';
           child.hidden=false;
