@@ -86,3 +86,15 @@ body[data-page="ask-razu"] .ask-lite-links a:focus-visible{outline:2px solid var
 /* Voice controls use the hidden attribute even on styled buttons. */
 .ask-local-voice [hidden] { display: none !important; }
 .ask-local-voice :is(button, select, a):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Compact mode only inside the user-initiated, same-origin floating panel. */
+html[data-ask-embedded=true] body[data-page="ask-razu"] :is(#site-header,#site-footer,.skip,.accessibility-dock,.settings,.text-size-panel,.ask-ui-head,.ask-ui-aside,.ask-ui-panel-top,.ask-local-voice){display:none!important}
+html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-section{padding:0!important}
+html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-section>.container{width:100%;max-width:none}
+html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-shell{display:block}
+html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-main{border:0;border-radius:0;box-shadow:none}
+html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-content{padding:12px}
+html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-welcome{margin:0 0 12px}
+html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-welcome h2{font-size:1.05rem}
+html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-command-list{grid-template-columns:1fr}
+html[data-ask-embedded=true] body[data-page="ask-razu"] .ask-ui-answer-panel{scroll-margin-top:8px}
