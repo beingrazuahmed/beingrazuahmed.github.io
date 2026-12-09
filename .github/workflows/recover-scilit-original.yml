@@ -1,0 +1,43 @@
+name: Recover previous Scilit branding asset
+on:
+  push:
+    branches: [content-update/2026-12-09-scilit-original-brand]
+    paths: ['.github/workflows/recover-scilit-original.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    if: github.repository == 'beingrazuahmed/beingrazuahmed.github.io'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Retrieve the exact previously referenced branding image
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git branch --show-current)" = 'content-update/2026-12-09-scilit-original-brand'
+          asset=assets/academic/logos/contact/scilit-original-logo.jpg
+          test ! -e "$asset"
+          tmp="$(mktemp)"
+          trap 'rm -f "$tmp"' EXIT
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 1048576 --output "$tmp" 'https://cdn.brandfetch.io/idB-yNw5GN/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1755858646981'
+          test "$(file --brief --mime-type "$tmp")" = image/jpeg
+          python3 - "$tmp" <<'PY'
+          import sys
+          from pathlib import Path
+          data = Path(sys.argv[1]).read_bytes()
+          assert 100 < len(data) <= 1048576
+          assert data.startswith(b'\xff\xd8\xff') and data.endswith(b'\xff\xd9')
+          PY
+          cp "$tmp" "$asset"
+          sha256sum "$asset"
+          git add -- "$asset"
+          git diff --cached --check
+          test "$(git diff --cached --name-only)" = "$asset"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Recover previously used Scilit logo as local JPEG'
+          git push origin HEAD:refs/heads/content-update/2026-12-09-scilit-original-brand
