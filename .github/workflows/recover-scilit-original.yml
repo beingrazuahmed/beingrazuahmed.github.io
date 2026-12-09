@@ -14,7 +14,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - name: Retrieve the exact previously referenced branding image
+      - name: Retrieve current Scilit brand icon from its public Brandfetch listing
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -23,8 +23,9 @@ jobs:
           for ext in jpg png webp; do test ! -e "$base.$ext"; done
           tmp="$(mktemp)"
           trap 'rm -f "$tmp"' EXIT
-          # The previous request returned an empty body; follow bounded HTTPS CDN redirects.
-          curl --fail --silent --show-error --location --max-redirs 4 --proto '=https' --proto-redir '=https' --max-time 30 --max-filesize 1048576 --write-out 'HTTP %{http_code}; redirects %{num_redirects}; downloaded %{size_download} bytes\n' --output "$tmp" 'https://cdn.brandfetch.io/idB-yNw5GN/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1755858646981'
+          # Source: https://brandfetch.com/scilit.com (current listed circular Scilit icon).
+          # The legacy CDN identifier returns HTML, so use the confirmed current brand asset.
+          curl --fail --silent --show-error --location --max-redirs 4 --proto '=https' --proto-redir '=https' --max-time 30 --max-filesize 1048576 --write-out 'HTTP %{http_code}; redirects %{num_redirects}; downloaded %{size_download} bytes\n' --output "$tmp" 'https://cdn.brandfetch.io/id6Td8kuN9/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1782413206386'
           mime="$(file --brief --mime-type "$tmp")"
           echo "Retrieved content type: $mime; bytes: $(wc -c < "$tmp")"
           case "$mime" in
@@ -53,5 +54,5 @@ jobs:
           test "$(git diff --cached --name-only)" = "$asset"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Recover previously used Scilit logo as local raster asset'
+          git commit -m 'Recover authentic Scilit brand icon as local raster asset'
           git push origin HEAD:refs/heads/content-update/2026-12-09-scilit-original-brand
