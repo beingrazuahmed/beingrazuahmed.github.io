@@ -120,13 +120,16 @@ async function main(){
    });
    await test('Current portfolio date agrees across rendered surfaces',async()=>{
     for(const route of ['index.html','profile.html','conferences.html','dashboard-live.html','academic.html']){
-      await go(route,'#site-footer');
+      await go(route,'#site-footer footer .tiny');
       const date=await page.evaluate(()=>window.MRA_V2.lastUpdated);
       assert.match(date,/^\d{1,2} [A-Za-z]+ 20\d{2}$/);
-      assert((await page.locator('#site-footer').innerText()).includes('Last updated '+date),route+' footer date');
+      // Read the authored text, not CSS-dependent innerText (text-transform and line breaks).
+      const footerDate=await page.locator('#site-footer footer .tiny').filter({hasText:'Last updated'}).textContent();
+      assert(footerDate.replace(/\s+/g,' ').trim().endsWith('Last updated '+date),route+' footer date: '+footerDate);
     }
     await go('cv.html','#cvUpdateDate');
-    assert.equal(await page.locator('#cvUpdateDate').innerText(),await page.evaluate(()=>window.MRA_V2.lastUpdated));
+    await page.waitForFunction(()=>window.MRA_V2?.lastUpdated && document.getElementById('cvUpdateDate')?.textContent.trim()===window.MRA_V2.lastUpdated,null,{timeout:12000});
+    assert.equal((await page.locator('#cvUpdateDate').textContent()).trim(),await page.evaluate(()=>window.MRA_V2.lastUpdated));
    });
    await test('Current conference counts agree across visitor surfaces',async()=>{
     await go('index.html','#homeHero');
