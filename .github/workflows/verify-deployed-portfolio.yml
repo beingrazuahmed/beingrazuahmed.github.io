@@ -1,0 +1,64 @@
+name: Verify deployed portfolio bytes
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-deployed-portfolio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Compare selected public files with the checked-out revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          files=(
+            index.html profile.html publications.html experience.html dashboard-live.html
+            cv.html ats-resume.html ask-razu.html data.js script.js
+            publication-intelligence.js publication-intelligence-ui.js publication-intelligence.css
+            v2-home-data.optimized.js
+            documents/research-preservation-manifest-v1.json
+            documents/scholarly-metadata-v1.jsonld
+            documents/application-2026-12-08/manifest.json
+            documents/application-2026-12-08/academic-cv.pdf
+            documents/application-2026-12-08/academic-cv.docx
+            documents/application-2026-12-08/ats-resume.pdf
+            documents/application-2026-12-08/ats-resume.docx
+          )
+          temp="$(mktemp -d)"
+          trap 'rm -rf "$temp"' EXIT
+          for file in "${files[@]}"; do
+            git ls-files --error-unmatch -- "$file" >/dev/null
+            test -f "$file" && test ! -L "$file"
+          done
+          # A bounded retry accommodates normal Pages/CDN propagation.
+          # Fail closed on unreachable, missing or mismatched files.
+          for attempt in 1 2 3 4 5; do
+            mismatches=()
+            for file in "${files[@]}"; do
+              if curl --fail --silent --show-error --compressed --max-time 10                 --proto '=https' --header 'Cache-Control: no-cache'                 --output "$temp/live"                 "https://beingrazuahmed.github.io/$file?release=$GITHUB_SHA&attempt=$attempt"                 && cmp -s "$file" "$temp/live"; then
+                echo "MATCH $file"
+              else
+                mismatches+=("$file")
+              fi
+            done
+            if (( ${#mismatches[@]} == 0 )); then
+              echo "PASS: ${#files[@]} selected deployed files exactly match checkout $GITHUB_SHA"
+              echo "Scope: selected file bytes only; not a full-site or Pages deployment-ID certification."
+              git diff --exit-code
+              exit 0
+            fi
+            printf 'Attempt %s: unverified %s\n' "$attempt" "${mismatches[*]}"
+            if (( attempt < 5 )); then sleep 20; fi
+          done
+          echo "::error::Selected deployed bytes could not be verified against $GITHUB_SHA"
+          exit 1
