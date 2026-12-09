@@ -2270,6 +2270,9 @@
       return map;
     },new Map()).values()];
     const conferencePapers=groups.flatMap(g=>g.papers||g.items||[]);
+    const acceptedUpcoming=upcomingSubmissions.filter(p=>/^accepted for oral presentation$/i.test(String(p.decisionStatus||p.status||'').trim()));
+    const conferenceEventCount=groups.length+upcomingConferenceGroups.length;
+    const conferenceContributionCount=conferencePapers.length+acceptedUpcoming.length;
     const presentedWorks=conferencePapers.filter(p=>(p.role||'').includes('Presenting Author')||p.presentedBy==='Md. Razu Ahmed');
     const conferenceAwards=conferencePapers.filter(p=>(p.role||'').includes('Award')).length;
     const authorLine=s=>esc(s||'').split('Md. Razu Ahmed').join('<strong class="conference-self-author">Md. Razu Ahmed</strong>');
@@ -2353,9 +2356,9 @@
       <section class="section conference-profile-section" id="conference-overview"><div class="container">
         ${sectionHead('Conference portfolio','Research dissemination & scholarly communication','Conference activity is organized by event, authorship role and source evidence so each contribution remains easy to verify and explore.')}
         <div class="conference-profile-stats" aria-label="Conference portfolio summary">
-          <article><strong>${groups.length}</strong><span>Conference events</span><small>2025–2026</small></article>
-          <article><strong>${conferencePapers.length}</strong><span>Contributions</span><small>Authored or co-authored</small></article>
-          <article><strong>${presentedWorks.length}</strong><span>Presented works</span><small>Presenting author</small></article>
+          <article><strong>${conferenceEventCount}</strong><span>Conference events</span><small>${groups.length} completed · ${upcomingConferenceGroups.length} upcoming</small></article>
+          <article><strong>${conferenceContributionCount}</strong><span>Contributions</span><small>${conferencePapers.length} prior · ${acceptedUpcoming.length} accepted abstracts</small></article>
+          <article><strong>${presentedWorks.length}</strong><span>Presented works</span><small>Completed · presenting author</small></article>
           <article><strong>${conferenceAwards}</strong><span>Conference award</span><small>JSR poster recognition</small></article>
         </div>
         <div class="conference-groups conference-groups-professional">

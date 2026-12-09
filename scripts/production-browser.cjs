@@ -130,6 +130,16 @@ async function main(){
     assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-submission-abstract').count(),2);
     assert.match(await page.locator('#conference-upcoming-icps-2026 .conference-submission-status').innerText(),/2 oral acceptances/);
     assert.equal(await page.locator('#conference-overview .conference-group-card').count(),3);
+    const stats=await page.locator('.conference-profile-stats article').evaluateAll(cards=>cards.map(c=>({label:c.querySelector('span').textContent.trim(),value:c.querySelector('strong').textContent.trim(),detail:c.querySelector('small').textContent.trim()})));
+    assert.deepEqual(stats.map(({label,value})=>({label,value})),[
+      {label:'Conference events',value:'4'},
+      {label:'Contributions',value:'10'},
+      {label:'Presented works',value:'3'},
+      {label:'Conference award',value:'1'}
+    ]);
+    assert.equal(stats[0].detail,'3 completed · 1 upcoming');
+    assert.equal(stats[1].detail,'8 prior · 2 accepted abstracts');
+    assert.match(stats[2].detail,/Completed/);
     const overlap=await page.locator('#conference-upcoming-icps-2026').evaluate(card=>{
       const n=card.querySelector(':scope>.conference-record-number').getBoundingClientRect();
       const others=[...card.querySelectorAll('.conference-submission-brands img,.conference-submission-heading h3,.conference-submission-status')];
