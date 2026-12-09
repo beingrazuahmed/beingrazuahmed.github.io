@@ -960,6 +960,9 @@
     </div></section>`;
   }
 
+  const acceptedConferenceAbstracts=()=> (D.upcomingConferenceSubmissions||[]).filter(p=>/^accepted for oral presentation$/i.test(String(p.decisionStatus||p.status||'').trim()));
+  const priorConferencePapers=()=> (D.conferences||[]).flatMap(g=>g.papers||g.items||[]);
+  const totalConferenceContributions=()=>priorConferencePapers().length+acceptedConferenceAbstracts().length;
   function academicIdentityCards(){
     const papers=(D.conferences||[]).flatMap(event=>event.papers||[]);
     const outputs=D.outputs||[];
@@ -968,7 +971,7 @@
       {label:'Completed peer reviews',value:(D.service||[]).reduce((n,x)=>n+Number(x.reviews||0),0),href:'experience.html#editorial-peer-review',mark:'02'},
       {label:'Documented certificates',value:(D.gallery||[]).filter(g=>g.verified&&g.evidenceType==='Certificate').length,href:'recognition.html#recognition-credentials',mark:'03'},
       {label:'Public research datasets',value:(D.datasets||[]).length,href:'publications.html?status=dataset',mark:'04'},
-      {label:'Conference contributions',value:papers.length,href:'conferences.html',mark:'05'},
+      {label:'Conference contributions (incl. accepted abstracts)',value:totalConferenceContributions(),href:'conferences.html',mark:'05'},
       {label:'Conference presentations',value:papers.filter(p=>p.presentedBy==='Md. Razu Ahmed').length,href:'conferences.html',mark:'06'},
       {label:'Accepted / forthcoming',value:outputs.filter(x=>x.bucket==='accepted').length,href:'publications.html?status=accepted',mark:'07'},
       {label:'JSR research award',value:(D.gallery||[]).filter(g=>g.verified&&g.id==='icasds-2025-jsr-award-certificate').length,href:'gallery.html#icasds-2025-jsr-award-certificate',mark:'08'}
@@ -1016,7 +1019,7 @@
                 <div class="impact-chip"><strong>${outputs.filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length}</strong><span>Published / Online</span></div>
                 <div class="impact-chip"><strong>${acceptedOutputs.length}</strong><span>Accepted / Forthcoming</span></div>
                 <div class="impact-chip"><strong>${(D.service||[]).reduce((sum,item)=>sum+Number(item.reviews||0),0)}</strong><span>Peer Reviews</span></div>
-                <div class="impact-chip"><strong>${(D.conferences||[]).reduce((sum,event)=>sum+(event.papers||[]).length,0)}</strong><span>Conference Contributions</span></div>
+                <div class="impact-chip"><strong>${totalConferenceContributions()}</strong><span>Conference Contributions</span></div>
               </div>
             </div>
             <div class="portrait-stage portrait-stage-editorial" id="heroPortraitStage">
@@ -1826,6 +1829,13 @@
     const cw=D.coursework||{};
     const domains=cw.categories||[];
     const conferenceGroups=D.conferences||[];
+    const acceptedAbstracts=acceptedConferenceAbstracts();
+    const upcomingGroups=[...acceptedAbstracts.reduce((map,p)=>{
+      const key=String(p.event||p.full||p.id||'').trim().toLowerCase();
+      if(!map.has(key))map.set(key,{event:p.event,date:p.date,accepted:true,papers:[]});
+      map.get(key).papers.push(p);return map;
+    },new Map()).values()];
+    const listedConferenceGroups=[...upcomingGroups,...conferenceGroups];
     const conferencePapers=conferenceGroups.flatMap(g=>g.papers||g.items||[]);
     const conferencePresentations=conferencePapers.filter(p=>(p.role||'').includes('Presenting Author')||p.presentedBy==='Md. Razu Ahmed');
     return `${pageHero('Academic','Education, curriculum, fieldwork, supervised projects and research training.')}
@@ -1894,13 +1904,13 @@
       ${sectionHead('Scholarly communication','Conference activity','A concise academic snapshot of research dissemination. The dedicated conference profile contains the complete event record, source documents, presentation roles and citations.')}
       <div class="academic-conference-panel">
         <div class="academic-conference-metrics">
-          <div><strong>${conferenceGroups.length}</strong><span>Events</span></div>
-          <div><strong>${conferencePapers.length}</strong><span>Contributions</span></div>
+          <div><strong>${listedConferenceGroups.length}</strong><span>Events</span></div>
+          <div><strong>${totalConferenceContributions()}</strong><span>Contributions</span></div>
           <div><strong>${conferencePresentations.length}</strong><span>Presented works</span></div>
           <div><strong>1</strong><span>Conference award</span></div>
         </div>
         <div class="academic-conference-list">
-          ${conferenceGroups.map((g,i)=>`<article><span class="academic-conference-index">${String(i+1).padStart(2,'0')}</span><div><strong>${esc(g.event||g.full||'Conference')}</strong><p>${esc(g.date||'')} · ${(g.papers||g.items||[]).length} contribution${(g.papers||g.items||[]).length===1?'':'s'}</p></div></article>`).join('')}
+          ${listedConferenceGroups.map((g,i)=>`<article><span class="academic-conference-index">${String(i+1).padStart(2,'0')}</span><div><strong>${esc(g.event||g.full||'Conference')}</strong><p>${esc(g.date||'')} · ${(g.papers||g.items||[]).length} ${g.accepted?'accepted oral abstract':'contribution'}${(g.papers||g.items||[]).length===1?'':'s'}</p></div></article>`).join('')}
         </div>
       </div>
       <div class="language-cta academic-conference-cta"><a class="btn" href="conferences.html">View Full Conference Profile</a></div>
@@ -3149,7 +3159,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
           ${publicationBrandLink({label:'Mendeley Data',url:'https://data.mendeley.com/datasets/fn6yhzjz83/2'})}
           ${publicationBrandLink({label:'PlumX Metrics',url:'https://plu.mx/plum/a/?doi=10.17632/fn6yhzjz83&theme=plum-bigben-theme'})}
           <a class="dashboard-plumx-detail" href="${esc('https://plu.mx/plum/a/?doi=10.17632/fn6yhzjz83&theme=plum-bigben-theme')}" target="_blank" rel="noopener noreferrer" aria-label="Explore the PUST Cafeteria dataset on PlumX Metrics">View PlumX impact record <span aria-hidden="true">↗</span></a>
-        </div></aside></div></section><section class="section alt"><div class="container">${sectionHead('Portfolio analytics','Research distribution')}<div class="grid grid-3"><article class="card"><h3>Publication status</h3><p>${publishedArticles} published articles · ${publishedDatasets} published dataset · ${accepted} accepted/forthcoming · ${editorial} in the editorial process${preparing?` · ${preparing} in preparation`:''}.</p></article><article class="card"><h3>Conference record</h3><p>${(D.conferences||[]).reduce((n,e)=>n+(e.papers||[]).length,0)} contributions · ${(D.conferences||[]).flatMap(e=>e.papers||[]).filter(p=>p.presentedBy==='Md. Razu Ahmed').length} presentations · ${(D.gallery||[]).filter(g=>g.verified&&g.id==='icasds-2025-jsr-award-certificate').length} JSR Award.</p></article><article class="card"><h3>Scholarly service</h3><p>${(D.service||[]).reduce((n,x)=>n+Number(x.reviews||0),0)} completed invited reviews across ${(D.service||[]).length} journals.</p></article><article class="card"><h3>Professional development</h3><p>${(D.training||[]).length} training records · ${(D.gallery||[]).filter(g=>g.verified&&g.evidenceType==='Certificate').length} documented certificates.</p><a href="recognition.html#recognition-training">Explore training &amp; certifications →</a></article></div>${academicIdentityCards()}<div class="section-action"><a class="section-text-link" href="latest-activity.html#academic-record-timeline">Explore academic record timeline ↗</a> · <a class="section-text-link" href="publications.html#citation-export">Citation export centre ↗</a></div></div></section>`;
+        </div></aside></div></section><section class="section alt"><div class="container">${sectionHead('Portfolio analytics','Research distribution')}<div class="grid grid-3"><article class="card"><h3>Publication status</h3><p>${publishedArticles} published articles · ${publishedDatasets} published dataset · ${accepted} accepted/forthcoming · ${editorial} in the editorial process${preparing?` · ${preparing} in preparation`:''}.</p></article><article class="card"><h3>Conference record</h3><p>${totalConferenceContributions()} contributions (${priorConferencePapers().length} prior + ${acceptedConferenceAbstracts().length} accepted abstracts) · ${(D.conferences||[]).flatMap(e=>e.papers||[]).filter(p=>p.presentedBy==='Md. Razu Ahmed').length} presentations · ${(D.gallery||[]).filter(g=>g.verified&&g.id==='icasds-2025-jsr-award-certificate').length} JSR Award.</p></article><article class="card"><h3>Scholarly service</h3><p>${(D.service||[]).reduce((n,x)=>n+Number(x.reviews||0),0)} completed invited reviews across ${(D.service||[]).length} journals.</p></article><article class="card"><h3>Professional development</h3><p>${(D.training||[]).length} training records · ${(D.gallery||[]).filter(g=>g.verified&&g.evidenceType==='Certificate').length} documented certificates.</p><a href="recognition.html#recognition-training">Explore training &amp; certifications →</a></article></div>${academicIdentityCards()}<div class="section-action"><a class="section-text-link" href="latest-activity.html#academic-record-timeline">Explore academic record timeline ↗</a> · <a class="section-text-link" href="publications.html#citation-export">Citation export centre ↗</a></div></div></section>`;
   }
 
   function askRazu(){if(typeof window.MRA_ASK_APP==='function')return window.MRA_ASK_APP();return `${pageHero('Ask Razu AI','Research Intelligence for My Academic Portfolio')}<section class="section"><div class="container"><article class="card"><h3>Hi, I’m Ask Razu AI.</h3><p>I can help you explore Md. Razu Ahmed’s research, publications, datasets, methodologies, academic background, peer-review service, conference work, collaborations and current research directions. My answers are grounded in the verified information available in this portfolio.</p><div class="search-wrap"><input class="search-input" id="askInput" placeholder="Ask about research, methods, coursework, conferences or collaborators…"></div><div class="pill-row" style="margin-top:14px">${['Research','Publications','Methods','Experience','Collaborators','Metrics','Coursework','Conferences','Training'].map(x=>`<button class="filter askPrompt" data-q="${x}">${x}</button>`).join('')}</div><div id="askAnswer" class="card" style="margin-top:18px"><strong>Try:</strong> “Which studies used SHAP?”, “Show first-author papers”, “What machine-learning coursework did Razu take?”, or “Who collaborated on dengue?”</div></article></div></section>`;}

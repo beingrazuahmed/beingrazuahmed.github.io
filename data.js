@@ -427,7 +427,7 @@ window.PORTFOLIO_DATA = {
       statusUpdated: "4 November 2026",
       status: "Accepted for Oral Presentation",
       decisionStatus: "Accepted for Oral Presentation",
-      presentationHref: "assets/academic/conferences/icps-2026/presentations/icps-2026-heart-disease-presentation.pdf",
+      presentationHref: "assets/academic/conferences/icps-2026/presentations/icps-2026-heart-disease-presentation.pdf?v=d40058945eb3",
       paperId: "238",
       role: "Second Author",
       title: "Causal Consensus Feature Selection with Bootstrap Stability for Interpretable Heart Disease Prediction",
