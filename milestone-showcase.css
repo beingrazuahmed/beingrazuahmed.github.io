@@ -72,3 +72,44 @@
   #conference-upcoming-icps-2026 .icps-deck-head{min-height:76px;align-content:start;align-items:start}
   #conference-upcoming-icps-2026 .icps-deck-frame{height:clamp(300px,30vw,390px)}
 }
+
+/* EFAST: a full-width identity row and compact, independent action row.
+   Preserve the original three logo assets, record number, and all four links. */
+#efast-2026 .conference-group-head{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:14px;
+  align-items:start;padding:22px 76px 18px 24px
+}
+#efast-2026 .conference-group-identity{
+  display:grid;grid-template-columns:repeat(3,max-content) minmax(0,1fr);
+  align-items:center;gap:12px;min-width:0;padding:0;width:100%
+}
+#efast-2026 .conference-group-identity>img{
+  width:78px!important;height:78px!important;object-fit:contain!important
+}
+#efast-2026 .conference-group-identity>div{min-width:0}
+#efast-2026 .conference-group-identity h3{
+  max-width:none;font-size:clamp(1.2rem,2.1vw,1.65rem);
+  line-height:1.3;overflow-wrap:break-word;margin:4px 0 0
+}
+#efast-2026 .conference-group-actions{
+  justify-content:flex-start;align-items:center;gap:8px;width:100%;min-width:0
+}
+#efast-2026 .conference-group-actions>a{
+  margin:0;max-width:100%;white-space:normal;font-size:.8rem;line-height:1.4;
+  min-height:36px;padding:8px 12px;overflow-wrap:anywhere
+}
+@media(max-width:760px){
+  #efast-2026 .conference-group-head{padding:16px 18px;gap:13px}
+  #efast-2026 .conference-group-identity{
+    grid-template-columns:repeat(3,max-content);justify-content:start;gap:9px
+  }
+  #efast-2026 .conference-group-identity>img{width:64px!important;height:64px!important}
+  #efast-2026 .conference-group-identity>div{grid-column:1/-1;width:100%}
+  #efast-2026 .conference-group-identity{grid-template-columns:repeat(3,minmax(0,64px)) minmax(0,1fr)}
+  #efast-2026 .conference-group-identity h3{font-size:1.2rem}
+  #efast-2026 .conference-group-actions>a{font-size:.77rem}
+}
+@media(max-width:360px){
+  #efast-2026 .conference-group-identity{grid-template-columns:repeat(3,minmax(0,54px)) minmax(0,1fr)}
+  #efast-2026 .conference-group-identity>img{width:54px!important;height:54px!important}
+}
