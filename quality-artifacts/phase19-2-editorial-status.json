@@ -12,10 +12,10 @@
     "dib: classification does not overstate publication",
     "dengue-forecast: card has one canonical record, identical stage and title",
     "dengue-forecast: classification does not overstate publication",
-    "pust-cafeteria-dataset: card has one canonical record, identical stage and title",
-    "pust-cafeteria-dataset: classification does not overstate publication",
     "ai-employment: card has one canonical record, identical stage and title",
     "ai-employment: classification does not overstate publication",
+    "pust-cafeteria-dataset: card has one canonical record, identical stage and title",
+    "pust-cafeteria-dataset: classification does not overstate publication",
     "bs-ccfs-heart-disease: card has one canonical record, identical stage and title",
     "bs-ccfs-heart-disease: classification does not overstate publication",
     "dr: card has one canonical record, identical stage and title",
@@ -86,18 +86,18 @@
       "doi": "https://doi.org/10.1186/s12889-026-30204-3"
     },
     {
+      "id": "ai-employment",
+      "kind": "article",
+      "bucket": "published",
+      "label": "Published",
+      "doi": "https://doi.org/10.3329/ijss.v26i2.95596"
+    },
+    {
       "id": "pust-cafeteria-dataset",
       "kind": "dataset",
       "bucket": "published",
       "label": "Published",
       "doi": "https://doi.org/10.17632/fn6yhzjz83.2"
-    },
-    {
-      "id": "ai-employment",
-      "kind": "article",
-      "bucket": "accepted",
-      "label": "Accepted — In Production",
-      "doi": null
     },
     {
       "id": "bs-ccfs-heart-disease",

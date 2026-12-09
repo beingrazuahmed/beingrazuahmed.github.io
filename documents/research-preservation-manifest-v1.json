@@ -12,17 +12,17 @@
   },
   "sources": {
     "coursework-data.js": "66aa23a384f333e0429bcfe6c6f5206fb53143ceba502d7a719e2b94733f2135",
-    "data.js": "14efa39896e496d73b49cf9a7aad5f26aecf15ca57a9803bd5cf351f0ae8d829",
+    "data.js": "44293aca1ccfc9a3d61cc951c85849acc15916ece13634081d7c3c3a1a10806b",
     "docs/phase17-11-ask-source-policy.json": "b5bbb859d8fef6b05d8feaf33ab48853c3f0a6193ce16505b27744dbd1ffe92e",
     "documents/data-hub-v1.json": "a26730ece8e77bc248356a7e012ff861532c237e88cae4b32fc33724a9b1642d",
-    "extra-data.js": "6ef644409f91da217276721c6b3b19075d2ce523bfb623329b1e365fcacaaed7",
-    "publications.html": "d34efe96121780ddedf2319a8b9dff9d4706631e7784972299b087c543e065f9",
+    "extra-data.js": "da6fb2e5983fac6ccde8505cc3fbad4d636a9a8d07152da661624bd200f330f8",
+    "publications.html": "5127e49affa772b1153bc85952950455e3bf7db85459885f244e9e2332204eef",
     "quality-artifacts/phase18-29-scientific-computing.json": "e5305a2aafaed7e55169023120d0f582dcb1a65fd1bc94b2fb81fc786a8329d4",
     "scripts/data-hub-v1.cjs": "3533958c5bc1521a858cf94e3cf536a5e53ab812f9e507208558b285c1e5ed23",
     "scripts/phase18-29-scientific-computing.py": "afd0ff4f45b7c736f63b5b04d29b7c6ecc284911bc0ead6c56783d2eace17028",
     "scripts/phase19-4-citation-exports.cjs": "4f4d8a6c172927f48954cfb2c8bac2ce12e92069a42ca6af37ae5d0d370b6dd8",
     "scripts/phase19-5-reproducibility.cjs": "2d6ca805e42631b6b19e9b7c2d6571ddef37e78befe2c9ef0128bf43c1276635",
-    "v2-data.js": "29dbad1a3987230bbdb42f31dda5069f9510f610664eaf82787645bfe93f6f0b"
+    "v2-data.js": "630af9f77597395f5a76236418c49259a27b83962f928d89d04190c0a662f71e"
   },
   "files": [
     {

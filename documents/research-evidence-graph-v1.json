@@ -98,6 +98,13 @@
       "label": "Forecast code · version 1.0.0",
       "url": "https://beingrazuahmed.github.io/research-catalogue.html#mra:dengue-code-deposit",
       "canonical": "https://doi.org/10.5281/zenodo.23928401"
+    },
+    {
+      "id": "work-ai-employment",
+      "kind": "ScholarlyArticle",
+      "label": "AI perceptions and employment article",
+      "url": "https://beingrazuahmed.github.io/publications.html#output-ai-employment",
+      "canonical": "https://doi.org/10.3329/ijss.v26i2.95596"
     }
   ],
   "edges": [
@@ -314,6 +321,22 @@
         }
       ],
       "bylinePosition": 2
+    },
+    {
+      "from": "work-ai-employment",
+      "type": "creditsContributor",
+      "to": "person-razu",
+      "evidence": [
+        {
+          "url": "https://beingrazuahmed.github.io/publications.html#output-ai-employment",
+          "basis": "Public output byline"
+        },
+        {
+          "url": "https://doi.org/10.3329/ijss.v26i2.95596",
+          "basis": "Bibliographic record"
+        }
+      ],
+      "bylinePosition": 1
     }
   ]
 }
