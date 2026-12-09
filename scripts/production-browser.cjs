@@ -92,6 +92,18 @@ async function main(){
    await test('Direct collaborator selection',async()=>{await go('network.html?person=md-feroz-ali','#ciDetail');await page.locator('#ciDetail h3').waitFor({state:'visible'});assert.match(await page.locator('#ciDetail').innerText(),/Feroz Ali/);});
    await test('Publisher filter and CSV download',async()=>{await go('experience.html','#ssiPublisher');await page.locator('#ssiPublisher').selectOption('Elsevier');assert.match(await page.locator('#ssiCount').innerText(),/36 completed reviews/);const [download]=await Promise.all([page.waitForEvent('download',{predicate:d=>d.suggestedFilename()==='razu-peer-review-journal-summary.csv',timeout:12000}),page.locator('#ssiExport').click()]);assert.equal(await download.failure(),null);});
    await test('Annual report filter and download manifest',async()=>{await go('dashboard-live.html','#arFilter');await page.locator('#arFilter').selectOption('2');assert.equal(await page.locator('[data-ar-group]:visible').count(),1);await page.locator('#arFiles a').first().waitFor({timeout:12000});assert.equal(await page.locator('#arFiles a').count(),3);});
+   await test('Official conference theme parity and provenance',async()=>{
+    await go('conferences.html','#icasds-2025');
+    const theme=page.locator('#icasds-2025 .conference-group-identity .conference-group-theme');
+    assert.equal(await theme.count(),1);
+    assert.equal((await theme.innerText()).trim(),'Data-driven Solutions: Unlocking New Possibilities');
+    assert(await theme.isVisible());
+    assert.equal(await page.locator('#efast-2026 .conference-group-theme, #icrast-2025 .conference-group-theme').count(),0);
+    assert.match(await page.locator('#conference-upcoming-icps-2026 .conference-submission-heading').innerText(),/Fundamental Insights to Global Impact/);
+    const record=await page.evaluate(()=>window.PORTFOLIO_DATA.conferences.find(g=>g.id==='icasds-2025'));
+    assert.equal(record.themeSource,'https://icasds2025.isrt.ac.bd/');
+    assert.equal(record.theme,(await theme.innerText()).trim());
+   });
    await test('EFAST conference header identity and action layout',async()=>{
     await go('conferences.html','#efast-2026');
     const card=page.locator('#efast-2026');

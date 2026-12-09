@@ -528,6 +528,8 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "icasds-2025", event: "ICASDS 2025", full: "International Conference on Applied Statistics and Data Science 2025",
+      theme: "Data-driven Solutions: Unlocking New Possibilities",
+      themeSource: "https://icasds2025.isrt.ac.bd/",
       host: "Institute of Statistical Research and Training (ISRT; now IASDS), University of Dhaka, Bangladesh",
       organizer: "Institute of Statistical Research and Training (ISRT; now IASDS), University of Dhaka",
       venue: "University of Dhaka, Dhaka, Bangladesh",

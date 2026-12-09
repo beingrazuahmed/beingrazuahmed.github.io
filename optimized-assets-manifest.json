@@ -5,13 +5,13 @@
     "terser": "5.39.0"
   },
   "sources": {
-    "v2-app.js": "a39cbd3f7f2bbffdf3db81c0bf888dca1fff4377cf5c16649a1eb231c0a3897e",
+    "v2-app.js": "815b4dadf2bd3bd4a3237cfda8995df8b71785355920930c81dc2e44b459d503",
     "v2.css": "31ffc14f7b2984d34e47ef7f59f1997313587c7721256a44d80c8c24d9277490",
     "v2-extra.css": "47ee4f832efeb875e6f4586b3597157cc9bf1453c760fc31669b0b3657202018",
     "scripts/optimization-experiment.cjs": "fd500dea64fac49507dbffdd79cc756dae868c28d747f3e16c3c3728686351de",
     "scripts/prepare-optimized-release.cjs": "11d38e70b1f12da801ecfa1dda66684d48b74e9a7165dfe880f8a93bc07b557e",
     "scripts/prepare-renderer-release.cjs": "826a4e164017d365161fc376a6ca7adb980930c89e40ea97d2598d6e5cb884ab",
-    "data.js": "e560239bd829e0979f668a57855c6d88c9ba2edcc330bf25722f6e5ca741a359",
+    "data.js": "886fad20391bbda72cf846dbf929eb181e0e63a62890b32e9da763d21215db37",
     "extra-data.js": "da6fb2e5983fac6ccde8505cc3fbad4d636a9a8d07152da661624bd200f330f8",
     "coursework-data.js": "66aa23a384f333e0429bcfe6c6f5206fb53143ceba502d7a719e2b94733f2135",
     "v2-data.js": "630af9f77597395f5a76236418c49259a27b83962f928d89d04190c0a662f71e",
@@ -42,11 +42,11 @@
       "source": "v2-app.js",
       "route": "index.html",
       "output": "v2-app.home.optimized.js",
-      "sourceBytes": 401620,
-      "esbuildOnlyBytes": 357814,
+      "sourceBytes": 401522,
+      "esbuildOnlyBytes": 357740,
       "deepPrune": true,
-      "outputBytes": 93543,
-      "sha256": "ffe1c7d2ecae6d5798b5236bff9a32bf1af3c32cd8aec1c82869818054b6ca64",
+      "outputBytes": 93542,
+      "sha256": "a1e080439c25287df77020237644467e5382e262f4857bc7da9ff440133705f1",
       "warnings": [],
       "portableFeatureYield": false
     },
@@ -54,11 +54,11 @@
       "source": "v2-app.js",
       "route": "publications.html",
       "output": "v2-app.publications.optimized.js",
-      "sourceBytes": 401620,
-      "esbuildOnlyBytes": 358232,
+      "sourceBytes": 401522,
+      "esbuildOnlyBytes": 358158,
       "deepPrune": true,
-      "outputBytes": 66603,
-      "sha256": "0785bfb03eceb3b58f4cbb92910f211d3b225c18bca69b0c5ba60f42c0af81d7",
+      "outputBytes": 66602,
+      "sha256": "29a42330a291f7c6332ece29f10e7573571856f210432d5f641449fba1d3d20a",
       "warnings": [],
       "portableFeatureYield": true
     },
@@ -66,20 +66,20 @@
       "source": "v2-app.js",
       "route": "dashboard-live.html",
       "output": "v2-app.dashboard.optimized.js",
-      "sourceBytes": 401620,
-      "esbuildOnlyBytes": 358229,
+      "sourceBytes": 401522,
+      "esbuildOnlyBytes": 358155,
       "deepPrune": true,
-      "outputBytes": 58677,
-      "sha256": "5511aac170255aa63298afe0ec8b37530c1176b5d3b654aa1f310a6230061fb1",
+      "outputBytes": 58676,
+      "sha256": "fecc8bb0531e855dd98493f3e50b353f7f6c795bbaa839b96b44472d59f5fcca",
       "warnings": [],
       "portableFeatureYield": true
     }
   ],
   "homeData": {
     "output": "v2-home-data.optimized.js",
-    "sha256": "3546a181fddc92af15bb7425f4cf66da89bbe26f9a723ae18551dda2ed76a160",
-    "outputBytes": 224606,
-    "sourceBytes": 374401,
+    "sha256": "8674554da107280773b6f0372ac9d211d6ba50bf6bd935ac7e3135d406ccc334",
+    "outputBytes": 224714,
+    "sourceBytes": 374521,
     "profileCount": 16,
     "renderParity": true,
     "collaborationParity": true,
@@ -100,8 +100,8 @@
   },
   "publicationsPrerender": {
     "route": "publications.html",
-    "sha256": "578a1c81e74e9966ce1e087623f142af14f390aa56d0bb65ead9a4a2f8ddce7c",
-    "bytes": 74605,
+    "sha256": "82c995cca9a9d433685a2400e7eb978150527ab21241ec4aa4650b93817e00cd",
+    "bytes": 74600,
     "canonicalParity": true
   },
   "routeStyles": [
@@ -207,9 +207,9 @@
     "source": "v2-app.js",
     "output": "v2-app.network.optimized.js",
     "sha256": "d9a76a54a1095fd9d85e72675ba0bc9d9c67c1ce5c1d5fb2af4e3e4066fcd3c3",
-    "sourceBytes": 401620,
+    "sourceBytes": 401522,
     "outputBytes": 47566,
-    "sourceGzipBytes": 98920,
+    "sourceGzipBytes": 98879,
     "gzipBytes": 15837
   }
 }
