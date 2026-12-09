@@ -92,6 +92,34 @@ async function main(){
    await test('Direct collaborator selection',async()=>{await go('network.html?person=md-feroz-ali','#ciDetail');await page.locator('#ciDetail h3').waitFor({state:'visible'});assert.match(await page.locator('#ciDetail').innerText(),/Feroz Ali/);});
    await test('Publisher filter and CSV download',async()=>{await go('experience.html','#ssiPublisher');await page.locator('#ssiPublisher').selectOption('Elsevier');assert.match(await page.locator('#ssiCount').innerText(),/36 completed reviews/);const [download]=await Promise.all([page.waitForEvent('download',{predicate:d=>d.suggestedFilename()==='razu-peer-review-journal-summary.csv',timeout:12000}),page.locator('#ssiExport').click()]);assert.equal(await download.failure(),null);});
    await test('Annual report filter and download manifest',async()=>{await go('dashboard-live.html','#arFilter');await page.locator('#arFilter').selectOption('2');assert.equal(await page.locator('[data-ar-group]:visible').count(),1);await page.locator('#arFiles a').first().waitFor({timeout:12000});assert.equal(await page.locator('#arFiles a').count(),3);});
+   await test('ICPS presentation cards match responsive conference layout',async()=>{
+    await go('conferences.html','#conference-upcoming-icps-2026');
+    const group=page.locator('#conference-upcoming-icps-2026');
+    const cards=group.locator('.conference-submission-abstracts > .conference-submission-abstract');
+    assert.equal(await cards.count(),2);
+    const boxes=await cards.evaluateAll(nodes=>nodes.map(el=>{
+      const b=el.getBoundingClientRect(), f=el.querySelector('.icps-deck-frame').getBoundingClientRect();
+      return {x:b.x,y:b.y,w:b.width,h:b.height,fx:f.x,fw:f.width,fy:f.y,fh:f.height};
+    }));
+    const [a,b]=boxes;
+    if(screen.width>980){
+      assert(Math.abs(a.y-b.y)<3&&Math.abs(a.w-b.w)<3,'Expected balanced desktop columns');
+      assert(b.x>=a.x+a.w-1,'Desktop cards overlap');
+      assert(Math.abs(a.fh-b.fh)<3,'Presentation previews have unequal heights');
+    }else{
+      assert(Math.abs(a.x-b.x)<3&&b.y>=a.y+a.h-1,'Expected stacked portable layout');
+    }
+    assert(boxes.every(b=>b.fx>=b.x-1&&b.fx+b.fw<=b.x+b.w+1),'PDF preview overflows its card');
+    const records=await page.evaluate(()=>window.PORTFOLIO_DATA.upcomingConferenceSubmissions.filter(r=>r.event==='ICPS 2026').map(r=>({id:r.id,href:r.presentationHref})));
+    assert.equal(records.length,2);
+    for(const r of records){
+      const card=page.locator('#'+r.id);
+      assert.equal(await card.locator('.icps-deck-head a').getAttribute('href'),r.href);
+      assert.equal(await card.locator('.icps-deck-fallback a').getAttribute('href'),r.href);
+      assert.equal(await card.locator('object[type="application/pdf"]').getAttribute('data'),r.href+'#page=1&view=FitH');
+      assert(await card.locator('.icps-deck-head a').isVisible());
+    }
+   });
    await test('Application package manifest and links',async()=>{await go('cv.html','#applicationFiles');await page.locator('#applicationFiles a').first().waitFor({timeout:12000});assert(await page.locator('#applicationFiles a[download]').count()>=15);});
    await test('Publication GitHub brand icons and repository links',async()=>{
     await go('publications.html','#citationPreview');
