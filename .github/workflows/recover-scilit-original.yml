@@ -19,18 +19,31 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git branch --show-current)" = 'content-update/2026-12-09-scilit-original-brand'
-          asset=assets/academic/logos/contact/scilit-original-logo.jpg
-          test ! -e "$asset"
+          base=assets/academic/logos/contact/scilit-original-logo
+          for ext in jpg png webp; do test ! -e "$base.$ext"; done
           tmp="$(mktemp)"
           trap 'rm -f "$tmp"' EXIT
           curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 1048576 --output "$tmp" 'https://cdn.brandfetch.io/idB-yNw5GN/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1755858646981'
-          test "$(file --brief --mime-type "$tmp")" = image/jpeg
-          python3 - "$tmp" <<'PY'
+          mime="$(file --brief --mime-type "$tmp")"
+          echo "Retrieved content type: $mime; bytes: $(wc -c < "$tmp")"
+          case "$mime" in
+            image/jpeg) asset="$base.jpg" ;;
+            image/png) asset="$base.png" ;;
+            image/webp) asset="$base.webp" ;;
+            *) echo "::error::Previous CDN URL did not return an approved raster image"; exit 1 ;;
+          esac
+          python3 - "$tmp" "$mime" <<'PY'
           import sys
           from pathlib import Path
           data = Path(sys.argv[1]).read_bytes()
-          assert 100 < len(data) <= 1048576
-          assert data.startswith(b'\xff\xd8\xff') and data.endswith(b'\xff\xd9')
+          assert 100 < len(data) <= 1048576, "unexpected asset size"
+          mime = sys.argv[2]
+          valid = {
+              "image/jpeg": data.startswith(b'\xff\xd8\xff') and data.endswith(b'\xff\xd9'),
+              "image/png": data.startswith(b'\x89PNG\r\n\x1a\n'),
+              "image/webp": data[:4] == b'RIFF' and data[8:12] == b'WEBP',
+          }
+          assert valid[mime], "image signature mismatch"
           PY
           cp "$tmp" "$asset"
           sha256sum "$asset"
@@ -39,5 +52,5 @@ jobs:
           test "$(git diff --cached --name-only)" = "$asset"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Recover previously used Scilit logo as local JPEG'
+          git commit -m 'Recover previously used Scilit logo as local raster asset'
           git push origin HEAD:refs/heads/content-update/2026-12-09-scilit-original-brand
