@@ -113,3 +113,8 @@
   #efast-2026 .conference-group-identity{grid-template-columns:repeat(3,minmax(0,54px)) minmax(0,1fr)}
   #efast-2026 .conference-group-identity>img{width:54px!important;height:54px!important}
 }
+
+/* Completed conferences: mirror the restrained ICPS theme line. */
+.conference-groups-professional .conference-group-theme{
+  margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.5;overflow-wrap:break-word
+}
