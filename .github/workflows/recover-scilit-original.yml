@@ -23,7 +23,8 @@ jobs:
           for ext in jpg png webp; do test ! -e "$base.$ext"; done
           tmp="$(mktemp)"
           trap 'rm -f "$tmp"' EXIT
-          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 1048576 --output "$tmp" 'https://cdn.brandfetch.io/idB-yNw5GN/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1755858646981'
+          # The previous request returned an empty body; follow bounded HTTPS CDN redirects.
+          curl --fail --silent --show-error --location --max-redirs 4 --proto '=https' --proto-redir '=https' --max-time 30 --max-filesize 1048576 --write-out 'HTTP %{http_code}; redirects %{num_redirects}; downloaded %{size_download} bytes\n' --output "$tmp" 'https://cdn.brandfetch.io/idB-yNw5GN/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1755858646981'
           mime="$(file --brief --mime-type "$tmp")"
           echo "Retrieved content type: $mime; bytes: $(wc -c < "$tmp")"
           case "$mime" in
