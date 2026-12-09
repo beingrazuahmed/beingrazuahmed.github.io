@@ -3,6 +3,11 @@ on:
   push:
     branches: [main, phase-21-2-research-focus]
     paths:
+      - 'documents/research-preservation-manifest-v1.json'
+      - 'documents/research-downloads-sha256.txt'
+      - 'scripts/phase19-6-preservation.cjs'
+      - 'scripts/phase20-8-acceptance.cjs'
+      - 'scripts/phase18-36-release-acceptance.cjs'
       - '.github/workflows/phase21-2-research-focus.yml'
       - 'research-focus.html'
       - 'research-focus.css'
