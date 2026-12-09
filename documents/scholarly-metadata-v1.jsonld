@@ -241,8 +241,7 @@
       "isPartOf": {
         "@type": "Periodical",
         "name": "International Journal of Statistical Sciences"
-      },
-      "description": "Author-supplied publication metadata; independent DOI registry verification pending."
+      }
     },
     {
       "@id": "https://doi.org/10.17632/fn6yhzjz83.2",

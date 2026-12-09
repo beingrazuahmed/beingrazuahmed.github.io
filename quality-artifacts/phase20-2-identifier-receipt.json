@@ -143,6 +143,39 @@
       "versionOf": [
         "10.5281/zenodo.23928400"
       ]
+    },
+    "10.3329/ijss.v26i2.95596": {
+      "authors": [
+        {
+          "name": "Md Razu Ahmed",
+          "orcid": "0009-0001-8646-1881"
+        },
+        {
+          "name": "Md Abdur Rakib",
+          "orcid": "0009-0000-7625-0442"
+        },
+        {
+          "name": "Abu Bakar Shiddik",
+          "orcid": "0009-0008-2799-9404"
+        },
+        {
+          "name": "Jannatul Mauya",
+          "orcid": "0009-0005-7294-1306"
+        },
+        {
+          "name": "Md Aminul Hoque",
+          "orcid": "0000-0003-1214-256X"
+        },
+        {
+          "name": "Md Shamim Reza",
+          "orcid": "0000-0002-3699-0494"
+        }
+      ],
+      "provider": "Crossref",
+      "title": "Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh",
+      "type": "journal-article",
+      "checkedOnUtc": "2026-12-09T03:05:40.998Z",
+      "source": "https://api.crossref.org/works/10.3329/ijss.v26i2.95596"
     }
   },
   "orcidPublicNames": {
@@ -165,35 +198,5 @@
     "0009-0008-2321-8738": "Sabba Ruhi",
     "0009-0008-2799-9404": "Abu Bakar Shiddik",
     "0009-0009-6929-6667": "Mimosa Saha"
-  },
-  "pendingDois": {
-    "10.3329/ijss.v26i2.95596": {
-      "provider": "Author-supplied portfolio metadata",
-      "verification": "pending-independent-registry-check",
-      "source": "https://beingrazuahmed.github.io/publications.html#output-ai-employment",
-      "title": "Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh",
-      "type": "journal-article",
-      "authors": [
-        {
-          "name": "Md. Razu Ahmed"
-        },
-        {
-          "name": "Md. Abdur Rakib"
-        },
-        {
-          "name": "Abu Bakar Shiddik"
-        },
-        {
-          "name": "Jannatul Mauya"
-        },
-        {
-          "name": "Md. Aminul Hoque"
-        },
-        {
-          "name": "Md. Shamim Reza"
-        }
-      ],
-      "datePublished": "2026-12-06"
-    }
   }
 }
