@@ -58,7 +58,7 @@
       roman: ['razu kon kon conference e geche', 'conference gula dekhao', 'conference list dekhao', 'conference presentation koyta'],
       answer: () => {
         const s = window.MRA_INTELLIGENCE?.snapshot();
-        return s && `পোর্টফোলিওতে সম্মেলনে ${number(s.contributions)}টি অবদান নথিভুক্ত আছে। এর মধ্যে মো. রাজু আহমেদ নিজে ${number(s.presentations)}টি উপস্থাপনা দিয়েছেন। আসন্ন অবদান এই হিসাবে ধরা হয়নি।`;
+        return s && `পোর্টফোলিওতে সম্মেলনে ${number(s.contributions+s.acceptedConferenceAbstracts)}টি অবদান নথিভুক্ত আছে (${number(s.contributions)}টি পূর্ববর্তী অবদান ও ${number(s.acceptedConferenceAbstracts)}টি গৃহীত মৌখিক সারসংক্ষেপ)। মো. রাজু আহমেদ নিজে ${number(s.presentations)}টি উপস্থাপনা দিয়েছেন। গৃহীত সারসংক্ষেপ উপস্থাপনার সংখ্যায় যোগ করা হয়নি।`;
       }
     },
     {

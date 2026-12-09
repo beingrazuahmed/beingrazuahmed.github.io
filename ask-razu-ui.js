@@ -161,7 +161,7 @@
       `${snapshot.datasets} public dataset${snapshot.datasets===1?'':'s'} listed in the portfolio. This count excludes journal articles and software deposits.`,
       [sourceLink('Public dataset records','publications.html#published-dataset')]);
     if (subject === 'presentations') return cited(
-      `${snapshot.presentations} presentation${snapshot.presentations===1?'':'s'} delivered by Md. Razu Ahmed, out of ${snapshot.contributions} documented conference contributions. Upcoming acceptances are not counted.`,
+      `${snapshot.presentations} presentation${snapshot.presentations===1?'':'s'} delivered by Md. Razu Ahmed, with ${snapshot.contributions+snapshot.acceptedConferenceAbstracts} documented conference contributions (${snapshot.contributions} prior and ${snapshot.acceptedConferenceAbstracts} accepted oral abstracts). Accepted abstracts do not increase the delivered count.`,
       [sourceLink('Conference record','conferences.html')]);
     const adapters = {publications:'publications',reviews:'how many peer reviews',
       conferences:'conferences',certificates:'certificates'};
