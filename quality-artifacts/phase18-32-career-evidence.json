@@ -10,7 +10,7 @@
     "sentiment: exact title, status, role and kind corroborated",
     "published work has exact DOI evidence",
     "versioned dataset stays separate from articles and preserves contributor role",
-    "accepted and editorial work are never counted as published",
+    "published AI employment and editorial work have distinct evidence",
     "reject inflated author role",
     "reject altered title",
     "reject wrong DOI",
@@ -18,7 +18,7 @@
     "reject renamed identity",
     "reject wrong output kind",
     "reject dataset version drift",
-    "reject accepted item reclassified as published",
+    "reject editorial item reclassified as published",
     "zero-fee verified sample can yield explained topic fit",
     "training sample can trace predictive modelling evidence",
     "matching order does not depend on inputs",
@@ -77,11 +77,11 @@
     {
       "id": "ai-employment",
       "title": "Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh",
-      "status": "Accepted — In Production",
+      "status": "Published",
       "role": "First Author",
-      "bucket": "accepted",
+      "bucket": "published",
       "kind": "article",
-      "doi": null,
+      "doi": "https://doi.org/10.3329/ijss.v26i2.95596",
       "version": null,
       "link": "publications.html#output-ai-employment"
     },
@@ -111,5 +111,5 @@
     ],
     "label": "Fictional example; not an eligibility decision or confirmed opening"
   },
-  "script_sha256": "def363ac1638b6644667b586fab493dbfc149c157c7b367ed170a1c6597dc979"
+  "script_sha256": "ead0bbf2262d7b5aaa07b9250f5e20e5990b181777a47f9ae0112447e0544794"
 }
