@@ -23,3 +23,6 @@ node scripts/check-critical-css.cjs --required
 node scripts/check-optimized-assets.cjs --required
 node scripts/portfolio.mjs check
 node scripts/portfolio-integrity.cjs
+# Refresh preservation lineage only after canonical renderer and HTML updates.
+node scripts/phase19-6-preservation.cjs --write
+node scripts/phase19-6-preservation.cjs --check
