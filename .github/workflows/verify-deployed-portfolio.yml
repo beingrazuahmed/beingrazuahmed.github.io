@@ -12,8 +12,18 @@ on:
       - 'index.html'
       - 'dashboard-live.html'
       - 'contact.html'
+      - 'academic.html'
+      - 'profile.html'
+      - 'cv.html'
+      - 'ask-razu.html'
       - 'v2-app.js'
       - 'v2-data.js'
+      - 'extra-data.js'
+      - 'coursework-data.js'
+      - 'profile-professional.js'
+      - 'research-intelligence.js'
+      - 'ask-razu-ui.js'
+      - 'ask-languages.js'
       - 'v2-home-data.optimized.js'
       - 'v2-app.publications.optimized.js'
       - 'v2-app.home.optimized.js'
@@ -41,7 +51,9 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=no)"
           files=(
             index.html profile.html publications.html experience.html dashboard-live.html conferences.html contact.html
-            cv.html ats-resume.html ask-razu.html data.js script.js
+            cv.html ats-resume.html ask-razu.html academic.html data.js script.js
+            extra-data.js coursework-data.js profile-professional.js
+            research-intelligence.js ask-razu-ui.js ask-languages.js
             publication-intelligence.js publication-intelligence-ui.js publication-intelligence.css
             v2-home-data.optimized.js v2-app.publications.optimized.js v2-app.js v2-data.js
             v2-app.home.optimized.js v2-app.dashboard.optimized.js
@@ -96,7 +108,11 @@ jobs:
             'contact.html': ['data.js','v2-data.js','v2-app.js'],
             'publications.html': ['v2-home-data.optimized.js','v2-app.publications.optimized.js'],
             'index.html': ['v2-home-data.optimized.js','v2-app.home.optimized.js'],
-            'dashboard-live.html': ['v2-home-data.optimized.js','v2-app.dashboard.optimized.js']
+            'dashboard-live.html': ['v2-home-data.optimized.js','v2-app.dashboard.optimized.js'],
+            'academic.html': ['data.js','extra-data.js','coursework-data.js','v2-data.js','v2-app.js'],
+            'profile.html': ['data.js','extra-data.js','coursework-data.js','v2-data.js','v2-app.js','profile-professional.js'],
+            'cv.html': ['data.js','extra-data.js','coursework-data.js','v2-data.js'],
+            'ask-razu.html': ['data.js','extra-data.js','coursework-data.js','v2-data.js','v2-app.js','research-intelligence.js','ask-razu-ui.js','ask-languages.js']
           };
           const links = new Map();
           for (const [page, deps] of Object.entries(pages)) {
@@ -151,7 +167,7 @@ jobs:
             if (( ${#mismatches[@]} == 0 )); then
               echo "PASS: ${#files[@]} selected deployed files exactly match checkout $GITHUB_SHA"
               echo "PASS: both exact ICPS presentation URLs also match the checked-out PDFs"
-              echo "PASS: exact home, dashboard, conference, contact, publication and Scilit visitor URLs match checkout"
+              echo "PASS: exact home, dashboard, conference, contact, publication, academic, profile, CV, Ask Razu and Scilit visitor URLs match checkout"
               echo "Scope: selected file bytes and actual visitor URLs; not a full-site or Pages deployment-ID certification."
               git diff --exit-code
               exit 0
