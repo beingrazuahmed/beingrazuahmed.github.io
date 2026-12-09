@@ -8,6 +8,13 @@ on:
       - 'conferences.html'
       - 'milestone-showcase.css'
       - 'data.js'
+      - 'publications.html'
+      - 'contact.html'
+      - 'v2-app.js'
+      - 'v2-data.js'
+      - 'v2-home-data.optimized.js'
+      - 'v2-app.publications.optimized.js'
+      - 'assets/academic/logos/contact/scilit-*'
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,10 +36,12 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test -z "$(git status --porcelain --untracked-files=no)"
           files=(
-            index.html profile.html publications.html experience.html dashboard-live.html conferences.html
+            index.html profile.html publications.html experience.html dashboard-live.html conferences.html contact.html
             cv.html ats-resume.html ask-razu.html data.js script.js
             publication-intelligence.js publication-intelligence-ui.js publication-intelligence.css
-            v2-home-data.optimized.js
+            v2-home-data.optimized.js v2-app.publications.optimized.js v2-app.js v2-data.js
+            assets/academic/logos/contact/scilit-official-icon.ico
+            assets/academic/logos/contact/scilit-discovery-mark.svg
             milestone-showcase.css
             assets/academic/conferences/icps-2026/presentations/icps-2026-sentiment-fusion-presentation.pdf
             assets/academic/conferences/icps-2026/presentations/icps-2026-heart-disease-presentation.pdf
@@ -73,6 +82,31 @@ jobs:
             console.log(file + '\t' + link);
           }
           NODE
+          # Compare actual visitor URLs, including the versioned dependencies
+          # selected by published HTML, not only synthetic cache-busted requests.
+          node <<'NODE' > "$temp/visitor-links"
+          const fs = require('node:fs'), assert = require('node:assert/strict');
+          const pages = {
+            'conferences.html': ['data.js','v2-data.js','v2-app.js','milestone-showcase.css'],
+            'contact.html': ['data.js','v2-data.js','v2-app.js'],
+            'publications.html': ['v2-home-data.optimized.js','v2-app.publications.optimized.js']
+          };
+          const links = new Map();
+          for (const [page, deps] of Object.entries(pages)) {
+            const html = fs.readFileSync(page, 'utf8');
+            links.set(page, page);
+            for (const file of deps) {
+              const values = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]).filter(v=>v.split('?')[0]===file);
+              assert.equal(values.length,1,'Missing or duplicate visitor dependency: '+page+' '+file);
+              const link=values[0];
+              assert.match(link.split('?')[1]||'', /^v=[A-Za-z0-9-]+$/);
+              assert(fs.statSync(file).isFile());
+              links.set(link,file);
+            }
+          }
+          for (const file of ['assets/academic/logos/contact/scilit-official-icon.ico','assets/academic/logos/contact/scilit-discovery-mark.svg']) links.set(file,file);
+          for (const [link,file] of links) console.log(file+'\t'+link);
+          NODE
           # A bounded retry accommodates normal Pages/CDN propagation.
           # Fail closed on unreachable, missing or mismatched files.
           for attempt in 1 2 3 4 5; do
@@ -96,10 +130,21 @@ jobs:
                 mismatches+=("$link")
               fi
             done < "$temp/presentation-links"
+            while IFS=$'\t' read -r file link; do
+              if curl --fail --silent --show-error --compressed --max-time 10 \
+                --proto '=https' --output "$temp/live" \
+                "https://beingrazuahmed.github.io/$link" \
+                && cmp -s "$file" "$temp/live"; then
+                echo "MATCH visitor URL $link"
+              else
+                mismatches+=("$link")
+              fi
+            done < "$temp/visitor-links"
             if (( ${#mismatches[@]} == 0 )); then
               echo "PASS: ${#files[@]} selected deployed files exactly match checkout $GITHUB_SHA"
               echo "PASS: both exact ICPS presentation URLs also match the checked-out PDFs"
-              echo "Scope: selected file bytes and conference URLs only; not a full-site or Pages deployment-ID certification."
+              echo "PASS: exact conference, contact, publication and Scilit visitor URLs match checkout"
+              echo "Scope: selected file bytes and actual visitor URLs; not a full-site or Pages deployment-ID certification."
               git diff --exit-code
               exit 0
             fi
