@@ -45,3 +45,30 @@
 .icps-deck-fallback p{max-width:40ch}
 @media(max-width:1000px){.milestone-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.milestone-featured{grid-column:span 2}.milestone-intro{grid-template-columns:1fr}.milestone-home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.milestone-grid,.milestone-home-grid{grid-template-columns:1fr;gap:12px}.milestone-featured{grid-column:auto}.milestone-toolbar .activity-filter-list{flex-basis:100%}.milestone-search{flex:1 1 100%}.milestone-impact a{padding-inline:8px}.milestone-card{padding:18px}.icps-deck-frame{height:clamp(220px,62vw,400px)}}
+
+/* ICPS: the same desktop two-column rhythm as the EFAST presentation showcase.
+   Keep shared conference metadata full width; preserve reading order and anchors. */
+#conference-upcoming-icps-2026 .conference-submission-abstract{min-width:0;overflow-wrap:anywhere}
+#conference-upcoming-icps-2026 .icps-deck-preview{min-width:0}
+#conference-upcoming-icps-2026 .icps-deck-head>a{max-width:100%;white-space:normal}
+@media(min-width:981px){
+  #conference-upcoming-icps-2026 .conference-submission-abstracts{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0 24px 24px;align-items:stretch
+  }
+  #conference-upcoming-icps-2026 .conference-submission-abstracts-heading{
+    grid-column:1/-1;margin-inline:-24px
+  }
+  #conference-upcoming-icps-2026 .conference-submission-abstracts>.conference-submission-abstract{
+    display:flex;flex-direction:column;min-width:0;padding:18px;
+    border:1px solid var(--line);border-radius:16px;background:var(--surface);
+    box-shadow:0 12px 28px rgba(20,58,84,.055)
+  }
+  #conference-upcoming-icps-2026 .conference-submission-abstracts>.conference-submission-abstract:target{
+    background:color-mix(in srgb,var(--accent) 5%,var(--surface))
+  }
+  #conference-upcoming-icps-2026 .conference-submission-abstract .icps-deck-preview{
+    display:flex;flex-direction:column;flex:0 0 auto;margin-top:auto;border:0;padding:18px 0 0;background:transparent
+  }
+  #conference-upcoming-icps-2026 .icps-deck-head{min-height:76px;align-content:start;align-items:start}
+  #conference-upcoming-icps-2026 .icps-deck-frame{height:clamp(300px,30vw,390px)}
+}
