@@ -1,5 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
 const {chromium}=require('playwright');
 const base='http://127.0.0.1:8765/';
 const pages=["index.html","profile.html","publications.html","conferences.html","dashboard-live.html"];
@@ -39,6 +40,26 @@ const sizes=[[390,844],[768,1024],[1024,768],[1280,720],[1366,768],[1440,900]];
    await p.close();
    console.log('PASS: five entry pages at '+width+'x'+height);
   }
+  await fs.mkdir('quality-artifacts/phase23-1-preview',{recursive:true});
+  for(const [width,height] of [[390,844],[1440,900]]){
+    for(const mode of ['light','dark']){
+      const p=await b.newPage({viewport:{width,height},reducedMotion:'reduce',colorScheme:mode});
+      await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+      await p.goto(base+'index.html');
+      await p.evaluate(m=>{document.documentElement.dataset.mode=m;},mode);
+      const launch=p.locator('#floatingAskLaunch');
+      assert.equal(await launch.locator('.mra-ask-orb').count(),1);
+      await launch.click();
+      const panel=p.locator('#floatingAskPanel');
+      await panel.waitFor({state:'visible'});
+      assert.equal(await panel.locator('.mra-ask-topic-icon').count(),4);
+      assert.equal(await panel.evaluate(e=>getComputedStyle(e).animationName),'none');
+      assert(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+      await p.screenshot({path:'quality-artifacts/phase23-1-preview/'+width+'-'+mode+'.png'});
+      await p.close();
+    }
+  }
+  console.log('PASS: light/dark responsive visual snapshots and reduced-motion checks');
   const prompts=[['topic=shap','Which studies used SHAP?',/SHAP/i],['command=datasets','/count datasets',/public dataset/i],['command=dengue','/search dengue',/dengue/i],['command=bibtex','/cite bibtex',/For BibTeX, open the export centre/]];
   const deep=await b.newPage({viewport:{width:390,height:844}});
   await deep.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());

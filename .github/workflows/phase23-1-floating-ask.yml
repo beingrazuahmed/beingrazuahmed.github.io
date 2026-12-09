@@ -45,3 +45,9 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
           node scripts/phase23-1-floating-ask.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase23-1-visual-previews
+          path: quality-artifacts/phase23-1-preview/
+          if-no-files-found: warn

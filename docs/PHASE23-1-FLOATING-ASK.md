@@ -19,3 +19,14 @@ existing exact-revision content, scholarly integrity, accessibility and
 Lighthouse gates must pass before merging. Verify Pages deployment and affected
 live pages before declaring completion. Future expansion is conditional on
 pilot evidence; no paid or external model is authorized by this work.
+
+## Premium visual acceptance (9 December 2026)
+
+Use a signature orbital intelligence mark, restrained navy gradient launcher,
+portfolio theme tokens, two-column topic tiles with vector icons, anchored
+floating desktop panel and adaptive mobile sheet. Motion is brief and disabled
+by reduced-motion preferences; no continuous animation or external assets.
+Capture light and dark previews at desktop and mobile widths. Automated checks
+cover containment, icon presence, reduced motion and prior behavior; visual
+review of the actual screenshots is still required before acceptance. This
+remains a guided launcher, not an embedded conversation or hosted model.

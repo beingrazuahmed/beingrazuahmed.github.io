@@ -1,17 +1,42 @@
-.mra-floating-ask{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:65;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:8px 15px;border:1px solid #89b3d4;border-radius:999px;background:#153c57;color:#fff;text-decoration:none;font:700 .88rem/1.25 system-ui,sans-serif;box-shadow:0 4px 18px #102d4933}
-.mra-floating-ask svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Phase 23.1 premium pilot. No fonts, images or third-party libraries. */
+.mra-floating-ask{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:65;display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:8px 15px 8px 9px;border:1px solid #527b99;border-radius:20px;background:linear-gradient(145deg,#142f46,#102135 78%);color:#f3faff;text-decoration:none;font:inherit;box-shadow:0 8px 26px #081e3c44,inset 0 1px #ffffff20;transition:transform .2s ease,box-shadow .2s ease}
+.mra-floating-ask:hover{transform:translateY(-2px);box-shadow:0 12px 30px #081e3c55}
+.mra-ask-orb{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#277e9b,#132c47 70%);box-shadow:0 0 14px #69dfff25,inset 0 1px #b9f4ff55;color:#b5eeff}
+.mra-ask-orb svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.1;transform:rotate(-8deg);transition:transform .65s ease}
+.mra-ask-orb .mra-ask-orb-core{fill:#c5f8ff;stroke:none}
+.mra-floating-ask:hover .mra-ask-orb svg{transform:rotate(27deg) rotateY(20deg)}
+.mra-ask-launch-copy{display:grid;gap:2px;line-height:1.25;text-align:left}
+.mra-ask-launch-copy strong{font-size:.91rem;font-weight:800;letter-spacing:-.02em}
+.mra-ask-launch-copy small{color:#b7cfdf;font-size:.65rem;font-weight:600}
+.mra-ask-launch-arrow{color:#a9ddf4;font-size:1rem}
 .mra-floating-ask-panel:not([open]){display:none}
-.mra-floating-ask-panel{box-sizing:border-box;width:min(440px,calc(100% - 28px));max-height:calc(100% - 28px);max-height:calc(100dvh - 28px);margin:auto;padding:20px;border:1px solid #7896ac;border-radius:18px;background:var(--surface,#fff);color:var(--text,#192738);overflow:auto;overscroll-behavior:contain;font:inherit;box-shadow:0 18px 60px #102d4959}
-.mra-floating-ask-panel::backdrop{background:#0b182bbb}
-.mra-floating-ask-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.mra-floating-ask-header p{font:700 .72rem/1.3 system-ui,sans-serif;letter-spacing:.09em;margin:0 0 4px}
-.mra-floating-ask-header h2{font-size:1.45rem;line-height:1.3;margin:0;color:inherit}
-.mra-floating-ask-header button{min-width:44px;min-height:44px;border:1px solid #7896ac;border-radius:12px;background:transparent;color:inherit;font:600 1.5rem/1 system-ui,sans-serif;cursor:pointer}
-.mra-floating-ask-panel p{margin:12px 0;line-height:1.5}
-.mra-floating-ask-panel nav{display:grid;gap:8px;margin:16px 0}
-.mra-floating-ask-panel nav a{display:flex;align-items:center;min-height:44px;border:1px solid #7896ac;border-radius:10px;padding:8px 12px;color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-.mra-floating-ask-primary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:10px 14px;border-radius:10px;background:#153c57;color:#fff;text-decoration:none;font-weight:700}
-.mra-floating-ask-note{font-size:.8rem}
-.mra-floating-ask:focus-visible,.mra-floating-ask-panel a:focus-visible,.mra-floating-ask-panel button:focus-visible{outline:3px solid #d69b24;outline-offset:3px}
-@media(max-width:480px){.mra-floating-ask{padding:10px 12px;max-width:calc(100% - 130px)}.mra-floating-ask-panel{padding:15px}}
+.mra-floating-ask-panel{box-sizing:border-box;width:min(460px,calc(100% - 32px));max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);position:fixed;inset:auto auto max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));margin:0;padding:22px;border:1px solid var(--line,#bacbd6);border-radius:24px;background:var(--bg,#f7fbff);color:var(--text,#102033);overflow:auto;overscroll-behavior:contain;font:inherit;box-shadow:0 24px 80px #06172966;animation:mra-ask-enter .24s ease both}
+.mra-floating-ask-panel::backdrop{background:#07142499}
+.mra-floating-ask-header{display:flex;align-items:center;gap:12px;padding-bottom:17px;border-bottom:1px solid var(--line,#bacbd6)}
+.mra-floating-ask-header .mra-ask-orb{width:48px;height:48px}
+.mra-floating-ask-header .mra-ask-orb svg{width:38px;height:38px}
+.mra-ask-brand-copy{flex:1;min-width:0}
+.mra-floating-ask-header h2{font-size:1.25rem;line-height:1.2;letter-spacing:-.03em;margin:0;color:inherit}
+.mra-floating-ask-header .mra-ask-brand-copy p{font-size:.75rem;line-height:1.4;margin:3px 0 0;color:var(--muted,#50656d)}
+.mra-floating-ask-header button{flex:none;min-width:44px;min-height:44px;border:1px solid var(--line,#bacbd6);border-radius:14px;background:var(--surface-2,#eef7ff);color:inherit;font:600 1.5rem/1 system-ui,sans-serif;cursor:pointer}
+.mra-ask-intro{padding:18px 0 4px}
+.mra-floating-ask-panel .mra-ask-eyebrow{font-size:.65rem;font-weight:800;letter-spacing:.1em;color:var(--text,#102033);margin:0 0 9px}
+.mra-ask-intro h3{font-size:1.35rem;line-height:1.25;letter-spacing:-.03em;margin:0;color:inherit}
+.mra-floating-ask-panel p{margin:8px 0;line-height:1.5}
+.mra-ask-intro>p:last-child{color:var(--muted,#50656d);font-size:.85rem}
+.mra-floating-ask-panel nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0 18px}
+.mra-floating-ask-panel nav a{display:grid;grid-template-columns:24px minmax(0,1fr);align-content:start;gap:8px;position:relative;min-height:92px;border:1px solid var(--line,#bacbd6);border-radius:15px;padding:12px 10px;color:inherit;background:var(--surface-2,#eef7ff);text-decoration:none;overflow-wrap:anywhere;transition:border-color .2s ease,transform .2s ease}
+.mra-floating-ask-panel nav a:hover{border-color:var(--accent,#1872a4);transform:translateY(-1px)}
+.mra-ask-topic-icon{width:22px;height:22px;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mra-floating-ask-panel nav a strong{display:block;font-size:.79rem;line-height:1.35}
+.mra-floating-ask-panel nav a small{display:block;color:var(--muted,#50656d);font-size:.68rem;line-height:1.4;margin-top:4px}
+.mra-ask-topic-arrow{display:none}
+.mra-floating-ask-primary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:12px 15px;border-radius:14px;background:linear-gradient(135deg,#164b6b,#17304e);color:#fff;text-decoration:none;font-size:.88rem;font-weight:750;box-shadow:0 5px 14px #0b203625}
+.mra-floating-ask-panel .mra-floating-ask-note{margin:12px 0 0;color:var(--muted,#50656d);font-size:.70rem;text-align:center;line-height:1.55}
+.mra-floating-ask:focus-visible,.mra-floating-ask-panel a:focus-visible,.mra-floating-ask-panel button:focus-visible{outline:3px solid #ca8e22;outline-offset:3px}
+@keyframes mra-ask-enter{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:480px){.mra-floating-ask{padding:7px 11px 7px 7px;max-width:calc(100% - 118px);gap:7px;min-height:52px}.mra-floating-ask .mra-ask-orb{width:36px;height:36px}.mra-ask-launch-arrow{display:none}.mra-floating-ask-panel{inset:auto 8px max(8px,env(safe-area-inset-bottom)) 8px;width:calc(100% - 16px);max-height:calc(100dvh - 16px);padding:16px;border-radius:22px}.mra-floating-ask-panel nav a{min-height:86px;padding:10px 8px;gap:5px;grid-template-columns:20px minmax(0,1fr)}.mra-ask-topic-icon{width:19px;height:19px}}
+@media(max-width:320px){.mra-floating-ask-panel nav{grid-template-columns:1fr}.mra-ask-launch-copy small{display:none}}
+@media(prefers-reduced-motion:reduce){.mra-floating-ask,.mra-ask-orb svg,.mra-floating-ask-panel,.mra-floating-ask-panel nav a{animation:none!important;transition:none!important;transform:none!important}}
+:root[data-motion="reduced"] .mra-floating-ask,:root[data-motion="reduced"] .mra-ask-orb svg,:root[data-motion="reduced"] .mra-floating-ask-panel,:root[data-motion="reduced"] .mra-floating-ask-panel nav a{animation:none!important;transition:none!important;transform:none!important}
 @media print{.mra-floating-ask,.mra-floating-ask-panel{display:none!important}}
