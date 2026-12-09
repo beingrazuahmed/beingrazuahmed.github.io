@@ -32,9 +32,9 @@
           <section class="ask-ui-command-section" aria-labelledby="askCommandHeading">
             <h2 id="askCommandHeading">Quick commands</h2>
             <div class="ask-ui-command-list">
-              <button class="ask-ui-command" type="button" data-ask-query="/count datasets">Count datasets <code>/count datasets</code></button>
-              <button class="ask-ui-command" type="button" data-ask-query="/cite bibtex">Find BibTeX export <code>/cite bibtex</code></button>
-              <button class="ask-ui-command" type="button" data-ask-query="/search dengue">Search dengue records <code>/search dengue</code></button>
+              <button id="command=datasets" class="ask-ui-command" type="button" data-ask-query="/count datasets">Count datasets <code>/count datasets</code></button>
+              <button id="command=bibtex" class="ask-ui-command" type="button" data-ask-query="/cite bibtex">Find BibTeX export <code>/cite bibtex</code></button>
+              <button id="command=dengue" class="ask-ui-command" type="button" data-ask-query="/search dengue">Search dengue records <code>/search dengue</code></button>
             </div>
           </section>
           <div class="ask-ui-answer-panel" id="askAnswerPanel" role="region" tabindex="-1" aria-labelledby="askAnswerHeading" aria-describedby="askAnswerBadge askAnswer">

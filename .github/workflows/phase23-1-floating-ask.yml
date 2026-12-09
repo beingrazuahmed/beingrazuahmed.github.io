@@ -1,0 +1,53 @@
+name: Phase 23.1 floating Ask Razu pilot
+on:
+  push:
+    branches: [main, 'content-update/**']
+    paths:
+      - 'floating-ask.js'
+      - 'floating-ask.css'
+      - 'ask-razu-ui.js'
+      - 'ask-razu.html'
+      - 'scripts/phase23-1-floating-ask.cjs'
+      - '.github/workflows/phase23-1-floating-ask.yml'
+      - 'index.html'
+      - 'profile.html'
+      - 'publications.html'
+      - 'conferences.html'
+      - 'dashboard-live.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Validate syntax, portfolio and public permissions
+        run: |
+          node --check floating-ask.js
+          node --check scripts/phase23-1-floating-ask.cjs
+          node scripts/portfolio.mjs check
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          git diff --check
+      - name: Run responsive and no-JavaScript journeys
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps --only-shell chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/floating-ask-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          node scripts/phase23-1-floating-ask.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase23-1-visual-previews
+          path: quality-artifacts/phase23-1-preview/
+          if-no-files-found: warn
