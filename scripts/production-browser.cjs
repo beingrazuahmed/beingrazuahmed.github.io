@@ -118,6 +118,16 @@ async function main(){
     assert.equal(await profile.count(),1);
     await verify(profile,'/scholars/');
    });
+   await test('Current portfolio date agrees across rendered surfaces',async()=>{
+    for(const route of ['index.html','profile.html','conferences.html','dashboard-live.html','academic.html']){
+      await go(route,'#site-footer');
+      const date=await page.evaluate(()=>window.MRA_V2.lastUpdated);
+      assert.match(date,/^\d{1,2} [A-Za-z]+ 20\d{2}$/);
+      assert((await page.locator('#site-footer').innerText()).includes('Last updated '+date),route+' footer date');
+    }
+    await go('cv.html','#cvUpdateDate');
+    assert.equal(await page.locator('#cvUpdateDate').innerText(),await page.evaluate(()=>window.MRA_V2.lastUpdated));
+   });
    await test('Current conference counts agree across visitor surfaces',async()=>{
     await go('index.html','#homeHero');
     const chip=page.locator('#homeHero .impact-chip').filter({hasText:'Conference Contributions'});
