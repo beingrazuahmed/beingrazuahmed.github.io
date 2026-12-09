@@ -6,6 +6,7 @@ on:
       - '.github/workflows/verify-deployed-portfolio.yml'
       - 'assets/academic/conferences/icps-2026/presentations/*.pdf'
       - 'conferences.html'
+      - 'milestone-showcase.css'
       - 'data.js'
   workflow_dispatch:
 permissions:
@@ -32,6 +33,7 @@ jobs:
             cv.html ats-resume.html ask-razu.html data.js script.js
             publication-intelligence.js publication-intelligence-ui.js publication-intelligence.css
             v2-home-data.optimized.js
+            milestone-showcase.css
             assets/academic/conferences/icps-2026/presentations/icps-2026-sentiment-fusion-presentation.pdf
             assets/academic/conferences/icps-2026/presentations/icps-2026-heart-disease-presentation.pdf
             documents/research-preservation-manifest-v1.json
