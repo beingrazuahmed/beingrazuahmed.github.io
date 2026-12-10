@@ -29,11 +29,14 @@ const cvAccepted=cv.sections.find(s=>s.heading==='Accepted / forthcoming (not ye
 if(!cvAccepted.items.length)cvAccepted.items=[none];
 ats.title='Professional Résumé';
 const upcoming=(live.upcomingConferenceSubmissions||[]).filter(p=>/accepted for oral presentation/i.test(String(p.decisionStatus||p.status||''))).map(p=>({title:p.title,text:[p.event,p.date,p.role,p.decisionStatus||p.status,p.presentationStatus==='Oral Presentation Completed'?'Oral presentation completed on '+p.presentationDate+' (co-authored contribution)':'Presentation not yet delivered',D.origin+'conferences.html#'+p.id].filter(Boolean).join(' · ')}));
-if(upcoming.length){
+const completed=upcoming.filter(p=>p.text.includes('Oral presentation completed on '));
+const pending=upcoming.filter(p=>p.text.includes('Presentation not yet delivered'));
+const icpsSections=[{heading:'Completed co-authored conference presentations',items:completed},{heading:'Accepted conference abstracts (upcoming)',items:pending}].filter(s=>s.items.length);
+if(icpsSections.length){
  const confIndex=cv.sections.findIndex(s=>s.heading==='Conference contributions');
- cv.sections.splice(confIndex+1,0,{heading:'Accepted conference abstracts (upcoming)',items:upcoming});
+ cv.sections.splice(confIndex+1,0,...icpsSections);
  const serviceIndex=ats.sections.findIndex(s=>s.heading==='Scholarly service and recognition');
- ats.sections.splice(serviceIndex,0,{heading:'Accepted conference abstracts (upcoming)',items:upcoming});
+ ats.sections.splice(serviceIndex,0,...icpsSections);
 }
 const reviewTotal=(live.service||[]).reduce((n,r)=>n+Number(r.reviews||0),0);
 assert(D.record.includes(journals.length+' published journal articles'));
