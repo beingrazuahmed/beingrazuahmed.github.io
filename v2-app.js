@@ -2272,12 +2272,10 @@
     if(!paper.citation||!paper.citationIEEE)return '';
     const base=dualAcademicCitation(paper.citation,paper.citationIEEE);
     if(!paper.abstractBookPage)return '<details class="citation-details conference-list-citation"><summary>APA &amp; IEEE citation</summary>'+base+'</details>';
-    const more=[['Harvard',paper.citationHarvard],['Vancouver',paper.citationVancouver],['MLA',paper.citationMLA]].filter(([,value])=>value).map(([style,value])=>'<div class="citation-format"><span class="citation-style-label">'+esc(style)+'</span><p>'+esc(value)+'</p></div>').join('');
     return '<p class="conference-presented-by"><strong>'+esc(paper.abstractPublicationStatus)+'</strong> · Abstract book, p. '+esc(paper.abstractBookPage)+' · '+esc(paper.abstractBookCategory)+'. Acceptance decision retained separately; '+(paper.presentationStatus==='Oral Presentation Completed'?'oral presentation completed on '+esc(paper.presentationDate)+' (co-authored contribution).':'delivery not verified.')+'</p>'+
       (paper.proceedingsHref?'<p class="link-row"><a class="btn small" href="'+esc(paper.proceedingsHref)+'" target="_blank" rel="noopener noreferrer" aria-label="Open four-page proceedings extract for Paper '+esc(paper.paperId)+'">Proceedings (PDF) ↗</a> <span class="conference-presented-by">4 pages · Original pages 1–3 and '+esc(paper.abstractBookPage)+'</span></p>':'')+
       (!paper.proceedingsHref&&paper.abstractBookHref?'<p class="link-row"><a class="btn small ghost" href="'+esc(paper.abstractBookHref)+'#page='+esc(paper.abstractBookPage)+'" target="_blank" rel="noopener noreferrer">Read published abstract · p. '+esc(paper.abstractBookPage)+' ↗</a></p>':'')+
-      '<details class="citation-details conference-list-citation"><summary>Cite this conference abstract · 5 citation styles</summary>'+base+
-      '<div class="dual-citation" aria-label="Additional citation formats">'+more+'</div><div class="link-row"><a href="'+esc(paper.citationBibHref)+'" download>Download BibTeX</a> · <a href="'+esc(paper.citationRisHref)+'" download>Download RIS</a></div>'+
+      '<details class="citation-details conference-list-citation"><summary>APA &amp; IEEE citation</summary>'+base+
       '<p class="conference-presented-by">Source: '+esc(paper.abstractBookTitle)+', p. '+esc(paper.abstractBookPage)+'. Publisher: '+esc(paper.abstractBookPublisher)+'.</p></details>';
   }
 
@@ -2323,7 +2321,7 @@
       <section class="section conference-profile-section" id="conference-overview"><div class="container">
         ${sectionHead('Conference portfolio','Research dissemination & scholarly communication','Conference activity is organized by event, authorship role and source evidence so each contribution remains easy to verify and explore.')}
         <div class="conference-profile-stats" aria-label="Conference portfolio summary">
-          <article><strong>${conferenceEventCount}</strong><span>Conference events</span><small>${groups.length} previous · ${upcomingConferenceGroups.length} current conference event(s)</small></article>
+          <article><strong>${conferenceEventCount}</strong><span>Conference events</span><small>Documented conference participation</small></article>
           <article><strong>${conferenceContributionCount}</strong><span>Contributions</span><small>${conferencePapers.length} prior · ${acceptedUpcoming.length} accepted abstracts</small></article>
           <article><strong>${presentedWorks.length}</strong><span>Presented works</span><small>Completed · presenting author</small></article>
           <article><strong>${conferenceAwards}</strong><span>Conference award</span><small>JSR poster recognition</small></article>
