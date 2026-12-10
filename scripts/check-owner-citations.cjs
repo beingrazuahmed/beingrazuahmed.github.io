@@ -547,6 +547,34 @@ async function main(){
   assert.equal(work('bazarbondhu-ai').category,'innovation');
   assert(!ci.people.some(p=>p.id==='md-razu-ahmed'));
   assert(work('dr').participants.every(p=>p.position===null));
+  // Verify the actual conference renderer, not only the canonical citation fields.
+  const conferenceSource=text('v2-app.js');
+  const conferenceFixture=conferenceSource.replace(/  render\(\);\s*\}\)\(\);\s*$/,'  window.__conferenceMarkup=conferences();\n})();');
+  assert.notEqual(conferenceFixture,conferenceSource,'Canonical conference render entry changed');
+  const conferenceContext={window:{MRA_V2:ciContext.window.MRA_V2},document:{body:{dataset:{page:'conferences'}}}};
+  vm.runInNewContext(conferenceFixture,conferenceContext,{filename:'conference-fixture.js',timeout:5000});
+  const conferenceDom=new JSDOM('<!doctype html><body>'+conferenceContext.window.__conferenceMarkup+'</body>');
+  const conferenceDoc=conferenceDom.window.document;
+  for(const [id,page,anchor] of [['238',522,'icps-2026-submission'],['454',527,'icps-2026-submission-454']]){
+    const record=conferenceDoc.getElementById(anchor);
+    assert(record,'Missing stable ICPS deep link '+id);
+    assert(record.textContent.includes('Published conference abstract'));
+    assert(record.textContent.includes('p. '+page));
+    assert(record.textContent.includes('Statistics / Invited Presentations'));
+    assert(record.textContent.includes('Accepted for Oral Presentation'));
+    assert(record.textContent.includes('delivery not verified'));
+    const panel=record.querySelector('details.conference-list-citation');
+    assert(panel,'Missing citation disclosure '+id);
+    assert.deepEqual([...panel.querySelectorAll('.citation-style-label')].map(e=>e.textContent.trim()),['APA','IEEE','Harvard','Vancouver','MLA']);
+    const links=[...panel.querySelectorAll('a[download]')].map(e=>e.getAttribute('href'));
+    const p=dataContext.window.PORTFOLIO_DATA.upcomingConferenceSubmissions.find(x=>x.paperId===id);
+    assert.deepEqual(links,[p.citationBibHref,p.citationRisHref]);
+    for(const link of links)assert(fs.existsSync(link),'Missing downloadable citation '+link);
+    assert(record.querySelector('.icps-deck-preview'),'Existing presentation deck must be retained');
+  }
+  assert.equal(conferenceDoc.querySelectorAll('#icps-2026-submission-238').length,1);
+  conferenceDom.window.close();
+  console.log('PASS: ICPS abstract publication labels, five rendered citation styles, four local downloads, stable anchors and preserved decks');
   // Exercise the actual Network directory markup instead of an obsolete empty section.
   const networkSource=text('v2-app.js');
   const fixtureSource=networkSource.replace(/  render\(\);\s*\}\)\(\);\s*$/,'  window.__networkMarkup=network();\n})();');
