@@ -34,7 +34,7 @@ function build(D,C,T){
   });
  }
  for(const e of arr(D.conferences))arr(e.papers).forEach((p,i)=>{const w=works.get(e.id+'-'+(p.paperId||i+1));if(w)add(w,'conference-event',e.date);});
- for(const e of arr(D.upcomingConferenceSubmissions)){const w=works.get(e.id);if(w?.category==='upcoming'){add(w,'submission',e.submittedDate);add(w,'status-update',e.statusUpdated);add(w,'scheduled-conference',e.date);}}
+ for(const e of arr(D.upcomingConferenceSubmissions)){const w=works.get(e.id);if(w&&['upcoming','conference'].includes(w.category)){add(w,'submission',e.submittedDate);add(w,'status-update',e.statusUpdated);if(e.presentationStatus==='Oral Presentation Completed')add(w,'conference-event',e.presentationDate);else add(w,'scheduled-conference',e.date);}}
  const innovation=works.get('bazarbondhu-ai'),lead=arr(D.leadership).find(x=>x.id==='socionova');
  if(innovation&&lead)add(innovation,'documented-project-year',String(lead.period||'').match(/^(\d{4})\b/)?.[1]);
  const people=M.people.map(p=>({id:p.id,profileAffiliation:p.affiliation||'',workIds:p.works,workAffiliations:affiliations.filter(a=>a.personId===p.id),milestones:milestones.filter(e=>p.works.includes(e.workId)),undatedWorkIds:p.works.filter(id=>!milestones.some(e=>e.workId===id)),research:p.works.filter(id=>methods.has(id)).map(id=>({workId:id,...methods.get(id)}))}));
