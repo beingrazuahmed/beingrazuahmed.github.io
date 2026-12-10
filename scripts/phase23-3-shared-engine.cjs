@@ -92,6 +92,28 @@ assert(!fs.readFileSync('ask-razu-ui.js','utf8').includes('function choose(query
     assert.equal(a.lang,direct.lang||'en',q);
     assert.equal(a.rule,direct.matchRule||null,q);
    }
+   // Verify every canonical published article and dataset, not only dengue.
+   const citationAudit=await full.evaluate(()=>{
+    const engine=window.MRA_INTELLIGENCE,core=window.MRA_ASK_PUBLIC_CORE;
+    const rows=engine.citations();
+    const checks=rows.flatMap(row=>['APA','IEEE'].flatMap(format=>{
+     const canonical=engine.citation(row,format);
+     return [row.id,row.title].map(key=>{
+      const q=format+' citation for '+key;
+      if(q.length>window.MRA_ASK_QUERY.maxInputUnits)return {id:row.id,format,skipped:true};
+      const result=core.answer(q);
+      return {id:row.id,format,ok:!!canonical&&result.answer.endsWith(canonical)&&
+       result.page==='publications.html#output-'+row.id&&
+       result.sources?.some(s=>s.href==='publications.html#citation-export')};
+     });
+    }));
+    const snapshot=engine.snapshot(),analytics=core.answer('Research analytics');
+    return {count:rows.length,checks,analytics:analytics.answer.includes(snapshot.published+' published journal articles')&&
+     analytics.answer.includes(snapshot.reviews+' completed invited peer reviews')};
+   });
+   assert(citationAudit.count>0&&citationAudit.analytics);
+   assert(citationAudit.checks.every(row=>row.skipped||row.ok),JSON.stringify(citationAudit));
+   console.log('PASS all canonical published record citation lookups and analytics count parity: '+citationAudit.count+' records');
    const guards=await full.evaluate(()=>{
     const core=window.MRA_ASK_PUBLIC_CORE;
     const q='Which papers used SHAP?',first=core.answer(q);
