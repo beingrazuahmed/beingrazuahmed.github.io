@@ -111,6 +111,8 @@ async function main(){
     assert.equal(papers.length,1);
     const p=papers[0];
     assert.equal(p.abstractBookPage,page);
+    assert.equal(p.abstractBookHref,"assets/academic/conferences/icps-2026/abstract-books/ICPS_2026_Abstract_Book_FULL_Verified.pdf");
+    assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(p.abstractBookHref)).digest('hex'),"97c904c42c7ff8eff53056ecdd135d498c3d254b559f4a6ad191e3f8c830d616",'Exact supplied abstract book bytes');
     assert.equal(p.abstractPublicationStatus,'Published conference abstract');
     assert.equal(p.abstractBookCategory,'Statistics / Invited Presentations');
     assert.equal(p.decisionStatus,'Accepted for Oral Presentation');
@@ -569,10 +571,15 @@ async function main(){
     const links=[...panel.querySelectorAll('a[download]')].map(e=>e.getAttribute('href'));
     const p=dataContext.window.PORTFOLIO_DATA.upcomingConferenceSubmissions.find(x=>x.paperId===id);
     assert.deepEqual(links,[p.citationBibHref,p.citationRisHref]);
+    const pageLinks=[...record.querySelectorAll('a[href]')].filter(a=>a.getAttribute('href')===p.abstractBookHref+'#page='+page);
+    assert.equal(pageLinks.length,1,'One page-specific source link for '+id);
+    assert.equal(pageLinks[0].getAttribute('target'),'_blank');
+    assert(pageLinks[0].textContent.includes('p. '+page));
     for(const link of links)assert(fs.existsSync(link),'Missing downloadable citation '+link);
     assert(record.querySelector('.icps-deck-preview'),'Existing presentation deck must be retained');
   }
   assert.equal(conferenceDoc.querySelectorAll('#icps-2026-submission-238').length,1);
+  assert.equal([...conferenceDoc.querySelectorAll('a[href]')].filter(a=>a.getAttribute('href')==="assets/academic/conferences/icps-2026/abstract-books/ICPS_2026_Abstract_Book_FULL_Verified.pdf").length,1,'One full abstract book link per event');
   conferenceDom.window.close();
   console.log('PASS: ICPS abstract publication labels, five rendered citation styles, four local downloads, stable anchors and preserved decks');
   // Exercise the actual Network directory markup instead of an obsolete empty section.
