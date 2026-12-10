@@ -11,7 +11,7 @@ const cases=[
  ['/search dengue',/Relevant public records/i],
  ['Which papers used SHAP?',/does not verify/i],
  ['Who collaborated on dengue?',/published dengue forecasting paper/i],
- ['Research interest score',/16\.7/],
+ ['Research interest score',/17\.2/],
  ['Research analytics',/dated snapshots, not live indexing or metrics/i],
  ['Journal quartiles',/SJR Q1.*SJR Q2.*2025 SCImago SJR/i],
  ['APA citation for dengue-forecast',/APA citation \(as recorded in the portfolio\)/i],
