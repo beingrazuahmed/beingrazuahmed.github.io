@@ -3,7 +3,7 @@ window.PORTFOLIO_EXTRA = {
   impactMetrics: [
     { label: "Google Scholar citations", value: 2, source: "Google Scholar", date: "15 September 2026" },
     { label: "ResearchGate citations", value: 5, source: "ResearchGate", date: "15 September 2026" },
-    { label: "Research Interest Score", value: 16.7, source: "ResearchGate", date: "9 December 2026" },
+    { label: "Research Interest Score", value: 17.2, source: "ResearchGate", date: "10 December 2026" },
     { label: "h-index", value: 1, source: "Google Scholar / ResearchGate", date: "15 September 2026" },
     { label: "Usage", value: 1477, source: "Mendeley Data", date: "8 December 2026" },
     { label: "Views", value: 439, source: "Mendeley Data", date: "8 December 2026" },
@@ -22,6 +22,7 @@ window.PORTFOLIO_EXTRA = {
     ]
   },
   latestUpdates: [
+    {"date":"10 Dec 2026","type":"Research Impact","title":"Research Interest Score reaches 17.2","detail":"ResearchGate Research Interest Score: 17.2 points, recorded on 10 December 2026 from the portfolio owner’s update; this is not a citation count.","href":"research-impact-trends.html#research-interest","linkLabel":"View dated research impact observations"},
     {"date":"10 Dec 2026","type":"Scholarly Service","title":"63 completed peer reviews — BSPC and EAAI records expanded","detail":"63 completed invited manuscript reviews across five journals: PLOS ONE (25), Biomedical Signal Processing and Control (22), Engineering Applications of Artificial Intelligence (9), Array (6) and Data in Brief (1). The December Elsevier certificates confirm 22 BSPC and 9 EAAI reviews.","href":"experience.html#editorial-peer-review","linkLabel":"Explore peer-review service and certificates"},
     {"date":"10 Dec 2026","type":"Conference","title":"ICPS 2026: Heart disease oral presentation completed — Paper 238","detail":"The heart disease causal-consensus feature-selection study was presented at ICPS 2026. Md. Razu Ahmed is second author; presentation delivery is recorded for the research team. The published abstract, proceedings extract and deck remain available.","href":"conferences.html#icps-2026-submission-238","linkLabel":"View conference record and evidence"},
     {"date":"4 Dec 2026","type":"Scholarly Service","title":"59 completed peer reviews — BSPC reaches 20","detail":"The portfolio records 59 completed invited peer reviews across five journals: PLOS ONE (25), Biomedical Signal Processing and Control (20), Engineering Applications of Artificial Intelligence (8), Array (5) and Data in Brief (1). The linked Elsevier Certificate of Reviewing confirms the BSPC total of 20.","href":"experience.html#editorial-peer-review","linkLabel":"Explore peer-review service and certificates","archiveOnly":true,"sourceRevision":"c85d1c3a9e18c4026820a4eecdf98115c490b0fa"},

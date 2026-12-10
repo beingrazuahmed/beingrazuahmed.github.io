@@ -11,7 +11,7 @@ const cases=[
  ['/search dengue',/Relevant public records/i],
  ['Which papers used SHAP?',/does not verify/i],
  ['Who collaborated on dengue?',/published dengue forecasting paper/i],
- ['Research interest score',/16\.7/],
+ ['Research interest score',/17\.2/],
  ['Research analytics',/dated snapshots, not live indexing or metrics/i],
  ['Journal quartiles',/SJR Q1.*SJR Q2.*2025 SCImago SJR/i],
  ['APA citation for dengue-forecast',/APA citation \(as recorded in the portfolio\)/i],
@@ -120,7 +120,8 @@ assert(!fs.readFileSync('ask-razu-ui.js','utf8').includes('function choose(query
     }));
     const snapshot=engine.snapshot(),analytics=core.answer('Research analytics');
     return {count:rows.length,checks,analytics:analytics.answer.includes(snapshot.published+' published journal articles')&&
-     analytics.answer.includes(snapshot.reviews+' completed invited peer reviews')};
+     analytics.answer.includes(snapshot.reviews+' completed invited peer reviews')&&
+     analytics.answer.includes('Research Interest Score: 17.2 (ResearchGate; recorded 10 December 2026)')};
    });
    assert.equal(citationAudit.count,6,'Five published articles and one public dataset');
    assert(citationAudit.analytics,'Analytics counts must agree with the canonical snapshot');
