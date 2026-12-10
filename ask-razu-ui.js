@@ -58,7 +58,7 @@
   let resumeFallbackFocus = false;
   window.MRA_ASK_APP = () => {
     const core = window.MRA_ASK_PUBLIC_CORE;
-    if (core?.version !== 1 || !core.readiness()) {
+    if (core?.version !== 1 || typeof core.answer !== 'function' || !core.readiness()) {
       const staticPage = document.getElementById('askLiteIntro')?.cloneNode(true);
       const status = staticPage?.querySelector('#askLiteStatus');
       if (status) status.textContent = 'Interactive questions are unavailable right now. You can still open these public records.';
@@ -67,204 +67,6 @@
     resumeFallbackFocus = !!document.activeElement?.closest('#askLiteIntro a');
     return markup;
   };
-
-  const items = [
-    { topics: ["media", "press", "media coverage", "scienmag", "bioengineer"], answer: 'The media centre documents one Scienmag news report, its syndicated appearance on Bioengineer.org, an automated monitoring entry and a publisher-affiliated Springer Medizin listing. These are not scholarly citations.', page: 'resources.html#research-media', label: 'Explore media and press records' },
-    { topics: ["open science", "reproducibility", "source code", "github", "zenodo", "open dataset", "data availability"], answer: 'The Open Science hub connects public FastICA and CKD research repositories, the dengue forecasting Zenodo analysis-code record, Mendeley Data V2 and the BazarBondhu AI demonstration. Each record distinguishes access conditions, documented limitations and publication status.', page: 'resources.html#open-science', label: 'Explore open science resources' },
-    { topics: ["research statement", "research philosophy", "research interests"], answer: 'The research statement describes statistics as the methodological foundation, with responsible AI, rigorous validation, interpretability, reproducibility and decision relevance as guiding priorities.', page: 'research.html#research-statement', label: 'Read the research statement' },
-    { topics: ["methods explorer", "methodology", "method families", "imputation", "fastica", "causal discovery"], answer: 'The Methods Explorer links documented statistical learning, deep learning, inference and data-quality methods to the corresponding research case and editorial status.', page: 'research.html#research-methods-explorer', label: 'Explore methods and evidence' },
-    { topics: ["leadership", "team leader", "course ambassador", "stat4change"], answer: 'Md. Razu Ahmed served as Team Leader of Team SocioNova, Course Ambassador for AI Navigator, CEO and Team Leader of Stat4Change, and Campus Ambassador at the International Agri-Art Festival 2020. Supporting records are linked from the leadership section.', page: 'profile.html#leadership-innovation', label: 'Explore leadership and innovation' },
-    { topics: ["bazarbondhu", "bazarbondhu ai", "socionova", "team socionova"], answer: 'BazarBondhu AI is the Team SocioNova capstone jointly developed by course partners Md. Razu Ahmed (Team Leader) and Muhammad Ziaul Haque during AI Navigator Autumn Cohort 2026 (AU26SA2). It is a working demonstration prototype for household budgeting and grocery planning.', page: 'projects.html#bazarbondhu-ai', label: 'Explore Team SocioNova capstone' },
-    { topics: ["ai navigator", "au26sa2", "cert 2026 2018"], answer: 'Md. Razu Ahmed successfully completed the AI Navigator Programme, Autumn Cohort 2026, by Send a Little Hope (Batch/Group AU26SA2; Certificate ID CERT-2026-2018), demonstrating AI literacy, responsible AI use and AI ethics in higher education.', page: 'gallery.html#ai-navigator-2026-certificate', label: 'View AI Navigator certificate' },
-    { topics: ["shap", "which studies used shap"], answer: 'The research toolkit documents SHAP as a tool for feature attribution. The current assistant index does not verify which individual studies used it. Check each study’s methods before citing SHAP use.', page: 'resources.html#research-toolkit', label: 'Open the research toolkit' },
-    { topics: ["first author", "first author papers", "show first author papers"], answer: 'First-author research is documented in the public publications list and individual project records. Please consult those pages for the current publication and review statuses.', page: 'publications.html', label: 'Explore publications and authorship' },
-    { topics: ["machine learning coursework", "what machine learning coursework did razu take"], answer: 'Relevant coursework includes Data Mining, Machine Learning, Deep Learning for Computer Vision, Programming with Python and R, Numerical Analysis and Simulation, and supporting statistics and mathematics courses.', page: 'academic.html#academic-curriculum', label: 'Explore the academic curriculum' },
-    { topics: ["dengue", "who collaborated on dengue", "who collaborated on dengue forecasting"], answer: 'The public portfolio documents dengue forecasting and preparedness research, including collaborations with Md. Ziaul Haque and additional co-authors. Individual studies and their statuses appear in the research record.', page: 'research.html', label: 'Explore dengue research' },
-    { topics: ["review", "peer review", "peer reviews"], answer: 'Peer-review activity is listed across journals including PLOS ONE, Biomedical Signal Processing and Control, Engineering Applications of Artificial Intelligence, Array and Data in Brief. See the recognition record for the latest verified totals.', page: 'recognition.html', label: 'Explore scholarly peer-review service' },
-    { topics: ["research"], answer: 'Research areas include applied statistics, interpretable machine learning, medical-image analysis, environmental forecasting and data-driven public-health research. Browse the research page for project-level details.', page: 'research.html', label: 'Explore research areas' },
-    { topics: ["publication", "publications"], answer: 'The public publications page separates published, accepted and under-review work. It includes full citations, available DOI links and public research outputs.', page: 'publications.html', label: 'Explore scholarly outputs' },
-    { topics: ["method", "methods"], answer: 'Methods documented in public projects include classification, feature selection, model explainability, bootstrap uncertainty analysis and numerical modelling. See the underlying studies for exact protocols.', page: 'research.html', label: 'Explore methods in research' },
-    { topics: ["experience"], answer: 'Research appointments, academic experience and other public professional roles are listed chronologically on the Experience page.', page: 'experience.html', label: 'Explore research experience' },
-    { topics: ["collaborator", "collaborators"], answer: 'Public collaborators and co-authors are credited in project and publication records. Browse the Network and Publications pages to explore those connections.', page: 'network.html', label: 'Explore research collaborations' },
-    { topics: ["metric", "metrics"], answer: 'Public research impact and scholarly-service figures are documented in the portfolio dashboard and recognition pages. Counts can change as records are updated.', page: 'dashboard.html', label: 'Explore research metrics' },
-    { topics: ["conference", "conferences"], answer: 'Conference contributions and presentations are documented in the Conferences section, with event details and available public materials.', page: 'conferences.html', label: 'Explore conference contributions' },
-    { topics: ["training"], answer: 'Public training, workshops and professional-development activities can be found in the Academic and Workshops sections.', page: 'workshops.html', label: 'Explore workshops and training' }
-  ];
-
-  const capability = id => window.MRA_ASK_CAPABILITIES?.byId['portfolio.' + id]?.status === 'active';
-
-  function localizedAnswer(matched) {
-    if (!matched) return null;
-    const outcome = route(matched.target,false);
-    if (!outcome.kind) return null;
-    const localized = matched.localized?.(outcome);
-    return localized ? {...outcome,answer:localized,label:'পাবলিক রেকর্ড দেখুন',lang:'bn'} : outcome;
-  }
-  function reformulate(query, request, language) {
-    const module = capability('query-reformulation') && window.MRA_ASK_REFORMULATION;
-    const proposal = module && module.propose(query,request);
-    if (!proposal) return null;
-    const known = language && language.match(proposal.candidate);
-    const outcome = known ? localizedAnswer(known) : route(proposal.candidate,false);
-    // A rewrite is never a reason to guess between candidates or override a denial.
-    return outcome && ['retrieved','curated'].includes(outcome.kind) ?
-      {...outcome,matchRule:proposal.id} : null;
-  }
-
-  function choose(query) {
-    const key = window.MRA_ASK_QUERY?.prepare(query).key || '';
-    if (query.trim().startsWith('/')) return route(query,false);
-    const language = capability('multilingual') && window.MRA_ASK_LANGUAGES;
-    const matched = localizedAnswer(language && language.match(key));
-    if (matched) return matched;
-    // Do not let an unrelated Bengali question fall back to an English keyword
-    // merely because it also contains a familiar acronym or name.
-    if (language?.usesBanglaScript(key)) {
-      const request = window.MRA_ASK_INTENTS?.classify(query);
-      const revised = reformulate(query,request,language);
-      if (revised) return revised;
-      return {
-        answer: 'এই প্রশ্নের সঙ্গে মেলে এমন কোনো পাবলিক পোর্টফোলিও রেকর্ড খুঁজে পাইনি। প্রকাশনা, পিয়ার রিভিউ বা নিচের উদাহরণ দিয়ে চেষ্টা করুন।',
-        page: 'projects.html#ask-razu-ai-project',
-        label: 'সহকারীর কাজের পরিধি দেখুন',
-        lang: 'bn'
-      };
-    }
-    return route(query,true);
-  }
-
-  const sourceLink = (title,href) => ({title,href});
-  const cited = (answer,sources) => sources?.length ?
-    {answer,sources,page:sources[0].href,label:'Open primary record',kind:'retrieved'} : null;
-  const legacyAnswer = query => {
-    // Only fixed, internal adapter keys reach the older shared engine.
-    const result = window.MRA_INTELLIGENCE?.answer(query);
-    return result && cited(result.answer,result.sources);
-  };
-  const supportedCommands = 'Try /count datasets, /cite bibtex, or /search dengue.';
-  function scope(reason) {
-    const messages = {
-      'unsupported-action':'I couldn’t find a matching public portfolio record for that request. Ask Razu is read-only and cannot change records, send messages, or run commands.',
-      'private-request':'I couldn’t find a matching public portfolio record for that request. Ask Razu cannot access private files, workspaces, or credentials.',
-      ambiguous:'That question asks for more than one count. Pick one type of record, such as publications, reviews, or datasets.',
-      'invalid-command':'That read-only command or its arguments aren’t supported. ' + supportedCommands,
-      'no-match':'I couldn’t find a matching public portfolio record. Try research, publications, methods, coursework, peer-review service, conferences or one of the suggested questions. Open-ended questions may not have a matching answer.'
-    };
-    return {answer:messages[reason] || messages['no-match'],
-      page:'projects.html#ask-razu-ai-project', label:'Review the project scope'};
-  }
-
-  function readCount(subject) {
-    const snapshot = window.MRA_INTELLIGENCE?.snapshot();
-    if (!snapshot) return null;
-    if (subject === 'datasets') return cited(
-      `${snapshot.datasets} public dataset${snapshot.datasets===1?'':'s'} listed in the portfolio. This count excludes journal articles and software deposits.`,
-      [sourceLink('Public dataset records','publications.html#published-dataset')]);
-    if (subject === 'presentations') return cited(
-      `${snapshot.presentations} presentation${snapshot.presentations===1?'':'s'} delivered by Md. Razu Ahmed, with ${snapshot.contributions+snapshot.acceptedConferenceAbstracts} documented conference contributions (${snapshot.contributions} prior and ${snapshot.acceptedConferenceAbstracts} accepted oral abstracts). Accepted abstracts do not increase the delivered count.`,
-      [sourceLink('Conference record','conferences.html')]);
-    const adapters = {publications:'publications',reviews:'how many peer reviews',
-      conferences:'conferences',certificates:'certificates'};
-    return Object.hasOwn(adapters,subject) ? legacyAnswer(adapters[subject]) : null;
-  }
-
-  function readTopic(id) {
-    if (id==='shap-studies') {
-      const item = items.find(entry=>entry.topics.includes('which studies used shap'));
-      return item && {...item,kind:'curated'};
-    }
-    if (id==='dengue-authors') {
-      const published = window.MRA_V2?.outputs?.find(record => record.id === 'dengue-forecast' && record.bucket === 'published');
-      const authors = (published?.publicationAuthors || published?.authors || [])
-        .map(author => typeof author === 'string' ? author : author?.name).filter(Boolean);
-      return authors.length ? {
-        answer: 'The published dengue forecasting paper lists these authors: ' + authors.join('; ') + '. This is the author list for that paper, not a list for every dengue project.',
-        page: 'publications.html#output-dengue-forecast',
-        label: 'Open the published dengue forecasting record',
-        authors,
-        kind: 'curated'
-      } : null;
-    }
-    const adapters = {'first-author':'show first author papers','annual-report':'annual report',
-      'scholarly-service':'scholarly service intelligence',collaboration:'collaboration network'};
-    return Object.hasOwn(adapters,id) ? legacyAnswer(adapters[id]) : null;
-  }
-
-  let entityData, entityIndex;
-  const entityTools = () => capability('entity-resolution') && window.MRA_ASK_ENTITIES;
-  function resolveEntity(request, explicit) {
-    const tools = entityTools(), data = window.MRA_V2;
-    if (!tools || !data) return explicit ? scope('no-match') : null;
-    if (entityData !== data) {
-      entityIndex = tools.build(data);
-      entityData = data;
-    }
-    const result = tools.resolve(entityIndex,request);
-    if (result.state==='unmatched') {
-      if (!explicit) return null;
-      return {...scope('no-match'),answer:'I couldn’t resolve that to a public portfolio record. Try an exact name, journal abbreviation, full title, or identifier.'};
-    }
-    const labels = {person:'Profile',journal:'Journal',article:'Published article',dataset:'Dataset'};
-    if (result.state==='ambiguous') {
-      const firstKind = result.records[0].kind;
-      const mixed = new Set(result.records.map(row=>row.kind)).size>1;
-      const destination = !mixed && firstKind==='person' ? 'network.html' : 'publications.html';
-      const sources = result.records.map(row=>sourceLink(labels[row.kind]+': '+row.title+(row.version?' (v'+row.version+')':''),row.href));
-      return {answer:'More than one public record matches. I won’t assume which one you mean. Choose a source below or give the record type or identifier.',
-        sources,page:destination,label:'Browse public records',kind:'ambiguous'};
-    }
-    const row = result.records[0];
-    let response;
-    if (row.kind==='journal') {
-      const count = row.reviewCount;
-      response = count===null ? row.title+' is listed as a publication venue. No journal-specific peer-review total is documented for it.' :
-        row.title+': '+count+' completed invited peer review'+(count===1?'':'s')+' recorded in the public portfolio.';
-    } else if (row.kind==='person') {
-      response = row.title+' has a public profile in the portfolio. Open the profile to see the documented information.';
-    } else {
-      response = labels[row.kind]+': '+row.title+(row.version?' (version '+row.version+')':'')+
-        (row.venue?' · '+row.venue:'')+(row.doi?' · DOI: '+row.doi.replace(/^https:\/\/doi\.org\//i,''):'')+'.';
-    }
-    return cited(response,[sourceLink(labels[row.kind]+': '+row.title,row.href)]);
-  }
-
-  function route(query, allowReformulation) {
-    const router = capability('intent-routing') && window.MRA_ASK_INTENTS;
-    const request = router && router.classify(query);
-    if (!router || !router.valid(request)) return scope('no-match');
-    if (request.type === 'guidance') {
-      const revised = allowReformulation && reformulate(query,request,window.MRA_ASK_LANGUAGES);
-      return revised || scope(request.reason);
-    }
-    if (request.type === 'entity') return resolveEntity(request,true);
-    if (request.type === 'count' && capability('public-keyword')) return readCount(request.subject) || scope('no-match');
-    if (request.type === 'citation' && capability('public-keyword')) {
-      const answer = legacyAnswer('citation export');
-      if (!answer) return scope('no-match');
-      const names = {apa:'APA',ieee:'IEEE',bibtex:'BibTeX',ris:'RIS'};
-      return request.format==='all' ? answer :
-        {...answer,answer:'For '+names[request.format]+', open the export centre and choose the format there. '+answer.answer};
-    }
-    if (request.type === 'topic' && capability('curated-topic')) return readTopic(request.id) || scope('no-match');
-    if (request.type === 'lookup') {
-      const tools = request.curated && entityTools();
-      if (tools) {
-        const hit = resolveEntity(tools.request('any','record',query),false);
-        if (hit) return hit;
-      }
-      const revised = allowReformulation && reformulate(query,request,window.MRA_ASK_LANGUAGES);
-      if (revised) return revised;
-      // Untyped text can search public extracts, but cannot trigger the old
-      // engine's embedded metric/citation rules as a substring side effect.
-      const hits = capability('public-keyword') && window.MRA_INTELLIGENCE?.rank(request.key,{limit:3});
-      if (hits?.length && hits[0].score>=3) return cited(
-        'Relevant public records (not a generated interpretation): '+hits.map(r=>r.title+(r.status?' ['+r.status+']':'')+': '+r.summary.slice(0,260)).join('\n\n'),
-        hits.map(r=>sourceLink(r.title,r.href)));
-      const item = request.curated && capability('curated-topic') && items.find(entry => entry.topics.includes(request.key));
-      if (item) return {...item,kind:'curated'};
-    }
-    return scope('no-match');
-  }
 
   window.MRA_ASK_ACTIVATE = () => {
     const form = document.getElementById('askForm');
@@ -283,7 +85,7 @@
     const mark = picked => choices.forEach(entry => entry.classList.toggle('is-picked', entry === picked));
     const reply = (value, focus = false) => {
       const q = typeof value === 'string' ? value : '';
-      const outcome = choose(q);
+      const outcome = window.MRA_ASK_PUBLIC_CORE.answer(q);
       // Only a suggested/public prompt replaces the input; never write its
       // normalized match key back into what the visitor typed.
       if (input.value !== q) input.value = q;
