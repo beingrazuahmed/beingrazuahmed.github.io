@@ -16,7 +16,7 @@ const pages=[
   await fs.promises.mkdir('quality-artifacts/phase23-4-preview',{recursive:true});
   for(const [width,height] of [[390,844],[1440,900]]){
    const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce',colorScheme:width===390?'dark':'light'});
-   const p=await ctx.newPage(),requests=[],errors=[];
+   const p=await ctx.newPage(),requests=[],errors=[],sourceLinks=new Set();
    await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
    p.on('request',r=>requests.push(r.url()));p.on('pageerror',e=>errors.push(e.message));
    for(const [route,id,label,expected] of pages){
@@ -39,7 +39,7 @@ const pages=[
     assert.equal(await frame.locator('#askAnswerPanel').getAttribute('data-context-id'),id);
     const links=await frame.locator('#askRetrievedSources a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
     assert(links.length>=3);
-    for(const link of links){assert.match(link,/^[a-z0-9-]+\.html(?:#[a-z0-9-]+)?$/);assert(fs.existsSync(link.split('#')[0]),link);}
+    for(const link of links){assert.match(link,/^[a-z0-9-]+\.html(?:#[a-z0-9-]+)?$/);assert(fs.existsSync(link.split('#')[0]),link);sourceLinks.add(link);}
     if(id==='conferences')assert(links.includes('conferences.html#icps-2026-submission-238')&&links.includes('conferences.html#icps-2026-submission-454'));
     if(id==='dashboard')assert.match(await frame.locator('#askAnswer').textContent(),/Research Interest Score: 16\.7/);
     const result=await child.evaluate(id=>{
@@ -69,13 +69,24 @@ const pages=[
     assert.equal(p.url(),parentUrl);
     await p.locator('#floatingAskClose').click();
     await p.locator('#floatingAskPanel').waitFor({state:'hidden'});
+    // Native dialog close dispatches its cleanup event asynchronously. Verify
+    // the completed teardown and restored focus rather than the intermediate frame.
+    await p.waitForFunction(()=>!document.querySelector('#floatingAskPanel iframe')&&document.activeElement?.id==='floatingAskLaunch');
     assert.equal(await p.locator('#floatingAskPanel iframe').count(),0);
+    assert.equal(await p.locator('#floatingAskLaunch').getAttribute('aria-expanded'),'false');
    }
    await p.goto(base+'ask-razu.html');
    await p.waitForFunction(()=>document.querySelector('#askForm')?.dataset.ready==='true');
    assert.equal(await p.locator('#askPageContext').isVisible(),false);
    await p.locator('#askInput').fill('Explore this page');await p.locator('#askInput').press('Enter');
    assert.match(await p.locator('#askAnswer').textContent(),/No portfolio page context/);
+   // Independently visit every suggested source and validate its actual anchor.
+   for(const link of sourceLinks){
+    const response=await p.goto(base+link);
+    assert(response?.ok(),'Source not reachable: '+link);
+    const fragment=link.split('#')[1];
+    if(fragment)await p.waitForFunction(id=>!!document.getElementById(id),fragment,{timeout:12000});
+   }
    assert.deepEqual(errors,[]);
    await ctx.close();
    console.log('PASS '+width+'px: five route contexts, explicit selection, public sources, privacy, no context leakage, fallback and ordinary query parity');

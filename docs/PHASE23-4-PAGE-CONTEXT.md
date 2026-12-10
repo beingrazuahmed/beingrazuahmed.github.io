@@ -24,3 +24,18 @@ rendered source/label checks, no query network/storage change, no forwarding
 parent query/fragment, invalid-context rejection, scope denial, ordinary-query
 parity, existing embedded experience and reviewed visual previews. Require
 exact candidate and production verification before completion.
+
+## Validation correction — 10 December 2026
+
+Initial context test 48471988140 reached dialog teardown on the first route,
+but checked iframe removal before the asynchronous native close event ran.
+The corrected test explicitly waits for completed iframe removal and restored
+launcher focus, then checks aria-expanded. It also independently visits each
+suggested source and verifies any fragment exists in the rendered page.
+No runtime, privacy policy or performance threshold changed.
+
+The first standalone reproducibility check 48472013055 failed on the stale
+preservation manifest. Candidate preparation 48471988039 regenerated the
+manifest as the only generated change in e5d3ecb03d9a13b20987941db2fd6813958a1732, and its exact-revision browser
+and Lighthouse jobs both passed. The test correction is based on that fully
+generated candidate so independent release reproducibility can run again.
