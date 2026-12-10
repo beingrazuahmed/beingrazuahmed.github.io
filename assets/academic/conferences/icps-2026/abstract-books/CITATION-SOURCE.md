@@ -1,0 +1,3 @@
+# ICPS 2026 conference abstracts
+
+Source: owner-supplied ICPS_2026_Abstract_Book_FULL_Verified.pdf, 730 pages. Publication information: p. 2; publisher: School of Physical Sciences, Shahjalal University of Science and Technology. Conference dates: 10–12 December 2026. Paper 238: p. 522; Paper 454: p. 527. Both entries appear in Statistics / Invited Presentations. Original oral-acceptance records remain separate, and presentation delivery has not been verified. No DOI, ISBN or public PDF URL was established from the supplied source. The full book is not redistributed. Bibliographic downloads describe abstracts, not journal articles, and do not extend the approved Ask Razu source corpus.

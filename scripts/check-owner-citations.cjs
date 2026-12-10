@@ -105,6 +105,25 @@ async function main(){
   const dataContext={window:{}};
   vm.runInNewContext(text('data.js'),dataContext,{filename:'data.js'});
   const pubs=dataContext.window.PORTFOLIO_DATA.publications;
+  // The supplied ICPS abstract book is evidence of publication, not delivery.
+  for(const [id,page] of [['238',522],['454',527]]){
+    const papers=dataContext.window.PORTFOLIO_DATA.upcomingConferenceSubmissions.filter(p=>p.paperId===id);
+    assert.equal(papers.length,1);
+    const p=papers[0];
+    assert.equal(p.abstractBookPage,page);
+    assert.equal(p.abstractPublicationStatus,'Published conference abstract');
+    assert.equal(p.abstractBookCategory,'Statistics / Invited Presentations');
+    assert.equal(p.decisionStatus,'Accepted for Oral Presentation');
+    for(const field of ['citation','citationIEEE','citationHarvard','citationVancouver','citationMLA']){
+      assert(p[field].includes('p. '+page),id+' citation page missing: '+field);
+      assert(!/accepted conference presentation|accepted for oral presentation/i.test(p[field]));
+    }
+    assert(text(p.citationBibHref).includes('pages = {'+page+'}'));
+    assert(text(p.citationRisHref).includes('SP  - '+page));
+    assert(text(p.citationBibHref).includes('Ahmed, Md. Razu'));
+    assert(text(p.citationRisHref).includes('AU  - Ahmed, Md. Razu'));
+  }
+
   const heartManuscript=(dataContext.window.PORTFOLIO_DATA.manuscripts||[]).find(m=>m.id==='bs-ccfs-heart-disease');
   assert(heartManuscript,'Heart disease manuscript must be present in the main publications data');
   assert.equal(heartManuscript.status,'Editor Invited','Current PLOS ONE status badge must not remain Submitted');
