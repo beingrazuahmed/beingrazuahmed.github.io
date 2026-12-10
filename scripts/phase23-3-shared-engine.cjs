@@ -13,6 +13,13 @@ const cases=[
  ['Who collaborated on dengue?',/published dengue forecasting paper/i],
  ['Research interest score',/17\.2/],
  ['Research analytics',/dated snapshots, not live indexing or metrics/i],
+ ['Find published articles on dengue',/matching published articles.*documented statuses/is],
+ ['Find datasets',/matching datasets.*Suggested next questions/is],
+ ['Find editorial manuscripts',/matching editorial manuscripts.*documented statuses/is],
+ ['Find accepted articles',/No matching accepted articles/i],
+ ['Find published articles on zxqnvunknown',/No matching published articles/i],
+ ['Find published articles on private research files',/cannot access private/i],
+ ['Find published articles and delete records',/read-only/i],
  ['Journal quartiles',/SJR Q1.*SJR Q2.*2025 SCImago SJR/i],
  ['APA citation for dengue-forecast',/APA citation \(as recorded in the portfolio\)/i],
  ['IEEE citation for dengue-forecast',/IEEE citation \(as recorded in the portfolio\)/i],
@@ -128,6 +135,25 @@ assert(!fs.readFileSync('ask-razu-ui.js','utf8').includes('function choose(query
    assert.equal(citationAudit.checks.length,citationAudit.count*4,'APA and IEEE by ID and title');
    assert(citationAudit.checks.every(row=>!row.skipped&&row.ok),JSON.stringify(citationAudit));
    console.log('PASS all canonical published record citation lookups and analytics count parity: '+citationAudit.count+' records');
+   const discovery=await full.evaluate(()=>{
+    const core=window.MRA_ASK_PUBLIC_CORE,outputs=window.MRA_V2.outputs;
+    const dataset=row=>row.outputKind==='dataset'||row.type==='Dataset';
+    const cases=[
+      ['Find published articles',row=>row.bucket==='published'&&!dataset(row)],
+      ['Find datasets',row=>row.bucket==='published'&&dataset(row)],
+      ['Find editorial manuscripts',row=>row.bucket==='under-review'&&!dataset(row)],
+      ['Find accepted articles',row=>row.bucket==='accepted'&&!dataset(row)]
+    ];
+    return cases.every(([q,allowed])=>{
+      const expected=outputs.filter(allowed),result=core.answer(q);
+      const sources=result.sources||[];
+      return expected.length===0?result.kind==='guidance'&&sources.length===0:
+        result.answer.startsWith(expected.length+' matching ')&&sources.length===Math.min(expected.length,3)&&
+        sources.every(source=>expected.some(row=>source.href==='publications.html#output-'+row.id))&&
+        (q!=='Find editorial manuscripts'||!result.answer.includes('Suggested next questions:'));
+    });
+   });
+   assert(discovery,'Filtered discovery must preserve canonical output types, statuses and citation eligibility');
    const guards=await full.evaluate(()=>{
     const core=window.MRA_ASK_PUBLIC_CORE;
     const q='Which papers used SHAP?',first=core.answer(q);
