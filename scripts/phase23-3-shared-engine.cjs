@@ -17,6 +17,9 @@ const cases=[
  ['APA citation for dengue-forecast',/APA citation \(as recorded in the portfolio\)/i],
  ['IEEE citation for dengue-forecast',/IEEE citation \(as recorded in the portfolio\)/i],
  ['APA citation for unknown-public-record',/No exact published article or dataset citation matches/i],
+ ['APA citation for PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations',/Multiple published records share this title/i],
+ ['IEEE citation for dib',/IEEE citation \(as recorded in the portfolio\)/i],
+ ['IEEE citation for pust-cafeteria-dataset',/IEEE citation \(as recorded in the portfolio\)/i],
  ['APA citation for private research files',/cannot access private/i],
  ['What’s the peer-review tally?',/completed invited reviews/i],
  ['রাজু কতটি পিয়ার রিভিউ করেছেন?',/পিয়ার রিভিউ/i],
@@ -102,6 +105,14 @@ assert(!fs.readFileSync('ask-razu-ui.js','utf8').includes('function choose(query
       const q=format+' citation for '+key;
       if(q.length>window.MRA_ASK_QUERY.maxInputUnits)return {id:row.id,format,skipped:true};
       const result=core.answer(q);
+      const normalize=value=>window.MRA_ASK_QUERY.prepare(value).key;
+      const matches=rows.filter(other=>[other.id,other.title].some(value=>normalize(value)===normalize(key)));
+      const expected=matches.map(other=>'publications.html#output-'+other.id).sort();
+      if(matches.length>1)return {id:row.id,format,ok:result.kind==='ambiguous'&&
+       result.page==='publications.html#citation-export'&&
+       JSON.stringify((result.sources||[]).map(s=>s.href).sort())===JSON.stringify(expected)&&
+       matches.every(other=>result.answer.includes(format+' citation for '+other.id))&&
+       !result.answer.includes(canonical)};
       return {id:row.id,format,ok:!!canonical&&result.answer.endsWith(canonical)&&
        result.page==='publications.html#output-'+row.id&&
        result.sources?.some(s=>s.href==='publications.html#citation-export')};
