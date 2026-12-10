@@ -204,6 +204,41 @@
     return cited(response,[sourceLink(labels[row.kind]+': '+row.title,row.href)]);
   }
 
+  // Explicit public analytics and exact citation lookup; no new source or inference.
+  function researchAnalytics() {
+    const snapshot=window.MRA_INTELLIGENCE.snapshot();
+    const metric=(window.MRA_V2.impactMetrics||[]).find(row=>row.label==='Research Interest Score'&&row.source==='ResearchGate');
+    const score=metric&&metric.value!=null&&metric.date?
+      ' Research Interest Score: '+metric.value+' (ResearchGate; recorded '+metric.date+').':'';
+    return cited(snapshot.published+' published journal articles; '+snapshot.datasets+
+      ' public dataset(s); '+snapshot.reviews+' completed invited peer reviews across '+snapshot.journals+
+      ' journals; '+snapshot.presentations+' documented delivered presentations.'+score+
+      ' These are portfolio records and dated snapshots, not live indexing or metrics.',
+      [sourceLink('Research dashboard','dashboard-live.html'),
+       sourceLink('Published articles','publications.html#published-articles'),
+       sourceLink('Scholarly service','experience.html#editorial-peer-review'),
+       sourceLink('Conference record','conferences.html')]);
+  }
+
+  function exactCitation(query) {
+    const match=/^(apa|ieee) citation for (.+)$/.exec(query);
+    if(!match)return null;
+    const engine=window.MRA_INTELLIGENCE;
+    const format=match[1]==='apa'?'APA':'IEEE';
+    const normalize=value=>window.MRA_ASK_QUERY.prepare(value).key;
+    const rows=typeof engine.citations==='function'&&typeof engine.citation==='function'?
+      engine.citations().filter(row=>[row.id,row.title].some(value=>typeof value==='string'&&normalize(value)===match[2])):[];
+    if(rows.length!==1)return {
+      answer:rows.length?'Multiple published records match. Use the exact record ID.':'No exact published article or dataset citation matches. Use its exact public title or record ID (for example, APA citation for dengue-forecast).',
+      page:'publications.html#citation-export',label:'Browse citation export centre',kind:rows.length?'ambiguous':'guidance'
+    };
+    const row=rows[0],reference=engine.citation(row,format);
+    if(typeof reference!=='string'||!reference.trim())return scope('no-match');
+    return cited(format+' citation (as recorded in the portfolio):\n'+reference,
+      [sourceLink(row.title,'publications.html#output-'+row.id),
+       sourceLink('Citation export centre','publications.html#citation-export')]);
+  }
+
   function route(query, allowReformulation) {
     const router = capability('intent-routing') && window.MRA_ASK_INTENTS;
     const request = router && router.classify(query);
@@ -211,6 +246,15 @@
     if (request.type === 'guidance') {
       const revised = allowReformulation && reformulate(query,request,window.MRA_ASK_LANGUAGES);
       return revised || scope(request.reason);
+    }
+    // Only complete, normalized, non-command phrases reach these adapters.
+    if(!query.trim().startsWith('/')&&capability('public-keyword')){
+      const key=window.MRA_ASK_QUERY.prepare(query).key;
+      if(key==='research analytics')return researchAnalytics();
+      if(['journal analytics','journal quartiles','publication intelligence'].includes(key))
+        return legacyAnswer('journal analytics')||scope('no-match');
+      const reference=exactCitation(key);
+      if(reference)return reference;
     }
     if (request.type === 'entity') return resolveEntity(request,true);
     if (request.type === 'count' && capability('public-keyword')) return readCount(request.subject) || scope('no-match');
