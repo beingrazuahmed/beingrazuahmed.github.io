@@ -570,10 +570,10 @@ async function main(){
     assert(record.textContent.includes(id==='238'?'oral presentation completed on 10 December 2026':'delivery not verified'));
     const panel=record.querySelector('details.conference-list-citation');
     assert(panel,'Missing citation disclosure '+id);
-    assert.deepEqual([...panel.querySelectorAll('.citation-style-label')].map(e=>e.textContent.trim()),['APA','IEEE','Harvard','Vancouver','MLA']);
+    assert.deepEqual([...panel.querySelectorAll('.citation-style-label')].map(e=>e.textContent.trim()),['APA','IEEE']);
     const links=[...panel.querySelectorAll('a[download]')].map(e=>e.getAttribute('href'));
     const p=dataContext.window.PORTFOLIO_DATA.upcomingConferenceSubmissions.find(x=>x.paperId===id);
-    assert.deepEqual(links,[p.citationBibHref,p.citationRisHref]);
+    assert.deepEqual(links,[],'Only APA and IEEE shown; preserve archived citation files separately');
     const pageLinks=[...record.querySelectorAll('a[href]')].filter(a=>a.getAttribute('href')===p.abstractBookHref+'#page='+page);
     assert.equal(pageLinks.length,0,'No redundant page-specific abstract link when proceedings exists for '+id);
     const proceedingsLinks=[...record.querySelectorAll('a[href]')].filter(a=>a.getAttribute('href')===p.proceedingsHref);
@@ -581,13 +581,13 @@ async function main(){
     assert.equal(proceedingsLinks[0].getAttribute('target'),'_blank');
     assert(proceedingsLinks[0].textContent.includes('Proceedings (PDF)'));
     assert(!record.textContent.includes('Read published abstract'),'Proceedings replaces redundant abstract action for '+id);
-    for(const link of links)assert(fs.existsSync(link),'Missing downloadable citation '+link);
+    for(const link of [p.citationBibHref,p.citationRisHref])assert(fs.existsSync(link),'Missing preserved citation archive '+link);
     assert(record.querySelector('.icps-deck-preview'),'Existing presentation deck must be retained');
   }
   assert.equal(conferenceDoc.querySelectorAll('#icps-2026-submission-238').length,1);
   assert.equal([...conferenceDoc.querySelectorAll('a[href]')].filter(a=>a.getAttribute('href')==="assets/academic/conferences/icps-2026/abstract-books/ICPS_2026_Abstract_Book_FULL_Verified.pdf").length,1,'One full abstract book link per event');
   conferenceDom.window.close();
-  console.log('PASS: ICPS abstract publication labels, five rendered citation styles, four local downloads, stable anchors and preserved decks');
+  console.log('PASS: ICPS abstract publication labels, two rendered citation styles, preserved citation archive, stable anchors and preserved decks');
   // Exercise the actual Network directory markup instead of an obsolete empty section.
   const networkSource=text('v2-app.js');
   const fixtureSource=networkSource.replace(/  render\(\);\s*\}\)\(\);\s*$/,'  window.__networkMarkup=network();\n})();');
