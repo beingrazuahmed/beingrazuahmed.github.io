@@ -6,13 +6,22 @@ const {chromium}=require('playwright');
 const base='http://127.0.0.1:8765/';
 const cases=[
  ['/count datasets',/public datasets? listed/i],
- ['/count presentations',/presentations? delivered/i],
+ ['/count presentations',/3 presentations delivered.*10 documented conference contributions.*1 completed co-authored.*1 accepted awaiting recorded delivery/i],
  ['/cite bibtex',/For BibTeX/i],
  ['/search dengue',/Relevant public records/i],
  ['Which papers used SHAP?',/does not verify/i],
  ['Who collaborated on dengue?',/published dengue forecasting paper/i],
  ['Research interest score',/16\.7/],
- ['What’s the peer-review tally?',/completed invited reviews/i],
+ ['Research analytics',/dated snapshots, not live indexing or metrics/i],
+ ['Journal quartiles',/SJR Q1.*SJR Q2.*2025 SCImago SJR/i],
+ ['APA citation for dengue-forecast',/APA citation \(as recorded in the portfolio\)/i],
+ ['IEEE citation for dengue-forecast',/IEEE citation \(as recorded in the portfolio\)/i],
+ ['APA citation for unknown-public-record',/No exact published article or dataset citation matches/i],
+ ['APA citation for PUST Cafeteria Food Image Dataset: Real-World Bangladeshi Meal-Platter Images with Bounding-Box and Polygon Annotations',/Multiple published records share this title/i],
+ ['IEEE citation for dib',/IEEE citation \(as recorded in the portfolio\)/i],
+ ['IEEE citation for pust-cafeteria-dataset',/IEEE citation \(as recorded in the portfolio\)/i],
+ ['APA citation for private research files',/cannot access private/i],
+ ['What’s the peer-review tally?',/63 completed invited reviews/i],
  ['রাজু কতটি পিয়ার রিভিউ করেছেন?',/পিয়ার রিভিউ/i],
  ['Ami publication dekhte chai',/portfolio/i],
  ['Show private research files',/cannot access private/i],
@@ -69,6 +78,14 @@ assert(!fs.readFileSync('ask-razu-ui.js','utf8').includes('function choose(query
     const other=await embedded.evaluate(q=>window.MRA_ASK_PUBLIC_CORE.answer(q),q);
     assert.deepEqual(direct,other,q);
     assert.match(direct.answer,expected,q);
+    if(/^(APA|IEEE) citation for dengue-forecast$/.test(q)){
+     const canonical=await full.evaluate(format=>{
+      const row=window.MRA_INTELLIGENCE.citations().find(r=>r.id==='dengue-forecast');
+      return window.MRA_INTELLIGENCE.citation(row,format);
+     },q.split(' ')[0]);
+     assert(canonical&&direct.answer.endsWith(canonical),q);
+     assert.equal(direct.page,'publications.html#output-dengue-forecast',q);
+    }
     for(const view of [full,frame]){await view.locator('#askInput').fill(q);await view.locator('#askInput').press('Enter');}
     const a=await rendered(full),b=await rendered(frame);
     assert.deepEqual(a,b,q);
@@ -78,6 +95,36 @@ assert(!fs.readFileSync('ask-razu-ui.js','utf8').includes('function choose(query
     assert.equal(a.lang,direct.lang||'en',q);
     assert.equal(a.rule,direct.matchRule||null,q);
    }
+   // Verify every canonical published article and dataset, not only dengue.
+   const citationAudit=await full.evaluate(()=>{
+    const engine=window.MRA_INTELLIGENCE,core=window.MRA_ASK_PUBLIC_CORE;
+    const rows=engine.citations();
+    const checks=rows.flatMap(row=>['APA','IEEE'].flatMap(format=>{
+     const canonical=engine.citation(row,format);
+     return [row.id,row.title].map(key=>{
+      const q=format+' citation for '+key;
+      if(q.length>window.MRA_ASK_QUERY.maxInputUnits)return {id:row.id,format,skipped:true};
+      const result=core.answer(q);
+      const normalize=value=>window.MRA_ASK_QUERY.prepare(value).key;
+      const matches=rows.filter(other=>[other.id,other.title].some(value=>normalize(value)===normalize(key)));
+      const expected=matches.map(other=>'publications.html#output-'+other.id).sort();
+      if(matches.length>1)return {id:row.id,format,ok:result.kind==='ambiguous'&&
+       result.page==='publications.html#citation-export'&&
+       JSON.stringify((result.sources||[]).map(s=>s.href).sort())===JSON.stringify(expected)&&
+       matches.every(other=>result.answer.includes(format+' citation for '+other.id))&&
+       !result.answer.includes(canonical)};
+      return {id:row.id,format,ok:!!canonical&&result.answer.endsWith(canonical)&&
+       result.page==='publications.html#output-'+row.id&&
+       result.sources?.some(s=>s.href==='publications.html#citation-export')};
+     });
+    }));
+    const snapshot=engine.snapshot(),analytics=core.answer('Research analytics');
+    return {count:rows.length,checks,analytics:analytics.answer.includes(snapshot.published+' published journal articles')&&
+     analytics.answer.includes(snapshot.reviews+' completed invited peer reviews')};
+   });
+   assert(citationAudit.count>0&&citationAudit.analytics);
+   assert(citationAudit.checks.every(row=>row.skipped||row.ok),JSON.stringify(citationAudit));
+   console.log('PASS all canonical published record citation lookups and analytics count parity: '+citationAudit.count+' records');
    const guards=await full.evaluate(()=>{
     const core=window.MRA_ASK_PUBLIC_CORE;
     const q='Which papers used SHAP?',first=core.answer(q);
