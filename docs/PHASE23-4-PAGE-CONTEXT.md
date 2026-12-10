@@ -39,3 +39,15 @@ preservation manifest. Candidate preparation 48471988039 regenerated the
 manifest as the only generated change in e5d3ecb03d9a13b20987941db2fd6813958a1732, and its exact-revision browser
 and Lighthouse jobs both passed. The test correction is based on that fully
 generated candidate so independent release reproducibility can run again.
+
+### Source-link navigation correction
+
+Run 48490484294 reached the independent source checks after passing all five
+mobile context/teardown/privacy cases. The first two links to distinct anchors
+on publications.html were consecutive; the second returned null from
+Playwright goto because it was a same-document fragment navigation, not a
+failed HTTP request. Verify every link in a fresh page, requiring an actual
+successful HTTP response, exact destination URL and any rendered fragment;
+close each page afterwards. No source, runtime or test threshold is changed.
+The three standalone reproducibility, academic and boundary checks all passed
+on 2d8a029c33e3df86390c25771f4f8ce629265748.

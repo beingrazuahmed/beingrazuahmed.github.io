@@ -82,10 +82,19 @@ const pages=[
    assert.match(await p.locator('#askAnswer').textContent(),/No portfolio page context/);
    // Independently visit every suggested source and validate its actual anchor.
    for(const link of sourceLinks){
-    const response=await p.goto(base+link);
-    assert(response?.ok(),'Source not reachable: '+link);
-    const fragment=link.split('#')[1];
-    if(fragment)await p.waitForFunction(id=>!!document.getElementById(id),fragment,{timeout:12000});
+    // A hash-only navigation in an existing document returns null from goto.
+    // Start each check from a new page so HTTP success and fragment existence
+    // are independently required even for multiple anchors on the same route.
+    const sourcePage=await ctx.newPage();
+    sourcePage.on('pageerror',e=>errors.push(e.message));
+    try{
+      const response=await sourcePage.goto(base+link);
+      assert(response?.ok(),'Source not reachable: '+link);
+      const fragment=link.split('#')[1];
+      if(fragment)await sourcePage.waitForFunction(id=>!!document.getElementById(id),fragment,{timeout:12000});
+      assert.equal(sourcePage.url(),base+link,'Unexpected source redirect: '+link);
+      console.log('PASS source HTTP and rendered anchor: '+link);
+    }finally{await sourcePage.close();}
    }
    assert.deepEqual(errors,[]);
    await ctx.close();
