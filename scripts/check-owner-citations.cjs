@@ -575,13 +575,12 @@ async function main(){
     const p=dataContext.window.PORTFOLIO_DATA.upcomingConferenceSubmissions.find(x=>x.paperId===id);
     assert.deepEqual(links,[p.citationBibHref,p.citationRisHref]);
     const pageLinks=[...record.querySelectorAll('a[href]')].filter(a=>a.getAttribute('href')===p.abstractBookHref+'#page='+page);
-    assert.equal(pageLinks.length,1,'One page-specific source link for '+id);
+    assert.equal(pageLinks.length,0,'No redundant page-specific abstract link when proceedings exists for '+id);
     const proceedingsLinks=[...record.querySelectorAll('a[href]')].filter(a=>a.getAttribute('href')===p.proceedingsHref);
     assert.equal(proceedingsLinks.length,1,'One proceedings link for '+id);
     assert.equal(proceedingsLinks[0].getAttribute('target'),'_blank');
     assert(proceedingsLinks[0].textContent.includes('Proceedings (PDF)'));
-    assert.equal(pageLinks[0].getAttribute('target'),'_blank');
-    assert(pageLinks[0].textContent.includes('p. '+page));
+    assert(!record.textContent.includes('Read published abstract'),'Proceedings replaces redundant abstract action for '+id);
     for(const link of links)assert(fs.existsSync(link),'Missing downloadable citation '+link);
     assert(record.querySelector('.icps-deck-preview'),'Existing presentation deck must be retained');
   }
