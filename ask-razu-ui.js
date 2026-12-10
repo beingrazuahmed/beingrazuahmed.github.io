@@ -28,6 +28,7 @@
             <label for="askInput">Your question</label>
             <div class="ask-ui-input-row"><input id="askInput" type="search" maxlength="240" autocomplete="off" spellcheck="true" placeholder="e.g., Which studies used SHAP?" aria-describedby="askInputHelp" required><button type="submit" id="askSend" disabled>Get answer <span aria-hidden="true">↗</span></button></div>
             <p id="askInputHelp">Enter a name, journal abbreviation, DOI, or a question in your own words. Lookups are read-only and run in your browser.</p>
+            <button id="askPageContext" type="button" class="ask-ui-context" hidden>Explore this page</button>
           </form>
           <section class="ask-ui-command-section" aria-labelledby="askCommandHeading">
             <h2 id="askCommandHeading">Quick commands</h2>
@@ -55,7 +56,16 @@
     </div>
   </div>
 </section>`;
-  let resumeFallbackFocus = false;
+  let resumeFallbackFocus = false, activeContext = null;
+  // Called by the trusted same-origin parent only after the user opens the frame.
+  // The engine accepts only fixed public route IDs; raw parent URLs never enter it.
+  window.MRA_ASK_SET_CONTEXT = id => {
+    const selected=window.MRA_ASK_PUBLIC_CORE?.context(id)||null;
+    activeContext=selected;
+    const button=document.getElementById('askPageContext');
+    if(button){button.hidden=!selected;button.textContent=selected?'Explore '+selected.label.toLowerCase():'Explore this page';}
+    return !!selected;
+  };
   window.MRA_ASK_APP = () => {
     const core = window.MRA_ASK_PUBLIC_CORE;
     if (core?.version !== 1 || typeof core.answer !== 'function' || !core.readiness()) {
@@ -85,15 +95,17 @@
     const mark = picked => choices.forEach(entry => entry.classList.toggle('is-picked', entry === picked));
     const reply = (value, focus = false) => {
       const q = typeof value === 'string' ? value : '';
-      const outcome = window.MRA_ASK_PUBLIC_CORE.answer(q);
+      const outcome = window.MRA_ASK_PUBLIC_CORE.answer(q,activeContext?.id);
       // Only a suggested/public prompt replaces the input; never write its
       // normalized match key back into what the visitor typed.
       if (input.value !== q) input.value = q;
       answer.textContent = outcome.answer;
       if (outcome.matchRule) panel.dataset.matchRule = outcome.matchRule;
       else delete panel.dataset.matchRule;
+      if(outcome.contextId)panel.dataset.contextId=outcome.contextId;
+      else delete panel.dataset.contextId;
       answer.lang = source.lang = outcome.lang || 'en';
-      badge.textContent = outcome.kind === 'retrieved' ? 'Retrieved public records' : outcome.kind === 'curated' ? 'Curated topic response' : outcome.kind === 'ambiguous' ? 'Multiple public matches' : 'Topic guidance';
+      badge.textContent = outcome.contextId ? 'Page-aware public records' : outcome.kind === 'retrieved' ? 'Retrieved public records' : outcome.kind === 'curated' ? 'Curated topic response' : outcome.kind === 'ambiguous' ? 'Multiple public matches' : 'Topic guidance';
       list.replaceChildren();
       (outcome.sources || []).forEach(item => {
         const entry = document.createElement('li');
@@ -112,6 +124,10 @@
       if (focus) panel.focus();
     };
 
+    document.getElementById('askPageContext')?.addEventListener('click',()=>{
+      if(!activeContext)return;
+      input.setCustomValidity('');mark(null);reply(activeContext.question,true);
+    });
     form.addEventListener('submit', event => {
       event.preventDefault();
       if (!input.value.trim()) {
@@ -148,6 +164,7 @@
       answer.lang = source.lang = 'en';
       badge.textContent = 'Ready for a question';
       delete panel.dataset.matchRule;
+      delete panel.dataset.contextId;
       source.hidden = true;
       source.href = 'research.html';
       list.replaceChildren();

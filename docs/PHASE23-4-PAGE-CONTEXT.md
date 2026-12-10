@@ -1,0 +1,26 @@
+# Phase 23.4 — Context-aware portfolio intelligence
+
+10 December 2026 — candidate, not yet deployed.
+
+Baseline: `b3cb98e5c3b435c21ced9e205cc3631c61fd7f47`, tree `4a4a8f2a62559453e7769f541003214fd7087e54`. Phase 23.3, ICPS book/proceedings, citation downloads and current application package are accepted in production: Pages 48470496580; deployed bytes 48470498529; 61/61 associated production workflows succeeded.
+
+Add a compact, explicit Explore this page action to the already-lazy floating
+assistant on Home, Profile, Publications, Conferences and Dashboard. A fixed
+public route ID is passed to the shared core through the trusted same-origin
+frame; the engine rejects unknown IDs. The contextual response uses canonical
+public counts, dated impact snapshots and existing source anchors. Conference
+abstract publication is distinguished from presentation delivery. Ordinary
+queries, guided prompts, ambiguity and private/action denials keep their
+existing behavior. The full assistant does not infer context.
+
+No raw URL, query parameters, fragment, page text, referrer, history, private
+data, previous questions, persistent conversation state, new external
+retrieval, external model, credentials or paid service. No new public scripts
+or public-source policy expansion. Context is limited to this open frame and
+destroyed when it closes. This phase does not implement conversational memory.
+
+Acceptance: exact content pins, two viewport sizes × five route contexts,
+rendered source/label checks, no query network/storage change, no forwarding
+parent query/fragment, invalid-context rejection, scope denial, ordinary-query
+parity, existing embedded experience and reviewed visual previews. Require
+exact candidate and production verification before completion.

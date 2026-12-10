@@ -93,6 +93,9 @@
           input.addEventListener('keydown',event=>{
             if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229)reply(event);
           });
+          // Derive context from the fixed page identifier, never the visitor URL.
+          const pageId=document.body.dataset.page;
+          child.contentWindow.MRA_ASK_SET_CONTEXT?.(pageId);
           clearTimeout(watchdog);watchdog=null;
           status.textContent='Ready. Answers use public portfolio records only.';
           child.hidden=false;
