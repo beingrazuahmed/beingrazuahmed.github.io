@@ -244,6 +244,30 @@
        sourceLink('Citation export centre','publications.html#citation-export')]);
   }
 
+  // Phase 23.6: explicit status-filtered discovery over canonical public outputs.
+  // No cross-session context, inferred publication status, or user-generated actions.
+  function discoverResearch(key) {
+    const match=/^find (published articles|datasets|editorial manuscripts|accepted articles)(?: on (.+))?$/.exec(key);
+    if(!match)return null;
+    const [,,topic]=match,filter=match[1],engine=window.MRA_INTELLIGENCE;
+    const isDataset=row=>row.outputKind==='dataset'||row.type==='Dataset';
+    const allowed=row=>filter==='datasets'?row.bucket==='published'&&isDataset(row):
+      !isDataset(row)&&row.bucket===({'published articles':'published','editorial manuscripts':'under-review','accepted articles':'accepted'}[filter]);
+    const candidates=window.MRA_V2.outputs.filter(allowed);
+    const byHref=new Map(candidates.map(row=>['publications.html#output-'+row.id,row]));
+    const rows=topic?engine.rank(topic,{type:'Research output',limit:window.MRA_V2.outputs.length})
+      .filter(hit=>hit.score>=3&&byHref.has(hit.href)).map(hit=>byHref.get(hit.href)):candidates;
+    const destination='publications.html';
+    if(!rows.length)return {answer:'No matching '+filter+' in the public portfolio. Try another topic or browse the publication record. This does not establish absence of research elsewhere.',page:destination,label:'Browse publications',kind:'guidance'};
+    const displayed=rows.slice(0,3);
+    const citationIds=new Set(typeof engine.citations==='function'?engine.citations().map(row=>row.id):[]);
+    const follow=displayed.filter(row=>citationIds.has(row.id)).map(row=>'APA citation for '+row.id+' or IEEE citation for '+row.id);
+    const text=rows.length+' matching '+filter+' in the public portfolio; showing '+displayed.length+'. These are documented statuses, not live indexing.\n\n'+
+      displayed.map(row=>row.title+' ['+row.status+']'+(row.venue||row.repository?' · '+(row.venue||row.repository):'')).join('\n\n')+
+      (follow.length?'\n\nSuggested next questions: '+follow.join('; ')+'.':'');
+    return cited(text,displayed.map(row=>sourceLink(row.title,'publications.html#output-'+row.id)));
+  }
+
   function route(query, allowReformulation) {
     const router = capability('intent-routing') && window.MRA_ASK_INTENTS;
     const request = router && router.classify(query);
@@ -258,6 +282,8 @@
       if(key==='research analytics')return researchAnalytics();
       if(['journal analytics','journal quartiles','publication intelligence'].includes(key))
         return legacyAnswer('journal analytics')||scope('no-match');
+      const discovery=discoverResearch(key);
+      if(discovery)return discovery;
       const reference=exactCitation(key);
       if(reference)return reference;
     }
