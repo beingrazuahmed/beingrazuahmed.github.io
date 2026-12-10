@@ -122,8 +122,10 @@ assert(!fs.readFileSync('ask-razu-ui.js','utf8').includes('function choose(query
     return {count:rows.length,checks,analytics:analytics.answer.includes(snapshot.published+' published journal articles')&&
      analytics.answer.includes(snapshot.reviews+' completed invited peer reviews')};
    });
-   assert(citationAudit.count>0&&citationAudit.analytics);
-   assert(citationAudit.checks.every(row=>row.skipped||row.ok),JSON.stringify(citationAudit));
+   assert.equal(citationAudit.count,6,'Five published articles and one public dataset');
+   assert(citationAudit.analytics,'Analytics counts must agree with the canonical snapshot');
+   assert.equal(citationAudit.checks.length,citationAudit.count*4,'APA and IEEE by ID and title');
+   assert(citationAudit.checks.every(row=>!row.skipped&&row.ok),JSON.stringify(citationAudit));
    console.log('PASS all canonical published record citation lookups and analytics count parity: '+citationAudit.count+' records');
    const guards=await full.evaluate(()=>{
     const core=window.MRA_ASK_PUBLIC_CORE;
