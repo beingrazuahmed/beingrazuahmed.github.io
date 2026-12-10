@@ -20,6 +20,8 @@ on:
       - '.github/workflows/prepare-content-candidate.yml'
       - '.github/workflows/content-release-safety.yml'
       - 'scripts/prepare-content-candidate.sh'
+      - 'scripts/build-icps-proceedings.py'
+      - 'assets/academic/conferences/icps-2026/abstract-books/*.pdf'
       - 'scripts/regenerate-content-release.sh'
       - 'scripts/refresh-content-versions.cjs'
   workflow_dispatch:
@@ -42,6 +44,11 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 playwright@1.51.1 jsdom@26.1.0
           npx playwright install --with-deps chromium
+      - name: Install pinned ICPS PDF extraction tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/icps-pdf"
+          "$RUNNER_TEMP/icps-pdf/bin/pip" install --disable-pip-version-check PyMuPDF==1.26.7
+          echo "ICPS_PYTHON=$RUNNER_TEMP/icps-pdf/bin/python" >> "$GITHUB_ENV"
       - name: Test guarded regeneration in an isolated synthetic repository
         run: |
           set -euo pipefail
@@ -99,6 +106,11 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 playwright@1.51.1 jsdom@26.1.0
           npx playwright install --with-deps chromium
+      - name: Install pinned ICPS PDF extraction tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/icps-pdf"
+          "$RUNNER_TEMP/icps-pdf/bin/pip" install --disable-pip-version-check PyMuPDF==1.26.7
+          echo "ICPS_PYTHON=$RUNNER_TEMP/icps-pdf/bin/python" >> "$GITHUB_ENV"
       - name: Prepare and verify only the exact candidate revision
         env:
           CANDIDATE_BRANCH: ${{ github.ref_name }}

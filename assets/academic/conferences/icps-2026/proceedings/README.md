@@ -1,9 +1,8 @@
-# ICPS 2026 — Paper-specific proceedings
+# ICPS 2026 — Proceedings extracts
 
-Official paper-specific proceedings or published abstract extracts, when released.
+Two four-page extracts of the exact owner-uploaded ICPS abstract book, not independently published full papers.
 
-Suggested filename: `icps-2026-paper-<id>-proceedings.pdf`.
+- [Paper 238 proceedings](icps-2026-paper-238-proceedings.pdf): original pages 1, 2, 3, 522.
+- [Paper 454 proceedings](icps-2026-paper-454-proceedings.pdf): original pages 1, 2, 3, 527.
 
-Replace `<id>` with the actual assigned paper ID where applicable. If no paper ID is issued, use a short descriptive study slug. Do not invent an ID or change a file extension without converting the format.
-
-No evidence file has been uploaded to this directory yet. Add only public-approved material; a placeholder does not establish acceptance, presentation, publication, or certificate issuance.
+Source: [full abstract book](../abstract-books/ICPS_2026_Abstract_Book_FULL_Verified.pdf). Original page numbers and visible content are unchanged. The generator verifies the original source SHA-256, four-page order, paper ID, text, dimensions and pixel equality. No DOI or ISBN invented. Extracts do not change journal publication counts, acceptance decisions or presentation-delivery status.
