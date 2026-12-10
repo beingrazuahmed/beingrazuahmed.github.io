@@ -228,9 +228,14 @@
     const normalize=value=>window.MRA_ASK_QUERY.prepare(value).key;
     const rows=typeof engine.citations==='function'&&typeof engine.citation==='function'?
       engine.citations().filter(row=>[row.id,row.title].some(value=>typeof value==='string'&&normalize(value)===match[2])):[];
-    if(rows.length!==1)return {
-      answer:rows.length?'Multiple published records match. Use the exact record ID.':'No exact published article or dataset citation matches. Use its exact public title or record ID (for example, APA citation for dengue-forecast).',
-      page:'publications.html#citation-export',label:'Browse citation export centre',kind:rows.length?'ambiguous':'guidance'
+    if(rows.length>1)return {
+      answer:'Multiple published records share this title. Choose the article or dataset below, or use one of these exact requests: '+rows.map(row=>format+' citation for '+row.id).join('; ')+'.',
+      page:'publications.html#citation-export',label:'Browse citation export centre',kind:'ambiguous',
+      sources:rows.map(row=>sourceLink((row.outputKind==='dataset'||row.type==='Dataset'?'Dataset':'Journal article')+' — '+(row.venue||row.repository||row.id),'publications.html#output-'+row.id))
+    };
+    if(!rows.length)return {
+      answer:'No exact published article or dataset citation matches. Use its exact public title or record ID (for example, APA citation for dengue-forecast).',
+      page:'publications.html#citation-export',label:'Browse citation export centre',kind:'guidance'
     };
     const row=rows[0],reference=engine.citation(row,format);
     if(typeof reference!=='string'||!reference.trim())return scope('no-match');
