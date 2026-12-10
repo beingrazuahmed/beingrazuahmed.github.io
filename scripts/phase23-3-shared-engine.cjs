@@ -48,7 +48,14 @@ assert(!fs.readFileSync('ask-razu-ui.js','utf8').includes('function choose(query
    const embedded=home.frames().find(f=>f.url()===base+'ask-razu.html');
    assert(embedded);
    const state=()=>full.evaluate(()=>[Object.entries(localStorage),Object.entries(sessionStorage)]);
-   const stored=await state(),before=req.length;
+   // Existing desktop typography can load once during navigation. Block it
+   // as before, drain startup requests, and allow only this exact known URL.
+   await full.waitForLoadState('networkidle');
+   await home.waitForLoadState('networkidle');
+   await embedded.waitForLoadState('networkidle');
+   const startupFont='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap';
+   assert(remote.every(url=>width===1440&&url===startupFont),'Unexpected external startup request: '+JSON.stringify(remote));
+   const stored=await state(),before=req.length,remoteBefore=remote.length;
    const rendered=async view=>({
     answer:await view.locator('#askAnswer').textContent(),
     href:await view.locator('#askAnswerSource').getAttribute('href'),
@@ -85,7 +92,7 @@ assert(!fs.readFileSync('ask-razu-ui.js','utf8').includes('function choose(query
    assert(guards.invalid.every(x=>/couldn’t find/i.test(x)));
    assert.deepEqual(req.slice(before),[],'No query requests');
    assert.deepEqual(await state(),stored,'No query storage');
-   assert.deepEqual(remote,[]);assert.deepEqual(errors,[]);
+   assert.deepEqual(remote.slice(remoteBefore),[],'No external query requests');assert.deepEqual(errors,[]);
    assert.equal(full.url(),base+'ask-razu.html');assert.equal(home.url(),base+'index.html');
    await ctx.close();
    console.log('PASS '+width+'px: '+cases.length+' direct engine / full / floating answer and source parity cases; privacy and fail-closed guards');

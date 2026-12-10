@@ -24,3 +24,19 @@ both-interface parity on 15 questions at 390 and 1440 px, including private
 request denial, Bangla/Banglish, no requests or storage mutations, detached
 answer results, missing-module fallback and preserved Phase 23.2 experience.
 Complete only after exact-revision candidate tests and live deployment.
+
+## Validation corrections — 10 December 2026
+
+The first shared-engine run passed all 15 cases at 390 px but incorrectly
+treated a pre-existing desktop Inter stylesheet startup request as a query
+request at 1440 px. Continue blocking all remote requests, wait for the
+three browsing contexts to finish initial loading, allow only the exact
+known desktop font URL in the startup observations, and assert zero
+additional local or remote query requests and unchanged storage.
+
+The production CV generation job built and checked the new dated package
+but Git treated valid PDF cross-reference whitespace as text. Mark PDF and
+DOCX as binary, retain the whitespace check on text files, and run the
+identical build/validation script in a separate read-only candidate workflow.
+Production publishing remains restricted to the main-branch refresh job.
+No document bytes are modified to satisfy whitespace checks.
