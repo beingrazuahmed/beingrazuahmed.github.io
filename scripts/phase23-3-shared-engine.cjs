@@ -12,6 +12,12 @@ const cases=[
  ['Which papers used SHAP?',/does not verify/i],
  ['Who collaborated on dengue?',/published dengue forecasting paper/i],
  ['Research interest score',/16\.7/],
+ ['Research analytics',/dated snapshots, not live indexing or metrics/i],
+ ['Journal quartiles',/SJR Q1.*SJR Q2.*2025 SCImago SJR/i],
+ ['APA citation for dengue-forecast',/APA citation \(as recorded in the portfolio\)/i],
+ ['IEEE citation for dengue-forecast',/IEEE citation \(as recorded in the portfolio\)/i],
+ ['APA citation for unknown-public-record',/No exact published article or dataset citation matches/i],
+ ['APA citation for private research files',/cannot access private/i],
  ['What’s the peer-review tally?',/completed invited reviews/i],
  ['রাজু কতটি পিয়ার রিভিউ করেছেন?',/পিয়ার রিভিউ/i],
  ['Ami publication dekhte chai',/portfolio/i],
@@ -69,6 +75,14 @@ assert(!fs.readFileSync('ask-razu-ui.js','utf8').includes('function choose(query
     const other=await embedded.evaluate(q=>window.MRA_ASK_PUBLIC_CORE.answer(q),q);
     assert.deepEqual(direct,other,q);
     assert.match(direct.answer,expected,q);
+    if(/^(APA|IEEE) citation for dengue-forecast$/.test(q)){
+     const canonical=await full.evaluate(format=>{
+      const row=window.MRA_INTELLIGENCE.citations().find(r=>r.id==='dengue-forecast');
+      return window.MRA_INTELLIGENCE.citation(row,format);
+     },q.split(' ')[0]);
+     assert(canonical&&direct.answer.endsWith(canonical),q);
+     assert.equal(direct.page,'publications.html#output-dengue-forecast',q);
+    }
     for(const view of [full,frame]){await view.locator('#askInput').fill(q);await view.locator('#askInput').press('Enter');}
     const a=await rendered(full),b=await rendered(frame);
     assert.deepEqual(a,b,q);
