@@ -1,0 +1,49 @@
+name: Phase 23.2 embedded Ask Razu conversation
+on:
+  push:
+    branches: [main, 'content-update/**']
+    paths:
+      - 'floating-ask.js'
+      - 'floating-ask.css'
+      - 'ask-razu.html'
+      - 'ask-razu-ui.css'
+      - 'ask-razu-ui.js'
+      - 'scripts/phase23-2-embedded-ask.cjs'
+      - '.github/workflows/phase23-2-embedded-ask.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  embedded:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Check source and permissions
+        run: |
+          node --check floating-ask.js
+          node --check scripts/phase23-2-embedded-ask.cjs
+          node scripts/portfolio.mjs check
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          git diff --check
+      - name: Verify embedded questions and private transient session
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps --only-shell chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/embedded-ask-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          node scripts/phase23-2-embedded-ask.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase23-2-visual-previews
+          path: quality-artifacts/phase23-2-preview/
+          if-no-files-found: warn

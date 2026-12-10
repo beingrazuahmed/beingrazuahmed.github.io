@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 'use strict';
-// Refresh only local canonical JavaScript references, leaving optimized delivery
+// Refresh local canonical JavaScript and reviewed Ask stylesheet references, leaving optimized delivery
 // hashes to the existing renderer build. Include nested tracked public HTML.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
-const names=['data.js','extra-data.js','v2-data.js','v2-app.js','script.js','profile-professional.js','research-intelligence.js','ask-razu-ui.js','ask-languages.js'];
+const names=['data.js','extra-data.js','v2-data.js','v2-app.js','script.js','profile-professional.js','research-intelligence.js','ask-razu-ui.js','ask-languages.js','ask-public-core.js','ask-razu-ui.css'];
 const versions=Object.fromEntries(names.map(name=>[name,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,name))).digest('hex').slice(0,12)]));
-const pattern=/(src=["'](?:\.\.\/)*((?:data|extra-data|v2-data|v2-app|script|profile-professional|research-intelligence|ask-razu-ui|ask-languages)\.js))(?:\?v=[^"']*)?(["'])/g;
+const pattern=/((?:src|href)=["'](?:\.\.\/)*((?:(?:data|extra-data|v2-data|v2-app|script|profile-professional|research-intelligence|ask-razu-ui|ask-languages|ask-public-core)\.js|ask-razu-ui\.css)))(?:\?v=[^"']*)?(["'])/g;
 const files=execFileSync('git',['ls-files','-z','--','*.html'],{cwd:root,encoding:'utf8'}).split('\0').filter(name=>name&&!/^(?:quality-artifacts|documents)\//.test(name));
 const listOnly=process.argv.includes('--list');
 let count=0;
