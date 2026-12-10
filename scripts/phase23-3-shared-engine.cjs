@@ -154,6 +154,20 @@ assert(!fs.readFileSync('ask-razu-ui.js','utf8').includes('function choose(query
     });
    });
    assert(discovery,'Filtered discovery must preserve canonical output types, statuses and citation eligibility');
+   const topicDiscovery=await full.evaluate(()=>{
+     const core=window.MRA_ASK_PUBLIC_CORE,engine=window.MRA_INTELLIGENCE;
+     const result=core.answer('Find published articles on dengue');
+     const primary='publications.html#output-dengue-forecast';
+     const row=engine.citations().find(x=>x.id==='dengue-forecast');
+     const follow=core.answer('APA citation for dengue-forecast');
+     const empty=core.answer('Find published articles on zxqnvunknown');
+     return result.sources?.some(x=>x.href===primary)&&
+       result.answer.includes('APA citation for dengue-forecast')&&
+       result.answer.includes('IEEE citation for dengue-forecast')&&
+       !!row&&follow.answer.endsWith(engine.citation(row,'APA'))&&
+       empty.kind==='guidance'&&!empty.sources?.length;
+   });
+   assert(topicDiscovery,'Topic discovery must link the matching article and its exact citation without inventing unmatched results');
    const guards=await full.evaluate(()=>{
     const core=window.MRA_ASK_PUBLIC_CORE;
     const q='Which papers used SHAP?',first=core.answer(q);
