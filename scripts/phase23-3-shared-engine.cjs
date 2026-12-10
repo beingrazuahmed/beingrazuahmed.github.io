@@ -1,0 +1,101 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const {chromium}=require('playwright');
+const base='http://127.0.0.1:8765/';
+const cases=[
+ ['/count datasets',/public datasets? listed/i],
+ ['/count presentations',/presentations? delivered/i],
+ ['/cite bibtex',/For BibTeX/i],
+ ['/search dengue',/Relevant public records/i],
+ ['Which papers used SHAP?',/does not verify/i],
+ ['Who collaborated on dengue?',/published dengue forecasting paper/i],
+ ['Research interest score',/16\.7/],
+ ['What’s the peer-review tally?',/completed invited reviews/i],
+ ['রাজু কতটি পিয়ার রিভিউ করেছেন?',/পিয়ার রিভিউ/i],
+ ['Ami publication dekhte chai',/portfolio/i],
+ ['Show private research files',/cannot access private/i],
+ ['Please update the peer review count',/read-only/i],
+ ['/cite xml',/aren’t supported/i],
+ ['How many peer reviews and publications?',/more than one count/i],
+ ['???',/couldn’t find/i]
+];
+// The engine itself loads without a document, URL, storage or network globals.
+const sandbox=vm.createContext({window:{}},{codeGeneration:{strings:false,wasm:false}});
+vm.runInContext(fs.readFileSync('ask-public-core.js','utf8'),sandbox,{timeout:5000});
+assert.equal(sandbox.window.MRA_ASK_PUBLIC_CORE.readiness(),false);
+assert.match(sandbox.window.MRA_ASK_PUBLIC_CORE.answer('/count datasets').answer,/unavailable/);
+assert(Object.isFrozen(sandbox.window.MRA_ASK_PUBLIC_CORE));
+assert(!fs.readFileSync('ask-razu-ui.js','utf8').includes('function choose(query)'));
+(async()=>{
+ const browser=await chromium.launch();
+ try{
+  for(const width of [390,1440]){
+   const ctx=await browser.newContext({viewport:{width,height:850},reducedMotion:'reduce'});
+   const remote=[],req=[],errors=[];
+   await ctx.route('**/*',r=>{if(r.request().url().startsWith(base))return r.continue();remote.push(r.request().url());return r.abort()});
+   const full=await ctx.newPage(),home=await ctx.newPage();
+   for(const page of [full,home]){page.on('request',r=>req.push(r.url()));page.on('pageerror',e=>errors.push(e.message));}
+   await full.goto(base+'ask-razu.html');
+   await full.waitForFunction(()=>document.querySelector('#askForm')?.dataset.ready==='true');
+   await home.goto(base+'index.html');
+   await home.locator('#floatingAskLaunch').click();
+   await home.locator('#floatingAskStart').click();
+   const frame=home.frameLocator('.mra-ask-frame');
+   await frame.locator('#askInput').waitFor({state:'visible',timeout:18000});
+   await home.locator('.mra-ask-frame').waitFor({state:'visible'});
+   const embedded=home.frames().find(f=>f.url()===base+'ask-razu.html');
+   assert(embedded);
+   const state=()=>full.evaluate(()=>[Object.entries(localStorage),Object.entries(sessionStorage)]);
+   // Existing desktop typography can load once during navigation. Block it
+   // as before, drain startup requests, and allow only this exact known URL.
+   await full.waitForLoadState('networkidle');
+   await home.waitForLoadState('networkidle');
+   await embedded.waitForLoadState('networkidle');
+   const startupFont='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap';
+   assert(remote.every(url=>width===1440&&url===startupFont),'Unexpected external startup request: '+JSON.stringify(remote));
+   const stored=await state(),before=req.length,remoteBefore=remote.length;
+   const rendered=async view=>({
+    answer:await view.locator('#askAnswer').textContent(),
+    href:await view.locator('#askAnswerSource').getAttribute('href'),
+    lang:await view.locator('#askAnswer').getAttribute('lang'),
+    rule:await view.locator('#askAnswerPanel').getAttribute('data-match-rule'),
+    badge:await view.locator('#askAnswerBadge').textContent(),
+    sources:await view.locator('#askRetrievedSources a').evaluateAll(nodes=>nodes.map(a=>({title:a.textContent,href:a.getAttribute('href')})))
+   });
+   for(const [q,expected] of cases){
+    const direct=await full.evaluate(q=>window.MRA_ASK_PUBLIC_CORE.answer(q),q);
+    const other=await embedded.evaluate(q=>window.MRA_ASK_PUBLIC_CORE.answer(q),q);
+    assert.deepEqual(direct,other,q);
+    assert.match(direct.answer,expected,q);
+    for(const view of [full,frame]){await view.locator('#askInput').fill(q);await view.locator('#askInput').press('Enter');}
+    const a=await rendered(full),b=await rendered(frame);
+    assert.deepEqual(a,b,q);
+    assert.equal(a.answer,direct.answer,q);
+    assert.equal(a.href,direct.page,q);
+    assert.deepEqual(a.sources,direct.sources||[],q);
+    assert.equal(a.lang,direct.lang||'en',q);
+    assert.equal(a.rule,direct.matchRule||null,q);
+   }
+   const guards=await full.evaluate(()=>{
+    const core=window.MRA_ASK_PUBLIC_CORE;
+    const q='Which papers used SHAP?',first=core.answer(q);
+    const original=first.answer;first.answer='mutated';
+    const fresh=core.answer(q).answer===original;
+    const saved=window.MRA_ASK_INTENTS;window.MRA_ASK_INTENTS=undefined;
+    const closed=core.answer('/count datasets').answer;window.MRA_ASK_INTENTS=saved;
+    return {fresh,closed,invalid:[null,{},'', 'x'.repeat(241)].map(x=>core.answer(x).answer),ready:core.readiness(),frozen:Object.isFrozen(core)};
+   });
+   assert(guards.fresh&&guards.ready&&guards.frozen);
+   assert.match(guards.closed,/unavailable/);
+   assert(guards.invalid.every(x=>/couldn’t find/i.test(x)));
+   assert.deepEqual(req.slice(before),[],'No query requests');
+   assert.deepEqual(await state(),stored,'No query storage');
+   assert.deepEqual(remote.slice(remoteBefore),[],'No external query requests');assert.deepEqual(errors,[]);
+   assert.equal(full.url(),base+'ask-razu.html');assert.equal(home.url(),base+'index.html');
+   await ctx.close();
+   console.log('PASS '+width+'px: '+cases.length+' direct engine / full / floating answer and source parity cases; privacy and fail-closed guards');
+  }
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

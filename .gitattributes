@@ -1,0 +1,3 @@
+# Preserve document bytes and ignore binary-format whitespace in text diffs.
+*.pdf binary
+*.docx binary

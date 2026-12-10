@@ -1,9 +1,8 @@
-# ICPS 2026 — Official abstract books
+# ICPS 2026 — Abstract book and citation evidence
 
-Official complete conference abstract books or supplements, if publicly shareable.
+Owner-uploaded abstract book: [ICPS_2026_Abstract_Book_FULL_Verified.pdf](ICPS_2026_Abstract_Book_FULL_Verified.pdf) (730 PDF pages; 9,355,528 bytes).
 
-Suggested filename: `icps-2026-book-of-abstracts.pdf`.
+- Paper 238: [Heart disease abstract, page 522](ICPS_2026_Abstract_Book_FULL_Verified.pdf#page=522).
+- Paper 454: [Sentiment classification abstract, page 527](ICPS_2026_Abstract_Book_FULL_Verified.pdf#page=527).
 
-Replace `<id>` with the actual assigned paper ID where applicable. If no paper ID is issued, use a short descriptive study slug. Do not invent an ID or change a file extension without converting the format.
-
-No evidence file has been uploaded to this directory yet. Add only public-approved material; a placeholder does not establish acceptance, presentation, publication, or certificate issuance.
+The source file is preserved unchanged. The two papers remain conference abstracts, with the recorded acceptance decision separate from verified presentation delivery. See [citation source notes](CITATION-SOURCE.md) and individual BibTeX/RIS exports. No DOI or ISBN inferred. This public document link is not an ingestion or model-training authorization.

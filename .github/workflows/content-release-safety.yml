@@ -24,6 +24,9 @@ on:
       - 'scripts/check-optimized-assets.cjs'
       - 'v2*.benchmark.optimized.css'
       - 'scripts/check-owner-citations.cjs'
+      - 'scripts/build-icps-proceedings.py'
+      - 'assets/academic/conferences/icps-2026/proceedings/*.pdf'
+      - 'assets/academic/conferences/icps-2026/abstract-books/*.pdf'
   workflow_dispatch:
 permissions:
   contents: read
@@ -47,6 +50,13 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 playwright@1.51.1 jsdom@26.1.0
           npx playwright install --with-deps chromium
+      - name: Independently verify reproducible ICPS extracts
+        if: hashFiles('scripts/build-icps-proceedings.py') != ''
+        run: |
+          python3 -m venv "$RUNNER_TEMP/icps-check"
+          "$RUNNER_TEMP/icps-check/bin/pip" install --disable-pip-version-check PyMuPDF==1.26.7
+          "$RUNNER_TEMP/icps-check/bin/python" scripts/build-icps-proceedings.py --check
+          git diff --exit-code
       - name: Rebuild independently and compare exact output bytes
         run: |
           set -euo pipefail

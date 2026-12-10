@@ -21,6 +21,11 @@ outputs=(index.html publications.html dashboard-live.html network.html v2-app.ne
 mapfile -d '' -t consumers < <(node scripts/refresh-content-versions.cjs --list)
 outputs+=("${consumers[@]}")
 outputs+=(documents/research-preservation-manifest-v1.json documents/research-downloads-sha256.txt)
+# Prepare only the explicitly approved proceedings extracts, if the source exists.
+if [[ -f "assets/academic/conferences/icps-2026/abstract-books/ICPS_2026_Abstract_Book_FULL_Verified.pdf" ]]; then
+  "${ICPS_PYTHON:-python3}" scripts/build-icps-proceedings.py --write
+  outputs+=("assets/academic/conferences/icps-2026/proceedings/icps-2026-paper-238-proceedings.pdf" "assets/academic/conferences/icps-2026/proceedings/icps-2026-paper-454-proceedings.pdf")
+fi
 bash scripts/regenerate-content-release.sh
 node scripts/check-owner-citations.cjs
 while IFS= read -r -d '' file; do
@@ -34,6 +39,10 @@ git add -- "${outputs[@]}"
 git diff --cached --check
 git diff --exit-code
 # Independently repeat regeneration against the staged index; bytes must match.
+if [[ -f "assets/academic/conferences/icps-2026/abstract-books/ICPS_2026_Abstract_Book_FULL_Verified.pdf" ]]; then
+  "${ICPS_PYTHON:-python3}" scripts/build-icps-proceedings.py --write
+  "${ICPS_PYTHON:-python3}" scripts/build-icps-proceedings.py --check
+fi
 bash scripts/regenerate-content-release.sh
 node scripts/check-owner-citations.cjs
 git diff --exit-code

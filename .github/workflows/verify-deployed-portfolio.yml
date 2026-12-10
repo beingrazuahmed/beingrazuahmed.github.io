@@ -5,6 +5,10 @@ on:
     paths:
       - '.github/workflows/verify-deployed-portfolio.yml'
       - 'assets/academic/conferences/icps-2026/presentations/*.pdf'
+      - 'assets/academic/conferences/icps-2026/proceedings/*.pdf'
+      - 'assets/academic/conferences/icps-2026/abstract-books/*'
+      - 'documents/application-*/**'
+      - 'ask-public-core.js'
       - 'conferences.html'
       - 'milestone-showcase.css'
       - 'data.js'
@@ -53,7 +57,7 @@ jobs:
             index.html profile.html publications.html experience.html dashboard-live.html conferences.html contact.html
             cv.html ats-resume.html ask-razu.html academic.html data.js script.js
             extra-data.js coursework-data.js profile-professional.js
-            research-intelligence.js ask-razu-ui.js ask-languages.js
+            research-intelligence.js ask-razu-ui.js ask-languages.js ask-public-core.js
             publication-intelligence.js publication-intelligence-ui.js publication-intelligence.css
             v2-home-data.optimized.js v2-app.publications.optimized.js v2-app.js v2-data.js
             v2-app.home.optimized.js v2-app.dashboard.optimized.js
@@ -62,6 +66,13 @@ jobs:
             milestone-showcase.css
             assets/academic/conferences/icps-2026/presentations/icps-2026-sentiment-fusion-presentation.pdf
             assets/academic/conferences/icps-2026/presentations/icps-2026-heart-disease-presentation.pdf
+            assets/academic/conferences/icps-2026/abstract-books/ICPS_2026_Abstract_Book_FULL_Verified.pdf
+            assets/academic/conferences/icps-2026/proceedings/icps-2026-paper-238-proceedings.pdf
+            assets/academic/conferences/icps-2026/proceedings/icps-2026-paper-454-proceedings.pdf
+            assets/academic/conferences/icps-2026/abstract-books/icps-2026-paper-238.bib
+            assets/academic/conferences/icps-2026/abstract-books/icps-2026-paper-238.ris
+            assets/academic/conferences/icps-2026/abstract-books/icps-2026-paper-454.bib
+            assets/academic/conferences/icps-2026/abstract-books/icps-2026-paper-454.ris
             documents/research-preservation-manifest-v1.json
             documents/scholarly-metadata-v1.jsonld
             documents/application-2026-12-08/manifest.json
@@ -72,6 +83,10 @@ jobs:
           )
           temp="$(mktemp -d)"
           trap 'rm -rf "$temp"' EXIT
+          node scripts/phase21-3-application-data.cjs | python3 -c 'import sys,json,datetime; folder="documents/application-"+datetime.datetime.strptime(json.load(sys.stdin)["date"],"%d %B %Y").date().isoformat(); print("\n".join(folder+"/"+name for name in ["manifest.json","academic-cv.pdf","academic-cv.docx","ats-resume.pdf","ats-resume.docx"]))' > "$temp/current-app-files"
+          mapfile -t current_app < "$temp/current-app-files"
+          test "${#current_app[@]}" -eq 5
+          files+=("${current_app[@]}")
           for file in "${files[@]}"; do
             git ls-files --error-unmatch -- "$file" >/dev/null
             test -f "$file" && test ! -L "$file"
@@ -97,6 +112,19 @@ jobs:
             if (query !== undefined) assert.match(query, /^v=[a-f0-9]{7,64}$/);
             assert(fs.statSync(file).isFile());
             console.log(file + '\t' + link);
+            const record=matches[0],page=id==='238'?522:527;
+            const book='assets/academic/conferences/icps-2026/abstract-books/ICPS_2026_Abstract_Book_FULL_Verified.pdf';
+            const proceedings='assets/academic/conferences/icps-2026/proceedings/icps-2026-paper-'+id+'-proceedings.pdf';
+            assert.equal(record.abstractBookHref,book);
+            assert.equal(record.abstractBookPage,page);
+            assert.equal(record.proceedingsHref,proceedings);
+            console.log(book+'\t'+book+'#page='+page);
+            console.log(proceedings+'\t'+proceedings);
+            for(const [field,ext] of [['citationBibHref','bib'],['citationRisHref','ris']]){
+              const citation='assets/academic/conferences/icps-2026/abstract-books/icps-2026-paper-'+id+'.'+ext;
+              assert.equal(record[field],citation);
+              console.log(citation+'\t'+citation);
+            }
           }
           NODE
           # Compare actual visitor URLs, including the versioned dependencies
@@ -112,7 +140,7 @@ jobs:
             'academic.html': ['data.js','extra-data.js','coursework-data.js','v2-data.js','v2-app.js'],
             'profile.html': ['data.js','extra-data.js','coursework-data.js','v2-data.js','v2-app.js','profile-professional.js'],
             'cv.html': ['data.js','extra-data.js','coursework-data.js','v2-data.js'],
-            'ask-razu.html': ['data.js','extra-data.js','coursework-data.js','v2-data.js','v2-app.js','research-intelligence.js','ask-razu-ui.js','ask-languages.js']
+            'ask-razu.html': ['data.js','extra-data.js','coursework-data.js','v2-data.js','v2-app.js','research-intelligence.js','ask-razu-ui.js','ask-languages.js','ask-public-core.js']
           };
           const links = new Map();
           for (const [page, deps] of Object.entries(pages)) {
@@ -166,7 +194,7 @@ jobs:
             done < "$temp/visitor-links"
             if (( ${#mismatches[@]} == 0 )); then
               echo "PASS: ${#files[@]} selected deployed files exactly match checkout $GITHUB_SHA"
-              echo "PASS: both exact ICPS presentation URLs also match the checked-out PDFs"
+              echo "PASS: exact ICPS deck, book, proceedings and citation URLs match checkout; original page fragments checked"
               echo "PASS: exact home, dashboard, conference, contact, publication, academic, profile, CV, Ask Razu and Scilit visitor URLs match checkout"
               echo "Scope: selected file bytes and actual visitor URLs; not a full-site or Pages deployment-ID certification."
               git diff --exit-code

@@ -20,6 +20,10 @@ on:
       - '.github/workflows/prepare-content-candidate.yml'
       - '.github/workflows/content-release-safety.yml'
       - 'scripts/prepare-content-candidate.sh'
+      - 'scripts/build-icps-proceedings.py'
+      - 'scripts/check-current-application.sh'
+      - 'scripts/refresh-current-application.sh'
+      - 'assets/academic/conferences/icps-2026/abstract-books/*.pdf'
       - 'scripts/regenerate-content-release.sh'
       - 'scripts/refresh-content-versions.cjs'
   workflow_dispatch:
@@ -42,6 +46,11 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 playwright@1.51.1 jsdom@26.1.0
           npx playwright install --with-deps chromium
+      - name: Install pinned ICPS PDF extraction tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/icps-pdf"
+          "$RUNNER_TEMP/icps-pdf/bin/pip" install --disable-pip-version-check PyMuPDF==1.26.7
+          echo "ICPS_PYTHON=$RUNNER_TEMP/icps-pdf/bin/python" >> "$GITHUB_ENV"
       - name: Test guarded regeneration in an isolated synthetic repository
         run: |
           set -euo pipefail
@@ -99,6 +108,11 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 playwright@1.51.1 jsdom@26.1.0
           npx playwright install --with-deps chromium
+      - name: Install pinned ICPS PDF extraction tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/icps-pdf"
+          "$RUNNER_TEMP/icps-pdf/bin/pip" install --disable-pip-version-check PyMuPDF==1.26.7
+          echo "ICPS_PYTHON=$RUNNER_TEMP/icps-pdf/bin/python" >> "$GITHUB_ENV"
       - name: Prepare and verify only the exact candidate revision
         env:
           CANDIDATE_BRANCH: ${{ github.ref_name }}
@@ -149,6 +163,27 @@ jobs:
         run: |
           git add -- assets/gallery/bspc-reviewing-certificate-2026.webp assets/gallery/eaai-reviewing-certificate-2026.webp assets/gallery/array-reviewing-certificate-2026.webp
           git diff --cached --check
+      - name: Include verified current application package in candidate release
+        if: hashFiles('scripts/refresh-current-application.sh') != ''
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/current-app"
+          "$RUNNER_TEMP/current-app/bin/pip" install --disable-pip-version-check python-docx==1.2.0 pypdf==7.3.1
+          export PATH="$RUNNER_TEMP/current-app/bin:$PATH"
+          if bash scripts/check-current-application.sh; then
+            echo "Current application documents already verified; no regeneration needed"
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq libreoffice-writer fonts-liberation poppler-utils
+            bash scripts/refresh-current-application.sh
+            bash scripts/check-current-application.sh
+          fi
+          folder="$(node scripts/phase21-3-application-data.cjs | python3 -c 'import sys,json,datetime; print("documents/application-"+datetime.datetime.strptime(json.load(sys.stdin)["date"],"%d %B %Y").date().isoformat())')"
+          git add -- cv.html ats-resume.html 'documents/Md. Razu Ahmed CV.pdf' "$folder/academic-cv.pdf" "$folder/academic-cv.docx" "$folder/ats-resume.pdf" "$folder/ats-resume.docx" "$folder/manifest.json"
+          node scripts/portfolio-integrity.cjs
+          python3 -I scripts/check-public-boundary.py
+          git diff --cached --check
+          git diff --exit-code
       - name: Commit generated outputs to the same candidate branch only
         id: publish
         env:
