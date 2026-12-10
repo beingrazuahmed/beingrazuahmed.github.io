@@ -41,7 +41,13 @@ const pages=[
     assert(links.length>=3);
     for(const link of links){assert.match(link,/^[a-z0-9-]+\.html(?:#[a-z0-9-]+)?$/);assert(fs.existsSync(link.split('#')[0]),link);sourceLinks.add(link);}
     if(id==='conferences')assert(links.includes('conferences.html#icps-2026-submission-238')&&links.includes('conferences.html#icps-2026-submission-454'));
-    if(id==='dashboard')assert.match(await frame.locator('#askAnswer').textContent(),/Research Interest Score: 16\.7/);
+    if(id==='dashboard'){
+      // Compare the contextual answer with the canonical dated metric, not a
+      // retired release-specific score that would fail at every new observation.
+      const metric=await child.evaluate(()=>window.MRA_V2.impactMetrics.find(row=>row.label==='Research Interest Score'&&row.source==='ResearchGate'));
+      assert(metric&&Number.isFinite(metric.value)&&metric.date,'Missing canonical ResearchGate observation');
+      assert((await frame.locator('#askAnswer').textContent()).includes('Research Interest Score: '+metric.value+' (ResearchGate; recorded '+metric.date+')'));
+    }
     const result=await child.evaluate(id=>{
       const core=window.MRA_ASK_PUBLIC_CORE,baseline=core.answer('/count datasets');
       return {context:core.context(id),answer:core.answer('Explore this page',id),
