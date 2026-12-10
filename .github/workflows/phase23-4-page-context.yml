@@ -1,0 +1,54 @@
+name: Phase 23.4 context-aware portfolio intelligence
+on:
+  push:
+    branches: [main, 'content-update/**']
+    paths:
+      - 'ask-public-core.js'
+      - 'ask-razu-ui.js'
+      - 'ask-razu-ui.css'
+      - 'floating-ask.js'
+      - 'data.js'
+      - 'extra-data.js'
+      - 'v2-data.js'
+      - 'scripts/phase23-4-page-context.cjs'
+      - '.github/workflows/phase23-4-page-context.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  context:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Check public scope and pinned entry
+        run: |
+          node --check ask-public-core.js
+          node --check ask-razu-ui.js
+          node --check floating-ask.js
+          node --check scripts/phase23-4-page-context.cjs
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          node scripts/phase18-36-release-acceptance.cjs --check-current
+          git diff --check
+      - name: Test both viewport sizes and all five context routes
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps --only-shell chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/page-context.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          node scripts/phase23-4-page-context.cjs
+          node scripts/phase23-2-embedded-ask.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase23-4-visual-previews
+          path: quality-artifacts/phase23-4-preview/
+          if-no-files-found: warn

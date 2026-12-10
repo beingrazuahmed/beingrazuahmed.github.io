@@ -242,13 +242,44 @@
     return scope('no-match');
   }
 
+
+  // Context contains only a fixed public route ID. Never read the URL's query,
+  // fragment, referrer, visitor history, DOM content, or another session.
+  const contexts=Object.freeze({
+    home:Object.freeze({label:'Portfolio overview',page:'index.html',sources:[['Research portfolio','research.html'],['Publications','publications.html'],['Research dashboard','dashboard-live.html']]}),
+    profile:Object.freeze({label:'Academic profile',page:'profile.html',sources:[['Academic profile','profile.html'],['Education and coursework','academic.html'],['Research experience','experience.html'],['Public academic network','network.html']]}),
+    publications:Object.freeze({label:'Publications',page:'publications.html',sources:[['Published journal articles','publications.html#published-articles'],['Public dataset','publications.html#published-dataset'],['Citation export centre','publications.html#citation-export']]}),
+    conferences:Object.freeze({label:'Conferences',page:'conferences.html',sources:[['Conference record','conferences.html'],['ICPS heart disease abstract','conferences.html#icps-2026-submission-238'],['ICPS sentiment abstract','conferences.html#icps-2026-submission-454']]}),
+    dashboard:Object.freeze({label:'Research dashboard',page:'dashboard-live.html',sources:[['Research dashboard','dashboard-live.html'],['Research impact trends','research-impact-trends.html'],['Editorial peer review','experience.html#editorial-peer-review']]})
+  });
+  const contextQuestion='Explore this page';
+  function context(id){
+    return typeof id==='string'&&Object.hasOwn(contexts,id)?{id,label:contexts[id].label,question:contextQuestion}:null;
+  }
+  function contextAnswer(id){
+    const selected=context(id);
+    if(!selected)return {...scope('no-match'),answer:'No portfolio page context is selected. Open the floating assistant from a public portfolio page, or ask an explicit question.'};
+    const item=contexts[id],snapshot=window.MRA_INTELLIGENCE.snapshot(),data=window.MRA_V2;
+    const papers=(data.upcomingConferenceSubmissions||[]).filter(p=>p.abstractPublicationStatus==='Published conference abstract');
+    const score=(data.impactMetrics||[]).find(m=>m.label==='Research Interest Score');
+    const summaries={
+      home:'Portfolio overview: '+snapshot.published+' published journal articles, '+snapshot.datasets+' public dataset(s), and '+snapshot.reviews+' completed invited peer reviews are recorded. Explore the research, publications, or dashboard for details.',
+      profile:'Academic profile: explore documented education, coursework, research appointments, public professional roles and the academic network. Current and historical roles remain distinguished in their source records.',
+      publications:'Publications: '+snapshot.published+' published journal articles and '+snapshot.datasets+' public dataset(s) are listed separately. Editorial records are not counted as published journal articles. Open the citation export centre for supported journal and dataset references.',
+      conferences:'Conferences: '+papers.length+' published conference abstracts are recorded in the current abstract-book records. '+snapshot.presentations+' presentations are documented as delivered by Md. Razu Ahmed. Abstract publication and acceptance do not establish delivery. Open each ICPS record for its proceedings extract, deck and citations.',
+      dashboard:'Research dashboard: '+snapshot.reviews+' completed invited peer reviews across '+snapshot.journals+' journals are recorded.'+(score?' Research Interest Score: '+score.value+' ('+score.source+'; recorded '+score.date+').':'')+' These are dated portfolio snapshots, not live metrics.'
+    };
+    return {answer:summaries[id],page:item.page,label:'Open '+item.label.toLowerCase(),kind:'retrieved',sources:item.sources.map(([title,href])=>sourceLink(title,href)),contextId:id};
+  }
+
   // Stable public answer contract shared by the full and floating interfaces.
   // No query logging, stateful conversation, external calls or mutable cached answers.
-  function answer(query){
+  function answer(query,contextId){
     if(!readiness()) return {answer:'Interactive questions are unavailable right now. You can still open public portfolio records.',page:'publications.html',label:'Browse public publications'};
     if(typeof query!=='string'||!query.trim()||query.length>window.MRA_ASK_QUERY.maxInputUnits)return scope('no-match');
-    return JSON.parse(JSON.stringify(choose(query)));
+    const outcome=query.trim().toLowerCase()===contextQuestion.toLowerCase()?contextAnswer(contextId):choose(query);
+    return JSON.parse(JSON.stringify(outcome));
   }
-  window.MRA_ASK_PUBLIC_CORE=Object.freeze({version:1,readiness,fallback,answer});
+  window.MRA_ASK_PUBLIC_CORE=Object.freeze({version:1,readiness,fallback,answer,context});
   window.MRA_ASK_APP=fallback;
 })();
