@@ -2268,6 +2268,17 @@
       ${evidenceLightbox()}`;
   }
 
+  function conferenceAbstractCitations(paper){
+    if(!paper.citation||!paper.citationIEEE)return '';
+    const base=dualAcademicCitation(paper.citation,paper.citationIEEE);
+    if(!paper.abstractBookPage)return '<details class="citation-details conference-list-citation"><summary>APA &amp; IEEE citation</summary>'+base+'</details>';
+    const more=[['Harvard',paper.citationHarvard],['Vancouver',paper.citationVancouver],['MLA',paper.citationMLA]].filter(([,value])=>value).map(([style,value])=>'<div class="citation-format"><span class="citation-style-label">'+esc(style)+'</span><p>'+esc(value)+'</p></div>').join('');
+    return '<p class="conference-presented-by"><strong>'+esc(paper.abstractPublicationStatus)+'</strong> · Abstract book, p. '+esc(paper.abstractBookPage)+' · '+esc(paper.abstractBookCategory)+'. Acceptance decision retained separately; delivery not verified.</p>'+
+      '<details class="citation-details conference-list-citation"><summary>Cite this conference abstract · 5 citation styles</summary>'+base+
+      '<div class="dual-citation" aria-label="Additional citation formats">'+more+'</div><div class="link-row"><a href="'+esc(paper.citationBibHref)+'" download>Download BibTeX</a> · <a href="'+esc(paper.citationRisHref)+'" download>Download RIS</a></div>'+
+      '<p class="conference-presented-by">Source: '+esc(paper.abstractBookTitle)+', p. '+esc(paper.abstractBookPage)+'. Publisher: '+esc(paper.abstractBookPublisher)+'.</p></details>';
+  }
+
   function conferences(){
     const groups=D.conferences||[];
     const upcomingSubmissions=D.upcomingConferenceSubmissions||[];
@@ -2338,7 +2349,7 @@
                 <div class="conference-submission-chips"><span class="paper-id-chip">Paper ID ${esc(paper.paperId||'')}</span><span class="badge">${esc(paper.role||'Co-author')}</span><span class="badge">${esc(paper.decisionStatus||paper.status||'Decision Pending')}</span></div>
                 <h4>${esc(paper.title||'Submitted abstract')}</h4>
                 <p class="conference-authors">${authorLine(paper.authors)}</p>
-                ${paper.citation&&paper.citationIEEE?`<details class="citation-details conference-list-citation"><summary>APA & IEEE citation</summary>${dualAcademicCitation(paper.citation,paper.citationIEEE)}</details>`:''}
+                ${conferenceAbstractCitations(paper)}
                 ${paper.presentationHref?`<div class="icps-deck-preview"><div class="icps-deck-head"><div><span class="section-kicker">Presentation deck · Paper ${esc(paper.paperId||'')}</span><h5>Research presentation</h5></div><a class="btn small ghost" href="${esc(paper.presentationHref)}" target="_blank" rel="noopener noreferrer" aria-label="Open full presentation PDF for Paper ${esc(paper.paperId||'')}">Open presentation ↗</a></div><div class="efast-presentation-frame-wrap icps-deck-frame"><object class="efast-presentation-frame" data="${esc(paper.presentationHref)}#page=1&view=FitH" type="application/pdf" aria-label="Presentation preview for Paper ${esc(paper.paperId||'')}"><div class="icps-deck-fallback"><strong>Presentation PDF</strong><p>Open the full deck if your browser does not support embedded PDF viewing.</p><a class="btn small" href="${esc(paper.presentationHref)}" target="_blank" rel="noopener noreferrer">View PDF ↗</a></div></object></div><p class="icps-deck-caption">Prepared presentation deck · Accepted for oral presentation</p></div>`:''}
               </section>`).join('')}
             </div>

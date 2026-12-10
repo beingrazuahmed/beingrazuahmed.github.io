@@ -1,7 +1,7 @@
 name: Phase 19.7 public impact trends
 on:
   push:
-    branches: [main, phase-19-7-impact-trends]
+    branches: [main, phase-19-7-impact-trends, 'content-update/**']
     paths:
       - '.github/workflows/phase19-7-impact-trends.yml'
       - 'docs/PHASE19-7-IMPACT-TRENDS.md'
