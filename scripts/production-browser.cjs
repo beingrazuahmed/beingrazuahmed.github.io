@@ -169,6 +169,8 @@ async function main(){
     assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-submission-abstract').count(),2);
     assert.match(await page.locator('#conference-upcoming-icps-2026 .conference-submission-abstracts-heading').innerText(),/2 accepted oral contributions/);
     assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-list-citation').count(),2);
+    assert.equal(await page.locator('#conference-upcoming-icps-2026 a').filter({hasText:'Read published abstract'}).count(),0);
+    assert.equal(await page.locator('#conference-upcoming-icps-2026 a').filter({hasText:'Proceedings (PDF)'}).count(),2);
     assert.equal(await page.locator('.conference-upcoming-section').count(),0);
     assert.equal(await page.locator('#icps-2026-submission-238').count(),1);
     assert.match(await page.locator('#icps-2026-submission').innerText(),/Oral Presentation Completed/);
