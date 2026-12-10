@@ -71,7 +71,7 @@
 
   function localizedAnswer(matched) {
     if (!matched) return null;
-    const outcome = route(matched.target,false);
+    const outcome = route(matched.target,false,matched.lang);
     if (!outcome.kind) return null;
     const localized = matched.localized?.(outcome);
     return localized ? {...outcome,answer:localized,label:'পাবলিক রেকর্ড দেখুন',lang:'bn'} : outcome;
@@ -246,7 +246,7 @@
 
   // Phase 23.6: explicit status-filtered discovery over canonical public outputs.
   // No cross-session context, inferred publication status, or user-generated actions.
-  function discoverResearch(key) {
+  function discoverResearch(key,lang='en') {
     const match=/^find (published articles|datasets|editorial manuscripts|accepted articles)(?: on (.+))?$/.exec(key);
     if(!match)return null;
     const [,,topic]=match,filter=match[1],engine=window.MRA_INTELLIGENCE;
@@ -258,6 +258,9 @@
     const rows=topic?engine.rank(topic,{type:'Research output',limit:window.MRA_V2.outputs.length})
       .filter(hit=>hit.score>=3&&byHref.has(hit.href)).map(hit=>byHref.get(hit.href)):candidates;
     const destination='publications.html';
+    const bn=lang==='bn',number=new Intl.NumberFormat('bn-BD',{useGrouping:false});
+    const names={'published articles':'প্রকাশিত জার্নাল প্রবন্ধ','datasets':'উন্মুক্ত ডেটাসেট','editorial manuscripts':'সম্পাদকীয় প্রক্রিয়াধীন পাণ্ডুলিপি','accepted articles':'গৃহীত প্রবন্ধ'};
+    if(!rows.length&&bn)return {answer:'পাবলিক পোর্টফোলিওতে মিলে যাওয়া '+names[filter]+' পাওয়া যায়নি। অন্য বিষয় দিয়ে চেষ্টা করুন। এর অর্থ অন্য কোথাও এমন গবেষণা নেই, তা নয়।',page:destination,label:'প্রকাশনা দেখুন',kind:'guidance',lang:'bn'};
     if(!rows.length)return {answer:'No matching '+filter+' in the public portfolio. Try another topic or browse the publication record. This does not establish absence of research elsewhere.',page:destination,label:'Browse publications',kind:'guidance'};
     const displayed=rows.slice(0,3);
     const citationIds=new Set(typeof engine.citations==='function'?engine.citations().map(row=>row.id):[]);
@@ -265,10 +268,16 @@
     const text=rows.length+' matching '+filter+' in the public portfolio; showing '+displayed.length+'. These are documented statuses, not live indexing.\n\n'+
       displayed.map(row=>row.title+' ['+row.status+']'+(row.venue||row.repository?' · '+(row.venue||row.repository):'')).join('\n\n')+
       (follow.length?'\n\nSuggested next questions: '+follow.join('; ')+'.':'');
-    return cited(text,displayed.map(row=>sourceLink(row.title,'publications.html#output-'+row.id)));
+    const sources=displayed.map(row=>sourceLink(row.title,'publications.html#output-'+row.id));
+    if(bn){
+      const summary='পাবলিক পোর্টফোলিওতে '+number.format(rows.length)+'টি মিলে যাওয়া '+names[filter]+' পাওয়া গেছে; '+number.format(displayed.length)+'টি দেখানো হচ্ছে। এগুলো নথিভুক্ত তথ্য, লাইভ ইনডেক্সিং নয়।';
+      const details=displayed.map(row=>row.title+' ['+row.status+']'+(row.venue||row.repository?' · '+(row.venue||row.repository):'')).join('\n\n');
+      return {...cited(summary+'\n\n'+details+(follow.length?'\n\nপরবর্তী প্রশ্নের পরামর্শ: '+follow.join('; ')+'.':''),sources),label:'মূল পাবলিক রেকর্ড দেখুন',lang:'bn'};
+    }
+    return cited(text,sources);
   }
 
-  function route(query, allowReformulation) {
+  function route(query, allowReformulation, lang='en') {
     const router = capability('intent-routing') && window.MRA_ASK_INTENTS;
     const request = router && router.classify(query);
     if (!router || !router.valid(request)) return scope('no-match');
@@ -282,7 +291,7 @@
       if(key==='research analytics')return researchAnalytics();
       if(['journal analytics','journal quartiles','publication intelligence'].includes(key))
         return legacyAnswer('journal analytics')||scope('no-match');
-      const discovery=discoverResearch(key);
+      const discovery=discoverResearch(key,lang);
       if(discovery)return discovery;
       const reference=exactCitation(key);
       if(reference)return reference;
