@@ -547,8 +547,8 @@ async function main(){
   assert.equal(work('ai-employment').participants.length,5);
   assert.equal(work('pust-cafeteria-dataset').category,'dataset');
   assert.equal(ci.works.filter(w=>w.category==='published').length,5);
-  assert.equal(ci.works.filter(w=>w.category==='conference').length,8);
-  assert.equal(ci.works.filter(w=>w.category==='upcoming').length,2);
+  assert.equal(ci.works.filter(w=>w.category==='conference').length,9);
+  assert.equal(ci.works.filter(w=>w.category==='upcoming').length,1);
   assert.equal(work('bazarbondhu-ai').category,'innovation');
   assert(!ci.people.some(p=>p.id==='md-razu-ahmed'));
   assert(work('dr').participants.every(p=>p.position===null));
