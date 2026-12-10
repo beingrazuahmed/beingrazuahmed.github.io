@@ -28,7 +28,7 @@ ats.sections.splice(ats.sections.indexOf(selected),1,
 const cvAccepted=cv.sections.find(s=>s.heading==='Accepted / forthcoming (not yet published)');
 if(!cvAccepted.items.length)cvAccepted.items=[none];
 ats.title='Professional Résumé';
-const upcoming=(live.upcomingConferenceSubmissions||[]).filter(p=>/accepted for oral presentation/i.test(String(p.decisionStatus||p.status||''))).map(p=>({title:p.title,text:[p.event,p.date,p.role,p.decisionStatus||p.status,'Presentation not yet delivered',D.origin+'conferences.html#'+p.id].filter(Boolean).join(' · ')}));
+const upcoming=(live.upcomingConferenceSubmissions||[]).filter(p=>/accepted for oral presentation/i.test(String(p.decisionStatus||p.status||''))).map(p=>({title:p.title,text:[p.event,p.date,p.role,p.decisionStatus||p.status,p.presentationStatus==='Oral Presentation Completed'?'Oral presentation completed on '+p.presentationDate+' (co-authored contribution)':'Presentation not yet delivered',D.origin+'conferences.html#'+p.id].filter(Boolean).join(' · ')}));
 if(upcoming.length){
  const confIndex=cv.sections.findIndex(s=>s.heading==='Conference contributions');
  cv.sections.splice(confIndex+1,0,{heading:'Accepted conference abstracts (upcoming)',items:upcoming});
