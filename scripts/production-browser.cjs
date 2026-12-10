@@ -169,6 +169,8 @@ async function main(){
     assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-submission-abstract').count(),2);
     assert.match(await page.locator('#conference-upcoming-icps-2026 .conference-submission-abstracts-heading').innerText(),/2 accepted oral contributions/);
     assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-list-citation').count(),2);
+    assert.deepEqual(await page.locator('#conference-upcoming-icps-2026 .citation-style-label').allTextContents(),['APA','IEEE','APA','IEEE']);
+    assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-list-citation a[download]').count(),0);
     assert.equal(await page.locator('#conference-upcoming-icps-2026 a').filter({hasText:'Read published abstract'}).count(),0);
     assert.equal(await page.locator('#conference-upcoming-icps-2026 a').filter({hasText:'Proceedings (PDF)'}).count(),2);
     assert.equal(await page.locator('.conference-upcoming-section').count(),0);
@@ -183,7 +185,7 @@ async function main(){
       {label:'Presented works',value:'3'},
       {label:'Conference award',value:'1'}
     ]);
-    assert.equal(stats[0].detail,'3 previous · 1 current conference event(s)');
+    assert.equal(stats[0].detail,'Documented conference participation');
     assert.equal(stats[1].detail,'8 prior · 2 accepted abstracts');
     assert.match(stats[2].detail,/Completed/);
     const overlap=await page.locator('#conference-upcoming-icps-2026').evaluate(card=>{
