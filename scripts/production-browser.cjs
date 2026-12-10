@@ -90,7 +90,7 @@ async function main(){
    await test('Optimized homepage image delivery',async()=>{await go('','#homeHero');const img=page.locator('img.hero-portrait');assert.match(await img.getAttribute('src'),/razu-portrait-640\.webp$/);await img.evaluate(i=>i.decode());assert(await img.evaluate(i=>i.naturalWidth>0));const manifest=JSON.parse(fs.readFileSync(path.join(root,'assets/optimized/manifest.json'),'utf8'));assert.equal(manifest.length,2);for(const r of manifest){assert(r.optimizedBytes<r.originalBytes);assert.equal(fs.statSync(path.join(root,r.derivative)).size,r.optimizedBytes);assert.equal(fs.statSync(path.join(root,r.original)).size,r.originalBytes);}const fig=page.locator('.field-survey-workflow img');await fig.waitFor({state:'attached'});assert.equal(await fig.count(),1);assert.match(await fig.getAttribute('src'),/ai-employment-workflow-1000\.webp/);assert.equal(await fig.evaluate(i=>getComputedStyle(i).backgroundColor),'rgb(255, 255, 255)');assert.match(await fig.getAttribute('loading'),/lazy/);assert.match(await fig.locator('..').getAttribute('href'),/ai-job-market-field-survey-workflow\.png/);});
    await test('Collaboration default, filter and reset',async()=>{await go('network.html','#ci-profile-directory');const expectedProfiles=await page.evaluate(()=>window.MRA_V2.people.filter(p=>p.id!=='rezwan-babu'&&String(p.name||'').trim().toLowerCase()!=='rezwan babu').length);assert(expectedProfiles>0);assert.equal(await page.locator('.network-person-card').count(),expectedProfiles);assert.equal(await page.locator('.ci-disclosure').getAttribute('open'),null);assert(await page.locator('#ci-profile-directory').evaluate(el=>!!(el.compareDocumentPosition(document.getElementById('collaboration-intelligence'))&Node.DOCUMENT_POSITION_FOLLOWING)));await page.locator('.ci-disclosure > summary').click();await page.locator('#ciDetail h3').waitFor({state:'visible'});assert.match(await page.locator('#ciDetail').innerText(),/Shamim Reza/);await page.locator('#ciCategory').selectOption('published');await page.locator('.ci-secondary:has(#ciMatrix) > summary').click();assert.match(await page.locator('#ciMatrix').innerText(),/AI & employment/);await page.locator('#ciReset').click();assert.match(await page.locator('#ciDetail').innerText(),/Shamim Reza/);});
    await test('Direct collaborator selection',async()=>{await go('network.html?person=md-feroz-ali','#ciDetail');await page.locator('#ciDetail h3').waitFor({state:'visible'});assert.match(await page.locator('#ciDetail').innerText(),/Feroz Ali/);});
-   await test('Publisher filter and CSV download',async()=>{await go('experience.html','#ssiPublisher');await page.locator('#ssiPublisher').selectOption('Elsevier');assert.match(await page.locator('#ssiCount').innerText(),/36 completed reviews/);const [download]=await Promise.all([page.waitForEvent('download',{predicate:d=>d.suggestedFilename()==='razu-peer-review-journal-summary.csv',timeout:12000}),page.locator('#ssiExport').click()]);assert.equal(await download.failure(),null);});
+   await test('Publisher filter and CSV download',async()=>{await go('experience.html','#ssiPublisher');await page.locator('#ssiPublisher').selectOption('Elsevier');assert.match(await page.locator('#ssiCount').innerText(),/38 completed reviews/);const [download]=await Promise.all([page.waitForEvent('download',{predicate:d=>d.suggestedFilename()==='razu-peer-review-journal-summary.csv',timeout:12000}),page.locator('#ssiExport').click()]);assert.equal(await download.failure(),null);});
    await test('Annual report filter and download manifest',async()=>{await go('dashboard-live.html','#arFilter');await page.locator('#arFilter').selectOption('2');assert.equal(await page.locator('[data-ar-group]:visible').count(),1);await page.locator('#arFiles a').first().waitFor({timeout:12000});assert.equal(await page.locator('#arFiles a').count(),3);});
    await test('Official Scilit artwork decodes on publication and contact links',async()=>{
     const official='/assets/academic/logos/contact/scilit-official-icon.ico';
@@ -169,8 +169,14 @@ async function main(){
     assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-submission-abstract').count(),2);
     assert.match(await page.locator('#conference-upcoming-icps-2026 .conference-submission-abstracts-heading').innerText(),/2 accepted oral contributions/);
     assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-list-citation').count(),2);
+    assert.deepEqual(await page.locator('#conference-upcoming-icps-2026 .citation-style-label').allTextContents(),['APA','IEEE','APA','IEEE']);
+    assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-list-citation a[download]').count(),0);
+    assert.equal(await page.locator('#conference-upcoming-icps-2026 a').filter({hasText:'Read published abstract'}).count(),0);
+    assert.equal(await page.locator('#conference-upcoming-icps-2026 a').filter({hasText:'Proceedings (PDF)'}).count(),2);
     assert.equal(await page.locator('.conference-upcoming-section').count(),0);
     assert.equal(await page.locator('#icps-2026-submission-238').count(),1);
+    assert.match(await page.locator('#icps-2026-submission').innerText(),/Oral Presentation Completed/);
+    assert.doesNotMatch(await page.locator('#icps-2026-submission-454').innerText(),/Oral Presentation Completed/);
     assert.equal(await page.locator('#conference-overview .conference-group-card').count(),4);
     const stats=await page.locator('.conference-profile-stats article').evaluateAll(cards=>cards.map(c=>({label:c.querySelector('span').textContent.trim(),value:c.querySelector('strong').textContent.trim(),detail:c.querySelector('small').textContent.trim()})));
     assert.deepEqual(stats.map(({label,value})=>({label,value})),[
@@ -179,7 +185,7 @@ async function main(){
       {label:'Presented works',value:'3'},
       {label:'Conference award',value:'1'}
     ]);
-    assert.equal(stats[0].detail,'3 previous · 1 scheduled');
+    assert.equal(stats[0].detail,'Documented conference participation');
     assert.equal(stats[1].detail,'8 prior · 2 accepted abstracts');
     assert.match(stats[2].detail,/Completed/);
     const overlap=await page.locator('#conference-upcoming-icps-2026').evaluate(card=>{
@@ -304,7 +310,7 @@ async function main(){
    await test('Citation export',async()=>{await go('publications.html','#citationPreview');await page.locator('#citationRecord').selectOption('dengue-forecast');assert.match(await page.locator('#citationPreview').inputValue(),/10\.1186\/s12889-026-30204-3/);const dl=page.waitForEvent('download');await page.locator('#citationDownload').click();assert((await dl).suggestedFilename().length>0);});
    await test('Global search',async()=>{await go('search.html','#q');await page.locator('#q').fill('AI Navigator');assert.match(await page.locator('#results').innerText(),/AI Navigator/);await page.locator('#q').fill('zzzz-no-such-research-record');assert.match(await page.locator('#results').innerText(),/No matching public record/);});
    await test('Search shortcuts open Ask Razu responses',async()=>{verifiedAskLinksByViewport.set(screen.name,await verifySearchAskLinks(page,base));});
-   await test('Ask Razu retrieval',async()=>{await go('ask-razu.html','#askInput');await page.locator('#askInput').fill('How many peer reviews?');await page.locator('#askForm').evaluate(f=>f.requestSubmit());assert.match(await page.locator('#askAnswer').innerText(),/61 completed invited reviews/);});
+   await test('Ask Razu retrieval',async()=>{await go('ask-razu.html','#askInput');await page.locator('#askInput').fill('How many peer reviews?');await page.locator('#askForm').evaluate(f=>f.requestSubmit());assert.match(await page.locator('#askAnswer').innerText(),/63 completed invited reviews/);});
    await test('BazarBondhu sidebar containment',async()=>{
     await go('bazarbondhu-ai/','#income');
     const side=page.locator('.sidebar'),foot=side.locator('.side-foot');

@@ -2914,13 +2914,13 @@
     if (!submissions.length) continue;
     collaborator.shared = collaborator.shared || [];
     collaborator.sharedConferences = collaborator.sharedConferences || [];
-    const outcome = submission => /accepted for oral presentation/i.test(String(submission.decisionStatus||submission.status||''))
+    const outcome = submission => submission.presentationStatus==='Oral Presentation Completed' ? 'Oral presentation completed' : /accepted for oral presentation/i.test(String(submission.decisionStatus||submission.status||''))
       ? 'Accepted for oral presentation (not yet presented)'
       : /waiting list|waitlist/i.test(String(submission.decisionStatus||submission.status||''))
         ? 'On waiting list (not yet accepted)' : 'Decision pending';
     const submissionGroup = {
-      event: '2nd International Conference of Physical Sciences (ICPS 2026) — accepted oral abstracts',
-      venue: 'Shahjalal University of Science and Technology, Sylhet, Bangladesh · 10–12 December 2026 (upcoming)',
+      event: '2nd International Conference of Physical Sciences (ICPS 2026) — conference contributions',
+      venue: 'Shahjalal University of Science and Technology, Sylhet, Bangladesh · 10–12 December 2026',
       items: submissions.map(submission =>
         (submission.title || 'ICPS 2026 abstract') + ' — ' +
         (submission.authors || '') + ' · Paper ID ' + submission.paperId +

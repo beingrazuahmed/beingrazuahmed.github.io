@@ -142,8 +142,8 @@ jobs:
           from PIL import Image
 
           expected = [
-              ('bspc', 21, 'Biomedical Signal Processing and Control'),
-              ('eaai', 8, 'Engineering Applications of Artificial Intelligence'),
+              ('bspc', 22, 'Biomedical Signal Processing and Control'),
+              ('eaai', 9, 'Engineering Applications of Artificial Intelligence'),
               ('array', 6, 'Array')
           ]
           for journal, count, title in expected:

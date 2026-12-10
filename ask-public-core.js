@@ -137,7 +137,7 @@
       `${snapshot.datasets} public dataset${snapshot.datasets===1?'':'s'} listed in the portfolio. This count excludes journal articles and software deposits.`,
       [sourceLink('Public dataset records','publications.html#published-dataset')]);
     if (subject === 'presentations') return cited(
-      `${snapshot.presentations} presentation${snapshot.presentations===1?'':'s'} delivered by Md. Razu Ahmed, with ${snapshot.contributions+snapshot.acceptedConferenceAbstracts} documented conference contributions (${snapshot.contributions} prior and ${snapshot.acceptedConferenceAbstracts} accepted oral abstracts). Accepted abstracts do not increase the delivered count.`,
+      `${snapshot.presentations} presentation${snapshot.presentations===1?'':'s'} delivered by Md. Razu Ahmed, with ${snapshot.contributions+snapshot.acceptedConferenceAbstracts} documented conference contributions (${snapshot.contributions} historical, ${snapshot.completedCoauthoredConferencePresentations} completed co-authored, ${snapshot.acceptedConferenceAbstracts-snapshot.completedCoauthoredConferencePresentations} accepted awaiting recorded delivery). Co-authored delivery is distinct from personal presentation credit.`,
       [sourceLink('Conference record','conferences.html')]);
     const adapters = {publications:'publications',reviews:'how many peer reviews',
       conferences:'conferences',certificates:'certificates'};
@@ -204,6 +204,46 @@
     return cited(response,[sourceLink(labels[row.kind]+': '+row.title,row.href)]);
   }
 
+  // Explicit public analytics and exact citation lookup; no new source or inference.
+  function researchAnalytics() {
+    const snapshot=window.MRA_INTELLIGENCE.snapshot();
+    const metric=(window.MRA_V2.impactMetrics||[]).find(row=>row.label==='Research Interest Score'&&row.source==='ResearchGate');
+    const score=metric&&metric.value!=null&&metric.date?
+      ' Research Interest Score: '+metric.value+' (ResearchGate; recorded '+metric.date+').':'';
+    return cited(snapshot.published+' published journal articles; '+snapshot.datasets+
+      ' public dataset(s); '+snapshot.reviews+' completed invited peer reviews across '+snapshot.journals+
+      ' journals; '+snapshot.presentations+' documented delivered presentations.'+score+
+      ' These are portfolio records and dated snapshots, not live indexing or metrics.',
+      [sourceLink('Research dashboard','dashboard-live.html'),
+       sourceLink('Published articles','publications.html#published-articles'),
+       sourceLink('Scholarly service','experience.html#editorial-peer-review'),
+       sourceLink('Conference record','conferences.html')]);
+  }
+
+  function exactCitation(query) {
+    const match=/^(apa|ieee) citation for (.+)$/.exec(query);
+    if(!match)return null;
+    const engine=window.MRA_INTELLIGENCE;
+    const format=match[1]==='apa'?'APA':'IEEE';
+    const normalize=value=>window.MRA_ASK_QUERY.prepare(value).key;
+    const rows=typeof engine.citations==='function'&&typeof engine.citation==='function'?
+      engine.citations().filter(row=>[row.id,row.title].some(value=>typeof value==='string'&&normalize(value)===match[2])):[];
+    if(rows.length>1)return {
+      answer:'Multiple published records share this title. Choose the article or dataset below, or use one of these exact requests: '+rows.map(row=>format+' citation for '+row.id).join('; ')+'.',
+      page:'publications.html#citation-export',label:'Browse citation export centre',kind:'ambiguous',
+      sources:rows.map(row=>sourceLink((row.outputKind==='dataset'||row.type==='Dataset'?'Dataset':'Journal article')+' — '+(row.venue||row.repository||row.id),'publications.html#output-'+row.id))
+    };
+    if(!rows.length)return {
+      answer:'No exact published article or dataset citation matches. Use its exact public title or record ID (for example, APA citation for dengue-forecast).',
+      page:'publications.html#citation-export',label:'Browse citation export centre',kind:'guidance'
+    };
+    const row=rows[0],reference=engine.citation(row,format);
+    if(typeof reference!=='string'||!reference.trim())return scope('no-match');
+    return cited(format+' citation (as recorded in the portfolio):\n'+reference,
+      [sourceLink(row.title,'publications.html#output-'+row.id),
+       sourceLink('Citation export centre','publications.html#citation-export')]);
+  }
+
   function route(query, allowReformulation) {
     const router = capability('intent-routing') && window.MRA_ASK_INTENTS;
     const request = router && router.classify(query);
@@ -211,6 +251,15 @@
     if (request.type === 'guidance') {
       const revised = allowReformulation && reformulate(query,request,window.MRA_ASK_LANGUAGES);
       return revised || scope(request.reason);
+    }
+    // Only complete, normalized, non-command phrases reach these adapters.
+    if(!query.trim().startsWith('/')&&capability('public-keyword')){
+      const key=window.MRA_ASK_QUERY.prepare(query).key;
+      if(key==='research analytics')return researchAnalytics();
+      if(['journal analytics','journal quartiles','publication intelligence'].includes(key))
+        return legacyAnswer('journal analytics')||scope('no-match');
+      const reference=exactCitation(key);
+      if(reference)return reference;
     }
     if (request.type === 'entity') return resolveEntity(request,true);
     if (request.type === 'count' && capability('public-keyword')) return readCount(request.subject) || scope('no-match');
@@ -266,7 +315,7 @@
       home:'Portfolio overview: '+snapshot.published+' published journal articles, '+snapshot.datasets+' public dataset(s), and '+snapshot.reviews+' completed invited peer reviews are recorded. Explore the research, publications, or dashboard for details.',
       profile:'Academic profile: explore documented education, coursework, research appointments, public professional roles and the academic network. Current and historical roles remain distinguished in their source records.',
       publications:'Publications: '+snapshot.published+' published journal articles and '+snapshot.datasets+' public dataset(s) are listed separately. Editorial records are not counted as published journal articles. Open the citation export centre for supported journal and dataset references.',
-      conferences:'Conferences: '+papers.length+' published conference abstracts are recorded in the current abstract-book records. '+snapshot.presentations+' presentations are documented as delivered by Md. Razu Ahmed. Abstract publication and acceptance do not establish delivery. Open each ICPS record for its proceedings extract, deck and citations.',
+      conferences:'Conferences: '+papers.length+' published conference abstracts are recorded in the current abstract-book records. '+snapshot.presentations+' presentations are documented as delivered by Md. Razu Ahmed. Abstract publication and acceptance do not establish delivery. '+papers.filter(p=>p.presentationStatus==='Oral Presentation Completed').length+' ICPS co-authored oral presentation(s) are documented as completed. Open each ICPS record for its proceedings extract, deck and citations.',
       dashboard:'Research dashboard: '+snapshot.reviews+' completed invited peer reviews across '+snapshot.journals+' journals are recorded.'+(score?' Research Interest Score: '+score.value+' ('+score.source+'; recorded '+score.date+').':'')+' These are dated portfolio snapshots, not live metrics.'
     };
     return {answer:summaries[id],page:item.page,label:'Open '+item.label.toLowerCase(),kind:'retrieved',sources:item.sources.map(([title,href])=>sourceLink(title,href)),contextId:id};

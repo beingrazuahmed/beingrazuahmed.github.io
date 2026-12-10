@@ -35,7 +35,7 @@ function build(D=window.MRA_V2||{}){
  }
  arr(D.outputs).forEach(x=>{const cat=x.outputKind==='dataset'||x.type==='Dataset'?'dataset':x.bucket==='published'?'published':x.bucket==='accepted'?'accepted':'editorial';add(x,cat,'publications.html#output-'+x.id,x.venue||x.repository,x.year,parseAuthors(x),arr(x.authorAffiliations));});
  arr(D.conferences).forEach(e=>arr(e.papers).forEach((p,i)=>add({...p,id:e.id+'-'+(p.paperId||i+1)},'conference','conferences.html',e.event||e.title,String(e.date||'').match(/20\d{2}/)?.[0],parseAuthors(p),[])));
- arr(D.upcomingConferenceSubmissions).filter(x=>/accepted/i.test(x.status||'')&&!/wait/i.test(x.status||'')).forEach(x=>add(x,'upcoming','conferences.html',x.event,String(x.date||'').match(/20\d{2}/)?.[0],parseAuthors(x),[]));
+ arr(D.upcomingConferenceSubmissions).filter(x=>/accepted/i.test(x.status||'')&&!/wait/i.test(x.status||'')).forEach(x=>add({...x,status:x.presentationStatus||x.status},x.presentationStatus==='Oral Presentation Completed'?'conference':'upcoming','conferences.html#'+x.id,x.event,String(x.date||'').match(/20\d{2}/)?.[0],parseAuthors(x),[]));
  // A public profile can document a shared editorial work when its full author list is not published.
  // Do not infer an author position or a complete list from these profile references.
  arr(D.people).forEach(x=>{const p=people.get(key(x.name));if(!p)return;arr(x.sharedEditorial).forEach(s=>{const w=byTitle.get(norm(s.title));if(w?.category==='editorial'&&!w.complete&&!w.participants.some(v=>v.id===p.id))w.participants.push({id:p.id,position:null,source:'Public shared-work profile'});});});

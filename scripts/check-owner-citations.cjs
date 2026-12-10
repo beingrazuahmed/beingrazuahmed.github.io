@@ -118,6 +118,7 @@ async function main(){
     assert.equal(p.abstractPublicationStatus,'Published conference abstract');
     assert.equal(p.abstractBookCategory,'Statistics / Invited Presentations');
     assert.equal(p.decisionStatus,'Accepted for Oral Presentation');
+    assert.equal(p.presentationStatus||'',id==='238'?'Oral Presentation Completed':'');
     for(const field of ['citation','citationIEEE','citationHarvard','citationVancouver','citationMLA']){
       assert(p[field].includes('p. '+page),id+' citation page missing: '+field);
       assert(!/accepted conference presentation|accepted for oral presentation/i.test(p[field]));
@@ -174,7 +175,7 @@ async function main(){
   }
   const intel=intelligenceContext.window.MRA_INTELLIGENCE, snapshot=intel.snapshot();
   assert.equal(snapshot.published,5);assert.equal(snapshot.datasets,1);assert.equal(snapshot.certificates,25);
-  assert.equal(snapshot.reviews,61);assert.equal(snapshot.contributions,8);assert.equal(snapshot.presentations,3);
+  assert.equal(snapshot.reviews,63);assert.equal(snapshot.contributions,8);assert.equal(snapshot.completedCoauthoredConferencePresentations,1);assert.equal(snapshot.acceptedConferenceAbstracts,2);assert.equal(snapshot.presentations,3);
   assert(intel.rank('LightGBM').some(x=>/dengue/i.test(x.title)));
   assert(intel.rank('AI Navigator',{type:'Certificate'}).some(x=>/AI Navigator/.test(x.title)));
   assert.equal(intel.rank('zzzznonexistentquery').length,0);
@@ -203,7 +204,7 @@ async function main(){
       'Gallery certificate caption contains website-maintenance wording: '+g.id);
     assert(g.caption.includes('Certificate of Reviewing'),'Gallery caption must identify the credential: '+g.id);
   });
-  assert.equal((dataContext.window.PORTFOLIO_DATA.metrics||[]).find(m=>m.label==='Completed Peer Reviews')?.value,61,
+  assert.equal((dataContext.window.PORTFOLIO_DATA.metrics||[]).find(m=>m.label==='Completed Peer Reviews')?.value,63,
     'Overview peer review metric must match the editorial service total');
   const service=dataContext.window.PORTFOLIO_DATA.service||[];
   const dibReview=service.find(x=>x.id==='data-in-brief');
@@ -222,7 +223,7 @@ async function main(){
   assert.equal(dibReview.startDate,'2026-11-03');
   assert.equal(dibReview.startLabel,'3 November 2026');
   assert.equal(dibReview.ongoing,true,'Data in Brief peer reviewer service is ongoing');
-  assert.equal(bspcReview.reviews,21);
+  assert.equal(bspcReview.reviews,22);
   const arrayReview=service.find(r=>r.id==="array");
   assert(arrayReview,"Array reviewer record must exist");
   assert.equal(arrayReview.reviews,6,"Array must show 6 reviews");
@@ -232,15 +233,15 @@ async function main(){
 
   const eaaiReview=service.find(r=>r.id==="eaai");
   assert(eaaiReview,"EAAI reviewer record must exist");
-  assert.equal(eaaiReview.reviews,8,"EAAI must show 8 reviews");
-  assert(eaaiReview.recognition.includes("8 completed reviews"));
-  assert(bspcReview.recognition.includes('21 completed reviews'));
-  assert(bspcReview.evidencePdf.includes('bspc-review21-5f1333a183d0'));
-  assert(bspcReview.evidenceAsset.includes('bspc-review21-5f1333a183d0'));
-  assert(eaaiReview.evidencePdf.includes("eaai8-certificate"));
-  assert(eaaiReview.evidenceAsset.includes("eaai8-certificate"));
-  assert.equal(service.reduce((total,r)=>total+Number(r.reviews||0),0),61,
-    'The total number of invited peer reviews must be 61');
+  assert.equal(eaaiReview.reviews,9,"EAAI must show 9 reviews");
+  assert(eaaiReview.recognition.includes("9 completed reviews"));
+  assert(bspcReview.recognition.includes('22 completed reviews'));
+  assert(bspcReview.evidencePdf.includes('bspc22-certificate'));
+  assert(bspcReview.evidenceAsset.includes('bspc22-certificate'));
+  assert(eaaiReview.evidencePdf.includes("eaai9-certificate"));
+  assert(eaaiReview.evidenceAsset.includes("eaai9-certificate"));
+  assert.equal(service.reduce((total,r)=>total+Number(r.reviews||0),0),63,
+    'The total number of invited peer reviews must be 63');
   assert.equal(service.length,5,'Exactly five journals have review records');
   assert(dibReview.artwork.endsWith('/data-in-brief-cover.jpg'));
   assert(dibReview.evidencePdf.includes('data-in-brief-reviewing-certificate-2026.pdf'));
@@ -261,13 +262,13 @@ async function main(){
   const dibGallery=(dataContext.window.PORTFOLIO_DATA.gallery||[]).find(x=>x.id==='data-in-brief-reviewing-certificate-2026');
   const bspcGallery=(dataContext.window.PORTFOLIO_DATA.gallery||[]).find(x=>x.id==='bspc-reviewing-certificate-2026');
   assert(dibGallery?.verified && dibGallery.href.includes('data-in-brief-reviewing-certificate-2026.pdf'));
-  assert(bspcGallery?.verified && /21 completed manuscript reviews/.test(bspcGallery.caption),
-    'BSPC certificate must accurately recognize 21 completed manuscript reviews');
+  assert(bspcGallery?.verified && /22 completed manuscript reviews/.test(bspcGallery.caption),
+    'BSPC certificate must accurately recognize 22 completed manuscript reviews');
   const arrayGallery=allGallery.find(g=>g.id==='array-reviewing-certificate-2026');
   const eaaiGallery=allGallery.find(g=>g.id==='eaai-reviewing-certificate-2026');
   assert(arrayGallery?.verified && /six completed manuscript reviews/.test(arrayGallery.caption));
-  assert(eaaiGallery?.verified && /eight completed manuscript reviews/.test(eaaiGallery.caption));
-  assert((extra.latestUpdates||[]).some(item=>item.title?.includes('61 completed peer reviews')),'New 61-review milestone must be visible');
+  assert(eaaiGallery?.verified && /nine completed manuscript reviews/.test(eaaiGallery.caption));
+  assert((extra.latestUpdates||[]).some(item=>item.title?.includes('61 completed peer reviews')),'Retain 61-review milestone');
   assert((extra.latestUpdates||[]).some(item=>item.title?.includes('59 completed peer reviews')),'Retain the 59-review milestone in activity history');
   assert((extra.latestUpdates||[]).some(item=>item.title?.includes('AI')&&/publish/i.test(item.title)),'Published AI article must appear in activity history');
   const reviewFolder='assets/academic/journals/data-in-brief/README.md';
@@ -303,7 +304,7 @@ async function main(){
     'Completed DIB review must be labelled accurately');
   assert(app.includes('editorial-journal-grid--five'),
     'Five editorial-service cards should use balanced grid styling');
-  assert(app.includes('61 completed invited reviews'), 'The public overview must show 61 total reviews');
+  assert(app.includes('D.service||[]).reduce'), 'The public overview must derive review totals from canonical records');
   assert(!app.includes('<strong>44</strong><span>Peer Reviews</span>'),'Homepage may not display the stale 44-review count');
   assert(!app.includes('Source file ·'),'Gallery cards must not expose raw source filenames as editorial copy');
   assert(app.includes('View certificate ↗'),'Certificate gallery actions must be credential-oriented');
@@ -324,8 +325,8 @@ async function main(){
     'Active publication renderer must retain the verified GitHub brand icon');
   assert(!v2DataSource.includes("{ value: '44', label: 'Completed Peer Reviews' }"),
     'At-a-glance metric must derive from the current editorial records');
-  assert(app.includes('21 for Biomedical Signal Processing and Control'),'BSPC assistant text must say 21');
-  assert(app.includes('6 for Array'),'Array assistant text must say 6');
+  assert(app.includes("j.reviews+' for '+j.journal"),'Assistant must derive journal review breakdown');
+  assert((extra.latestUpdates||[]).some(item=>item.title?.includes('63 completed peer reviews')),'New 63-review milestone must be visible');
   assert(app.includes('data-in-brief-reviewing-certificate-2026.pdf'),
     'DIB certificate PDF must be connected in the public gallery');
 
@@ -546,8 +547,8 @@ async function main(){
   assert.equal(work('ai-employment').participants.length,5);
   assert.equal(work('pust-cafeteria-dataset').category,'dataset');
   assert.equal(ci.works.filter(w=>w.category==='published').length,5);
-  assert.equal(ci.works.filter(w=>w.category==='conference').length,8);
-  assert.equal(ci.works.filter(w=>w.category==='upcoming').length,2);
+  assert.equal(ci.works.filter(w=>w.category==='conference').length,9);
+  assert.equal(ci.works.filter(w=>w.category==='upcoming').length,1);
   assert.equal(work('bazarbondhu-ai').category,'innovation');
   assert(!ci.people.some(p=>p.id==='md-razu-ahmed'));
   assert(work('dr').participants.every(p=>p.position===null));
@@ -566,28 +567,27 @@ async function main(){
     assert(record.textContent.includes('p. '+page));
     assert(record.textContent.includes('Statistics / Invited Presentations'));
     assert(record.textContent.includes('Accepted for Oral Presentation'));
-    assert(record.textContent.includes('delivery not verified'));
+    assert(record.textContent.includes(id==='238'?'oral presentation completed on 10 December 2026':'delivery not verified'));
     const panel=record.querySelector('details.conference-list-citation');
     assert(panel,'Missing citation disclosure '+id);
-    assert.deepEqual([...panel.querySelectorAll('.citation-style-label')].map(e=>e.textContent.trim()),['APA','IEEE','Harvard','Vancouver','MLA']);
+    assert.deepEqual([...panel.querySelectorAll('.citation-style-label')].map(e=>e.textContent.trim()),['APA','IEEE']);
     const links=[...panel.querySelectorAll('a[download]')].map(e=>e.getAttribute('href'));
     const p=dataContext.window.PORTFOLIO_DATA.upcomingConferenceSubmissions.find(x=>x.paperId===id);
-    assert.deepEqual(links,[p.citationBibHref,p.citationRisHref]);
+    assert.deepEqual(links,[],'Only APA and IEEE shown; preserve archived citation files separately');
     const pageLinks=[...record.querySelectorAll('a[href]')].filter(a=>a.getAttribute('href')===p.abstractBookHref+'#page='+page);
-    assert.equal(pageLinks.length,1,'One page-specific source link for '+id);
+    assert.equal(pageLinks.length,0,'No redundant page-specific abstract link when proceedings exists for '+id);
     const proceedingsLinks=[...record.querySelectorAll('a[href]')].filter(a=>a.getAttribute('href')===p.proceedingsHref);
     assert.equal(proceedingsLinks.length,1,'One proceedings link for '+id);
     assert.equal(proceedingsLinks[0].getAttribute('target'),'_blank');
     assert(proceedingsLinks[0].textContent.includes('Proceedings (PDF)'));
-    assert.equal(pageLinks[0].getAttribute('target'),'_blank');
-    assert(pageLinks[0].textContent.includes('p. '+page));
-    for(const link of links)assert(fs.existsSync(link),'Missing downloadable citation '+link);
+    assert(!record.textContent.includes('Read published abstract'),'Proceedings replaces redundant abstract action for '+id);
+    for(const link of [p.citationBibHref,p.citationRisHref])assert(fs.existsSync(link),'Missing preserved citation archive '+link);
     assert(record.querySelector('.icps-deck-preview'),'Existing presentation deck must be retained');
   }
   assert.equal(conferenceDoc.querySelectorAll('#icps-2026-submission-238').length,1);
   assert.equal([...conferenceDoc.querySelectorAll('a[href]')].filter(a=>a.getAttribute('href')==="assets/academic/conferences/icps-2026/abstract-books/ICPS_2026_Abstract_Book_FULL_Verified.pdf").length,1,'One full abstract book link per event');
   conferenceDom.window.close();
-  console.log('PASS: ICPS abstract publication labels, five rendered citation styles, four local downloads, stable anchors and preserved decks');
+  console.log('PASS: ICPS abstract publication labels, two rendered citation styles, preserved citation archive, stable anchors and preserved decks');
   // Exercise the actual Network directory markup instead of an obsolete empty section.
   const networkSource=text('v2-app.js');
   const fixtureSource=networkSource.replace(/  render\(\);\s*\}\)\(\);\s*$/,'  window.__networkMarkup=network();\n})();');
@@ -632,9 +632,9 @@ async function main(){
   const siContext={window:{}};
   for(const file of ['data.js','extra-data.js','coursework-data.js','v2-data.js','scholarly-service-intelligence.js','research-intelligence.js'])vm.runInNewContext(text(file),siContext,{filename:file});
   const si=siContext.window.MRA_SCHOLARLY_SERVICE,sm=si.build();
-  assert.equal(sm.total,61);assert.equal(sm.journals.length,5);assert.equal(sm.publishers.length,2);assert.equal(sm.certifiedCount,4);assert.equal(sm.certifiedReviews,36);
-  assert.equal(sm.publishers.find(x=>x.name==='Elsevier').reviews,36);
-  assert.deepEqual(Array.from(sm.snapshots,x=>x.count),[50,53,55,58,59,61]);assert.equal(sm.appointments[0].id,'plos-one');
+  assert.equal(sm.total,63);assert.equal(sm.journals.length,5);assert.equal(sm.publishers.length,2);assert.equal(sm.certifiedCount,4);assert.equal(sm.certifiedReviews,38);
+  assert.equal(sm.publishers.find(x=>x.name==='Elsevier').reviews,38);
+  assert.deepEqual(Array.from(sm.snapshots,x=>x.count),[50,53,55,58,59,61,63]);assert.equal(sm.appointments[0].id,'plos-one');
   assert.equal(si.csv(sm).trim().split('\r\n').length,6);
   assert(siContext.window.MRA_INTELLIGENCE.rank('Scholarly Service Intelligence').some(x=>x.href==='experience.html#scholarly-service-intelligence'));
   const siDom=new JSDOM('<body data-page="experience"><main id="page-content"><section id="editorial-peer-review"><div class="container"><div class="editorial-journal-grid"></div></div></section></main></body>',{runScripts:'outside-only',url:'https://beingrazuahmed.github.io/experience.html'});
@@ -642,13 +642,13 @@ async function main(){
   assert.equal(siDom.window.document.querySelectorAll('.ssi-journal').length,5);
   const publisherSelect=siDom.window.document.querySelector('#ssiPublisher');publisherSelect.value='Elsevier';publisherSelect.dispatchEvent(new siDom.window.Event('change'));
   assert.equal(siDom.window.document.querySelectorAll('.ssi-journal').length,4);
-  assert(/36 completed reviews/.test(siDom.window.document.querySelector('#ssiCount').textContent));
+  assert(/38 completed reviews/.test(siDom.window.document.querySelector('#ssiCount').textContent));
   siDom.window.close();console.log('PASS scholarly service: '+sm.total+' reviews, '+sm.journals.length+' journals, '+sm.snapshots.length+' milestones');
   const arContext={window:{}};
   for(const f of ['data.js','extra-data.js','coursework-data.js','v2-data.js','annual-report-data.js'])vm.runInNewContext(text(f),arContext,{filename:f});
   const ar=arContext.window.MRA_ANNUAL_REPORT.build(),am=Object.fromEntries(ar.metrics),ac=Object.fromEntries(ar.cumulative);
-  assert(ar.dateValid);assert.equal(am['Published journal articles'],4);assert.equal(ac['Published journal articles'],5);assert.equal(am['Conference contributions'],4);assert.equal(am['Presentations delivered'],1);assert.equal(am['Upcoming accepted abstracts'],2);assert.equal(am['Completed review assignments'],61);assert.equal(am['Public dataset releases'],1);assert.equal(am['Accepted / forthcoming articles'],0);
-  assert.equal(ac['Conference contributions'],8);assert.equal(ac['Documented certificates'],25);assert(am['Dated certificate records']<=25);
+  assert(ar.dateValid);assert.equal(am['Published journal articles'],4);assert.equal(ac['Published journal articles'],5);assert.equal(am['Conference contributions'],5);assert.equal(am['Presentations delivered'],1);assert.equal(am['Upcoming accepted abstracts'],1);assert.equal(am['Completed review assignments'],63);assert.equal(am['Public dataset releases'],1);assert.equal(am['Accepted / forthcoming articles'],0);
+  assert.equal(ac['Conference contributions'],9);assert.equal(ac['Documented certificates'],25);assert(am['Dated certificate records']<=25);
   console.log('PASS annual report metrics: '+JSON.stringify(am));
   console.log('PASS collaboration: '+ci.summary.people+' people; '+ci.summary.works+' records; '+ci.summary.coauthors+' named contributors; '+ci.summary.profiles+' full profiles');
   console.log('PASS: '+pages.length+' HTML pages, bold owner names, APA/IEEE citations, DOI + GitHub project icon links and preserved URLs');
