@@ -1,0 +1,9 @@
+# Combined release closure — 10 December 2026
+
+The stale Phase 11.4 draft was closed as superseded by the accepted route-specific production optimization pipeline (PR #2; production audit 48460626139 and Phase 11.21 acceptance 46615355293). Preserve current specialized delivery; no obsolete files merged.
+
+The generated ICPS candidate 6d15da9cd84e3b5eae9e0e2e75501d481c094855 passed exact-revision browser and Lighthouse jobs 148872240531 and 148872240552 (534 visits; zero rendered-link and automated accessibility findings; 695 academic integrity checks). The original full book and both four-page extracts were verified in preparation job 148871491589. Earlier shared-engine and CV repair candidate checks passed; four current application downloads were generated in candidate job 148870101140 but not yet committed to production.
+
+Prevent a split release: the candidate preparation job now verifies or regenerates the four current application files, manifest, online résumé and legacy CV on the same candidate branch before its existing guarded generated-output commit. The production refresh verifies the already-current package instead of needlessly rewriting valid files after merge. The standalone release reproducibility check now independently verifies exact ICPS extraction bytes. The deployment check includes the actual current application files, book, two proceedings, four citation downloads and shared core, rather than checking only older documents. The shared-engine test also runs when the underlying public academic records change. No model, new external source, private data or paid service is enabled.
+
+Final acceptance still requires exact-revision candidate, standalone security/academic/reproducibility, shared-engine tests and successful Pages deployment plus live byte checks. This is not a claim of production completion.

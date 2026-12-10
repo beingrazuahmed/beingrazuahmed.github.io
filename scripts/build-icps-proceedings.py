@@ -50,6 +50,7 @@ def main():
                 if not target.exists() or target.read_bytes() != data:
                     target.write_bytes(data)
             verify(original, target, paper, page)
+            assert target.read_bytes() == build(original, paper, page), (paper, 'exact reproducible bytes')
             print(f"PASS: Paper {paper}: four pages 1, 2, 3, {page}; original text, geometry and pixels match; SHA-256 {hashlib.sha256(target.read_bytes()).hexdigest()}")
 
 if __name__ == "__main__":

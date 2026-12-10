@@ -10,6 +10,7 @@ on:
       - 'publication-intelligence.js'
       - '.gitattributes'
       - 'scripts/refresh-current-application.sh'
+      - 'scripts/check-current-application.sh'
       - 'scripts/application-data.cjs'
       - 'scripts/phase21-3-*'
       - '.github/workflows/refresh-current-application.yml'
@@ -33,15 +34,22 @@ jobs:
           python-version: '3.12'
       - name: Install document tools
         run: |
-          python -m pip install python-docx pypdf
+          python -m pip install python-docx==1.2.0 pypdf==7.3.1
           sudo apt-get update -qq
           sudo apt-get install -y -qq libreoffice-writer fonts-liberation poppler-utils
       - name: Build and validate synchronized application package
-        run: bash scripts/refresh-current-application.sh
+        run: |
+          if bash scripts/check-current-application.sh; then
+            echo 'Current release already contains verified application files'
+          else
+            bash scripts/refresh-current-application.sh
+            bash scripts/check-current-application.sh
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: refreshed-application-previews
           path: application-previews/
+          if-no-files-found: ignore
       - name: Publish verified document set and links
         run: |
           git config user.name 'github-actions[bot]'
