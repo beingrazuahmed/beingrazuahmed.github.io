@@ -1,90 +1,90 @@
 {
-  "date": "30 November 2026",
+  "date": "11 December 2026",
   "files": [
     {
       "name": "Md_Razu_Ahmed_academic_cv.docx",
-      "bytes": 42282,
-      "sha256": "16436f032c65b17ea48e6e63eeb202b922cbab715ac3c6f125b67821ae91b570"
+      "bytes": 42313,
+      "sha256": "305674534f864bf6137189a8c8a49c5b668029d8b63b0d444088afce79cfe305"
     },
     {
       "name": "Md_Razu_Ahmed_ats_resume.docx",
-      "bytes": 39859,
-      "sha256": "506221d04680751747eb25613393061389935a61c46dfc7d2802383bd0dfbcb6"
+      "bytes": 39901,
+      "sha256": "328ea3299ef0035ec8c5e7de8ad12691a8bc91f997aea2724d94cf0f6a61fcef"
     },
     {
       "name": "Md_Razu_Ahmed_academic_biosketch.docx",
-      "bytes": 39175,
-      "sha256": "07ff3b78bb2594885f426c35472324259c5cc8eb18905ce8ab46d22b4ed0f61a"
+      "bytes": 39213,
+      "sha256": "349272305ce35b48b010557a25aed0a64daca6ad35608bd754e75be26bf6bd94"
     },
     {
       "name": "Md_Razu_Ahmed_research_statement.docx",
-      "bytes": 38512,
-      "sha256": "dfe2b9d017ac49ccd2c2cf80c6d6977d0c656b00d4edb5d104fc6964114c1645"
+      "bytes": 38511,
+      "sha256": "8b527d27e22bd69ee3776170ed15e19431317a83cce27d680fa4d5037f6ecc03"
     },
     {
       "name": "Md_Razu_Ahmed_publication_list.docx",
-      "bytes": 39660,
-      "sha256": "5ce72429443469ae5cad00869832b6d312c497b5bc4aae343a87f6e8987d16cf"
+      "bytes": 39641,
+      "sha256": "0188d3a5e3fe1cde872c71eadecb0bf64c2d8629ed8bd2c2a2e56f4eeb2cbfff"
     },
     {
       "name": "Md_Razu_Ahmed_scholarly_service.docx",
-      "bytes": 38450,
-      "sha256": "4e56b1536db4cf16fa1aa7d289750250010b93f9b773b30178c8e3dba7197fa9"
+      "bytes": 38451,
+      "sha256": "fd02d99f9072c9299c25b021711aedca0df308a8d9f1b36809bc3eecf2fa0dc5"
     },
     {
       "name": "Md_Razu_Ahmed_academic_achievements.docx",
-      "bytes": 39001,
-      "sha256": "fb823d4a30aa4a4423d555abde3d1910abba9baec26aaa03d56654d13cbc5076"
+      "bytes": 39031,
+      "sha256": "65975f956a12aff2fb1bc2d136d427fb42375a0fd04f7b9b071cd173b52d29e7"
     },
     {
       "name": "Md_Razu_Ahmed_academic_cv.pdf",
-      "bytes": 86108,
-      "sha256": "c61e10a51406dad11dfa6eea147346efab874cae33b8155754558f18130ad990"
+      "bytes": 85173,
+      "sha256": "6745fc5cea6976a3c770030304c18703625756be8dfa464a3e2d9aabcd5a5284"
     },
     {
       "name": "Md_Razu_Ahmed_ats_resume.pdf",
-      "bytes": 64452,
-      "sha256": "ec33498c5c0b72f381fd30d21e66598ac71febe0619f7583727b585557e98476"
+      "bytes": 64363,
+      "sha256": "d2d5c3647dab32ddbc9a0d61fa7dda3b2a40f3a0f5ca55969e473e76ad01c8f5"
     },
     {
       "name": "Md_Razu_Ahmed_academic_biosketch.pdf",
-      "bytes": 58818,
-      "sha256": "ecd06f9dea8bc6aad84bd9dd33d4cf2588fd94301f124813b160a15e2a607dcc"
+      "bytes": 58621,
+      "sha256": "21d71d7335f4a1ef3c6ab1f35d65696ed5d9f79cbb04cb8211ab91c6d060cb9b"
     },
     {
       "name": "Md_Razu_Ahmed_research_statement.pdf",
-      "bytes": 50296,
-      "sha256": "ab7c7e124cd306998a2bad9395d20896bbb1f9f8f20bad931875b7f595858b3b"
+      "bytes": 50045,
+      "sha256": "4fc5ddf209d1a2f69b1e170952b940b7c23022a8c21ec1fc2c334bf35cded908"
     },
     {
       "name": "Md_Razu_Ahmed_publication_list.pdf",
-      "bytes": 64893,
-      "sha256": "929f15db31d43de0c39d373e84f3f71c43d4dbe9ef79256ebffb6edcb45d96ac"
+      "bytes": 63420,
+      "sha256": "864471f68aaacde3c26541613ef32c1b70e3fc1dafd7da511c4568fd9be665a7"
     },
     {
       "name": "Md_Razu_Ahmed_scholarly_service.pdf",
-      "bytes": 54719,
-      "sha256": "56de6761c8dd76513c831f02d58a90d036fd78a4e98749ce279c33fe21665ef6"
+      "bytes": 54384,
+      "sha256": "fe2595258905322e7c54b1172267dba7692718eb7ce14300a944fb9a5e3f86d8"
     },
     {
       "name": "Md_Razu_Ahmed_academic_achievements.pdf",
-      "bytes": 60293,
-      "sha256": "05e9f2af4d3304e94921ad322f876e38013f91227efe37ca1acb65ee50a3fa3a"
+      "bytes": 60075,
+      "sha256": "01030d63d7e6656e62e8d416e0c85d4ef766f057e0f4953fa4afcf68d6e07b9b"
     },
     {
       "name": "professional-biography.txt",
-      "bytes": 683,
-      "sha256": "e6568cd171e7d3a223dca83a8bf2348cdc7ee117720ccb7970081ebfb5834a4e"
+      "bytes": 769,
+      "sha256": "125ddc00e50fe990f6b4a58b1ffaa4fbaced10d7517517a822f76bb601f9f4e1"
     },
     {
       "name": "README.txt",
       "bytes": 407,
-      "sha256": "83e723a7250448aae80ebb9696905942dfcc6fca275a12394d9cc8d4693d844f"
+      "sha256": "a3a25332c1d74985f3c2d5c0b6bc4fb24c55ea6aa3c628f46c3032f9b6d72434"
     },
     {
       "name": "Md_Razu_Ahmed_Academic_Application_Package.zip",
-      "bytes": 637646,
-      "sha256": "40044fdea743ffa8382d46d30eeafe100546933e50761f1cae4e1cd4b4dd3001"
+      "bytes": 635273,
+      "sha256": "db51ceac584b3310f3b22fd8aa362805a63ced009e91833aa0f12927b098c5d9"
     }
   ]
 }
