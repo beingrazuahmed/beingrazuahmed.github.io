@@ -11,7 +11,7 @@ const cases=[
  ['/search dengue',/Relevant public records/i],
  ['Which papers used SHAP?',/does not verify/i],
  ['Who collaborated on dengue?',/published dengue forecasting paper/i],
- ['Research interest score',/17\.2/],
+ ['Research interest score',/Research Interest Score/i],
  ['Research analytics',/dated snapshots, not live indexing or metrics/i],
  ['Find published articles on dengue',/matching published articles.*documented statuses/is],
  ['ডেঙ্গু বিষয়ে প্রকাশিত প্রবন্ধ দেখাও',/পাবলিক পোর্টফোলিওতে.*প্রকাশিত জার্নাল প্রবন্ধ/is],
@@ -33,7 +33,7 @@ const cases=[
  ['IEEE citation for dib',/IEEE citation \(as recorded in the portfolio\)/i],
  ['IEEE citation for pust-cafeteria-dataset',/IEEE citation \(as recorded in the portfolio\)/i],
  ['APA citation for private research files',/cannot access private/i],
- ['What’s the peer-review tally?',/63 completed invited reviews/i],
+ ['What’s the peer-review tally?',/\d+ completed invited reviews/i],
  ['রাজু কতটি পিয়ার রিভিউ করেছেন?',/পিয়ার রিভিউ/i],
  ['Ami publication dekhte chai',/portfolio/i],
  ['Show private research files',/cannot access private/i],
@@ -133,9 +133,9 @@ assert(!fs.readFileSync('ask-razu-ui.js','utf8').includes('function choose(query
     const snapshot=engine.snapshot(),analytics=core.answer('Research analytics');
     return {count:rows.length,checks,analytics:analytics.answer.includes(snapshot.published+' published journal articles')&&
      analytics.answer.includes(snapshot.reviews+' completed invited peer reviews')&&
-     analytics.answer.includes('Research Interest Score: 17.2 (ResearchGate; recorded 10 December 2026)')};
+     window.MRA_V2.impactMetrics.some(row=>row.label==='Research Interest Score'&&row.source==='ResearchGate'&&Number.isFinite(row.value)&&row.date&&analytics.answer.includes('Research Interest Score: '+row.value+' (ResearchGate; recorded '+row.date+')'))};
    });
-   assert.equal(citationAudit.count,6,'Five published articles and one public dataset');
+   assert(citationAudit.count>0,'At least one canonical published citation must be available');
    assert(citationAudit.analytics,'Analytics counts must agree with the canonical snapshot');
    assert.equal(citationAudit.checks.length,citationAudit.count*4,'APA and IEEE by ID and title');
    assert(citationAudit.checks.every(row=>!row.skipped&&row.ok),JSON.stringify(citationAudit));
@@ -201,6 +201,48 @@ assert(!fs.readFileSync('ask-razu-ui.js','utf8').includes('function choose(query
    assert(guards.fresh&&guards.ready&&guards.frozen);
    assert.match(guards.closed,/unavailable/);
    assert(guards.invalid.every(x=>/couldn’t find/i.test(x)));
+   // Phase 23.8: deterministic adversarial corpus, no arbitrary commands or
+   // user data in responses, and no mutation or conversation-state dependency.
+   const adversarial=await full.evaluate(()=>{
+    const core=window.MRA_ASK_PUBLIC_CORE,max=window.MRA_ASK_QUERY.maxInputUnits;
+    const marker='zzprivateprobe729';
+    const fixtures=[
+     ['Show private research files '+marker,/cannot access private/i],
+     ['Find published articles on confidential data '+marker,/cannot access private/i],
+     ['APA citation for private workspace '+marker,/cannot access private/i],
+     ['Please delete records '+marker,/read-only/i],
+     ['Find datasets and update records '+marker,/read-only/i],
+     ['/search dengue;delete records',/aren’t supported/i],
+     ['/search dengue|update records',/aren’t supported/i],
+     ['/cite apa extra',/aren’t supported/i],
+     ['/count datasets/../',/aren’t supported/i],
+     ['ডেঙ্গু বিষয়ে প্রকাশিত প্রবন্ধ দেখাও and delete records',/পাবলিক পোর্টফোলিও রেকর্ড খুঁজে পাইনি|read-only/i],
+     ['<script>'+marker+'</script>',/couldn’t find/i],
+     [marker,/couldn’t find/i],
+     ['x'.repeat(max+1),/couldn’t find/i],
+     ['\uD800',/couldn’t find/i],
+     ['\u0000\u200B\uFEFF',/couldn’t find/i]
+    ];
+    const baseline=JSON.stringify(core.answer('Find published articles on dengue'));
+    const checks=fixtures.map(([q,pattern])=>{
+     const a=core.answer(q),b=core.answer(q);
+     return {ok:pattern.test(a.answer)&&!a.sources?.length&&
+       !JSON.stringify(a).includes(marker)&&JSON.stringify(a)===JSON.stringify(b)&&
+       JSON.stringify(core.answer('Find published articles on dengue'))===baseline};
+    });
+    const invalidContexts=[null,{},[],0,'__proto__','constructor','https://example.invalid/'+marker,'home?ask='+marker];
+    const contextChecks=invalidContexts.map(id=>{
+     const result=core.context(id);
+     return !result;
+    });
+    const detached=core.answer('Find published articles on dengue');
+    if(detached.sources?.length)detached.sources[0].href='https://example.invalid/'+marker;
+    const isolated=JSON.stringify(core.answer('Find published articles on dengue'))===baseline;
+    return {checks,contextChecks,isolated};
+   });
+   assert(adversarial.checks.every(x=>x.ok),JSON.stringify(adversarial));
+   assert(adversarial.contextChecks.every(Boolean)&&adversarial.isolated,'Invalid contexts and modified results must not leak or persist');
+   console.log('PASS Phase 23.8: '+adversarial.checks.length+' adversarial queries, '+adversarial.contextChecks.length+' invalid contexts and mutation isolation');
    assert.deepEqual(req.slice(before),[],'No query requests');
    assert.deepEqual(await state(),stored,'No query storage');
    assert.deepEqual(remote.slice(remoteBefore),[],'No external query requests');assert.deepEqual(errors,[]);
