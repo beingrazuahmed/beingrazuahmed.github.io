@@ -68,13 +68,28 @@
           doc.addEventListener('keydown',event=>{
             if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();panel.close();}
           },true);
+          // Source links are same-directory public HTML records. Do not
+          // open arbitrary destinations, expose the question, or accept synthetic navigation.
+          const publicDestination=link=>{
+            const raw=link.getAttribute('href')||'';
+            if(!/^[a-z0-9-]+\.html(?:\?(?:status=published|person=[a-z0-9-]+))?(?:#[a-z0-9-]+)?$/i.test(raw))return null;
+            const url=new URL(raw,location.href);
+            return url.origin===location.origin?url:null;
+          };
           doc.addEventListener('click',event=>{
             const link=event.target.closest?.('a[href]');
-            if(!link||event.button!==0||!event.isTrusted)return;
+            if(!link)return;
             event.preventDefault();
-            const url=new URL(link.href);
-            if(url.origin===location.origin&&/\\.html$/.test(url.pathname)&&!url.search)location.assign(url.href);
-            else if(url.protocol==='https:')window.open(url.href,'_blank','noopener,noreferrer');
+            if(!event.isTrusted||event.button!==0)return;
+            const url=publicDestination(link);
+            if(!url){
+              status.textContent='This source is outside the embedded public record navigation scope. Open the full assistant to browse public records.';
+              return;
+            }
+            location.assign(url.href);
+          },true);
+          doc.addEventListener('auxclick',event=>{
+            if(event.target.closest?.('a[href]'))event.preventDefault();
           },true);
           const form=doc.getElementById('askForm');
           if(!form||form.dataset.ready!=='true')throw Error('Assistant not ready');
