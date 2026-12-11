@@ -118,7 +118,9 @@ async function main(){
     assert.equal(p.abstractPublicationStatus,'Published conference abstract');
     assert.equal(p.abstractBookCategory,'Statistics / Invited Presentations');
     assert.equal(p.decisionStatus,'Accepted for Oral Presentation');
-    assert.equal(p.presentationStatus||'',id==='238'?'Oral Presentation Completed':'');
+    assert.equal(p.presentationStatus,'Oral Presentation Completed');
+    assert.equal(p.presentationDate,id==='238'?'10 December 2026':'11 December 2026');
+    assert.equal(p.role,'Second Author');
     for(const field of ['citation','citationIEEE','citationHarvard','citationVancouver','citationMLA']){
       assert(p[field].includes('p. '+page),id+' citation page missing: '+field);
       assert(!/accepted conference presentation|accepted for oral presentation/i.test(p[field]));
@@ -575,7 +577,7 @@ async function main(){
     assert(record.textContent.includes('p. '+page));
     assert(record.textContent.includes('Statistics / Invited Presentations'));
     assert(record.textContent.includes('Accepted for Oral Presentation'));
-    assert(record.textContent.includes(id==='238'?'oral presentation completed on 10 December 2026':'delivery not verified'));
+    assert(record.textContent.includes(id==='238'?'oral presentation completed on 10 December 2026':'oral presentation completed on 11 December 2026'));
     const panel=record.querySelector('details.conference-list-citation');
     assert(panel,'Missing citation disclosure '+id);
     assert.deepEqual([...panel.querySelectorAll('.citation-style-label')].map(e=>e.textContent.trim()),['APA','IEEE']);
