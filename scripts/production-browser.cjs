@@ -125,7 +125,7 @@ async function main(){
     assert.equal(await article.count(),1);
     assert(await article.isVisible());
     for(const route of ['academic.html','projects.html','conferences.html']){
-      await go(route,'a[href="'+href+'"]');
+      await go(route,'a[href="'+href+'"]:visible >> nth=0');
       const links=page.locator('a[href="'+href+'"]');
       assert(await links.count()>0,route+' must expose canonical Semantic Scholar article link');
       assert(await links.first().isVisible(),route+' Semantic Scholar link must be visible');
@@ -180,7 +180,7 @@ async function main(){
       {id:'icrast-2025',number:'04'}
     ]);
     assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-submission-abstract').count(),2);
-    assert.match(await page.locator('#conference-upcoming-icps-2026 .conference-submission-abstracts-heading').innerText(),/2 accepted oral contributions/);
+    assert.match(await page.locator('#conference-upcoming-icps-2026 .conference-submission-abstracts-heading').innerText(),/2 completed oral contributions/);
     assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-list-citation').count(),2);
     assert.deepEqual(await page.locator('#conference-upcoming-icps-2026 .citation-style-label').allTextContents(),['APA','IEEE','APA','IEEE']);
     assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-list-citation a[download]').count(),0);
@@ -189,7 +189,7 @@ async function main(){
     assert.equal(await page.locator('.conference-upcoming-section').count(),0);
     assert.equal(await page.locator('#icps-2026-submission-238').count(),1);
     assert.match(await page.locator('#icps-2026-submission').innerText(),/Oral Presentation Completed/);
-    assert.doesNotMatch(await page.locator('#icps-2026-submission-454').innerText(),/Oral Presentation Completed/);
+    assert.match(await page.locator('#icps-2026-submission-454').innerText(),/Oral Presentation Completed/);
     assert.equal(await page.locator('#conference-overview .conference-group-card').count(),4);
     const stats=await page.locator('.conference-profile-stats article').evaluateAll(cards=>cards.map(c=>({label:c.querySelector('span').textContent.trim(),value:c.querySelector('strong').textContent.trim(),detail:c.querySelector('small').textContent.trim()})));
     assert.deepEqual(stats.map(({label,value})=>({label,value})),[
@@ -199,7 +199,7 @@ async function main(){
       {label:'Conference award',value:'1'}
     ]);
     assert.equal(stats[0].detail,'Documented conference participation');
-    assert.equal(stats[1].detail,'8 prior · 2 accepted abstracts');
+    assert.equal(stats[1].detail,'8 prior · 2 completed co-authored oral contributions');
     assert.match(stats[2].detail,/Completed/);
     const overlap=await page.locator('#conference-upcoming-icps-2026').evaluate(card=>{
       const n=card.querySelector(':scope>.conference-record-number').getBoundingClientRect();
