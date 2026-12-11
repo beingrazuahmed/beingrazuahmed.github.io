@@ -292,7 +292,13 @@ async function main(){
   const discoveryContext={window:{}};
   for(const f of ['data.js','extra-data.js','coursework-data.js','v2-data.js'])vm.runInNewContext(text(f),discoveryContext,{filename:f});
   const discovery=discoveryContext.window.MRA_V2.publicationLinks;
-  assert.deepEqual(Array.from(['primary','discovery','social'].flatMap(k=>discovery['ai-employment'][k]||[]),l=>l.label),['DOI','Scilit','SciProfiles','ResearchGate'],'AI article links must exclude generic IJSS and unconfirmed Google Scholar search');
+  assert.deepEqual(Array.from(['primary','discovery','social'].flatMap(k=>discovery['ai-employment'][k]||[]),l=>l.label),['DOI','Scilit','SciProfiles','Semantic Scholar','ResearchGate'],'AI article links must exclude generic IJSS and unconfirmed Google Scholar search');
+  const semanticScholarAI='https://www.semanticscholar.org/paper/Perceptions-of-Artificial-Intelligence-and-Its-for-Ahmed-Rakib/33b2e1b5c6121ddfce5a3bfd9a033ef723f2a27d';
+  for(const links of [discovery['ai-employment'].discovery,discoveryContext.window.MRA_V2.fieldSurvey.article.links]){
+    const records=links.filter(l=>l.label==='Semantic Scholar');
+    assert.equal(records.length,1,'Exactly one Semantic Scholar article link per AI record');
+    assert.equal(records[0].url,semanticScholarAI,'AI Semantic Scholar record must match the supplied article URL');
+  }
   assert(!discoveryContext.window.MRA_V2.fieldSurvey.article.links.some(l=>l.url==='https://www.ru.ac.bd/stat/ijss/'),'Do not reintroduce generic IJSS site via field survey');
   for(const o of discoveryContext.window.MRA_V2.outputs.filter(o=>o.bucket==='published'))assert.deepEqual(JSON.stringify(o.links),JSON.stringify(discovery[o.id]),o.id+' canonical links must survive optimized projection');
   assert(app.includes("cls:'is-scilit'"),'Scilit must have an explicit publication icon');
