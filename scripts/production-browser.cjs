@@ -87,6 +87,19 @@ async function main(){
     }
     await page.waitForURL('**/publications.html');await page.locator('#primaryNav a[aria-current="page"]').waitFor({state:'attached'});
    });
+   await test('Homepage selected published works includes the AI employment article',async()=>{
+    await go('','.selected-works-grid');
+    const cards=page.locator('.selected-works-grid .feature-work-card');
+    const actual=await cards.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
+    assert.deepEqual(actual,['fastica','ckd','dib','dengue-forecast','ai-employment'].map(id=>'publications.html?status=published#output-'+id));
+    const article=cards.filter({has:page.locator('h3').filter({hasText:'Perceptions of Artificial Intelligence and Its Implications for Employment in Bangladesh'})});
+    assert.equal(await article.count(),1);
+    assert(await article.isVisible());
+    assert.match(await article.innerText(),/International Journal of Statistical Sciences/);
+    const canonical=await page.evaluate(()=>window.MRA_V2.outputs.find(o=>o.id==='ai-employment'));
+    assert.equal(canonical.bucket,'published');
+    assert.equal(canonical.doi,'https://doi.org/10.3329/ijss.v26i2.95596');
+   });
    await test('Optimized homepage image delivery',async()=>{await go('','#homeHero');const img=page.locator('img.hero-portrait');assert.match(await img.getAttribute('src'),/razu-portrait-640\.webp$/);await img.evaluate(i=>i.decode());assert(await img.evaluate(i=>i.naturalWidth>0));const manifest=JSON.parse(fs.readFileSync(path.join(root,'assets/optimized/manifest.json'),'utf8'));assert.equal(manifest.length,2);for(const r of manifest){assert(r.optimizedBytes<r.originalBytes);assert.equal(fs.statSync(path.join(root,r.derivative)).size,r.optimizedBytes);assert.equal(fs.statSync(path.join(root,r.original)).size,r.originalBytes);}const fig=page.locator('.field-survey-workflow img');await fig.waitFor({state:'attached'});assert.equal(await fig.count(),1);assert.match(await fig.getAttribute('src'),/ai-employment-workflow-1000\.webp/);assert.equal(await fig.evaluate(i=>getComputedStyle(i).backgroundColor),'rgb(255, 255, 255)');assert.match(await fig.getAttribute('loading'),/lazy/);assert.match(await fig.locator('..').getAttribute('href'),/ai-job-market-field-survey-workflow\.png/);});
    await test('Collaboration default, filter and reset',async()=>{await go('network.html','#ci-profile-directory');const expectedProfiles=await page.evaluate(()=>window.MRA_V2.people.filter(p=>p.id!=='rezwan-babu'&&String(p.name||'').trim().toLowerCase()!=='rezwan babu').length);assert(expectedProfiles>0);assert.equal(await page.locator('.network-person-card').count(),expectedProfiles);assert.equal(await page.locator('.ci-disclosure').getAttribute('open'),null);assert(await page.locator('#ci-profile-directory').evaluate(el=>!!(el.compareDocumentPosition(document.getElementById('collaboration-intelligence'))&Node.DOCUMENT_POSITION_FOLLOWING)));await page.locator('.ci-disclosure > summary').click();await page.locator('#ciDetail h3').waitFor({state:'visible'});assert.match(await page.locator('#ciDetail').innerText(),/Shamim Reza/);await page.locator('#ciCategory').selectOption('published');await page.locator('.ci-secondary:has(#ciMatrix) > summary').click();assert.match(await page.locator('#ciMatrix').innerText(),/AI & employment/);await page.locator('#ciReset').click();assert.match(await page.locator('#ciDetail').innerText(),/Shamim Reza/);});
    await test('Direct collaborator selection',async()=>{await go('network.html?person=md-feroz-ali','#ciDetail');await page.locator('#ciDetail h3').waitFor({state:'visible'});assert.match(await page.locator('#ciDetail').innerText(),/Feroz Ali/);});

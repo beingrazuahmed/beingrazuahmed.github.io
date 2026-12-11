@@ -50,6 +50,12 @@ const sizes=[[390,844],[768,1024],[1024,768],[1280,720],[1366,768],[1440,900]];
     await p.keyboard.press('Escape');await assertClosed();
     await launch.click();await close.click();await assertClosed();
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    // The homepage launcher must not obstruct the newly featured publication.
+    if(route==='index.html'){
+      const featured=p.locator('.selected-works-grid a[href="publications.html?status=published#output-ai-employment"]');
+      await featured.waitFor({state:'visible'});
+      await featured.click({trial:true});
+    }
    }
    await p.close();
    console.log('PASS: five entry pages at '+width+'x'+height);

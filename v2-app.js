@@ -766,7 +766,8 @@
       ckd:{title:'CKD Risk Factors & Stacking ML',category:'Biomedical Data Science',detail:'Published in International Journal of Statistical Sciences: risk-factor analysis and stacked machine-learning prediction.'},
       dib:{title:'PUST Cafeteria Food Image Dataset',category:'Food Computing',detail:'Published in Data in Brief: a real-world Bangladeshi meal-platter image resource with detection and segmentation annotations.'},
       dr:{title:'Diabetic Retinopathy Grading',category:'Medical AI',detail:'Deep-handcrafted feature fusion with DenseNet121, SIFT-BoVW, XGBoost and Grad-CAM++.'},
-      'dengue-forecast':{title:'Nationwide Dengue Forecasting',category:'Public Health AI',detail:'District-informed one-week-ahead forecasting of dengue hospital admissions across Bangladesh.'}
+      'dengue-forecast':{title:'Nationwide Dengue Forecasting',category:'Public Health AI',detail:'District-informed one-week-ahead forecasting of dengue hospital admissions across Bangladesh.'},
+      'ai-employment':{title:p.title,category:'AI & Employment',detail:'Published in International Journal of Statistical Sciences: a survey-based study of AI perceptions and employment in Bangladesh using principal component and correspondence analysis.'}
     };
     const m=map[id]||{title:p.title||'Research work',category:(p.tags||[])[0]||'Research',detail:p.summary||''};
     const status=p.bucket==='accepted'?'accepted':p.bucket==='under-review'?'under-review':'published';
@@ -991,7 +992,7 @@
   function home(){
     const p=D.profile||{};
     const outputs=D.outputs||[];
-    const publishedIds=['fastica','ckd','dib','dengue-forecast'];
+    const publishedIds=['fastica','ckd','dib','dengue-forecast','ai-employment'];
     const selected=publishedIds.map(id=>outputs.find(x=>x.id===id&&x.bucket==='published')).filter(Boolean);
     const publishedDataset=outputs.find(x=>x.outputKind==='dataset'||x.type==='Dataset');
     const acceptedOutputs=outputs.filter(x=>x.bucket==='accepted');

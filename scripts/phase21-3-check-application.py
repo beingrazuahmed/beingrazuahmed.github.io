@@ -22,6 +22,26 @@ assert {r['name'] for r in manifest['files']} == {
     'academic-cv.docx', 'academic-cv.pdf', 'ats-resume.docx', 'ats-resume.pdf'}
 assert len(manifest['files']) == 4
 record = re.search(r'\d+ completed invited peer reviews across \d+ journals', data['record'])[0]
+# Require the same conference summary in every generated format, using independent
+# portfolio facts rather than accepting the document generator's count blindly.
+snapshot = json.loads(subprocess.check_output(['node', '-e', """
+const fs=require('node:fs'),vm=require('node:vm'),c={window:{}};
+for(const f of ['data.js','extra-data.js','coursework-data.js','v2-data.js','research-intelligence.js'])vm.runInNewContext(fs.readFileSync(f,'utf8'),c);
+process.stdout.write(JSON.stringify(c.window.MRA_INTELLIGENCE.snapshot()));
+"""], cwd=root))
+conference_summary = (f"{snapshot['contributions'] + snapshot['acceptedConferenceAbstracts']} conference contributions "
+                      f"({snapshot['presentations']} personally delivered presentations; "
+                      f"{snapshot['completedCoauthoredConferencePresentations']} completed co-authored oral contributions; "
+                      f"{snapshot['acceptedConferenceAbstracts'] - snapshot['completedCoauthoredConferencePresentations']} accepted awaiting delivery)")
+assert conference_summary in data['record'], 'Conference summary must reconcile all historical and ICPS records'
+completed_sections = [next((s for s in spec['sections'] if s['heading']=='Completed co-authored conference presentations'), {'items':[]})
+                      for spec in data['documents']]
+assert completed_sections[0] == completed_sections[1]
+assert len(completed_sections[0]['items']) == snapshot['completedCoauthoredConferencePresentations']
+completed_items = completed_sections[0]['items']
+for item in completed_items:
+    assert 'Oral presentation completed on ' in item['text']
+    needed.add(item['text'].rsplit(' · ',1)[-1])
 # Check the entire canonical snapshot and journal classifications, not only reviews.
 standing = [next(s for s in spec['sections'] if s['heading'] == 'Journal standing')
             for spec in data['documents']]
@@ -35,7 +55,7 @@ relative_dir = directory.relative_to(root).as_posix()
 for entry in manifest['files']:
     assert f'href="{relative_dir}/{entry["name"]}"' in current, entry['name']
 assert f'href="{relative_dir}/manifest.json"' in current
-for label in [data['date'], data['record'], standing_summary, analytics_url]:
+for label in [data['date'], data['record'], standing_summary, analytics_url, conference_summary, *[item['title'] for item in completed_items]]:
     assert label in online, ('ats-resume.html', label)
 
 # Verify each canonical output in its correct online section. The dataset and
@@ -104,6 +124,10 @@ for entry in manifest['files']:
                   'Journal standing', 'Published journal articles',
                   'Published research dataset', 'Accepted / forthcoming (not yet published)']:
         assert label in text, (f.name, label)
+    for item in completed_items:
+        assert ' '.join(item['title'].split()) in text, (f.name, item['title'])
+        assert ' '.join(item['text'].split(' · ')[-2].split()) in text, (f.name, item['text'])
+    assert conference_summary in text, (f.name, 'conference summary')
     assert '50 completed invited manuscript reviews' not in text
     assert '55 completed invited peer reviews' not in text
     for label in ['Accepted conference abstracts (upcoming)', 'Presentation not yet delivered']:

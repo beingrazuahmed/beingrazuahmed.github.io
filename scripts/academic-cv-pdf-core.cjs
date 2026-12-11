@@ -34,7 +34,11 @@ module.exports = function buildAcademicCvPdf(D){
  const published=(D.publications||[]).filter(x=>!/(accepted|forthcoming)/i.test(x.status||""));
  const accepted=(D.publications||[]).filter(x=>/(accepted|forthcoming)/i.test(x.status||""));
  const total=(D.service||[]).reduce((n,x)=>n+Number(x.reviews||0),0);
- const conferenceCount=(D.quickProfile||[]).find(x=>x.label==="Conference Contributions")?.value||"8";
+ const historical=(D.conferences||[]).flatMap(g=>g.papers||g.items||[]);
+ const oral=(D.upcomingConferenceSubmissions||[]).filter(p=>/^accepted for oral presentation$/i.test(String(p.decisionStatus||p.status||"").trim()));
+ const completed=oral.filter(p=>p.presentationStatus==="Oral Presentation Completed");
+ const conferenceCount=historical.length+oral.length;
+ const personalCount=historical.filter(p=>p.presentedBy==="Md. Razu Ahmed").length;
  const g=7,tW=(WIDTH-3*g)/4;
  tag(LEFT,y-46,tW,published.length,"published articles");tag(LEFT+tW+g,y-46,tW,accepted.length,"accepted article");tag(LEFT+(tW+g)*2,y-46,tW,total,"peer reviews");tag(LEFT+(tW+g)*3,y-46,tW,conferenceCount,"conference work");
  space(74);
@@ -59,6 +63,12 @@ module.exports = function buildAcademicCvPdf(D){
  for(const a of accepted){row(a.title,a.venue+" | "+(a.status||"Accepted / Forthcoming")+" | "+(a.role||""),"Not counted among published articles until publication.");}
  section("Open research dataset");
  for(const x of D.datasets||[]){row(x.title,`${x.repository||"Mendeley Data"}  |  Version ${x.version||"2"}  |  ${x.license||"CC BY 4.0"}`,"720 original images; 1,728 processed images; 6,297 annotated instances; 16 food classes.");if(x.doi){ensure(17);link(LEFT,y,"Dataset DOI: "+x.doi.replace("https://doi.org/",""),x.doi,8.3);space(22)}}
+ section("Conference contributions",String(conferenceCount)+" documented");
+ drawWrapped(String(conferenceCount)+" conference contributions; "+personalCount+" personally delivered presentations; "+completed.length+" completed co-authored oral contributions; "+(oral.length-completed.length)+" accepted awaiting delivery.",{size:8.9,leading:13.3,gap:4});
+ for(const p of completed){
+   row(p.title,p.event+" | "+p.role+" | Oral presentation completed on "+p.presentationDate);
+   ensure(20);link(LEFT,y,"Conference record","https://beingrazuahmed.github.io/conferences.html#"+p.id,8.3);space(20);
+ }
  section("Research in progress");
  drawWrapped(`${(D.manuscripts||[]).length} manuscripts are recorded in the portfolio's editorial-process category, and ${(D.ongoing||[]).length} studies are in preparation. Editorial-process manuscripts are not represented as published or accepted research.`,{size:8.9,leading:13.3,gap:4});
  // Page 3: editorial service and achievements
