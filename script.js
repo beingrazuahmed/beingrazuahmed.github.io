@@ -13,7 +13,7 @@
   const priorConferencePapers=(D.conferences||[]).flatMap(g=>g.papers||g.items||[]);
   const acceptedConferenceAbstracts=(D.upcomingConferenceSubmissions||[]).filter(p=>/^accepted for oral presentation$/i.test(String(p.decisionStatus||p.status||'').trim()));
   D.metrics.forEach(record => {
-    const m=record.label==='Conference Contributions'?{...record,value:priorConferencePapers.length+acceptedConferenceAbstracts.length,note:priorConferencePapers.length+' prior · '+acceptedConferenceAbstracts.length+' accepted abstracts'}:record;
+    const m=record.label==='Conference Contributions'?{...record,value:priorConferencePapers.length+acceptedConferenceAbstracts.length,note:priorConferencePapers.length+' prior · '+acceptedConferenceAbstracts.filter(p=>p.presentationStatus==='Oral Presentation Completed').length+' completed co-authored oral contributions'}:record;
     const el = document.createElement('div');
     el.className = 'metric-card reveal';
     el.innerHTML = `<strong>${esc(m.value)}</strong><span>${esc(m.label)}</span>${m.note ? `<small>${esc(m.note)}</small>` : ''}`;
