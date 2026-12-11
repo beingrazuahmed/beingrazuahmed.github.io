@@ -1,0 +1,63 @@
+name: Phase 23.9 final public assistant acceptance
+on:
+  push:
+    branches: [main, 'content-update/**']
+    paths:
+      - 'ask-*.js'
+      - 'ask-*.css'
+      - 'ask-razu.html'
+      - 'floating-ask.*'
+      - 'data.js'
+      - 'extra-data.js'
+      - 'v2-data.js'
+      - 'scripts/phase23-*.cjs'
+      - '.github/workflows/phase23-9-final-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify public boundaries, source policy and release pins
+        run: |
+          node scripts/portfolio.mjs check
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          node scripts/phase18-36-release-acceptance.cjs --check-current
+          for script in scripts/phase23-*.cjs; do node --check "$script"; done
+          git diff --check
+      - name: Run complete assistant acceptance suite on one revision
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps --only-shell chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/phase23-9.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          node scripts/phase23-1-floating-ask.cjs
+          node scripts/phase23-2-embedded-ask.cjs
+          node scripts/phase23-3-shared-engine.cjs
+          node scripts/phase23-4-page-context.cjs
+          node scripts/phase18-23-public-core.cjs
+          node scripts/phase18-5-intents.cjs
+          node scripts/phase18-7-reformulation.cjs
+          echo "PASS Phase 23.9 complete local assistant acceptance at $(git rev-parse HEAD)"
+      - name: Record acceptance scope
+        run: |
+          {
+            echo '## Phase 23.9 acceptance'
+            echo
+            echo "Validated revision: $(git rev-parse HEAD)"
+            echo
+            echo 'Launcher, embedded conversation, shared engine, page context, research discovery, multilingual parity, adversarial isolation and public-source policies passed.'
+            echo 'This is a checked-out revision test, not live deployment verification or a guarantee of unrestricted conversational AI.'
+          } >> "$GITHUB_STEP_SUMMARY"
