@@ -155,6 +155,8 @@ async function main(){
     await go('index.html','#homeHero');
     const chip=page.locator('#homeHero .impact-chip').filter({hasText:'Conference Contributions'});
     assert.equal(await chip.locator('strong').innerText(),'10');
+    await page.getByText('Personal conference presentations',{exact:true}).waitFor({state:'visible'});
+    assert.equal(await page.getByText('Conference contributions (incl. accepted abstracts)',{exact:true}).count(),0);
     await go('academic.html','#academic-conferences');
     const stats=await page.locator('.academic-conference-metrics>div strong').allTextContents();
     assert.deepEqual(stats,['4','10','3','1']);
@@ -162,9 +164,9 @@ async function main(){
     await go('dashboard-live.html','#page-content');
     const dashboard=page.locator('article.card').filter({has:page.getByRole('heading',{name:'Conference record',exact:true})});
     await dashboard.waitFor();
-    assert.match(await dashboard.innerText(),/10 contributions \(8 prior \+ 2 accepted abstracts\) · 3 presentations/);
+    assert.match(await dashboard.innerText(),/10 contributions \(8 prior \+ 2 completed co-authored oral contributions\) · 3 presentations/);
     await go('cv.html','#cvResearchRecord');
-    assert.match(await page.locator('#cvResearchRecord').innerText(),/10 conference contributions \(8 prior \+ 2 accepted upcoming oral abstracts\)/);
+    assert.match(await page.locator('#cvResearchRecord').innerText(),/10 conference contributions \(8 prior \+ 2 completed co-authored oral contributions\)/);
     await go('ask-razu.html','#askInput');
     await page.locator('#askInput').fill('How many conference contributions?');
     await page.locator('#askForm').evaluate(f=>f.requestSubmit());
