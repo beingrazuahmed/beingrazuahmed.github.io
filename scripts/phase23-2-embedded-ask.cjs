@@ -64,7 +64,7 @@ const base='http://127.0.0.1:8765/';
   const view=page.frameLocator('.mra-ask-frame'),question=view.locator('#askInput');
   await question.waitFor({state:'visible'});await question.fill('/count datasets');await question.press('Enter');
   const evidence=view.locator('#askAnswerSource'),original=await evidence.getAttribute('href');
-  for(const target of ['https://example.invalid/record.html','publications.html?ask=unapproved','../outside.html','javascript:void(0)']){
+  for(const target of ['https://example.invalid/record.html','//example.invalid/record.html','publications.html?ask=unapproved','publications.html?status=published&ask=unapproved','../outside.html','javascript:void(0)']){
     await evidence.evaluate((el,href)=>el.setAttribute('href',href),target);
     await evidence.click();
     assert.equal(page.url(),base+'index.html');
@@ -74,7 +74,18 @@ const base='http://127.0.0.1:8765/';
   }
   assert.deepEqual(outgoing,[]);
   await evidence.evaluate((el,href)=>el.setAttribute('href',href),original);
+  await evidence.evaluate(el=>el.click());
+  assert.equal(page.url(),base+'index.html','Synthetic clicks must not navigate');
+  assert.equal(nav.pages().length,1);
+  await evidence.click({button:'middle'});
+  assert.equal(page.url(),base+'index.html','Middle clicks must not navigate the parent');
+  assert.equal(nav.pages().length,1);
   await evidence.click();await page.waitForURL(base+original);
+  await page.goto(base+'index.html');
+  await page.locator('#floatingAskLaunch').click();await page.locator('#floatingAskStart').click();
+  await question.waitFor({state:'visible'});await question.fill('/count datasets');await question.press('Enter');
+  await evidence.evaluate(el=>el.setAttribute('href','publications.html?status=published'));
+  await evidence.click();await page.waitForURL(base+'publications.html?status=published');
   await nav.close();console.log('PASS: embedded source navigation accepts public record and rejects external, script, traversal and arbitrary query destinations');
   const ctx=await browser.newContext({viewport:{width:390,height:844}});
   await ctx.route('**/ask-razu-ui.js?*',r=>r.abort());
