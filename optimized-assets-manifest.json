@@ -12,7 +12,7 @@
     "scripts/prepare-optimized-release.cjs": "11d38e70b1f12da801ecfa1dda66684d48b74e9a7165dfe880f8a93bc07b557e",
     "scripts/prepare-renderer-release.cjs": "a780825872066f1c1d5ae826f56aa74482a5214c974ab827d7dcaa63afb1d6fa",
     "data.js": "bb7da7566b94fc8528bf7a31168158e89ef09831bd7a0976a3e3458eed248bdc",
-    "extra-data.js": "047f81841225c9c00befbb6f657647c47757432f773810b6bece96f2831158e6",
+    "extra-data.js": "b16243fdaae7f8c1b9400131dd099a8196a0b3f89a7fbae8d0da0244eddb7197",
     "coursework-data.js": "66aa23a384f333e0429bcfe6c6f5206fb53143ceba502d7a719e2b94733f2135",
     "v2-data.js": "fc5caa2ca83a62098fa4cff5c9ef3a4348a6860147fb48046710a4c23abb56b2",
     "collaboration-intelligence.js": "72a137dd60380f2b61fdc08d909afd6d1518313dcb40b65ca022554b2f7c0d05",
@@ -77,7 +77,7 @@
   ],
   "homeData": {
     "output": "v2-home-data.optimized.js",
-    "sha256": "2ffcc8a5b1b16ee43571b20d495683863e247c4892e4102d0fa77fda994ce07f",
+    "sha256": "e7262f124116facbc248766427b4ef199a42111dce93ff9f3b5dc9d42e9f7846",
     "outputBytes": 231509,
     "sourceBytes": 381625,
     "profileCount": 16,
