@@ -54,6 +54,28 @@ const base='http://127.0.0.1:8765/';
    assert.deepEqual(errors,[]);
    await ctx.close();console.log('PASS embedded conversation, privacy, reset and Escape at '+width);
   }
+  // Exercise actual visitor clicks: reject unexpected destinations and keep valid evidence navigation.
+  const nav=await browser.newContext({viewport:{width:390,height:844}});
+  const outgoing=[];
+  await nav.route('**/*',r=>{if(r.request().url().startsWith(base))return r.continue();outgoing.push(r.request().url());return r.abort();});
+  const page=await nav.newPage();
+  await page.goto(base+'index.html');
+  await page.locator('#floatingAskLaunch').click();await page.locator('#floatingAskStart').click();
+  const view=page.frameLocator('.mra-ask-frame'),question=view.locator('#askInput');
+  await question.waitFor({state:'visible'});await question.fill('/count datasets');await question.press('Enter');
+  const evidence=view.locator('#askAnswerSource'),original=await evidence.getAttribute('href');
+  for(const target of ['https://example.invalid/record.html','publications.html?ask=unapproved','../outside.html','javascript:void(0)']){
+    await evidence.evaluate((el,href)=>el.setAttribute('href',href),target);
+    await evidence.click();
+    assert.equal(page.url(),base+'index.html');
+    assert.equal(nav.pages().length,1);
+    assert.equal(await page.locator('.mra-ask-frame').count(),1);
+    assert.match(await page.locator('#floatingAskLoadStatus').textContent(),/outside the embedded public record navigation scope/);
+  }
+  assert.deepEqual(outgoing,[]);
+  await evidence.evaluate((el,href)=>el.setAttribute('href',href),original);
+  await evidence.click();await page.waitForURL(base+original);
+  await nav.close();console.log('PASS: embedded source navigation accepts public record and rejects external, script, traversal and arbitrary query destinations');
   const ctx=await browser.newContext({viewport:{width:390,height:844}});
   await ctx.route('**/ask-razu-ui.js?*',r=>r.abort());
   const p=await ctx.newPage();
