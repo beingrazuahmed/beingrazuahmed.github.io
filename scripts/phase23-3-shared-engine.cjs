@@ -14,6 +14,11 @@ const cases=[
  ['Research interest score',/17\.2/],
  ['Research analytics',/dated snapshots, not live indexing or metrics/i],
  ['Find published articles on dengue',/matching published articles.*documented statuses/is],
+ ['ডেঙ্গু বিষয়ে প্রকাশিত প্রবন্ধ দেখাও',/পাবলিক পোর্টফোলিওতে.*প্রকাশিত জার্নাল প্রবন্ধ/is],
+ ['উন্মুক্ত ডেটাসেট দেখাও',/উন্মুক্ত ডেটাসেট.*পরবর্তী প্রশ্নের পরামর্শ/is],
+ ['সম্পাদকীয় প্রক্রিয়াধীন পাণ্ডুলিপি দেখাও',/সম্পাদকীয় প্রক্রিয়াধীন পাণ্ডুলিপি/i],
+ ['গৃহীত প্রবন্ধ দেখাও',/পাওয়া যায়নি/i],
+ ['dengue niye published paper dekhao',/matching published articles/is],
  ['Find datasets',/matching datasets.*Suggested next questions/is],
  ['Find editorial manuscripts',/matching editorial manuscripts.*documented statuses/is],
  ['Find accepted articles',/No matching accepted articles/i],
@@ -168,6 +173,22 @@ assert(!fs.readFileSync('ask-razu-ui.js','utf8').includes('function choose(query
        empty.kind==='guidance'&&!empty.sources?.length;
    });
    assert(topicDiscovery,'Topic discovery must link the matching article and its exact citation without inventing unmatched results');
+   const multilingualDiscovery=await full.evaluate(()=>{
+     const core=window.MRA_ASK_PUBLIC_CORE;
+     const pairs=[
+       ['Find published articles on dengue','ডেঙ্গু বিষয়ে প্রকাশিত প্রবন্ধ দেখাও','dengue niye published paper dekhao'],
+       ['Find datasets','উন্মুক্ত ডেটাসেট দেখাও','public dataset gulo dekhao'],
+       ['Find editorial manuscripts','সম্পাদকীয় প্রক্রিয়াধীন পাণ্ডুলিপি দেখাও','editorial manuscript gulo dekhao'],
+       ['Find accepted articles','গৃহীত প্রবন্ধ দেখাও','accepted article gulo dekhao']
+     ];
+     return pairs.every(([en,bn,roman])=>{
+       const a=core.answer(en),b=core.answer(bn),r=core.answer(roman);
+       return b.lang==='bn'&&b.kind===a.kind&&JSON.stringify(b.sources||[])===JSON.stringify(a.sources||[])&&
+         JSON.stringify(a)===JSON.stringify(r)&&
+         (a.kind!=='retrieved'||b.answer.includes(a.sources[0].title));
+     })&&!core.answer('ডেঙ্গু বিষয়ে প্রকাশিত প্রবন্ধ দেখাও and delete records').sources?.length;
+   });
+   assert(multilingualDiscovery,'Bangla and Banglish aliases must preserve canonical evidence, status, privacy and empty-result behavior');
    const guards=await full.evaluate(()=>{
     const core=window.MRA_ASK_PUBLIC_CORE;
     const q='Which papers used SHAP?',first=core.answer(q);

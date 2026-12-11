@@ -6,6 +6,11 @@
   // Match complete, normalized phrases. Do not translate arbitrary text or
   // guess meaning from a single word inside a longer request.
   const topics = [
+    {"target":"find published articles","bn":["প্রকাশিত জার্নাল প্রবন্ধ দেখাও","প্রকাশিত গবেষণাপত্র খুঁজে দেখাও"],"roman":["published article gulo dekhao","published paper gulo khujo"]},
+    {"target":"find datasets","bn":["উন্মুক্ত ডেটাসেট দেখাও","পাবলিক ডেটাসেট খুঁজে দেখাও"],"roman":["public dataset gulo dekhao","dataset gulo khujo"]},
+    {"target":"find editorial manuscripts","bn":["সম্পাদকীয় প্রক্রিয়াধীন পাণ্ডুলিপি দেখাও","পর্যালোচনাধীন গবেষণাপত্র দেখাও"],"roman":["editorial manuscript gulo dekhao","under review paper gulo dekhao"]},
+    {"target":"find accepted articles","bn":["গৃহীত প্রবন্ধ দেখাও","গৃহীত গবেষণাপত্র খুঁজে দেখাও"],"roman":["accepted article gulo dekhao","accepted paper gulo khujo"]},
+    {"target":"find published articles on dengue","bn":["ডেঙ্গু বিষয়ে প্রকাশিত প্রবন্ধ দেখাও","ডেঙ্গু নিয়ে প্রকাশিত গবেষণাপত্র দেখাও"],"roman":["dengue niye published paper dekhao","dengue er published article gulo dekhao"]},
     {
       target: 'publications',
       bn: ['প্রকাশনা', 'বাংলায় প্রকাশনা দেখাও', 'রাজুর প্রকাশনা দেখাও', 'রাজুর প্রকাশনা কতটি', 'কতটি গবেষণাপত্র প্রকাশিত হয়েছে', 'প্রকাশনার তালিকা দেখাও'],
