@@ -6,7 +6,7 @@ const {chromium}=require('playwright');
 const base='http://127.0.0.1:8765/';
 const cases=[
  ['/count datasets',/public datasets? listed/i],
- ['/count presentations',/3 presentations delivered.*10 documented conference contributions.*1 completed co-authored.*1 accepted awaiting recorded delivery/i],
+ ['/count presentations',/3 presentations delivered.*10 documented conference contributions.*2 completed co-authored.*0 accepted awaiting recorded delivery/i],
  ['/cite bibtex',/For BibTeX/i],
  ['/search dengue',/Relevant public records/i],
  ['Which papers used SHAP?',/does not verify/i],

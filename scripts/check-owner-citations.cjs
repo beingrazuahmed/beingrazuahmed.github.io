@@ -118,7 +118,9 @@ async function main(){
     assert.equal(p.abstractPublicationStatus,'Published conference abstract');
     assert.equal(p.abstractBookCategory,'Statistics / Invited Presentations');
     assert.equal(p.decisionStatus,'Accepted for Oral Presentation');
-    assert.equal(p.presentationStatus||'',id==='238'?'Oral Presentation Completed':'');
+    assert.equal(p.presentationStatus,'Oral Presentation Completed');
+    assert.equal(p.presentationDate,id==='238'?'10 December 2026':'11 December 2026');
+    assert.equal(p.role,'Second Author');
     for(const field of ['citation','citationIEEE','citationHarvard','citationVancouver','citationMLA']){
       assert(p[field].includes('p. '+page),id+' citation page missing: '+field);
       assert(!/accepted conference presentation|accepted for oral presentation/i.test(p[field]));
@@ -177,7 +179,7 @@ async function main(){
   }
   const intel=intelligenceContext.window.MRA_INTELLIGENCE, snapshot=intel.snapshot();
   assert.equal(snapshot.published,5);assert.equal(snapshot.datasets,1);assert.equal(snapshot.certificates,25);
-  assert.equal(snapshot.reviews,63);assert.equal(snapshot.contributions,8);assert.equal(snapshot.completedCoauthoredConferencePresentations,1);assert.equal(snapshot.acceptedConferenceAbstracts,2);assert.equal(snapshot.presentations,3);
+  assert.equal(snapshot.reviews,63);assert.equal(snapshot.contributions,8);assert.equal(snapshot.completedCoauthoredConferencePresentations,2);assert.equal(snapshot.acceptedConferenceAbstracts-snapshot.completedCoauthoredConferencePresentations,0);assert.equal(snapshot.acceptedConferenceAbstracts,2);assert.equal(snapshot.presentations,3);
   assert(intel.rank('LightGBM').some(x=>/dengue/i.test(x.title)));
   assert(intel.rank('AI Navigator',{type:'Certificate'}).some(x=>/AI Navigator/.test(x.title)));
   assert.equal(intel.rank('zzzznonexistentquery').length,0);
@@ -292,7 +294,13 @@ async function main(){
   const discoveryContext={window:{}};
   for(const f of ['data.js','extra-data.js','coursework-data.js','v2-data.js'])vm.runInNewContext(text(f),discoveryContext,{filename:f});
   const discovery=discoveryContext.window.MRA_V2.publicationLinks;
-  assert.deepEqual(Array.from(['primary','discovery','social'].flatMap(k=>discovery['ai-employment'][k]||[]),l=>l.label),['DOI','Scilit','SciProfiles','ResearchGate'],'AI article links must exclude generic IJSS and unconfirmed Google Scholar search');
+  assert.deepEqual(Array.from(['primary','discovery','social'].flatMap(k=>discovery['ai-employment'][k]||[]),l=>l.label),['DOI','Scilit','SciProfiles','Semantic Scholar','ResearchGate'],'AI article links must exclude generic IJSS and unconfirmed Google Scholar search');
+  const semanticScholarAI='https://www.semanticscholar.org/paper/Perceptions-of-Artificial-Intelligence-and-Its-for-Ahmed-Rakib/33b2e1b5c6121ddfce5a3bfd9a033ef723f2a27d';
+  for(const links of [discovery['ai-employment'].discovery,discoveryContext.window.MRA_V2.fieldSurvey.article.links]){
+    const records=links.filter(l=>l.label==='Semantic Scholar');
+    assert.equal(records.length,1,'Exactly one Semantic Scholar article link per AI record');
+    assert.equal(records[0].url,semanticScholarAI,'AI Semantic Scholar record must match the supplied article URL');
+  }
   assert(!discoveryContext.window.MRA_V2.fieldSurvey.article.links.some(l=>l.url==='https://www.ru.ac.bd/stat/ijss/'),'Do not reintroduce generic IJSS site via field survey');
   for(const o of discoveryContext.window.MRA_V2.outputs.filter(o=>o.bucket==='published'))assert.deepEqual(JSON.stringify(o.links),JSON.stringify(discovery[o.id]),o.id+' canonical links must survive optimized projection');
   assert(app.includes("cls:'is-scilit'"),'Scilit must have an explicit publication icon');
@@ -549,8 +557,8 @@ async function main(){
   assert.equal(work('ai-employment').participants.length,5);
   assert.equal(work('pust-cafeteria-dataset').category,'dataset');
   assert.equal(ci.works.filter(w=>w.category==='published').length,5);
-  assert.equal(ci.works.filter(w=>w.category==='conference').length,9);
-  assert.equal(ci.works.filter(w=>w.category==='upcoming').length,1);
+  assert.equal(ci.works.filter(w=>w.category==='conference').length,10);
+  assert.equal(ci.works.filter(w=>w.category==='upcoming').length,0);
   assert.equal(work('bazarbondhu-ai').category,'innovation');
   assert(!ci.people.some(p=>p.id==='md-razu-ahmed'));
   assert(work('dr').participants.every(p=>p.position===null));
@@ -569,7 +577,7 @@ async function main(){
     assert(record.textContent.includes('p. '+page));
     assert(record.textContent.includes('Statistics / Invited Presentations'));
     assert(record.textContent.includes('Accepted for Oral Presentation'));
-    assert(record.textContent.includes(id==='238'?'oral presentation completed on 10 December 2026':'delivery not verified'));
+    assert(record.textContent.includes(id==='238'?'oral presentation completed on 10 December 2026':'oral presentation completed on 11 December 2026'));
     const panel=record.querySelector('details.conference-list-citation');
     assert(panel,'Missing citation disclosure '+id);
     assert.deepEqual([...panel.querySelectorAll('.citation-style-label')].map(e=>e.textContent.trim()),['APA','IEEE']);
@@ -649,8 +657,8 @@ async function main(){
   const arContext={window:{}};
   for(const f of ['data.js','extra-data.js','coursework-data.js','v2-data.js','annual-report-data.js'])vm.runInNewContext(text(f),arContext,{filename:f});
   const ar=arContext.window.MRA_ANNUAL_REPORT.build(),am=Object.fromEntries(ar.metrics),ac=Object.fromEntries(ar.cumulative);
-  assert(ar.dateValid);assert.equal(am['Published journal articles'],4);assert.equal(ac['Published journal articles'],5);assert.equal(am['Conference contributions'],5);assert.equal(am['Presentations delivered'],1);assert.equal(am['Upcoming accepted abstracts'],1);assert.equal(am['Completed review assignments'],63);assert.equal(am['Public dataset releases'],1);assert.equal(am['Accepted / forthcoming articles'],0);
-  assert.equal(ac['Conference contributions'],9);assert.equal(ac['Documented certificates'],25);assert(am['Dated certificate records']<=25);
+  assert(ar.dateValid);assert.equal(am['Published journal articles'],4);assert.equal(ac['Published journal articles'],5);assert.equal(am['Conference contributions'],6);assert.equal(am['Presentations delivered'],1);assert.equal(am['Upcoming accepted abstracts'],0);assert.equal(am['Completed review assignments'],63);assert.equal(am['Public dataset releases'],1);assert.equal(am['Accepted / forthcoming articles'],0);
+  assert.equal(ac['Conference contributions'],10);assert.equal(ac['Documented certificates'],25);assert(am['Dated certificate records']<=25);
   console.log('PASS annual report metrics: '+JSON.stringify(am));
   console.log('PASS collaboration: '+ci.summary.people+' people; '+ci.summary.works+' records; '+ci.summary.coauthors+' named contributors; '+ci.summary.profiles+' full profiles');
   console.log('PASS: '+pages.length+' HTML pages, bold owner names, APA/IEEE citations, DOI + GitHub project icon links and preserved URLs');

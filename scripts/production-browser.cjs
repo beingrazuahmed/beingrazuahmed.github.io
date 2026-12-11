@@ -118,6 +118,23 @@ async function main(){
     assert.equal(await profile.count(),1);
     await verify(profile,'/scholars/');
    });
+   await test('AI employment Semantic Scholar evidence link on publication and related research surfaces',async()=>{
+    const href='https://www.semanticscholar.org/paper/Perceptions-of-Artificial-Intelligence-and-Its-for-Ahmed-Rakib/33b2e1b5c6121ddfce5a3bfd9a033ef723f2a27d';
+    await go('publications.html','#output-ai-employment');
+    const article=page.locator('#output-ai-employment a[href="'+href+'"]');
+    assert.equal(await article.count(),1);
+    assert(await article.isVisible());
+    for(const route of ['academic.html','projects.html','conferences.html']){
+      await go(route,'a[href="'+href+'"]:visible >> nth=0');
+      const links=page.locator('a[href="'+href+'"]:visible');
+      assert(await links.count()>0,route+' must expose a visible canonical Semantic Scholar article link');
+      for(const link of await links.all()){
+        assert.equal(await link.getAttribute('href'),href,route+' exact supplied destination');
+        assert.equal(await link.getAttribute('target'),'_blank',route+' external article action');
+        assert.match(await link.getAttribute('rel')||'',/\bnoopener\b/,route+' safe external navigation');
+      }
+    }
+   });
    await test('Current portfolio date agrees across rendered surfaces',async()=>{
     let canonicalDate;
     for(const route of ['index.html','profile.html','conferences.html','dashboard-live.html','academic.html']){
@@ -142,6 +159,8 @@ async function main(){
     await go('index.html','#homeHero');
     const chip=page.locator('#homeHero .impact-chip').filter({hasText:'Conference Contributions'});
     assert.equal(await chip.locator('strong').innerText(),'10');
+    await page.getByText('Personal conference presentations',{exact:true}).waitFor({state:'visible'});
+    assert.equal(await page.getByText('Conference contributions (incl. accepted abstracts)',{exact:true}).count(),0);
     await go('academic.html','#academic-conferences');
     const stats=await page.locator('.academic-conference-metrics>div strong').allTextContents();
     assert.deepEqual(stats,['4','10','3','1']);
@@ -149,9 +168,9 @@ async function main(){
     await go('dashboard-live.html','#page-content');
     const dashboard=page.locator('article.card').filter({has:page.getByRole('heading',{name:'Conference record',exact:true})});
     await dashboard.waitFor();
-    assert.match(await dashboard.innerText(),/10 contributions \(8 prior \+ 2 accepted abstracts\) · 3 presentations/);
+    assert.match(await dashboard.innerText(),/10 contributions \(8 prior \+ 2 completed co-authored oral contributions\) · 3 presentations/);
     await go('cv.html','#cvResearchRecord');
-    assert.match(await page.locator('#cvResearchRecord').innerText(),/10 conference contributions \(8 prior \+ 2 accepted upcoming oral abstracts\)/);
+    assert.match(await page.locator('#cvResearchRecord').innerText(),/10 conference contributions \(8 prior \+ 2 completed co-authored oral contributions\)/);
     await go('ask-razu.html','#askInput');
     await page.locator('#askInput').fill('How many conference contributions?');
     await page.locator('#askForm').evaluate(f=>f.requestSubmit());
@@ -167,7 +186,7 @@ async function main(){
       {id:'icrast-2025',number:'04'}
     ]);
     assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-submission-abstract').count(),2);
-    assert.match(await page.locator('#conference-upcoming-icps-2026 .conference-submission-abstracts-heading').innerText(),/2 accepted oral contributions/);
+    assert.match(await page.locator('#conference-upcoming-icps-2026 .conference-submission-abstracts-heading').innerText(),/2 completed oral contributions/);
     assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-list-citation').count(),2);
     assert.deepEqual(await page.locator('#conference-upcoming-icps-2026 .citation-style-label').allTextContents(),['APA','IEEE','APA','IEEE']);
     assert.equal(await page.locator('#conference-upcoming-icps-2026 .conference-list-citation a[download]').count(),0);
@@ -176,7 +195,13 @@ async function main(){
     assert.equal(await page.locator('.conference-upcoming-section').count(),0);
     assert.equal(await page.locator('#icps-2026-submission-238').count(),1);
     assert.match(await page.locator('#icps-2026-submission').innerText(),/Oral Presentation Completed/);
-    assert.doesNotMatch(await page.locator('#icps-2026-submission-454').innerText(),/Oral Presentation Completed/);
+    assert.match(await page.locator('#icps-2026-submission-454').innerText(),/Oral Presentation Completed/);
+    for(const id of ['icps-2026-submission','icps-2026-submission-454']){
+      const record=page.locator('#'+id);
+      assert.match(await record.locator('.conference-submission-chips').innerText(),/Second Author/);
+      assert.match(await record.locator('.icps-deck-caption').innerText(),/Presentation completed/);
+      assert.doesNotMatch(await record.innerText(),/delivery not verified|not yet presented/);
+    }
     assert.equal(await page.locator('#conference-overview .conference-group-card').count(),4);
     const stats=await page.locator('.conference-profile-stats article').evaluateAll(cards=>cards.map(c=>({label:c.querySelector('span').textContent.trim(),value:c.querySelector('strong').textContent.trim(),detail:c.querySelector('small').textContent.trim()})));
     assert.deepEqual(stats.map(({label,value})=>({label,value})),[
@@ -186,7 +211,7 @@ async function main(){
       {label:'Conference award',value:'1'}
     ]);
     assert.equal(stats[0].detail,'Documented conference participation');
-    assert.equal(stats[1].detail,'8 prior · 2 accepted abstracts');
+    assert.equal(stats[1].detail,'8 prior · 2 completed co-authored oral contributions');
     assert.match(stats[2].detail,/Completed/);
     const overlap=await page.locator('#conference-upcoming-icps-2026').evaluate(card=>{
       const n=card.querySelector(':scope>.conference-record-number').getBoundingClientRect();
