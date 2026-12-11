@@ -126,9 +126,13 @@ async function main(){
     assert(await article.isVisible());
     for(const route of ['academic.html','projects.html','conferences.html']){
       await go(route,'a[href="'+href+'"]:visible >> nth=0');
-      const links=page.locator('a[href="'+href+'"]');
-      assert(await links.count()>0,route+' must expose canonical Semantic Scholar article link');
-      assert(await links.first().isVisible(),route+' Semantic Scholar link must be visible');
+      const links=page.locator('a[href="'+href+'"]:visible');
+      assert(await links.count()>0,route+' must expose a visible canonical Semantic Scholar article link');
+      for(const link of await links.all()){
+        assert.equal(await link.getAttribute('href'),href,route+' exact supplied destination');
+        assert.equal(await link.getAttribute('target'),'_blank',route+' external article action');
+        assert.match(await link.getAttribute('rel')||'',/\bnoopener\b/,route+' safe external navigation');
+      }
     }
    });
    await test('Current portfolio date agrees across rendered surfaces',async()=>{
@@ -192,6 +196,12 @@ async function main(){
     assert.equal(await page.locator('#icps-2026-submission-238').count(),1);
     assert.match(await page.locator('#icps-2026-submission').innerText(),/Oral Presentation Completed/);
     assert.match(await page.locator('#icps-2026-submission-454').innerText(),/Oral Presentation Completed/);
+    for(const id of ['icps-2026-submission','icps-2026-submission-454']){
+      const record=page.locator('#'+id);
+      assert.match(await record.locator('.conference-submission-chips').innerText(),/Second Author/);
+      assert.match(await record.locator('.icps-deck-caption').innerText(),/Presentation completed/);
+      assert.doesNotMatch(await record.innerText(),/delivery not verified|not yet presented/);
+    }
     assert.equal(await page.locator('#conference-overview .conference-group-card').count(),4);
     const stats=await page.locator('.conference-profile-stats article').evaluateAll(cards=>cards.map(c=>({label:c.querySelector('span').textContent.trim(),value:c.querySelector('strong').textContent.trim(),detail:c.querySelector('small').textContent.trim()})));
     assert.deepEqual(stats.map(({label,value})=>({label,value})),[
