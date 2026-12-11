@@ -179,7 +179,7 @@ async function main(){
   }
   const intel=intelligenceContext.window.MRA_INTELLIGENCE, snapshot=intel.snapshot();
   assert.equal(snapshot.published,5);assert.equal(snapshot.datasets,1);assert.equal(snapshot.certificates,25);
-  assert.equal(snapshot.reviews,63);assert.equal(snapshot.contributions,8);assert.equal(snapshot.completedCoauthoredConferencePresentations,1);assert.equal(snapshot.acceptedConferenceAbstracts,2);assert.equal(snapshot.presentations,3);
+  assert.equal(snapshot.reviews,63);assert.equal(snapshot.contributions,8);assert.equal(snapshot.completedCoauthoredConferencePresentations,2);assert.equal(snapshot.acceptedConferenceAbstracts-snapshot.completedCoauthoredConferencePresentations,0);assert.equal(snapshot.acceptedConferenceAbstracts,2);assert.equal(snapshot.presentations,3);
   assert(intel.rank('LightGBM').some(x=>/dengue/i.test(x.title)));
   assert(intel.rank('AI Navigator',{type:'Certificate'}).some(x=>/AI Navigator/.test(x.title)));
   assert.equal(intel.rank('zzzznonexistentquery').length,0);
