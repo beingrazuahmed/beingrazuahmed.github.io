@@ -972,7 +972,7 @@
       {label:'Documented certificates',value:(D.gallery||[]).filter(g=>g.verified&&g.evidenceType==='Certificate').length,href:'recognition.html#recognition-credentials',mark:'03'},
       {label:'Public research datasets',value:(D.datasets||[]).length,href:'publications.html?status=dataset',mark:'04'},
       {label:'Conference contributions',value:totalConferenceContributions(),href:'conferences.html',mark:'05'},
-      {label:'Conference presentations',value:papers.filter(p=>p.presentedBy==='Md. Razu Ahmed').length,href:'conferences.html',mark:'06'},
+      {label:'Personal conference presentations',value:papers.filter(p=>p.presentedBy==='Md. Razu Ahmed').length,href:'conferences.html',mark:'06'},
       {label:'Accepted / forthcoming',value:outputs.filter(x=>x.bucket==='accepted').length,href:'publications.html?status=accepted',mark:'07'},
       {label:'JSR research award',value:(D.gallery||[]).filter(g=>g.verified&&g.id==='icasds-2025-jsr-award-certificate').length,href:'gallery.html#icasds-2025-jsr-award-certificate',mark:'08'}
     ];
