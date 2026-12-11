@@ -118,6 +118,19 @@ async function main(){
     assert.equal(await profile.count(),1);
     await verify(profile,'/scholars/');
    });
+   await test('AI employment Semantic Scholar evidence link on publication and related research surfaces',async()=>{
+    const href='https://www.semanticscholar.org/paper/Perceptions-of-Artificial-Intelligence-and-Its-for-Ahmed-Rakib/33b2e1b5c6121ddfce5a3bfd9a033ef723f2a27d';
+    await go('publications.html','#output-ai-employment');
+    const article=page.locator('#output-ai-employment a[href="'+href+'"]');
+    assert.equal(await article.count(),1);
+    assert(await article.isVisible());
+    for(const route of ['academic.html','projects.html','conferences.html']){
+      await go(route,'a[href="'+href+'"]');
+      const links=page.locator('a[href="'+href+'"]');
+      assert(await links.count()>0,route+' must expose canonical Semantic Scholar article link');
+      assert(await links.first().isVisible(),route+' Semantic Scholar link must be visible');
+    }
+   });
    await test('Current portfolio date agrees across rendered surfaces',async()=>{
     let canonicalDate;
     for(const route of ['index.html','profile.html','conferences.html','dashboard-live.html','academic.html']){
