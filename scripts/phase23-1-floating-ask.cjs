@@ -18,7 +18,21 @@ const sizes=[[390,844],[768,1024],[1024,768],[1280,720],[1366,768],[1440,900]];
     assert.equal(await launch.count(),1);assert.equal(await panel.count(),1);
     assert.equal(await launch.getAttribute('href'),'ask-razu.html');
     assert.equal(await panel.isVisible(),false);
+    assert.equal(await launch.getAttribute('aria-label'),'Open Ask Razu AI');
+    assert.equal(await launch.locator('.mra-ask-orb').count(),1);
+    assert.equal(await launch.locator('.mra-ask-launch-copy').isVisible(),false);
+    assert.equal(await launch.locator('.mra-ask-launch-arrow').isVisible(),false);
     const box=await launch.boundingBox();
+    const expectedSize=width<=480?48:52;
+    assert(Math.abs(box.width-expectedSize)<=1&&Math.abs(box.height-expectedSize)<=1,'Icon-only circular launcher must be '+expectedSize+'px at '+width+'px: '+JSON.stringify(box));
+    const launcherStyle=await launch.evaluate(el=>{
+      const s=getComputedStyle(el),icon=el.querySelector('.mra-ask-orb');
+      const rect=icon.getBoundingClientRect(),outer=el.getBoundingClientRect();
+      return {radius:s.borderTopLeftRadius,visible:rect.width>0&&rect.height>0,
+        centered:Math.abs((rect.left+rect.right-outer.left-outer.right)/2)<=1&&Math.abs((rect.top+rect.bottom-outer.top-outer.bottom)/2)<=1};
+    });
+    assert.equal(launcherStyle.radius,'50%','Launcher should remain circular');
+    assert(launcherStyle.visible&&launcherStyle.centered,'Original AI orb must remain visible and centered');
     assert(box.x>=0&&box.y>=0&&box.x+box.width<=width+1&&box.y+box.height<=height+1);
     await launch.press('Enter');await panel.waitFor({state:'visible'});
     assert.equal(await launch.getAttribute('aria-expanded'),'true');
