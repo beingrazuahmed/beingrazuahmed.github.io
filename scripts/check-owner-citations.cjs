@@ -557,8 +557,8 @@ async function main(){
   assert.equal(work('ai-employment').participants.length,5);
   assert.equal(work('pust-cafeteria-dataset').category,'dataset');
   assert.equal(ci.works.filter(w=>w.category==='published').length,5);
-  assert.equal(ci.works.filter(w=>w.category==='conference').length,9);
-  assert.equal(ci.works.filter(w=>w.category==='upcoming').length,1);
+  assert.equal(ci.works.filter(w=>w.category==='conference').length,10);
+  assert.equal(ci.works.filter(w=>w.category==='upcoming').length,0);
   assert.equal(work('bazarbondhu-ai').category,'innovation');
   assert(!ci.people.some(p=>p.id==='md-razu-ahmed'));
   assert(work('dr').participants.every(p=>p.position===null));
@@ -657,8 +657,8 @@ async function main(){
   const arContext={window:{}};
   for(const f of ['data.js','extra-data.js','coursework-data.js','v2-data.js','annual-report-data.js'])vm.runInNewContext(text(f),arContext,{filename:f});
   const ar=arContext.window.MRA_ANNUAL_REPORT.build(),am=Object.fromEntries(ar.metrics),ac=Object.fromEntries(ar.cumulative);
-  assert(ar.dateValid);assert.equal(am['Published journal articles'],4);assert.equal(ac['Published journal articles'],5);assert.equal(am['Conference contributions'],5);assert.equal(am['Presentations delivered'],1);assert.equal(am['Upcoming accepted abstracts'],1);assert.equal(am['Completed review assignments'],63);assert.equal(am['Public dataset releases'],1);assert.equal(am['Accepted / forthcoming articles'],0);
-  assert.equal(ac['Conference contributions'],9);assert.equal(ac['Documented certificates'],25);assert(am['Dated certificate records']<=25);
+  assert(ar.dateValid);assert.equal(am['Published journal articles'],4);assert.equal(ac['Published journal articles'],5);assert.equal(am['Conference contributions'],6);assert.equal(am['Presentations delivered'],1);assert.equal(am['Upcoming accepted abstracts'],0);assert.equal(am['Completed review assignments'],63);assert.equal(am['Public dataset releases'],1);assert.equal(am['Accepted / forthcoming articles'],0);
+  assert.equal(ac['Conference contributions'],10);assert.equal(ac['Documented certificates'],25);assert(am['Dated certificate records']<=25);
   console.log('PASS annual report metrics: '+JSON.stringify(am));
   console.log('PASS collaboration: '+ci.summary.people+' people; '+ci.summary.works+' records; '+ci.summary.coauthors+' named contributors; '+ci.summary.profiles+' full profiles');
   console.log('PASS: '+pages.length+' HTML pages, bold owner names, APA/IEEE citations, DOI + GitHub project icon links and preserved URLs');
