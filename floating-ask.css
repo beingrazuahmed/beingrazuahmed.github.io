@@ -1,11 +1,11 @@
 /* Phase 23.1 premium pilot. No fonts, images or third-party libraries. */
-.mra-floating-ask{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:65;display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:8px 15px 8px 9px;border:1px solid #527b99;border-radius:20px;background:linear-gradient(145deg,#142f46,#102135 78%);color:#f3faff;text-decoration:none;font:inherit;box-shadow:0 8px 26px #081e3c44,inset 0 1px #ffffff20;transition:transform .2s ease,box-shadow .2s ease}
+.mra-floating-ask{box-sizing:border-box;position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:65;display:grid;place-items:center;width:52px;height:52px;min-width:0;min-height:0;padding:4px;border:1px solid #527b99;border-radius:50%;background:linear-gradient(145deg,#142f46,#102135 78%);color:#f3faff;text-decoration:none;font:inherit;box-shadow:0 5px 18px #081e3c44,inset 0 1px #ffffff20;transition:transform .2s ease,box-shadow .2s ease}
 .mra-floating-ask:hover{transform:translateY(-2px);box-shadow:0 12px 30px #081e3c55}
 .mra-ask-orb{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#277e9b,#132c47 70%);box-shadow:0 0 14px #69dfff25,inset 0 1px #b9f4ff55;color:#b5eeff}
 .mra-ask-orb svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.1;transform:rotate(-8deg);transition:transform .65s ease}
 .mra-ask-orb .mra-ask-orb-core{fill:#c5f8ff;stroke:none}
 .mra-floating-ask:hover .mra-ask-orb svg{transform:rotate(27deg) rotateY(20deg)}
-.mra-ask-launch-copy{display:grid;gap:2px;line-height:1.25;text-align:left}
+.mra-floating-ask .mra-ask-launch-copy,.mra-floating-ask .mra-ask-launch-arrow{display:none}
 .mra-ask-launch-copy strong{font-size:.91rem;font-weight:800;letter-spacing:-.02em}
 .mra-ask-launch-copy small{color:#b7cfdf;font-size:.65rem;font-weight:600}
 .mra-ask-launch-arrow{color:#a9ddf4;font-size:1rem}
@@ -35,7 +35,7 @@
 .mra-floating-ask-panel .mra-floating-ask-note{margin:12px 0 0;color:var(--muted,#50656d);font-size:.70rem;text-align:center;line-height:1.55}
 .mra-floating-ask:focus-visible,.mra-floating-ask-panel a:focus-visible,.mra-floating-ask-panel button:focus-visible{outline:3px solid #ca8e22;outline-offset:3px}
 @keyframes mra-ask-enter{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(max-width:480px){.mra-floating-ask{padding:7px 11px 7px 7px;max-width:calc(100% - 118px);gap:7px;min-height:52px}.mra-floating-ask .mra-ask-orb{width:36px;height:36px}.mra-ask-launch-arrow{display:none}.mra-floating-ask-panel{inset:auto 8px max(8px,env(safe-area-inset-bottom)) 8px;width:calc(100% - 16px);max-height:calc(100dvh - 16px);padding:16px;border-radius:22px}.mra-floating-ask-panel nav a{min-height:86px;padding:10px 8px;gap:5px;grid-template-columns:20px minmax(0,1fr)}.mra-ask-topic-icon{width:19px;height:19px}}
+@media(max-width:480px){.mra-floating-ask{width:48px;height:48px;padding:4px}.mra-floating-ask .mra-ask-orb{width:38px;height:38px}.mra-ask-launch-arrow{display:none}.mra-floating-ask-panel{inset:auto 8px max(8px,env(safe-area-inset-bottom)) 8px;width:calc(100% - 16px);max-height:calc(100dvh - 16px);padding:16px;border-radius:22px}.mra-floating-ask-panel nav a{min-height:86px;padding:10px 8px;gap:5px;grid-template-columns:20px minmax(0,1fr)}.mra-ask-topic-icon{width:19px;height:19px}}
 @media(max-width:320px){.mra-floating-ask-panel nav{grid-template-columns:1fr}.mra-ask-launch-copy small{display:none}}
 @media(prefers-reduced-motion:reduce){.mra-floating-ask,.mra-ask-orb svg,.mra-floating-ask-panel,.mra-floating-ask-panel nav a{animation:none!important;transition:none!important;transform:none!important}}
 :root[data-motion="reduced"] .mra-floating-ask,:root[data-motion="reduced"] .mra-ask-orb svg,:root[data-motion="reduced"] .mra-floating-ask-panel,:root[data-motion="reduced"] .mra-floating-ask-panel nav a{animation:none!important;transition:none!important;transform:none!important}
