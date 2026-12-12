@@ -2,6 +2,56 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const root='http://127.0.0.1:8765/';
+async function checkProfileRecords(p) {
+  const verified = await p.evaluate(() => {
+    const data = window.MRA_V2;
+    const text = selector => document.querySelector(selector)?.textContent.trim() || '';
+    const linked = href => Array.from(document.querySelectorAll('main a[href]')).some(a => a.getAttribute('href') === href);
+    const projects = Array.from(document.querySelectorAll('.ra-citations [data-record]'));
+    const appointments = data.experience.find(item => item.id === 'dslr-lab-research-assistant').appointments;
+    return {
+      appointments: appointments.every(a => [a.title, a.startLabel, a.endLabel].every(v => text('[data-appointments]').includes(v))),
+      archive: data.engagements.filter(a => a.evidenceHref).every(a => linked(a.evidenceHref)),
+      leadership: data.leadership.every(item => linked(item.href) && (!item.secondaryHref || linked(item.secondaryHref))),
+      languages: data.languageProfile.moi.documents.every(doc => linked(doc.href)),
+      interests: data.personalInterests.every(hobby => text('#profile-interests').toLowerCase().includes(hobby.toLowerCase().replace('traveling','travelling'))),
+      bylines: projects.length === 5 && projects.every(row => {
+        const output = data.outputs.find(x => x.id === row.dataset.record);
+        return output && output.bucket === 'published' && row.querySelector('b').textContent.toLowerCase() === output.role.toLowerCase() &&
+          row.querySelector('cite').textContent === output.venue && row.textContent.includes(String(output.year));
+      }),
+      methods: document.querySelectorAll('.ra-methods dt').length === data.research.principles.length,
+      workingStyle: document.querySelectorAll('.ra-strengths dt').length === data.strengths.length
+    };
+  });
+  for (const [name, ok] of Object.entries(verified)) assert(ok, 'Profile record mismatch for ' + name);
+}
+
+async function checkPhotos(p) {
+  const pictures = p.locator('.ra-profile a[data-photo]');
+  const viewer = p.locator('dialog.ra-gallery');
+  const count = await pictures.count();
+  assert.equal(count, 4);
+  await pictures.first().press('Enter');
+  await viewer.waitFor({state: 'visible', timeout: 5000});
+  for (let i = 0; i < count; i++) {
+    if (i) await p.keyboard.press('ArrowRight');
+    const expected = await pictures.nth(i).getAttribute('href');
+    const photo = viewer.locator('img');
+    await photo.evaluate(img => img.decode());
+    assert.equal(await photo.getAttribute('src'), expected);
+    assert.equal(await viewer.locator('.ra-original').getAttribute('href'), expected);
+    assert(await viewer.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'Photo viewer overflow');
+  }
+  await viewer.getByRole('button', {name:'Next photograph'}).click();
+  assert.equal(await viewer.locator('img').getAttribute('src'), await pictures.first().getAttribute('href'));
+  await p.keyboard.press('ArrowLeft');
+  assert.equal(await viewer.locator('img').getAttribute('src'), await pictures.last().getAttribute('href'));
+  await p.keyboard.press('Escape');
+  assert(!await viewer.isVisible());
+  assert(await pictures.first().evaluate(link => document.activeElement === link), 'Restore keyboard focus after closing');
+}
+
 async function checkProfile(browser) {
   const sizes = [[320, 640], [390, 844], [768, 1024], [1024, 768], [1366, 768], [1440, 900]];
   for (const [width, height] of sizes) {
@@ -20,6 +70,7 @@ async function checkProfile(browser) {
     const heading = p.locator('main h1');
     assert.equal(await heading.innerText(), 'Md. Razu Ahmed');
     await p.locator('.ra-avatar img').evaluate(img => img.decode());
+    await checkProfileRecords(p);
     const links = p.locator('.ra-nav-links a');
     assert(await links.evaluateAll(items => items.length > 0 && items.every(a => !!document.getElementById(a.hash.slice(1)))));
     const reviews = await p.evaluate(() => ({
@@ -67,6 +118,7 @@ async function checkProfile(browser) {
       assert(layout.overflow <= 1, label + ' overflow ' + layout.overflow);
       assert(!layout.overlap, label + ' portrait overlaps the name');
     }
+    if ([320, 768, 1440].includes(width)) await checkPhotos(p);
     await p.locator('a[data-research-focus-entry]').press('Enter');
     await p.waitForURL(root + 'profile.html#profile-research-specializations');
     await p.locator('a[data-research-focus-entry][aria-current="location"]').waitFor({timeout: 5000});
@@ -74,8 +126,16 @@ async function checkProfile(browser) {
     assert(await p.locator('#publication-intelligence .pi-kpis').isVisible());
     await p.locator('.ra-story img').evaluate(img => img.decode());
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await p.locator('.ra-appointments summary').press('Enter');
+    assert(await p.locator('[data-appointments]').isVisible());
+    await p.locator('#profile-engagement details').last().locator('summary').press('Enter');
+    for (const thumbnail of await p.locator('.ra-archive img').all()) {
+      await thumbnail.scrollIntoViewIfNeeded();
+      await thumbnail.evaluate(img => img.decode());
+    }
+    assert(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
     assert.deepEqual(errors, [], 'Profile at ' + width);
-    console.log('Profile passed at ' + width + 'px including 4 themes, scaled text, chart totals and keyboard navigation.');
+    console.log('Profile passed at ' + width + 'px including 4 themes, scaled text, chart totals, profile records, archive and keyboard navigation.');
     await context.close();
   }
 }
