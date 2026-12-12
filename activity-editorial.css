@@ -87,3 +87,6 @@
 .editorial-milestone-feature .editorial-feature-label{margin-top:4px}
 .editorial-milestone-feature h3{max-width:25ch}
 @media(max-width:760px){.activity-editorial-hero{padding:26px 0}.activity-editorial-edition{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.activity-editorial-edition strong{font-size:1.4rem}.activity-editorial-edition>span{display:none}.editorial-research-visual{height:160px}.editorial-milestone-feature h3{max-width:none}.editorial-milestone-grid{gap:12px}.editorial-milestone:not(.editorial-milestone-feature){gap:14px}}
+
+/* Local, responsive editorial study diagrams: no image network requests. */
+.editorial-research-visual .editorial-study-diagram{display:block;width:100%;height:100%;background:transparent;}
