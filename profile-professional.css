@@ -127,7 +127,7 @@ body[data-page="profile"] #site-footer .footer-grid p { line-height: 1.8; }
   gap: 1.25rem 4%;
   padding-block: clamp(40px, 3.9vw, 66px) clamp(30px, 3.25vw, 52px);
 }
-.ra-heading { align-self: end; }
+.ra-heading { align-self: end; width: 100%; container-type: inline-size; }
 .ra-profile .ra-overline,
 .ra-index > p {
   color: var(--blue);
@@ -143,10 +143,39 @@ body[data-page="profile"] #site-footer .footer-grid p { line-height: 1.8; }
   font-size: clamp(3rem, 6.02vw, 5.12rem);
   letter-spacing: -.05em;
   line-height: 1.04;
-  margin: .22em 0 .19em -.038em;
+  margin: 0 0 .18em -.038em;
 }
-.ra-profile .ra-position { font-size: clamp(1.08rem, 1.68vw, 1.41rem); line-height: 1.45; font-weight: 550; letter-spacing: -.028em; }
-.ra-position span { margin-inline: .14em; color: var(--quiet); }
+.ra-roles {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .64em;
+  color: var(--blue);
+  font-size: clamp(.92rem, 1.27vw, 1.065rem);
+  font-weight: 620;
+  line-height: 1.65;
+  letter-spacing: -.016em;
+}
+.ra-roles li { display: flex; align-items: center; gap: .64em; white-space: nowrap; }
+.ra-roles li + li::before {
+  content: "";
+  width: .23em;
+  height: .23em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .68;
+}
+/* Keep roles intact and start the second line without a leading dot. */
+@container (max-width: 34rem) {
+  .ra-roles::after { content: ""; flex-basis: 100%; order: 1; }
+  .ra-roles li:nth-child(n+3) { order: 2; }
+  .ra-roles li:nth-child(3)::before { content: none; }
+}
+@container (max-width: 20rem) {
+  .ra-roles { font-size: .81rem; }
+  .ra-roles, .ra-roles li { column-gap: .48em; }
+}
+.ra-appointment { margin-top: 1.22rem; padding-left: .95rem; border-left: 2px solid var(--rule); }
+.ra-profile .ra-position { font-size: clamp(1.04rem, 1.4vw, 1.21rem); line-height: 1.43; font-weight: 610; letter-spacing: -.02em; }
 .ra-position a { color: var(--blue); }
 .ra-heading .ra-affiliation {
   margin-top: .17rem;
@@ -157,13 +186,14 @@ body[data-page="profile"] #site-footer .footer-grid p { line-height: 1.8; }
   text-wrap: balance;
 }
 .ra-bio > p {
-  font-size: clamp(1.04rem, 1.38vw, 1.16rem);
-  line-height: 1.68;
+  font-size: clamp(1.02rem, 1.3vw, 1.105rem);
+  line-height: 1.62;
   letter-spacing: -.01em;
-  max-width: 55ch;
+  max-width: 62ch;
   color: var(--copy);
   text-wrap: pretty;
 }
+.ra-bio > p + p { margin-top: .64em; }
 .ra-heading, .ra-bio { position: relative; z-index: 1; min-width: 0; }
 .ra-actions, .ra-social, .ra-button, .ra-social a, .ra-portrait figcaption { display: flex; align-items: center; }
 .ra-actions { flex-wrap: wrap; gap: 10px 14px; margin-top: 1.72rem; }
@@ -654,9 +684,9 @@ body[data-page="profile"]:has(.ra-gallery[open]) { overflow: hidden; }
   body[data-page="profile"] #site-header .nav-shell { width: calc(100% - 24px); }
   .ra-introduction { display: flex; flex-direction: column; align-items: center; gap: 1.04rem; padding-block: 1.8rem 1.35rem; text-align: center; }
   .ra-heading { align-self: center; }
-  .ra-heading .ra-overline { justify-content: center; font-size: clamp(.62rem, 2.62vw, .72rem); letter-spacing: .135em; }
-  .ra-heading .ra-overline::before { display: none; }
-  .ra-profile h1 { font-size: clamp(2rem, 11.2vw, 3.7rem); margin: .24em 0 .19em; }
+  .ra-roles { justify-content: center; }
+  .ra-appointment { margin-top: .85rem; border: 0; padding: 0; }
+  .ra-profile h1 { font-size: clamp(2rem, 11.2vw, 3.7rem); margin: 0 0 .19em; }
   .ra-heading .ra-position { font-size: clamp(.91rem, 4vw, 1.12rem); }
   .ra-portrait { order: -1; padding: 0; width: 100%; }
   .ra-profile .ra-orbit { width: clamp(134px, 36vw, 174px); padding: 5px; }

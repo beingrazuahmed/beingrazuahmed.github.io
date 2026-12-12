@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const root='http://127.0.0.1:8765/';
+const profileRoles = ['Statistician', 'Data Scientist', 'Researcher', 'Peer Reviewer', 'Mentor'];
 async function checkProfileRecords(p) {
   const verified = await p.evaluate(() => {
     const data = window.MRA_V2;
@@ -111,9 +112,17 @@ async function checkProfile(browser) {
         const html = document.documentElement;
         const portrait = document.querySelector('.ra-avatar').getBoundingClientRect();
         const title = document.querySelector('main h1').getBoundingClientRect();
+        const identity = document.querySelector('.ra-roles').getBoundingClientRect();
+        const items = Array.from(document.querySelectorAll('.ra-roles li'));
         return {
           overflow: html.scrollWidth - html.clientWidth,
           mode: html.dataset.mode, theme: html.dataset.theme, scale: html.dataset.textScale,
+          roles: items.map(item => item.innerText.trim()),
+          readable: items.every(item => {
+            const r = item.getBoundingClientRect();
+            return r.height > 0 && r.width > 0 && r.left >= identity.left - 1 &&
+              r.right <= identity.right + 1 && r.top >= title.bottom - 1;
+          }),
           overlap: title.bottom > portrait.top && title.top < portrait.bottom &&
             title.right > portrait.left && title.left < portrait.right
         };
@@ -122,6 +131,8 @@ async function checkProfile(browser) {
       assert.equal(layout.mode, mode, label);
       assert.equal(layout.theme, theme, label);
       assert.equal(layout.scale, String(scale), label);
+      assert.deepEqual(layout.roles, profileRoles, label);
+      assert(layout.readable, label + ' professional roles clipped or overlapping the name');
       assert(layout.overflow <= 1, label + ' overflow ' + layout.overflow);
       assert(!layout.overlap, label + ' portrait overlaps the name');
     }
