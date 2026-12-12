@@ -82,18 +82,12 @@ async function checkProfile(browser) {
       const data = window.MRA_V2;
       const historical = (data.conferences || []).flatMap(g => g.papers || g.items || []);
       const accepted = (data.upcomingConferenceSubmissions || []).filter(p => /^accepted for oral presentation$/i.test(String(p.decisionStatus || p.status || '').trim()));
-      const completed = accepted.filter(p => p.presentationStatus === 'Oral Presentation Completed').length;
-      const pending = accepted.length - completed;
-      return {total: historical.length + accepted.length, completed, pending,
+      return {total: historical.length + accepted.length,
         count: Number(document.querySelector('[data-count="conferences"]').textContent.replaceAll(',', '')),
-        detail: document.querySelector('[data-detail="conferences"]').textContent.trim()};
+        hasCaption: !!document.querySelector('[data-count="conferences"]').parentElement.querySelector('small')};
     });
     assert.equal(conference.count, conference.total);
-    const expectedConferenceDetail = [
-      conference.completed ? conference.completed + ' completed co-authored ' + (conference.completed === 1 ? 'talk' : 'talks') : '',
-      conference.pending ? conference.pending + ' accepted, not yet presented' : ''
-    ].filter(Boolean).join(' · ') || 'Conference record';
-    assert.equal(conference.detail, expectedConferenceDetail);
+    assert.equal(conference.hasCaption, false, 'Conference metric should contain only the count and label');
     await p.locator('.ra-avatar img').evaluate(img => img.decode());
     await checkProfileRecords(p);
     const links = p.locator('.ra-nav-links a');
@@ -201,7 +195,8 @@ async function checkProfile(browser) {
     await entry.press('Enter');
     const inProfile=source==='profile.html';
     if(inProfile && !javaScriptEnabled) {
-      assert.equal(await p.locator('[data-detail="conferences"]').innerText(),'2 completed co-authored talks');
+      assert.equal(await p.locator('[data-count="conferences"] + span').innerText(),'Conference contributions');
+      assert.equal(await p.locator('[data-count="conferences"] ~ small').count(),0);
       assert.equal(await p.locator('#ra-name .ra-name-accent').innerText(),'Ahmed');
     }
     await p.waitForURL(root+(inProfile?'profile.html#profile-research-specializations':'research-focus.html'));

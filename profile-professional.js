@@ -28,14 +28,6 @@
     const papers = (data.conferences || []).flatMap(group => group.papers || group.items || []);
     const accepted = (data.upcomingConferenceSubmissions || []).filter(paper =>
       /^accepted for oral presentation$/i.test(String(paper.decisionStatus || paper.status || '').trim()));
-    // Acceptance is a decision; completed presentation is a separate outcome.
-    const completed = accepted.filter(paper => paper.presentationStatus === 'Oral Presentation Completed');
-    const pending = accepted.length - completed.length;
-    const conferenceDetail = [
-      completed.length ? completed.length + ' completed co-authored ' +
-        (completed.length === 1 ? 'talk' : 'talks') : '',
-      pending ? pending + ' accepted, not yet presented' : ''
-    ].filter(Boolean).join(' · ') || 'Conference record';
     const articles = (data.outputs || []).filter(item => item.bucket === 'published' &&
       item.type === 'Journal Article' && item.outputKind !== 'dataset');
     const counts = {
@@ -54,7 +46,6 @@
     const dataset = data.datasets?.[0];
     const detail = {
       articles: articles.filter(paper => paper.role === 'First Author').length + ' as first author',
-      conferences: conferenceDetail,
       datasets: counts.datasets === 1 && dataset.repository ? dataset.repository +
         (dataset.version ? ' · v' + dataset.version : '') : 'Data and documentation',
       reviews: 'Across ' + journals.length + (journals.length === 1 ? ' journal' : ' journals')
