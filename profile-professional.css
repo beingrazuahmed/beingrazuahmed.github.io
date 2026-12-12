@@ -145,6 +145,10 @@ body[data-page="profile"] #site-footer .footer-grid p { line-height: 1.8; }
   line-height: 1.04;
   margin: 0 0 .18em -.038em;
 }
+/* Highlight the surname without changing name semantics or typography. */
+.ra-profile #ra-name .ra-name-accent { color: var(--blue); }
+:root[data-theme="mono"] body[data-page="profile"] .ra-profile #ra-name .ra-name-accent { color: #555; }
+:root[data-theme="mono"][data-mode="dark"] body[data-page="profile"] .ra-profile #ra-name .ra-name-accent { color: #b8b8b8; }
 .ra-roles {
   display: flex;
   flex-wrap: wrap;

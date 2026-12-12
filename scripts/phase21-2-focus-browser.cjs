@@ -77,6 +77,23 @@ async function checkProfile(browser) {
     await p.goto(root + 'profile.html');
     const heading = p.locator('main h1');
     assert.equal(await heading.innerText(), 'Md. Razu Ahmed');
+    assert.equal(await heading.locator('.ra-name-accent').innerText(), 'Ahmed');
+    const conference = await p.evaluate(() => {
+      const data = window.MRA_V2;
+      const historical = (data.conferences || []).flatMap(g => g.papers || g.items || []);
+      const accepted = (data.upcomingConferenceSubmissions || []).filter(p => /^accepted for oral presentation$/i.test(String(p.decisionStatus || p.status || '').trim()));
+      const completed = accepted.filter(p => p.presentationStatus === 'Oral Presentation Completed').length;
+      const pending = accepted.length - completed;
+      return {total: historical.length + accepted.length, completed, pending,
+        count: Number(document.querySelector('[data-count="conferences"]').textContent.replaceAll(',', '')),
+        detail: document.querySelector('[data-detail="conferences"]').textContent.trim()};
+    });
+    assert.equal(conference.count, conference.total);
+    const expectedConferenceDetail = [
+      conference.completed ? conference.completed + ' completed co-authored ' + (conference.completed === 1 ? 'talk' : 'talks') : '',
+      conference.pending ? conference.pending + ' accepted, not yet presented' : ''
+    ].filter(Boolean).join(' · ') || 'Conference record';
+    assert.equal(conference.detail, expectedConferenceDetail);
     await p.locator('.ra-avatar img').evaluate(img => img.decode());
     await checkProfileRecords(p);
     const links = p.locator('.ra-nav-links a');
@@ -117,6 +134,8 @@ async function checkProfile(browser) {
         return {
           overflow: html.scrollWidth - html.clientWidth,
           mode: html.dataset.mode, theme: html.dataset.theme, scale: html.dataset.textScale,
+          accent: getComputedStyle(document.querySelector('#ra-name .ra-name-accent')).color,
+          nameColor: getComputedStyle(document.querySelector('#ra-name')).color,
           roles: items.map(item => item.innerText.trim()),
           readable: items.every(item => {
             const r = item.getBoundingClientRect();
@@ -128,6 +147,7 @@ async function checkProfile(browser) {
         };
       });
       const label = width + 'px ' + theme + ' ' + mode + ' ' + scale + '%';
+      assert.notEqual(layout.accent, layout.nameColor, label + ' surname must have a distinct color');
       assert.equal(layout.mode, mode, label);
       assert.equal(layout.theme, theme, label);
       assert.equal(layout.scale, String(scale), label);
@@ -180,6 +200,10 @@ async function checkProfile(browser) {
     assert.equal(await entry.count(),1,source);
     await entry.press('Enter');
     const inProfile=source==='profile.html';
+    if(inProfile && !javaScriptEnabled) {
+      assert.equal(await p.locator('[data-detail="conferences"]').innerText(),'2 completed co-authored talks');
+      assert.equal(await p.locator('#ra-name .ra-name-accent').innerText(),'Ahmed');
+    }
     await p.waitForURL(root+(inProfile?'profile.html#profile-research-specializations':'research-focus.html'));
     const focus=inProfile?p.locator('#profile-research-specializations'):p.locator('main');
     const h=focus.getByRole('heading',{name:inProfile?'Research Specializations':'Applied statistics and interpretable machine learning',exact:true});
