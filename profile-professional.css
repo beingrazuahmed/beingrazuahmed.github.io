@@ -70,6 +70,7 @@ body[data-page="profile"].has-mra-constellation::before,
 body[data-page="profile"].has-mra-constellation::after { content: none; }
 body[data-page="profile"] #mraResearchConstellation {
   position: absolute !important;
+  width: 100% !important;
   opacity: .19 !important;
   mask-image: radial-gradient(ellipse 34% 280px at 77% 325px, black 0%, transparent 100%);
 }
@@ -205,6 +206,9 @@ body[data-page="profile"] #site-footer .footer-grid p { line-height: 1.8; }
   opacity: .52;
   z-index: -1;
   pointer-events: none;
+}
+@media (min-width: 701px) {
+  .ra-waves { mask-image: linear-gradient(to right, transparent 13%, black 21%); }
 }
 .ra-orbit {
   position: relative;

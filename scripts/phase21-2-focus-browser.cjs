@@ -29,6 +29,18 @@ async function checkProfile(browser) {
     }));
     assert.equal(reviews.chart, reviews.total);
     assert.equal(reviews.summary, reviews.total);
+    if (!touch) {
+      // Exercise a classic scrollbar gutter even when headless Chrome hides scrollbars.
+      const overhang = await p.locator('#mraResearchConstellation').evaluate(canvas => {
+        const body = document.body;
+        const previous = body.style.width;
+        body.style.width = 'calc(100% - 15px)';
+        const extra = canvas.getBoundingClientRect().right - body.getBoundingClientRect().right;
+        body.style.width = previous;
+        return extra;
+      });
+      assert(overhang <= 1, 'Profile canvas wider than the available layout by ' + overhang + 'px');
+    }
     for (const [theme, mode, scale] of [['scientific','light',100], ['executive','dark',110],
                                        ['quantum','light',120], ['mono','dark',120]]) {
       await p.evaluate(([t,m,s]) => {
