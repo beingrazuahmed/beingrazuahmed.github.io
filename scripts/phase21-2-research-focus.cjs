@@ -64,10 +64,11 @@ const content=`<!doctype html>
 <link rel="stylesheet" href="${asset('research-skip.css')}">
 <link rel="stylesheet" href="${asset('research-focus.css')}">
 <script src="${esc(ownerScript)}" defer></script>
+<script src="${asset('research-focus-entry.js')}" defer></script>
 </head>
-<body>
+<body class="focus-page" data-page="research-focus">
 <a class="research-skip" href="#research-main">Skip to research content</a>
-<header><nav aria-label="Portfolio"><a href="index.html">Home</a> · <a href="profile.html">Academic Profile</a> · <a href="research.html">Research Overview</a></nav></header>
+<header><nav aria-label="Portfolio"><a href="index.html">Home</a> · <a href="profile.html#profile-research-specializations">Academic Profile</a> · <a href="research.html">Research Overview</a></nav></header>
 <main id="research-main" tabindex="-1">
 <section class="focus-intro" aria-labelledby="specialization-title">
 <p class="eyebrow">Md. Razu Ahmed · Research specializations</p>
@@ -96,4 +97,10 @@ ${links.map((a,i)=>`<article class="focus-area" id="${a.id}">
 const mode=process.argv[2];assert(['--write','--check'].includes(mode));
 if(mode==='--write')fs.writeFileSync(path.join(root,route),content);
 else assert.equal(read(route),content,route+' must match published evidence');
+const profile=read('profile.html');
+assert(profile.includes('href="#profile-research-specializations">Research specializations</a>'));
+assert(profile.includes('id="profile-research-specializations"'));
+assert(profile.includes(asset('research-focus.css')) && profile.includes(asset('research-focus-entry.js')));
+assert(read('research.html').includes(asset('research-focus-entry.js')));
+for(const area of links){ assert(profile.includes(esc(area.title))); for(const item of area.items)assert(profile.includes('href="'+esc(item.url)+'">'+esc(item.label)+'</a>')); }
 console.log('Phase 21.2: one owner identity, three research areas, five published evidence links, no new status claims.');

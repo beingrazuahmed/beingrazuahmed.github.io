@@ -1,8 +1,30 @@
-.focus-intro{margin-block:0 2rem;padding:clamp(1rem,4vw,2.5rem);background:var(--card);border:1px solid var(--line);border-radius:.8rem}
-.focus-intro h1{max-width:30ch}
-.focus-areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.focus-area{display:flex;flex-direction:column}
-.focus-area ul{margin-block:auto 0;padding-inline-start:1.25rem}
-.focus-area li+li{margin-block-start:.7rem}
-.focus-practice{margin-block-start:2rem;max-width:72ch}
-@media(max-width:58rem){.focus-areas{grid-template-columns:1fr}}
+/* Evidence-linked research identity: shared profile section and standalone route. */
+.focus-profile{scroll-margin-top:100px;--focus-ink:var(--text);--focus-muted:var(--muted);--focus-card:var(--surface);--focus-panel:var(--surface-2);--focus-border:var(--line);--focus-accent:var(--accent-2)}
+.focus-page{--focus-ink:var(--ink);--focus-muted:var(--quiet);--focus-card:var(--card);--focus-panel:var(--paper);--focus-border:var(--line);--focus-accent:var(--link)}
+:root[data-focus-mode="light"]{color-scheme:light;--ink:#182633;--paper:#f4f7fa;--card:#fff;--line:#8297a8;--link:#134975;--quiet:#334d63}
+:root[data-focus-mode="dark"]{color-scheme:dark;--ink:#edf4fa;--paper:#111e2d;--card:#1b2e41;--line:#71899e;--link:#b4defe;--quiet:#c3d8ea}
+.focus-page>header nav,.focus-page>footer{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
+.focus-page>header nav a,.focus-page>footer a{font-weight:650}
+.focus-profile .focus-intro,.focus-page .focus-intro{margin:0 0 1.4rem;padding:clamp(1rem,3vw,2.25rem);background:var(--focus-card);border:1px solid var(--focus-border);border-radius:20px;color:var(--focus-ink)}
+.focus-profile .focus-intro h2,.focus-page .focus-intro h1{font-size:clamp(1.65rem,3.6vw,2.8rem);line-height:1.15;letter-spacing:-.035em;margin:0 0 .75rem;max-width:32ch}
+.focus-profile .eyebrow,.focus-page .eyebrow{color:var(--focus-accent);font-size:.75rem;line-height:1.4;font-weight:750;letter-spacing:.1em;text-transform:uppercase;margin:0 0 .65rem}
+.focus-profile .lead,.focus-page .lead{color:var(--focus-muted);max-width:76ch;margin:0 0 1rem}
+.focus-profile .focus-areas,.focus-page .focus-areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.focus-profile .focus-area,.focus-page .focus-area{display:flex;flex-direction:column;gap:.65rem;min-width:0;padding:clamp(1rem,2vw,1.5rem);border:1px solid var(--focus-border);border-radius:18px;background:var(--focus-card);color:var(--focus-ink)}
+.focus-profile .focus-area h3,.focus-page .focus-area h2{font-size:clamp(1.08rem,1.7vw,1.35rem);line-height:1.3;margin:0}
+.focus-profile .focus-area p,.focus-page .focus-area p{margin:0;color:var(--focus-muted);line-height:1.65}
+.focus-profile .focus-area .record-meta,.focus-page .focus-area .record-meta{font-size:.76rem;font-weight:700;color:var(--focus-accent);letter-spacing:.03em}
+.focus-profile .focus-area ul,.focus-page .focus-area ul{list-style:none;margin:auto 0 0;padding:.8rem 0 0;border-top:1px solid var(--focus-border);display:grid;gap:.6rem}
+.focus-profile .focus-area li,.focus-page .focus-area li{font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
+.focus-profile a,.focus-page a{color:var(--focus-accent);text-decoration:underline;text-underline-offset:.2em}
+.focus-profile a:focus-visible,.focus-page a:focus-visible{outline:2px solid var(--focus-accent);outline-offset:4px;border-radius:4px}
+.focus-profile .links,.focus-page .links{display:flex;flex-wrap:wrap;gap:.55rem .75rem;margin:1rem 0 0}
+.focus-profile .links a,.focus-page .links a{display:inline-flex;align-items:center;min-height:44px;padding:.55rem .85rem;border:1px solid var(--focus-border);border-radius:10px;background:var(--focus-panel);font-size:.88rem;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.focus-profile .links a:hover,.focus-page .links a:hover{border-color:var(--focus-accent)}
+.focus-profile .focus-practice,.focus-page .focus-practice{margin:1.25rem 0 0;padding:clamp(1rem,2.5vw,1.6rem);border:1px solid var(--focus-border);border-radius:18px;background:var(--focus-panel)}
+.focus-profile .focus-practice h3,.focus-page .focus-practice h2{font-size:1.18rem;margin:0 0 .5rem;color:var(--focus-ink)}
+.focus-profile .focus-practice p,.focus-page .focus-practice p{color:var(--focus-muted);margin:.5rem 0}
+body[data-page="profile"] .dossier-section-nav a[data-research-focus-entry]{color:var(--text)}
+body[data-page="profile"] .dossier-section-nav a[data-research-focus-entry]:is(:hover,:focus-visible,[aria-current="location"]){color:var(--accent-2);border-color:var(--accent)}
+@media(max-width:58rem){.focus-profile .focus-areas,.focus-page .focus-areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:40rem){.focus-profile .focus-areas,.focus-page .focus-areas{grid-template-columns:minmax(0,1fr)}.focus-profile .links,.focus-page .links{display:grid;grid-template-columns:minmax(0,1fr)}.focus-profile{scroll-margin-top:80px}}

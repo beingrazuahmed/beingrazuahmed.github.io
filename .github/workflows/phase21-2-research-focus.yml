@@ -1,7 +1,7 @@
 name: Phase 21.2 evidence-linked research identity
 on:
   push:
-    branches: [main, phase-21-2-research-focus]
+    branches: [main, phase-21-2-research-focus, "content-update/**"]
     paths:
       - 'documents/research-preservation-manifest-v1.json'
       - 'documents/research-downloads-sha256.txt'

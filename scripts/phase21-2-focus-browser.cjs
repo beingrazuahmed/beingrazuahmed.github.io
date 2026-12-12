@@ -23,15 +23,34 @@ const root='http://127.0.0.1:8765/';
     if(javaScriptEnabled)assert.equal(await entry.getAttribute('data-research-focus-entry'),'');
     assert.equal(await entry.count(),1,source);
     await entry.press('Enter');
-    await p.waitForURL(root+'research-focus.html');
-    const h=p.getByRole('heading',{name:'Applied statistics and interpretable machine learning',exact:true});
+    const inProfile=source==='profile.html';
+    await p.waitForURL(root+(inProfile?'profile.html#profile-research-specializations':'research-focus.html'));
+    const focus=inProfile?p.locator('#profile-research-specializations'):p.locator('main');
+    const h=focus.getByRole('heading',{name:inProfile?'Research Specializations':'Applied statistics and interpretable machine learning',exact:true});
     assert(await h.isVisible());
     assert.equal(await p.locator('main h1').count(),1);
-    assert.equal(await p.locator('.focus-area').count(),3);
-    const proof=p.locator('.focus-area a[href^="publications.html#output-"]');
+    assert.equal(await focus.locator('.focus-area').count(),3);
+    const proof=focus.locator('.focus-area a[href^="publications.html#output-"]');
     assert.equal(await proof.count(),5);
-    assert.equal(await p.getByRole('link',{name:'ORCID iD',exact:true}).getAttribute('href'),'https://orcid.org/0009-0001-8646-1881');
+    assert.equal(await focus.getByRole('link',{name:'ORCID iD',exact:true}).getAttribute('href'),'https://orcid.org/0009-0001-8646-1881');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`overflow at ${width}`);
+    if(inProfile){
+     assert(await focus.isVisible());
+     await p.waitForFunction(()=>{const r=document.getElementById('profile-research-specializations').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;});
+     if(javaScriptEnabled){
+      for(const mode of ['light','dark']){
+       await p.evaluate(mode=>localStorage.setItem('mra-mode',mode),mode);
+       await p.reload();await p.locator('#profile-research-specializations .focus-area').first().waitFor();
+       assert.equal(await p.locator('html').getAttribute('data-mode'),mode);
+       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+       await p.goto(root+'research-focus.html');
+       await p.waitForFunction(mode=>document.documentElement.dataset.focusMode===mode,mode);
+       assert(await p.locator('.focus-area').first().isVisible());
+       await p.goto(root+'profile.html#profile-research-specializations');
+       await p.locator('#profile-research-specializations .focus-area').first().waitFor();
+      }
+     }
+    }
     if(source==='research.html'){
      const dests=await proof.evaluateAll(xs=>xs.map(x=>x.getAttribute('href')));
      for(const dest of dests){
