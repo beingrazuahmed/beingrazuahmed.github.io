@@ -39,7 +39,10 @@ permissions:
 jobs:
   live-parity:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -47,6 +50,35 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
+      - name: Wait for the exact GitHub Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Pages is a separate workflow. Do not compare an old CDN release
+          # while the deployment for this exact commit is still queued.
+          for attempt in $(seq 1 60); do
+            runs="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs" -f event=dynamic -f branch=main -f head_sha="$GITHUB_SHA" -F per_page=100)"
+            run="$(jq -c --arg sha "$GITHUB_SHA" '[.workflow_runs[] | select(.head_sha==$sha and .name=="pages build and deployment")] | sort_by(.created_at) | last // empty' <<< "$runs")"
+            if [[ -n "$run" ]]; then
+              status="$(jq -r '.status' <<< "$run")"
+              result="$(jq -r '.conclusion' <<< "$run")"
+              echo "Pages run $(jq -r '.id' <<< "$run"): $status / $result"
+              if [[ "$status" == completed && "$result" == success ]]; then
+                exit 0
+              fi
+              if [[ "$status" == completed && "$result" != success ]]; then
+                echo "::error::Exact Pages deployment did not succeed: $result"
+                exit 1
+              fi
+            else
+              echo "Exact Pages run not yet visible (attempt $attempt)"
+            fi
+            sleep 10
+          done
+          echo "::error::No successful Pages deployment for $GITHUB_SHA within the bounded wait"
+          exit 1
       - name: Compare selected public files with the checked-out revision
         shell: bash
         run: |
@@ -56,6 +88,7 @@ jobs:
           files=(
             index.html profile.html publications.html experience.html dashboard-live.html conferences.html contact.html
             cv.html ats-resume.html ask-razu.html academic.html data.js script.js
+            research-focus.html research-focus.css research-focus-entry.js application-centre.js network-ziaul-haque.html
             extra-data.js coursework-data.js profile-professional.js
             research-intelligence.js ask-razu-ui.js ask-languages.js ask-public-core.js
             publication-intelligence.js publication-intelligence-ui.js publication-intelligence.css
@@ -138,8 +171,10 @@ jobs:
             'index.html': ['v2-home-data.optimized.js','v2-app.home.optimized.js'],
             'dashboard-live.html': ['v2-home-data.optimized.js','v2-app.dashboard.optimized.js'],
             'academic.html': ['data.js','extra-data.js','coursework-data.js','v2-data.js','v2-app.js'],
-            'profile.html': ['data.js','extra-data.js','coursework-data.js','v2-data.js','v2-app.js','profile-professional.js'],
-            'cv.html': ['data.js','extra-data.js','coursework-data.js','v2-data.js'],
+            'profile.html': ['data.js','extra-data.js','coursework-data.js','v2-data.js','v2-app.js','profile-professional.js','research-focus.css','research-focus-entry.js'],
+            'research-focus.html': ['research-focus.css','research-focus-entry.js'],
+            'network-ziaul-haque.html': ['extra-data.js','v2-data.js','v2-app.js'],
+            'cv.html': ['data.js','extra-data.js','coursework-data.js','v2-data.js','application-centre.js'],
             'ask-razu.html': ['data.js','extra-data.js','coursework-data.js','v2-data.js','v2-app.js','research-intelligence.js','ask-razu-ui.js','ask-languages.js','ask-public-core.js']
           };
           const links = new Map();
@@ -161,7 +196,7 @@ jobs:
           NODE
           # A bounded retry accommodates normal Pages/CDN propagation.
           # Fail closed on unreachable, missing or mismatched files.
-          for attempt in 1 2 3 4 5; do
+          for attempt in $(seq 1 10); do
             mismatches=()
             for file in "${files[@]}"; do
               if curl --fail --silent --show-error --compressed --max-time 10                 --proto '=https' --header 'Cache-Control: no-cache'                 --output "$temp/live"                 "https://beingrazuahmed.github.io/$file?release=$GITHUB_SHA&attempt=$attempt"                 && cmp -s "$file" "$temp/live"; then
@@ -201,7 +236,7 @@ jobs:
               exit 0
             fi
             printf 'Attempt %s: unverified %s\n' "$attempt" "${mismatches[*]}"
-            if (( attempt < 5 )); then sleep 20; fi
+            if (( attempt < 10 )); then sleep 20; fi
           done
           echo "::error::Selected deployed bytes could not be verified against $GITHUB_SHA"
           exit 1

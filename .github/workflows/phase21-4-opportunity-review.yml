@@ -1,7 +1,7 @@
 name: Phase 21.4 academic opportunity review
 on:
   push:
-    branches: [main, phase-21-4-opportunity-review]
+    branches: [main, phase-21-4-opportunity-review, "content-update/**"]
     paths:
       - '.github/workflows/phase21-4-opportunity-review.yml'
       - 'cv.html'

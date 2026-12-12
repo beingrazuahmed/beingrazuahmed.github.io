@@ -11,10 +11,10 @@ async function load(){
  const response=await fetch(root+'manifest.json',{cache:'no-cache'});if(!response.ok)throw Error('Manifest unavailable');
  const manifest=await response.json();const files=new Set(manifest.files.map(x=>x.name));const grid=el('applicationFiles');grid.replaceChildren();
  const packageName='Md_Razu_Ahmed_Academic_Application_Package.zip',bundle=document.createElement('article');bundle.className='application-bundle';
- const title=document.createElement('h3');title.textContent='Archived academic application package';bundle.append(title);const p=document.createElement('p');p.textContent='Snapshot: '+manifest.date+' · '+manifest.files.length+' downloadable files';bundle.append(p);addLink(bundle,packageName,'Download 30 November archive ZIP',files);addLink(bundle,'professional-biography.txt','Biography TXT',files);grid.append(bundle);
+ const title=document.createElement('h3');title.textContent='Archived academic application package';bundle.append(title);const p=document.createElement('p');p.textContent='Snapshot: '+manifest.date+' · '+manifest.files.length+' downloadable files';bundle.append(p);addLink(bundle,packageName,'Download '+manifest.date+' archive ZIP',files);addLink(bundle,'professional-biography.txt','Biography TXT',files);grid.append(bundle);
  for(const [id,title,detail] of entries){const card=document.createElement('article');card.className='card application-file';const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=detail;const links=document.createElement('div');links.className='application-file-links';for(const f of ['pdf','docx'])addLink(links,'Md_Razu_Ahmed_'+id+'.'+f,f==='pdf'?'PDF ↓':'Editable DOCX ↓',files);card.append(h,p,links);grid.append(card);}
  el('applicationAvailability').textContent='Archive snapshot: '+manifest.date+'. Check current online records for newer updates.';
- }catch{el('applicationAvailability').textContent='The 30 November archive is temporarily unavailable. Use the current downloads above.';}
+ }catch{el('applicationAvailability').textContent='The archived application package is temporarily unavailable. Use the current downloads above.';}
 }
 load();
 })();

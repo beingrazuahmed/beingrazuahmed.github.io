@@ -1,7 +1,7 @@
 name: Phase 21.8 release acceptance and visitor benchmark
 on:
   push:
-    branches: [main, phase-21-8-acceptance-verified]
+    branches: [main, phase-21-8-acceptance-verified, "content-update/**"]
     paths:
       - '.github/workflows/phase21-8-acceptance.yml'
       - '.github/workflows/phase21-1-visitor-baseline.yml'

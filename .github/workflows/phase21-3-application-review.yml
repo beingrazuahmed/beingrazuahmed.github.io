@@ -1,7 +1,7 @@
 name: Phase 21.3 CV and application review
 on:
   push:
-    branches: [main, phase-21-3-application-review]
+    branches: [main, phase-21-3-application-review, "content-update/**"]
     paths:
       - 'cv.html'
       - 'ats-resume.html'

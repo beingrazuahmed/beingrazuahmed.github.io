@@ -4,6 +4,11 @@ const {chromium}=require('playwright');
 const root='http://127.0.0.1:8765/';
 const {execFileSync}=require('node:child_process');
 const snapshot=JSON.parse(execFileSync(process.execPath,['scripts/phase21-3-application-data.cjs'],{encoding:'utf8'}));
+const archiveDir='documents/application-2026-11-30/';
+const archive=JSON.parse(require('node:fs').readFileSync(archiveDir+'manifest.json','utf8'));
+assert.match(archive.date,/^\d{1,2} [A-Za-z]+ \d{4}$/);
+assert(Number.isFinite(Date.parse(archive.date+' UTC')) && Date.parse(archive.date+' UTC')<=Date.parse(snapshot.date+' UTC'));
+const archiveZip='Md_Razu_Ahmed_Academic_Application_Package.zip';
 const packageDir='documents/application-'+new Date(snapshot.date+' UTC').toISOString().slice(0,10)+'/';
 const checks=[['Academic CV PDF','academic-cv.pdf'],['Academic CV DOCX','academic-cv.docx'],
   ['Résumé PDF','ats-resume.pdf'],['Résumé DOCX','ats-resume.docx']];
@@ -29,8 +34,18 @@ const checks=[['Academic CV PDF','academic-cv.pdf'],['Academic CV DOCX','academi
    assert.equal(await review.locator('form').count(),0);
    assert.match(await review.innerText(),/Nothing is submitted/);
    if(js){
-    await p.getByRole('link',{name:'Download 30 November archive ZIP',exact:true}).waitFor();
-    assert.match(await p.locator('#applicationAvailability').innerText(),/30 November 2026/);
+    const archiveLink=p.getByRole('link',{name:'Download '+archive.date+' archive ZIP',exact:true});
+    await archiveLink.waitFor();
+    assert.equal(await archiveLink.getAttribute('href'),archiveDir+archiveZip);
+    assert.equal(await p.locator('#applicationAvailability').innerText(),'Archive snapshot: '+archive.date+'. Check current online records for newer updates.');
+    const archiveWaiting=p.waitForEvent('download');
+    await archiveLink.press('Enter');
+    const archiveDownload=await archiveWaiting;
+    const bytes=await fs.readFile(await archiveDownload.path());
+    assert(bytes.equals(await fs.readFile(archiveDir+archiveZip)));
+    const entry=archive.files.find(x=>x.name===archiveZip);
+    assert(entry && entry.bytes===bytes.length);
+    assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'),entry.sha256);
    }
    await current.getByRole('link',{name:'Online résumé',exact:true}).press('Enter');
    await p.waitForURL(root+'ats-resume.html');
