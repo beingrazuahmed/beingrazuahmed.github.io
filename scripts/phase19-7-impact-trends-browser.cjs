@@ -10,8 +10,8 @@ async function run(){
  try{
   const data=JSON.parse(await fs.readFile(file,'utf8'));
   const latest=data.researchInterest.points.at(-1),prior=data.researchInterest.points.at(-2);
-  assert.equal(latest.date,'2026-12-10');assert.equal(latest.value,17.2);
-  assert.equal(prior.date,'2026-12-09');assert.equal(prior.value,16.7);
+  assert.equal(latest.date,'2026-12-12');assert.equal(latest.value,17.4);
+  assert.equal(prior.date,'2026-12-10');assert.equal(prior.value,17.2);
   for(const width of [320,390,800,1440]){
    const p=await browser.newPage({viewport:{width,height:830},javaScriptEnabled:false,acceptDownloads:true});
    const remote=[];
