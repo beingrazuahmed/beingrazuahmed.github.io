@@ -3,7 +3,7 @@ window.PORTFOLIO_EXTRA = {
   impactMetrics: [
     { label: "Google Scholar citations", value: 2, source: "Google Scholar", date: "15 September 2026" },
     { label: "ResearchGate citations", value: 5, source: "ResearchGate", date: "15 September 2026" },
-    { label: "Research Interest Score", value: 17.2, source: "ResearchGate", date: "10 December 2026" },
+    { label: "Research Interest Score", value: 17.4, source: "ResearchGate", date: "12 December 2026" },
     { label: "h-index", value: 1, source: "Google Scholar / ResearchGate", date: "15 September 2026" },
     { label: "Usage", value: 1477, source: "Mendeley Data", date: "8 December 2026" },
     { label: "Views", value: 439, source: "Mendeley Data", date: "8 December 2026" },
@@ -22,6 +22,7 @@ window.PORTFOLIO_EXTRA = {
     ]
   },
   latestUpdates: [
+    {"date":"12 Dec 2026","type":"Research Impact","title":"Research Interest Score reaches 17.4","detail":"ResearchGate Research Interest Score: 17.4 points, recorded on 12 December 2026 from the portfolio owner’s update; this is not a citation count.","href":"research-impact-trends.html#research-interest","linkLabel":"View dated research impact observations"},
     {"date":"10 Dec 2026","type":"Research Impact","title":"Research Interest Score reaches 17.2","detail":"ResearchGate Research Interest Score: 17.2 points, recorded on 10 December 2026 from the portfolio owner’s update; this is not a citation count.","href":"research-impact-trends.html#research-interest","linkLabel":"View dated research impact observations"},
     {"date":"10 Dec 2026","type":"Scholarly Service","title":"63 completed peer reviews — BSPC and EAAI records expanded","detail":"63 completed invited manuscript reviews across five journals: PLOS ONE (25), Biomedical Signal Processing and Control (22), Engineering Applications of Artificial Intelligence (9), Array (6) and Data in Brief (1). The December Elsevier certificates confirm 22 BSPC and 9 EAAI reviews.","href":"experience.html#editorial-peer-review","linkLabel":"Explore peer-review service and certificates"},
     {"date":"11 Dec 2026","type":"Conference","title":"ICPS 2026: Sentiment oral presentation completed — Paper 454","detail":"The weighted RNN–BiLSTM sentiment-classification study was presented at ICPS 2026, as reported by the portfolio owner on 11 December 2026. Md. Razu Ahmed is second author; presentation delivery is recorded for the research team. Both ICPS oral contributions are now completed. The abstract, proceedings extract and deck remain available.","href":"conferences.html#icps-2026-submission-454","linkLabel":"View conference record and evidence"},
