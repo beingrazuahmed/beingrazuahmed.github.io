@@ -886,6 +886,7 @@
     if(type.includes('scholarly service')||type.includes('peer review'))return 'Scholarly Service';
     if(type.includes('conference'))return 'Conferences';
     if(type.includes('media coverage'))return 'Media Coverage';
+    if(type.includes('professional development'))return 'Professional Development';
     if(type.includes('publication'))return 'Publications';
     if(type.includes('dataset')||type.includes('research data'))return 'Datasets';
     if(type.includes('manuscript')||type.includes('submission'))return 'Manuscripts';
@@ -942,22 +943,39 @@
   }
 
   function latestActivity(){
-    const updates=activityFeed();
-    const kinds=['Publications','Media Coverage','Manuscripts','Conferences','Datasets','Scholarly Service','Other Updates'];
+    // Keep the source history intact: the public landing view is editorial, not a change log.
+    const history=[...(D.latestUpdates||[])].sort((a,b)=>activityDateValue(b.date)-activityDateValue(a.date));
+    const publicMilestones=history.filter(item=>{
+      if(item.archiveOnly)return false;
+      const type=String(item.type||'').toLowerCase(),title=String(item.title||'');
+      if(type==='research impact'||type.includes('manuscript')||type.includes('acceptance'))return false;
+      if(type==='scholarly service')return /milestone surpassed|50 completed peer reviews/i.test(title);
+      if(type==='conference'&&/ICPS 2026:/i.test(title))return false;
+      return ['publication','media coverage','conference','dataset','research data & code','professional development'].includes(type);
+    });
+    const icps=history.filter(item=>item.type==='Conference'&&/ICPS 2026:.*oral presentation completed/i.test(item.title||''));
+    const conferenceHighlight=icps.length>=2?{
+      date:icps[0].date,type:'Conference',title:'Two research contributions presented at ICPS 2026',
+      detail:'The research team presented studies on causal-consensus feature selection for heart disease and weighted RNN–BiLSTM sentiment classification at SUST. Second author on both studies.',
+      href:'conferences.html#conference-upcoming-icps-2026',linkLabel:'Explore both conference contributions'
+    }:null;
+    const updates=[...publicMilestones,...(conferenceHighlight?[conferenceHighlight]:icps)].sort((a,b)=>activityDateValue(b.date)-activityDateValue(a.date)).slice(0,8);
+    const archive=history.filter(item=>!updates.includes(item));
+    const kinds=['Publications','Conferences','Scholarly Service','Datasets','Media Coverage','Professional Development','Other Updates'];
     const categories=[['All Activities',updates.length],...kinds.map(name=>[name,updates.filter(x=>activityCategory(x)===name).length]).filter(x=>x[1]>0)];
     const published=(D.outputs||[]).filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length;
     const reviews=(D.service||[]).reduce((n,x)=>n+Number(x.reviews||0),0);
     const conferenceCount=(D.upcomingConferenceSubmissions||[]).filter(p=>p.presentationStatus==='Oral Presentation Completed').length;
-    const featured=updates.find(x=>activityCategory(x)==='Publications');
+    const featured=updates[0];
     const cards=featured?[featured,...updates.filter(x=>x!==featured)]:updates;
-    return `${pageHero('Latest Activity','Selected research achievements, scholarly contributions and academic milestones.')}
+    return `${pageHero('Latest Activity','Recent publications, research dissemination and meaningful academic milestones.')}
     <section class="section milestone-showcase"><div class="container">
-      <div class="milestone-intro"><div><span class="section-kicker">Research in progress and impact</span><h2>Academic highlights</h2><p>Publications, scientific dissemination and contributions to the research community.</p></div><div class="milestone-impact"><a href="publications.html?status=published"><strong>${published}</strong><span>Journal articles</span></a><a href="experience.html#editorial-peer-review"><strong>${reviews}</strong><span>Peer reviews</span></a><a href="conferences.html#conference-upcoming-icps-2026"><strong>${conferenceCount}</strong><span>Completed ICPS oral contributions</span></a></div></div>
+      <div class="milestone-intro"><div><span class="section-kicker">Selected milestones</span><h2>Academic highlights</h2><p>A concise selection of recent achievements. The detailed research and service history is available below.</p></div><div class="milestone-impact"><a href="publications.html?status=published"><strong>${published}</strong><span>Journal articles</span></a><a href="experience.html#editorial-peer-review"><strong>${reviews}</strong><span>Peer reviews</span></a><a href="conferences.html#conference-upcoming-icps-2026"><strong>${conferenceCount}</strong><span>ICPS research contributions</span></a></div></div>
       <div class="milestone-toolbar"><div class="activity-filter-list" role="group" aria-label="Filter milestones by category">${categories.map(([name,count])=>`<button type="button" class="activity-filter${name==='All Activities'?' is-active':''}" data-activity-filter="${esc(name)}" aria-pressed="${name==='All Activities'?'true':'false'}">${esc(name==='All Activities'?'All milestones':name)}</button>`).join('')}</div><div class="milestone-search"><label class="activity-search-label" for="activitySearch">Search milestones</label><input type="search" class="search-input" id="activitySearch" placeholder="Search milestones…" autocomplete="off"></div></div>
       <div class="activity-results-row milestone-results"><p id="activityCount" aria-live="polite">Showing ${updates.length} milestones</p><button type="button" class="activity-clear" id="activityReset">Clear filters</button></div>
       <div class="activity-timeline milestone-grid" id="activityTimeline">${cards.map(item=>activityCard(item,item===featured)).join('')}</div>
       <p class="activity-empty" id="activityEmpty" hidden>No matching milestones. Try another keyword or category.</p>
-      <details class="milestone-archive"><summary>Explore the complete academic record <span aria-hidden="true">+</span></summary><div>${academicRecordTimeline()}</div></details>
+      <details class="milestone-archive"><summary>Earlier milestones &amp; detailed activity history (${archive.length}) <span aria-hidden="true">+</span></summary><div class="milestone-grid" style="padding:0 18px 18px">${archive.map(item=>activityCard(item)).join('')}</div></details><details class="milestone-archive"><summary>Explore the complete academic record <span aria-hidden="true">+</span></summary><div>${academicRecordTimeline()}</div></details>
     </div></section>`;
   }
 
