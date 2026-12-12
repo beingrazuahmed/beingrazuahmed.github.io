@@ -346,6 +346,22 @@ async function main(){
     assert.equal(await page.locator('#publication-intelligence .pi-paper').count(),5);
    });
    await test('Citation export',async()=>{await go('publications.html','#citationPreview');await page.locator('#citationRecord').selectOption('dengue-forecast');assert.match(await page.locator('#citationPreview').inputValue(),/10\.1186\/s12889-026-30204-3/);const dl=page.waitForEvent('download');await page.locator('#citationDownload').click();assert((await dl).suggestedFilename().length>0);});
+   await test('Latest Activity publication briefs and filters',async()=>{
+    await go('latest-activity.html','#activityTimeline');
+    const cards=page.locator('#activityTimeline .editorial-publication');
+    assert.equal(await cards.count(),2);
+    assert.match(await cards.nth(0).innerText(),/370 respondents/);
+    assert.match(await cards.nth(1).innerText(),/12\.10%/);
+    assert.equal(await cards.locator('img').count(),0);
+    assert.equal(await cards.locator('a.editorial-source-link[href^="https://doi.org/"]').count(),2);
+    await page.locator('[data-activity-filter="Publications"]').click();
+    assert.equal(await page.locator('#activityTimeline .activity-entry:visible').count(),2);
+    await page.locator('#activitySearch').fill('dengue');
+    assert.equal(await page.locator('#activityTimeline .activity-entry:visible').count(),1);
+    await page.locator('#activityReset').click();
+    assert.equal(await page.locator('#activityTimeline .activity-entry:visible').count(),7);
+    assert.equal(await page.locator('#academic-record-timeline').count(),1);
+   });
    await test('Global search',async()=>{await go('search.html','#q');await page.locator('#q').fill('AI Navigator');assert.match(await page.locator('#results').innerText(),/AI Navigator/);await page.locator('#q').fill('zzzz-no-such-research-record');assert.match(await page.locator('#results').innerText(),/No matching public record/);});
    await test('Search shortcuts open Ask Razu responses',async()=>{verifiedAskLinksByViewport.set(screen.name,await verifySearchAskLinks(page,base));});
    await test('Ask Razu retrieval',async()=>{await go('ask-razu.html','#askInput');await page.locator('#askInput').fill('How many peer reviews?');await page.locator('#askForm').evaluate(f=>f.requestSubmit());assert.match(await page.locator('#askAnswer').innerText(),/63 completed invited reviews/);});

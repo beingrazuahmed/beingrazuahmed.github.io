@@ -35,20 +35,11 @@
       ${item.href?`<a class="timeline-milestone-link" href="${esc(item.href)}">${esc(item.linkLabel||'View related record')} <span aria-hidden="true">→</span></a>`:''}
     </article>`;
   }
-  // The old publication visual metadata points to absent files. These editorial
-  // summaries use documented study facts, not reconstructed manuscript figures.
-  function publicationVisual(id){
-    const start='<svg class="editorial-study-diagram" viewBox="0 0 560 210" role="img" xmlns="http://www.w3.org/2000/svg">';
-    if(id==='ai-employment'){
-      const diagram=start+'<title>Study overview: 370 respondents, 33-item survey instrument, multivariate analysis</title><rect width="560" height="210" rx="10" fill="#eef4fb"/><g font-family="system-ui, sans-serif" fill="#16365b"><text x="24" y="32" font-size="15" font-weight="700" letter-spacing="1">AI &amp; EMPLOYMENT</text><g fill="#fff" stroke="#c2d4e8"><rect x="24" y="49" width="158" height="116" rx="10"/><rect x="201" y="49" width="158" height="116" rx="10"/><rect x="378" y="49" width="158" height="116" rx="10"/></g><g text-anchor="middle"><text x="103" y="104" font-size="36" font-weight="750" fill="#145da0">370</text><text x="103" y="130" font-size="15">Respondents</text><text x="280" y="104" font-size="36" font-weight="750" fill="#145da0">33</text><text x="280" y="130" font-size="15">Survey items</text><text x="457" y="98" font-size="19" font-weight="750" fill="#145da0">Multivariate</text><text x="457" y="123" font-size="15">analysis</text></g><text x="24" y="193" font-size="12">Survey-based research in Bangladesh</text></g></svg>';
-      return '<div class="editorial-research-visual" data-publication-visual="ai-employment">'+diagram+'<span>Study overview</span></div>';
-    }
-    if(id==='dengue-forecast'){
-      const diagram=start+'<title>District-informed forecasting overview: 64 districts, pooled LightGBM, national one-week-ahead forecast</title><rect width="560" height="210" rx="10" fill="#eef7f5"/><g font-family="system-ui, sans-serif" fill="#153f45"><text x="24" y="32" font-size="15" font-weight="700" letter-spacing="1">NATIONWIDE DENGUE FORECASTING</text><g fill="#fff" stroke="#bddbd6"><rect x="24" y="49" width="158" height="116" rx="10"/><rect x="201" y="49" width="158" height="116" rx="10"/><rect x="378" y="49" width="158" height="116" rx="10"/></g><g text-anchor="middle"><text x="103" y="102" font-size="36" font-weight="750" fill="#08796b">64</text><text x="103" y="130" font-size="15">Districts</text><text x="280" y="100" font-size="21" font-weight="750" fill="#08796b">LightGBM</text><text x="280" y="126" font-size="15">Pooled model</text><text x="457" y="100" font-size="22" font-weight="750" fill="#08796b">1 week</text><text x="457" y="126" font-size="15">Ahead forecast</text></g><g stroke="#08796b" stroke-width="2" fill="none"><path d="M185 106h12m-5-5 5 5-5 5"/><path d="M362 106h12m-5-5 5 5-5 5"/></g><text x="24" y="193" font-size="12">District predictions aggregated nationally</text></g></svg>';
-      return '<div class="editorial-research-visual" data-publication-visual="dengue-forecast">'+diagram+'<span>Study overview</span></div>';
-    }
-    return '';
-  }
+  // Text-led research briefs use the public record rather than unavailable figures.
+  const publicationBriefs={
+    'ai-employment':{topic:'Artificial intelligence · Labour & society',summary:'A survey-based investigation of public perceptions of AI and its implications for employment in Bangladesh.',label:'Study design',evidence:'370 respondents · 33-item instrument · Multivariate statistical analysis',citation:'Volume 26(2), pp. 133–152'},
+    'dengue-forecast':{topic:'Public health · Predictive modelling',summary:'Compares district-informed bottom-up and direct national approaches to one-week-ahead dengue hospital-admission forecasting across Bangladesh.',label:'Held-out national performance · 2025',evidence:'Bottom-up LightGBM: wMAPE 12.10% · R² 0.9625',citation:'64 districts · 2022–2025'}
+  };
   function latestActivity(){
     // Keep the source history intact: the public landing view is editorial, not a change log.
     const history=[...(D.latestUpdates||[])].sort((a,b)=>activityDateValue(b.date)-activityDateValue(a.date));
@@ -73,7 +64,9 @@
     const published=(D.outputs||[]).filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length;
     const reviews=(D.service||[]).reduce((n,x)=>n+Number(x.reviews||0),0);
     const featured=updates[0];
-    const cards=featured?[featured,...updates.filter(x=>x!==featured)]:updates;
+    // Give published research a coherent editorial spread after the newest milestone.
+    const remaining=updates.filter(x=>x!==featured);
+    const cards=featured?[featured,...remaining.filter(x=>activityCategory(x)==='Publications'),...remaining.filter(x=>activityCategory(x)!=='Publications')]:updates;
     const icpsRecord=(D.upcomingConferenceSubmissions||[]).find(p=>p.event==='ICPS 2026');
     const displayTitles={
       'AI-employment article published — International Journal of Statistical Sciences':'AI and employment in Bangladesh',
@@ -86,18 +79,23 @@
       const title=displayTitles[item.title]||(/60-review milestone surpassed/.test(item.title||'')?'60 peer reviews completed':item.title||item.label||'Research update');
       const outputId=(item.href||'').match(/#output-([\w-]+)/)?.[1];
       const output=(D.outputs||[]).find(p=>p.id===outputId);
-      const visual=publicationVisual(outputId);
+      const brief=publicationBriefs[outputId];
       const publicationContext=output?.venue?[output.venue,output.role].filter(Boolean).join(' · '):'';
       let detail=item.detail||item.description||'';
       if(item.title==='AI-employment article published — International Journal of Statistical Sciences')detail='Investigates public perceptions of artificial intelligence and its implications for employment in Bangladesh. Volume 26(2), pages 133–152.';
       if(item.title==='Nationwide dengue forecasting article published — BMC Public Health')detail='Evaluates one-week-ahead dengue hospital-admission forecasting across all 64 districts of Bangladesh.';
       if(/60-review milestone surpassed/.test(item.title||''))detail='More than 60 completed invited manuscript reviews across five international journals. The journal-wise reviewing record and certificates document this contribution.';
-      return `<article class="activity-entry editorial-milestone${isFeatured?' editorial-milestone-feature':''}" id="activity-${esc(slug)}" data-activity-category="${esc(kind)}">
-        ${visual&&!isFeatured?visual:''}<div class="editorial-milestone-copy">
-          <div class="editorial-milestone-meta"><span>${esc(kind)}</span><time>${esc(item.date||'')}</time></div>
+      if(brief&&output)detail=brief.summary;
+      const dateValue=activityDateValue(item.date);
+      const dateAttr=dateValue?` datetime="${new Date(dateValue).toISOString().slice(0,10)}"`:'';
+      return `<article class="activity-entry editorial-milestone${isFeatured?' editorial-milestone-feature':''}${brief&&output?' editorial-publication':''}" id="activity-${esc(slug)}" data-activity-category="${esc(kind)}">
+        <div class="editorial-milestone-copy">
+          <div class="editorial-milestone-meta"><span>${esc(brief?'Journal article':kind)}</span><time${dateAttr}>${esc(item.date||'')}</time></div>
           ${isFeatured?'<div class="editorial-feature-label">In the spotlight</div>':''}
-          <h3>${esc(title)}</h3>${publicationContext?`<div class="editorial-publication-context">${esc(publicationContext)}</div>`:''}<p>${esc(detail)}</p>
-          ${item.href?`<a class="editorial-record-link" href="${esc(item.href)}">${esc(item.linkLabel||'View related record')} <span aria-hidden="true">↗</span></a>`:''}
+          ${brief?`<p class="editorial-research-topic">${esc(brief.topic)}</p>`:''}
+          <h3>${esc(title)}</h3>${publicationContext?`<div class="editorial-publication-context">${esc(output.venue)} <span class="editorial-author-role">${esc(output.role||'')}</span></div>`:''}<p>${esc(detail)}</p>
+          ${brief&&output?`<div class="editorial-research-evidence"><span>${esc(brief.label)}</span><p>${esc(brief.evidence)}</p><small>${esc(brief.citation)}</small></div>`:''}
+          <div class="editorial-card-actions">${item.href?`<a class="editorial-record-link" href="${esc(item.href)}">${brief?'Publication details':esc(item.linkLabel||'View related record')} <span aria-hidden="true">↗</span></a>`:''}${brief&&output?.doi?`<a class="editorial-source-link" href="${esc(output.doi)}" target="_blank" rel="noopener noreferrer">Read article <span aria-hidden="true">↗</span></a>`:''}</div>
         </div>
         ${icpsFeature?`<div class="editorial-conference-panel"><div class="editorial-conference-logos">${[icpsRecord?.eventLogo,icpsRecord?.hostLogo].filter(Boolean).map((logo,i)=>`<img src="${esc(logo)}" alt="${i===0?'ICPS 2026':'SUST'}" width="72" height="72" decoding="async">`).join('')}</div><span class="editorial-conference-name">ICPS 2026</span><p>2nd International Conference of Physical Sciences<br>10–12 December · SUST, Sylhet</p><div class="editorial-topic-list"><a href="conferences.html#icps-2026-submission-238">Heart disease · causal feature selection <span aria-hidden="true">↗</span></a><a href="conferences.html#icps-2026-submission-454">Sentiment analysis · RNN–BiLSTM <span aria-hidden="true">↗</span></a></div></div>`:''}
       </article>`;
@@ -139,7 +137,7 @@
       entry.hidden=!match;if(match)visible++;
     });
     buttons.forEach(button=>{const active=button.dataset.activityFilter===category;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));});
-    count.textContent=visible===entries.length?'':visible+' of '+entries.length+' highlights';
+    count.textContent=visible===entries.length?entries.length+' highlights':visible+' of '+entries.length+' highlights';
     empty.hidden=visible!==0;
   };
   buttons.forEach(button=>button.addEventListener('click',()=>{category=button.dataset.activityFilter;apply();}));
