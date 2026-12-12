@@ -1,0 +1,26 @@
+{
+  "date": "12 December 2026",
+  "scope": "Public, general-purpose drafts for applicant review",
+  "files": [
+    {
+      "name": "academic-cv.docx",
+      "bytes": 43637,
+      "sha256": "a921e93d0100897cbdeaf54ca29226230f7318fcae7259d3ed55972a5c3cf3b6"
+    },
+    {
+      "name": "academic-cv.pdf",
+      "bytes": 104193,
+      "sha256": "a7300f92b7de71d662104ae35a0b02538243ebc5af9c1b528d7919e5f330c6ad"
+    },
+    {
+      "name": "ats-resume.docx",
+      "bytes": 40927,
+      "sha256": "51fe44b4d13fbbca2679a853bde6efacb8bdbcbac32c0c1a13e8ad22d2b1e184"
+    },
+    {
+      "name": "ats-resume.pdf",
+      "bytes": 73873,
+      "sha256": "c7628a287212cf2407dbb7eb38f43784ec4aa463382fc3baa5745944e402d67b"
+    }
+  ]
+}
