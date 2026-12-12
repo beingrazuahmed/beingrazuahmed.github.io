@@ -886,7 +886,6 @@
     if(type.includes('scholarly service')||type.includes('peer review'))return 'Scholarly Service';
     if(type.includes('conference'))return 'Conferences';
     if(type.includes('media coverage'))return 'Media Coverage';
-    if(type.includes('professional development'))return 'Professional Development';
     if(type.includes('publication'))return 'Publications';
     if(type.includes('dataset')||type.includes('research data'))return 'Datasets';
     if(type.includes('manuscript')||type.includes('submission'))return 'Manuscripts';
@@ -943,66 +942,22 @@
   }
 
   function latestActivity(){
-    // Keep the source history intact: the public landing view is editorial, not a change log.
-    const history=[...(D.latestUpdates||[])].sort((a,b)=>activityDateValue(b.date)-activityDateValue(a.date));
-    const publicMilestones=history.filter(item=>{
-      if(item.archiveOnly)return false;
-      const type=String(item.type||'').toLowerCase(),title=String(item.title||'');
-      if(type==='research impact'||type.includes('manuscript')||type.includes('acceptance'))return false;
-      if(type==='scholarly service')return /milestone surpassed|50 completed peer reviews/i.test(title);
-      if(type==='conference'&&/ICPS 2026:/i.test(title))return false;
-      return ['publication','media coverage','conference','dataset','research data & code','professional development'].includes(type);
-    });
-    const icps=history.filter(item=>item.type==='Conference'&&/ICPS 2026:.*oral presentation completed/i.test(item.title||''));
-    const conferenceHighlight=icps.length>=2?{
-      date:icps[0].date,type:'Conference',title:'Two research contributions presented at ICPS 2026',
-      detail:'The research team presented studies on causal-consensus feature selection for heart disease and weighted RNN–BiLSTM sentiment classification at SUST. Second author on both studies.',
-      href:'conferences.html#conference-upcoming-icps-2026',linkLabel:'Explore both conference contributions'
-    }:null;
-    const updates=[...publicMilestones,...(conferenceHighlight?[conferenceHighlight]:icps)].sort((a,b)=>activityDateValue(b.date)-activityDateValue(a.date)).slice(0,8);
-    const archive=history.filter(item=>!updates.includes(item));
-    const kinds=['Publications','Conferences','Scholarly Service','Datasets','Media Coverage','Professional Development','Other Updates'];
+    const updates=activityFeed();
+    const kinds=['Publications','Media Coverage','Manuscripts','Conferences','Datasets','Scholarly Service','Other Updates'];
     const categories=[['All Activities',updates.length],...kinds.map(name=>[name,updates.filter(x=>activityCategory(x)===name).length]).filter(x=>x[1]>0)];
     const published=(D.outputs||[]).filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length;
     const reviews=(D.service||[]).reduce((n,x)=>n+Number(x.reviews||0),0);
-    const featured=updates[0];
+    const conferenceCount=(D.upcomingConferenceSubmissions||[]).filter(p=>p.presentationStatus==='Oral Presentation Completed').length;
+    const featured=updates.find(x=>activityCategory(x)==='Publications');
     const cards=featured?[featured,...updates.filter(x=>x!==featured)]:updates;
-    const icpsRecord=(D.upcomingConferenceSubmissions||[]).find(p=>p.event==='ICPS 2026');
-    const displayTitles={
-      'AI-employment article published — International Journal of Statistical Sciences':'AI and employment in Bangladesh',
-      'Nationwide dengue forecasting article published — BMC Public Health':'Nationwide dengue forecasting'
-    };
-    const renderEditorialCard=(item,isFeatured=false)=>{
-      const kind=activityCategory(item);
-      const slug=[item.date,item.title||item.label].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-      const icpsFeature=isFeatured&&item===conferenceHighlight;
-      const title=displayTitles[item.title]||item.title||item.label||'Research update';
-      let detail=item.detail||item.description||'';
-      if(item.title==='AI-employment article published — International Journal of Statistical Sciences')detail='First-author study published in the International Journal of Statistical Sciences, 26(2), 133–152. Explores perceptions of artificial intelligence and its implications for employment in Bangladesh.';
-      if(item.title==='Nationwide dengue forecasting article published — BMC Public Health')detail='A nationwide evaluation of one-week-ahead dengue hospital-admission forecasting across all 64 districts of Bangladesh. Published in BMC Public Health.';
-      if(/60-review milestone surpassed/.test(item.title||''))detail='More than 60 completed invited manuscript reviews across five international journals. The journal-wise reviewing record and certificates document this contribution.';
-      return `<article class="activity-entry editorial-milestone${isFeatured?' editorial-milestone-feature':''}" id="activity-${esc(slug)}" data-activity-category="${esc(kind)}">
-        <div class="editorial-milestone-copy">
-          <div class="editorial-milestone-meta"><span>${esc(kind)}</span><time>${esc(item.date||'')}</time></div>
-          ${isFeatured?'<div class="editorial-feature-label">In the spotlight</div>':''}
-          <h3>${esc(title)}</h3><p>${esc(detail)}</p>
-          ${item.href?`<a class="editorial-record-link" href="${esc(item.href)}">${esc(item.linkLabel||'View related record')} <span aria-hidden="true">↗</span></a>`:''}
-        </div>
-        ${icpsFeature?`<div class="editorial-conference-panel"><div class="editorial-conference-logos">${[icpsRecord?.eventLogo,icpsRecord?.hostLogo].filter(Boolean).map((logo,i)=>`<img src="${esc(logo)}" alt="${i===0?'ICPS 2026':'SUST'}" width="72" height="72" decoding="async">`).join('')}</div><span class="editorial-conference-name">ICPS 2026</span><p>2nd International Conference of Physical Sciences<br>10–12 December · SUST, Sylhet</p><div class="editorial-topic-list"><a href="conferences.html#icps-2026-submission-238">Heart disease · causal feature selection <span aria-hidden="true">↗</span></a><a href="conferences.html#icps-2026-submission-454">Sentiment analysis · RNN–BiLSTM <span aria-hidden="true">↗</span></a></div></div>`:''}
-      </article>`;
-    };
-    const archiveYears=[...new Set(archive.map(item=>String(item.date||'').match(/\d{4}$/)?.[0]||'Undated'))];
-    return `<section class="activity-editorial-hero"><div class="container activity-editorial-hero-inner"><div><span class="section-kicker">Research journal / academic milestones</span><h1>Latest <span>Activity</span></h1><p>Discover the research, scholarly contributions and academic achievements shaping my work.</p></div><div class="activity-editorial-edition"><span>Academic record</span><strong>${esc(String(featured?.date||'').match(/\d{4}$/)?.[0]||'')}</strong><a href="#activityTimeline">Explore highlights <span aria-hidden="true">↓</span></a></div></div></section>
-    <section class="section milestone-showcase activity-editorial"><div class="container">
-      <nav class="activity-editorial-metrics" aria-label="Academic record at a glance"><a href="publications.html?status=published"><strong>${published}</strong><span>Published journal articles</span><span aria-hidden="true">↗</span></a><a href="experience.html#editorial-peer-review"><strong>${reviews}</strong><span>Completed peer reviews</span><span aria-hidden="true">↗</span></a><a href="conferences.html"><strong>${totalConferenceContributions()}</strong><span>Conference contributions</span><span aria-hidden="true">↗</span></a></nav>
-      <div class="editorial-section-head"><div><span class="section-kicker">Selected updates</span><h2>Research &amp; academic highlights</h2></div><p>Meaningful milestones, with links to the underlying scholarly records.</p></div>
-      <div class="milestone-toolbar editorial-toolbar"><div class="activity-filter-list" role="group" aria-label="Filter highlights by category">${categories.map(([name,count])=>`<button type="button" class="activity-filter${name==='All Activities'?' is-active':''}" data-activity-filter="${esc(name)}" aria-pressed="${name==='All Activities'?'true':'false'}">${esc(name==='All Activities'?'All highlights':name)}</button>`).join('')}</div><div class="milestone-search"><label class="activity-search-label" for="activitySearch">Search highlights</label><input type="search" class="search-input" id="activitySearch" placeholder="Search highlights…" autocomplete="off"></div></div>
+    return `${pageHero('Latest Activity','Selected research achievements, scholarly contributions and academic milestones.')}
+    <section class="section milestone-showcase"><div class="container">
+      <div class="milestone-intro"><div><span class="section-kicker">Research in progress and impact</span><h2>Academic highlights</h2><p>Publications, scientific dissemination and contributions to the research community.</p></div><div class="milestone-impact"><a href="publications.html?status=published"><strong>${published}</strong><span>Journal articles</span></a><a href="experience.html#editorial-peer-review"><strong>${reviews}</strong><span>Peer reviews</span></a><a href="conferences.html#conference-upcoming-icps-2026"><strong>${conferenceCount}</strong><span>Completed ICPS oral contributions</span></a></div></div>
+      <div class="milestone-toolbar"><div class="activity-filter-list" role="group" aria-label="Filter milestones by category">${categories.map(([name,count])=>`<button type="button" class="activity-filter${name==='All Activities'?' is-active':''}" data-activity-filter="${esc(name)}" aria-pressed="${name==='All Activities'?'true':'false'}">${esc(name==='All Activities'?'All milestones':name)}</button>`).join('')}</div><div class="milestone-search"><label class="activity-search-label" for="activitySearch">Search milestones</label><input type="search" class="search-input" id="activitySearch" placeholder="Search milestones…" autocomplete="off"></div></div>
       <div class="activity-results-row milestone-results"><p id="activityCount" aria-live="polite">Showing ${updates.length} milestones</p><button type="button" class="activity-clear" id="activityReset">Clear filters</button></div>
-      <div class="activity-timeline editorial-milestone-grid" id="activityTimeline">${cards.map(item=>renderEditorialCard(item,item===featured)).join('')}</div>
-      <p class="activity-empty" id="activityEmpty" hidden>No matching highlights. Try another keyword or category.</p>
-      <div class="editorial-archive-heading"><span class="section-kicker">The full record</span><h2>Academic archive</h2><p>Earlier achievements and detailed historical records, preserved separately from the highlights.</p></div>
-      <details class="milestone-archive editorial-archive" id="activity-history"><summary><span class="editorial-archive-summary">Earlier milestones &amp; activity history <small>${archive.length} records</small></span><span aria-hidden="true">+</span></summary><div class="editorial-history">${archiveYears.map(year=>`<section class="editorial-history-year"><h3>${esc(year)}</h3><div>${archive.filter(item=>(String(item.date||'').match(/\d{4}$/)?.[0]||'Undated')===year).map(item=>activityCard(item)).join('')}</div></section>`).join('')}</div></details>
-      <details class="milestone-archive editorial-archive"><summary><span class="editorial-archive-summary">Complete academic record <small>Browse by year and category</small></span><span aria-hidden="true">+</span></summary><div>${academicRecordTimeline()}</div></details>
+      <div class="activity-timeline milestone-grid" id="activityTimeline">${cards.map(item=>activityCard(item,item===featured)).join('')}</div>
+      <p class="activity-empty" id="activityEmpty" hidden>No matching milestones. Try another keyword or category.</p>
+      <details class="milestone-archive"><summary>Explore the complete academic record <span aria-hidden="true">+</span></summary><div>${academicRecordTimeline()}</div></details>
     </div></section>`;
   }
 
@@ -4170,18 +4125,6 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
         search?.focus();
       });
       apply();
-      const revealActivityAnchor=()=>{
-        let id=location.hash.slice(1);try{id=decodeURIComponent(id);}catch(error){return;}
-        if(!id)return;
-        const target=document.getElementById(id);
-        if(!target)return;
-        if(target.hidden&&target.matches('.activity-entry')){category='All Activities';if(search)search.value='';apply();}
-        const archive=target.closest('details.editorial-archive');
-        if(archive)archive.open=true;
-        if(archive||target.matches('.activity-entry'))requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
-      };
-      revealActivityAnchor();
-      window.addEventListener('hashchange',revealActivityAnchor);
     }
     upgradeOriginalElsevierCertificate();
     initSectionJumpNavigation();
