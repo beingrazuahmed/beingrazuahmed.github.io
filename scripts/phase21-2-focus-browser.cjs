@@ -2,6 +2,72 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const root='http://127.0.0.1:8765/';
+async function checkProfile(browser) {
+  const sizes = [[320, 640], [390, 844], [768, 1024], [1024, 768], [1366, 768], [1440, 900]];
+  for (const [width, height] of sizes) {
+    const touch = width <= 1024;
+    const context = await browser.newContext({
+      viewport: {width, height}, hasTouch: touch, isMobile: touch, reducedMotion: 'reduce'
+    });
+    await context.route('**/*', r => r.request().url().startsWith(root) ? r.continue() : r.abort());
+    const p = await context.newPage();
+    const errors = [];
+    p.on('pageerror', error => errors.push(error.message));
+    p.on('response', r => {
+      if (r.url().startsWith(root) && r.status() >= 400) errors.push(r.url());
+    });
+    await p.goto(root + 'profile.html');
+    const heading = p.locator('main h1');
+    assert.equal(await heading.innerText(), 'Md. Razu Ahmed');
+    await p.locator('.ra-avatar img').evaluate(img => img.decode());
+    const links = p.locator('.ra-nav-links a');
+    assert(await links.evaluateAll(items => items.length > 0 && items.every(a => !!document.getElementById(a.hash.slice(1)))));
+    const reviews = await p.evaluate(() => ({
+      total: window.MRA_V2.service.reduce((n, j) => n + Number(j.reviews), 0),
+      summary: Number(document.querySelector('[data-count="reviews"]').textContent.replaceAll(',', '')),
+      chart: Array.from(document.querySelectorAll('.ra-reviews li strong')).reduce((n, el) => n + Number(el.textContent), 0)
+    }));
+    assert.equal(reviews.chart, reviews.total);
+    assert.equal(reviews.summary, reviews.total);
+    for (const [theme, mode, scale] of [['scientific','light',100], ['executive','dark',110],
+                                       ['quantum','light',120], ['mono','dark',120]]) {
+      await p.evaluate(([t,m,s]) => {
+        localStorage.setItem('mra-theme', t);
+        localStorage.setItem('mra-mode', m);
+        localStorage.setItem('mra-text-scale', s);
+      }, [theme, mode, scale]);
+      await p.reload();
+      const layout = await p.evaluate(() => {
+        const html = document.documentElement;
+        const portrait = document.querySelector('.ra-avatar').getBoundingClientRect();
+        const title = document.querySelector('main h1').getBoundingClientRect();
+        return {
+          overflow: html.scrollWidth - html.clientWidth,
+          mode: html.dataset.mode, theme: html.dataset.theme, scale: html.dataset.textScale,
+          overlap: title.bottom > portrait.top && title.top < portrait.bottom &&
+            title.right > portrait.left && title.left < portrait.right
+        };
+      });
+      const label = width + 'px ' + theme + ' ' + mode + ' ' + scale + '%';
+      assert.equal(layout.mode, mode, label);
+      assert.equal(layout.theme, theme, label);
+      assert.equal(layout.scale, String(scale), label);
+      assert(layout.overflow <= 1, label + ' overflow ' + layout.overflow);
+      assert(!layout.overlap, label + ' portrait overlaps the name');
+    }
+    await p.locator('a[data-research-focus-entry]').press('Enter');
+    await p.waitForURL(root + 'profile.html#profile-research-specializations');
+    await p.locator('a[data-research-focus-entry][aria-current="location"]').waitFor({timeout: 5000});
+    await p.locator('.ra-indexing summary').press('Enter');
+    assert(await p.locator('#publication-intelligence .pi-kpis').isVisible());
+    await p.locator('.ra-story img').evaluate(img => img.decode());
+    assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    assert.deepEqual(errors, [], 'Profile at ' + width);
+    console.log('Profile passed at ' + width + 'px including 4 themes, scaled text, chart totals and keyboard navigation.');
+    await context.close();
+  }
+}
+
 (async()=>{
  const browser=await chromium.launch();
  try{
@@ -70,5 +136,6 @@ const root='http://127.0.0.1:8765/';
    await context.close();
    console.log(`Phase 21.2: ${width}px JS=${javaScriptEnabled}; both public entry routes and all five evidence targets passed.`);
   }
+  await checkProfile(browser);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
