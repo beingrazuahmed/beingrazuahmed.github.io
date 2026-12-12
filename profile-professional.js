@@ -46,8 +46,7 @@
     const dataset = data.datasets?.[0];
     const detail = {
       articles: articles.filter(paper => paper.role === 'First Author').length + ' as first author',
-      conferences: accepted.length ? 'Includes ' + accepted.length + ' accepted ' +
-        (accepted.length === 1 ? 'talk' : 'talks') : 'Conference record',
+      conferences: '',
       datasets: counts.datasets === 1 && dataset.repository ? dataset.repository +
         (dataset.version ? ' · v' + dataset.version : '') : 'Data and documentation',
       reviews: 'Across ' + journals.length + (journals.length === 1 ? ' journal' : ' journals')
