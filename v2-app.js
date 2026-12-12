@@ -965,14 +965,12 @@
     const categories=[['All Activities',updates.length],...kinds.map(name=>[name,updates.filter(x=>activityCategory(x)===name).length]).filter(x=>x[1]>0)];
     const published=(D.outputs||[]).filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length;
     const reviews=(D.service||[]).reduce((n,x)=>n+Number(x.reviews||0),0);
-    const conferenceCount=(D.upcomingConferenceSubmissions||[]).filter(p=>p.presentationStatus==='Oral Presentation Completed').length;
     const featured=updates[0];
     const cards=featured?[featured,...updates.filter(x=>x!==featured)]:updates;
     const icpsRecord=(D.upcomingConferenceSubmissions||[]).find(p=>p.event==='ICPS 2026');
     const displayTitles={
       'AI-employment article published — International Journal of Statistical Sciences':'AI and employment in Bangladesh',
-      'Nationwide dengue forecasting article published — BMC Public Health':'Nationwide dengue forecasting',
-      '60 completed peer reviews':'60 completed peer reviews'
+      'Nationwide dengue forecasting article published — BMC Public Health':'Nationwide dengue forecasting'
     };
     const renderEditorialCard=(item,isFeatured=false)=>{
       const kind=activityCategory(item);
@@ -993,8 +991,8 @@
         ${icpsFeature?`<div class="editorial-conference-panel"><div class="editorial-conference-logos">${[icpsRecord?.eventLogo,icpsRecord?.hostLogo].filter(Boolean).map((logo,i)=>`<img src="${esc(logo)}" alt="${i===0?'ICPS 2026':'SUST'}" width="72" height="72" decoding="async">`).join('')}</div><span class="editorial-conference-name">ICPS 2026</span><p>2nd International Conference of Physical Sciences<br>10–12 December · SUST, Sylhet</p><div class="editorial-topic-list"><a href="conferences.html#icps-2026-submission-238">Heart disease · causal feature selection <span aria-hidden="true">↗</span></a><a href="conferences.html#icps-2026-submission-454">Sentiment analysis · RNN–BiLSTM <span aria-hidden="true">↗</span></a></div></div>`:''}
       </article>`;
     };
-    const archiveYears=[...new Set(archive.map(item=>String(item.date||'').match(/\\d{4}$/)?.[0]||'Undated'))];
-    return `<section class="activity-editorial-hero"><div class="container activity-editorial-hero-inner"><div><span class="section-kicker">Research journal / academic milestones</span><h1>Latest <span>Activity</span></h1><p>Discover the research, scholarly contributions and academic achievements shaping my work.</p></div><div class="activity-editorial-edition"><span>Academic record</span><strong>${esc(String(featured?.date||'').match(/\\d{4}$/)?.[0]||'')}</strong><a href="#activityTimeline">Explore highlights <span aria-hidden="true">↓</span></a></div></div></section>
+    const archiveYears=[...new Set(archive.map(item=>String(item.date||'').match(/\d{4}$/)?.[0]||'Undated'))];
+    return `<section class="activity-editorial-hero"><div class="container activity-editorial-hero-inner"><div><span class="section-kicker">Research journal / academic milestones</span><h1>Latest <span>Activity</span></h1><p>Discover the research, scholarly contributions and academic achievements shaping my work.</p></div><div class="activity-editorial-edition"><span>Academic record</span><strong>${esc(String(featured?.date||'').match(/\d{4}$/)?.[0]||'')}</strong><a href="#activityTimeline">Explore highlights <span aria-hidden="true">↓</span></a></div></div></section>
     <section class="section milestone-showcase activity-editorial"><div class="container">
       <nav class="activity-editorial-metrics" aria-label="Academic record at a glance"><a href="publications.html?status=published"><strong>${published}</strong><span>Published journal articles</span><span aria-hidden="true">↗</span></a><a href="experience.html#editorial-peer-review"><strong>${reviews}</strong><span>Completed peer reviews</span><span aria-hidden="true">↗</span></a><a href="conferences.html"><strong>${totalConferenceContributions()}</strong><span>Conference contributions</span><span aria-hidden="true">↗</span></a></nav>
       <div class="editorial-section-head"><div><span class="section-kicker">Selected updates</span><h2>Research &amp; academic highlights</h2></div><p>Meaningful milestones, with links to the underlying scholarly records.</p></div>
@@ -1003,7 +1001,7 @@
       <div class="activity-timeline editorial-milestone-grid" id="activityTimeline">${cards.map(item=>renderEditorialCard(item,item===featured)).join('')}</div>
       <p class="activity-empty" id="activityEmpty" hidden>No matching highlights. Try another keyword or category.</p>
       <div class="editorial-archive-heading"><span class="section-kicker">The full record</span><h2>Academic archive</h2><p>Earlier achievements and detailed historical records, preserved separately from the highlights.</p></div>
-      <details class="milestone-archive editorial-archive" id="activity-history"><summary><span class="editorial-archive-summary">Earlier milestones &amp; activity history <small>${archive.length} records</small></span><span aria-hidden="true">+</span></summary><div class="editorial-history">${archiveYears.map(year=>`<section class="editorial-history-year"><h3>${esc(year)}</h3><div>${archive.filter(item=>(String(item.date||'').match(/\\d{4}$/)?.[0]||'Undated')===year).map(item=>activityCard(item)).join('')}</div></section>`).join('')}</div></details>
+      <details class="milestone-archive editorial-archive" id="activity-history"><summary><span class="editorial-archive-summary">Earlier milestones &amp; activity history <small>${archive.length} records</small></span><span aria-hidden="true">+</span></summary><div class="editorial-history">${archiveYears.map(year=>`<section class="editorial-history-year"><h3>${esc(year)}</h3><div>${archive.filter(item=>(String(item.date||'').match(/\d{4}$/)?.[0]||'Undated')===year).map(item=>activityCard(item)).join('')}</div></section>`).join('')}</div></details>
       <details class="milestone-archive editorial-archive"><summary><span class="editorial-archive-summary">Complete academic record <small>Browse by year and category</small></span><span aria-hidden="true">+</span></summary><div>${academicRecordTimeline()}</div></details>
     </div></section>`;
   }
