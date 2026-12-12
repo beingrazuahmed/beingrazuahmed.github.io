@@ -294,9 +294,13 @@ async function main(){
   const discoveryContext={window:{}};
   for(const f of ['data.js','extra-data.js','coursework-data.js','v2-data.js'])vm.runInNewContext(text(f),discoveryContext,{filename:f});
   const discovery=discoveryContext.window.MRA_V2.publicationLinks;
-  assert.deepEqual(Array.from(['primary','discovery','social'].flatMap(k=>discovery['ai-employment'][k]||[]),l=>l.label),['DOI','Scilit','SciProfiles','Semantic Scholar','ResearchGate'],'AI article links must exclude generic IJSS and unconfirmed Google Scholar search');
+  assert.deepEqual(Array.from(['primary','discovery','social'].flatMap(k=>discovery['ai-employment'][k]||[]),l=>l.label),['DOI','Scilit','SciProfiles','Google Scholar','Semantic Scholar','ResearchGate'],'AI article links must preserve the author-supplied discovery links without the generic IJSS site');
   const semanticScholarAI='https://www.semanticscholar.org/paper/Perceptions-of-Artificial-Intelligence-and-Its-for-Ahmed-Rakib/33b2e1b5c6121ddfce5a3bfd9a033ef723f2a27d';
   for(const links of [discovery['ai-employment'].discovery,discoveryContext.window.MRA_V2.fieldSurvey.article.links]){
+    const scholars=links.filter(l=>l.label==='Google Scholar');
+    assert.equal(scholars.length,1,'Exactly one Google Scholar search per AI record');
+    assert.equal(scholars[0].url,'https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q=Perceptions+of+Artificial+Intelligence+and+Its+Implications+for+Employment+in+Bangladesh&btnG=');
+    assert(scholars[0].identifier.includes('not a unique publication record or verified indexing confirmation'));
     const records=links.filter(l=>l.label==='Semantic Scholar');
     assert.equal(records.length,1,'Exactly one Semantic Scholar article link per AI record');
     assert.equal(records[0].url,semanticScholarAI,'AI Semantic Scholar record must match the supplied article URL');

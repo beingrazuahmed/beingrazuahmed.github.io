@@ -218,6 +218,7 @@ window.PORTFOLIO_DATA = {
       doi: "https://doi.org/10.3329/ijss.v26i2.95596",
       journalUrl: "https://doi.org/10.3329/ijss.v26i2.95596",
       researchgate: "https://www.researchgate.net/publication/418885486_Perceptions_of_Artificial_Intelligence_and_Its_Implications_for_Employment_in_Bangladesh",
+      googleScholar: "https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q=Perceptions+of+Artificial+Intelligence+and+Its+Implications+for+Employment+in+Bangladesh&btnG=",
       publicationAuthors: [
         {"name":"Md. Razu Ahmed","affiliation":1,"orcid":"https://orcid.org/0009-0001-8646-1881"},
         {"name":"Md. Abdur Rakib","affiliation":1,"orcid":"https://orcid.org/0009-0000-7625-0442"},
