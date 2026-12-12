@@ -1366,7 +1366,8 @@
 
   shared: ['AI Navigator Programme — Autumn Cohort 2026 · Course Partner with Md. Razu Ahmed (Batch/Group AU26SA2)', 'BazarBondhu AI — Team SocioNova · AI Navigator Autumn Cohort 2026 capstone; jointly developed with Md. Razu Ahmed (Team Leader)'],
 
-  email: 'ziaulhaque3929@gmail.com',
+  email: '26128777@imail.sunway.edu.my',
+  additionalEmail: 'ziaulhaque3929@gmail.com',
 
   links: [
     {
