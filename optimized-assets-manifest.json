@@ -11,10 +11,10 @@
     "scripts/optimization-experiment.cjs": "fd500dea64fac49507dbffdd79cc756dae868c28d747f3e16c3c3728686351de",
     "scripts/prepare-optimized-release.cjs": "11d38e70b1f12da801ecfa1dda66684d48b74e9a7165dfe880f8a93bc07b557e",
     "scripts/prepare-renderer-release.cjs": "a780825872066f1c1d5ae826f56aa74482a5214c974ab827d7dcaa63afb1d6fa",
-    "data.js": "97b4146622cfadce408dc3fc14b651930df8a6f961a75224103382e4ddcf5024",
+    "data.js": "f7dfd29cc4c6c4bb5bb72847e0ab86e6bc39f7f1a840e0adae93671110e0f416",
     "extra-data.js": "b54fbb89db9503eea901538b449dc50c9f3387a91685f3490972baec5d76f860",
     "coursework-data.js": "66aa23a384f333e0429bcfe6c6f5206fb53143ceba502d7a719e2b94733f2135",
-    "v2-data.js": "68f7b3519f47b474284984c42c537fcd4839f4899988cb7719cc539de920744e",
+    "v2-data.js": "7d3612ae4d157b5bff0ae4bbae488d725ad3de946689930297fdbc98a45c2cc3",
     "collaboration-intelligence.js": "72a137dd60380f2b61fdc08d909afd6d1518313dcb40b65ca022554b2f7c0d05",
     "scholarly-service-intelligence.js": "5457aef0c861e65d77b7c9700a71690b720ceb2535e3671860a7e62224b6b02d",
     "annual-report-data.js": "f3d4f21ef4503e0aed45646983b88dfe75b61fcc1572c6a40a6e1623fd6867a0",
@@ -77,9 +77,9 @@
   ],
   "homeData": {
     "output": "v2-home-data.optimized.js",
-    "sha256": "8387b1fe0a63ec0f982d9975f8c07c6d2b9334d5b2f027607a6c6a9ee38be20d",
-    "outputBytes": 232758,
-    "sourceBytes": 382958,
+    "sha256": "e486851bdabd50e970da2277fd5a2b41160c4793c4b86111deb8d7e5de3f6a4a",
+    "outputBytes": 233547,
+    "sourceBytes": 383765,
     "profileCount": 16,
     "renderParity": true,
     "collaborationParity": true,
@@ -100,8 +100,8 @@
   },
   "publicationsPrerender": {
     "route": "publications.html",
-    "sha256": "1f84e9c450d2fcb19f627f6a548c49be698d1d6afa3de5da031db85580a17db9",
-    "bytes": 75340,
+    "sha256": "e0874ae60a7ad8fe04158b909c89808eea97cdf6ca29f75ec419d09843310887",
+    "bytes": 76094,
     "canonicalParity": true
   },
   "routeStyles": [
