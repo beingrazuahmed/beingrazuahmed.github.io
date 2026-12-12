@@ -65,3 +65,25 @@
 .activity-editorial a:focus-visible,.activity-editorial button:focus-visible,.activity-editorial summary:focus-visible,.activity-editorial-hero a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(max-width:760px){.activity-editorial-hero-inner{grid-template-columns:1fr;gap:20px}.activity-editorial-edition{border-inline-start:0;border-top:1px solid var(--line);padding:16px 0 0;grid-template-columns:1fr auto;align-items:center}.activity-editorial-edition strong{font-size:2rem;grid-column:2;grid-row:1/3}.activity-editorial-edition a{font-size:.85rem}.activity-editorial-metrics a{padding:14px 10px}.activity-editorial-metrics a>span:first-of-type{font-size:.73rem}.editorial-milestone-grid{grid-template-columns:minmax(0,1fr);gap:14px}.editorial-milestone-feature{grid-template-columns:1fr;grid-column:auto}.editorial-milestone-feature h3{max-width:none}.editorial-section-head{gap:10px}.editorial-history-year{grid-template-columns:1fr;gap:2px}.editorial-history{padding:0 16px 16px}.editorial-archive>summary{padding:16px}.editorial-milestone-meta time{white-space:normal}}
 @media(max-width:360px){.activity-editorial-metrics a>span:last-child{display:none}.activity-editorial-metrics a{grid-template-columns:1fr}.activity-editorial-metrics strong{font-size:1.7rem}}
+
+/* Second editorial pass: put scholarship first, not the dashboard. */
+.activity-editorial-hero{padding:clamp(30px,4vw,54px) 0}
+.activity-editorial-hero h1{font-size:clamp(2.7rem,6vw,5.3rem);margin:10px 0 12px}
+.activity-editorial-hero p{font-size:clamp(.95rem,1.4vw,1.1rem)}
+.activity-editorial{padding-top:clamp(24px,3vw,42px)!important}
+.editorial-section-head{margin-bottom:14px}
+.editorial-section-head h2{font-size:clamp(1.35rem,2.2vw,1.95rem)}
+.editorial-milestone-grid{gap:18px}
+.editorial-milestone:not(.editorial-milestone-feature){display:flex!important;flex-direction:column;gap:20px}
+.editorial-milestone:not(.editorial-milestone-feature)[hidden]{display:none!important}
+.editorial-research-visual{position:relative;min-width:0;width:100%;height:clamp(130px,15vw,190px);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;place-items:center}
+.editorial-research-visual img{width:100%;height:100%;object-fit:contain;background:#fff}
+.editorial-research-visual span{position:absolute;right:6px;bottom:6px;background:var(--surface);color:var(--text);font-size:.67rem;padding:4px 7px;border:1px solid var(--line);border-radius:3px}
+.editorial-publication-context{font-size:.79rem;font-weight:650;color:var(--accent-2,var(--accent));line-height:1.45}
+.editorial-milestone-copy{flex:1}
+.activity-editorial-metrics{margin:clamp(32px,5vw,56px) 0 0;border:1px solid var(--line);border-radius:12px}
+.editorial-archive-heading{margin-top:clamp(32px,5vw,52px)}
+.editorial-milestone-feature{border-top-width:3px}
+.editorial-milestone-feature .editorial-feature-label{margin-top:4px}
+.editorial-milestone-feature h3{max-width:25ch}
+@media(max-width:760px){.activity-editorial-hero{padding:26px 0}.activity-editorial-edition{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.activity-editorial-edition strong{font-size:1.4rem}.activity-editorial-edition>span{display:none}.editorial-research-visual{height:160px}.editorial-milestone-feature h3{max-width:none}.editorial-milestone-grid{gap:12px}.editorial-milestone:not(.editorial-milestone-feature){gap:14px}}
