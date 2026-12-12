@@ -32,21 +32,28 @@ async function checkPhotos(p) {
   const viewer = p.locator('dialog.ra-gallery');
   const count = await pictures.count();
   assert.equal(count, 4);
+  // Compare resolved URLs, including the browser's actual decoded image.
+  const originals = await pictures.evaluateAll(links => links.map(link => link.href));
+  const photo = viewer.locator('img');
+  const checkOriginal = async i => {
+    const rendered = await photo.evaluate(async img => {
+      await img.decode();
+      return img.currentSrc;
+    });
+    assert.equal(rendered, originals[i]);
+    assert.equal(await viewer.locator('.ra-original').evaluate(link => link.href), originals[i]);
+  };
   await pictures.first().press('Enter');
   await viewer.waitFor({state: 'visible', timeout: 5000});
   for (let i = 0; i < count; i++) {
     if (i) await p.keyboard.press('ArrowRight');
-    const expected = await pictures.nth(i).getAttribute('href');
-    const photo = viewer.locator('img');
-    await photo.evaluate(img => img.decode());
-    assert.equal(await photo.getAttribute('src'), expected);
-    assert.equal(await viewer.locator('.ra-original').getAttribute('href'), expected);
+    await checkOriginal(i);
     assert(await viewer.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'Photo viewer overflow');
   }
   await viewer.getByRole('button', {name:'Next photograph'}).click();
-  assert.equal(await viewer.locator('img').getAttribute('src'), await pictures.first().getAttribute('href'));
+  await checkOriginal(0);
   await p.keyboard.press('ArrowLeft');
-  assert.equal(await viewer.locator('img').getAttribute('src'), await pictures.last().getAttribute('href'));
+  await checkOriginal(count - 1);
   await p.keyboard.press('Escape');
   assert(!await viewer.isVisible());
   assert(await pictures.first().evaluate(link => document.activeElement === link), 'Restore keyboard focus after closing');
