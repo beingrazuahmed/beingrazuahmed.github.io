@@ -145,6 +145,9 @@ body[data-page="profile"] #site-footer .footer-grid p { line-height: 1.8; }
   line-height: 1.04;
   margin: 0 0 .18em -.038em;
 }
+/* Match the surname accent to the active profile palette. */
+.ra-profile #ra-name .ra-surname { color: var(--blue); }
+:root[data-theme="mono"] .ra-profile #ra-name .ra-surname { color: var(--quiet); }
 .ra-roles {
   display: flex;
   flex-wrap: wrap;
