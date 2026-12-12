@@ -7,6 +7,7 @@ on:
       - phase-12-1-content-release-safety
       - main
     paths:
+      - '**/*.html'
       - 'data.js'
       - 'extra-data.js'
       - 'coursework-data.js'
