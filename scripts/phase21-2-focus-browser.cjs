@@ -186,6 +186,13 @@ async function checkProfile(browser) {
     assert.equal(await moi.locator('.ra-moi-documents a:visible').count(),2);
     await moi.locator('summary').press('Enter');
     assert(!await moi.evaluate(el=>el.open));
+    const collaboration = p.locator('#profile-contact');
+    assert.deepEqual(await collaboration.locator('.ra-collab-topic-name').allTextContents(), ['Statistical learning','Public health','Medical imaging','Language & vision']);
+    assert.equal(await collaboration.locator('.ra-collab-topics svg[aria-hidden="true"][focusable="false"]').count(),4);
+    assert.equal(await collaboration.locator('a.ra-primary').count(),1);
+    assert.equal(await collaboration.locator('a.ra-primary').getAttribute('href'),'contact.html');
+    assert(await collaboration.evaluate(el => [...el.querySelectorAll('.ra-collab-topics li,.ra-collab-invitation')].every(r=>r.scrollWidth<=r.clientWidth+1)), 'Collaboration layout at '+width);
+    assert.deepEqual(await collaboration.locator('.ra-collab-links a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['research.html','network.html','cv.html#academic-application-centre']);
     if ([320, 768, 1440].includes(width)) await checkPhotos(p);
     await p.locator('a[data-research-focus-entry]').press('Enter');
     await p.waitForURL(root + 'profile.html#profile-research-specializations');
