@@ -1,7 +1,7 @@
 name: Rebuild synchronized production release
 on:
   push:
-    branches: [main]
+    branches: [main, 'content-update/ris-19-4-20261213']
     paths:
       - '.github/workflows/rebuild-synchronized-release.yml'
   workflow_dispatch:
@@ -29,6 +29,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Rebuild from canonical data and renderer
         run: |
+          node scripts/phase19-7-impact-trends.cjs --write
           bash scripts/regenerate-content-release.sh
           node scripts/check-publication-intelligence.cjs
           node scripts/check-optimized-assets.cjs --required
@@ -70,23 +71,24 @@ jobs:
           while IFS= read -r -d '' f; do
             case "$f" in
               *.html|optimized-assets-manifest.json|critical-css-manifest.json|critical-home.css|critical-publications.css|critical-dashboard.css|v2-home-data.optimized.js|v2-app.home.optimized.js|v2-app.publications.optimized.js|v2-app.dashboard.optimized.js|v2-app.network.optimized.js|v2*.benchmark.optimized.css) git add -- "$f" ;;
-              documents/data-hub-v1.json|documents/research-citations.bib|documents/research-citations.csl.json|documents/research-catalogue.csv|documents/reproducibility-index-v1.json|documents/research-preservation-manifest-v1.json|documents/research-downloads-sha256.txt|documents/research-evidence-graph-v1.json|quality-artifacts/phase19-2-editorial-status.json|quality-artifacts/phase18-32-career-evidence.json) git add -- "$f" ;;
+              documents/research-impact-series-v1.json|documents/data-hub-v1.json|documents/research-citations.bib|documents/research-citations.csl.json|documents/research-catalogue.csv|documents/reproducibility-index-v1.json|documents/research-preservation-manifest-v1.json|documents/research-downloads-sha256.txt|documents/research-evidence-graph-v1.json|quality-artifacts/phase19-2-editorial-status.json|quality-artifacts/phase18-32-career-evidence.json) git add -- "$f" ;;
               quality-artifacts/critical-css-extraction.json) ;;
               *) echo "Unexpected generated change: $f"; exit 1 ;;
             esac
           done < <(git diff --name-only -z)
           git diff --cached --check
           git diff --cached --stat
-      - name: Publish exact validated generated release if main has not changed
+      - name: Publish exact validated generated release if the current branch has not changed
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          case "$GITHUB_REF_NAME" in main|content-update/ris-19-4-20261213) ;; *) exit 1 ;; esac
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
           if git diff --cached --quiet; then echo 'No generated changes required'; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "Rebuild validated production bundles and public research evidence"
-          git push origin HEAD:refs/heads/main
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
