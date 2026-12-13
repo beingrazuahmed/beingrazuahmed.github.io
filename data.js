@@ -15,7 +15,7 @@ window.PORTFOLIO_DATA = {
   metrics: [
     { label: "Published / Online", value: 5, note: "Peer-reviewed journal articles" },
     { label: "Accepted / Forthcoming", value: 0, note: "Peer-reviewed journal articles" },
-    { label: "Conference Contributions", value: 10, note: "3 personal presentations; includes completed team contributions" },
+    { label: "Conference Contributions", value: 10, note: "3 personal presentations" },
     { label: "Public Dataset", value: 1, note: "Mendeley Data" },
     { label: "Completed Peer Reviews", value: 64, note: "Across 5 journals" }
   ],

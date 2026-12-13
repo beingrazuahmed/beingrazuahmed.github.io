@@ -23,7 +23,7 @@ function enhance(){
  const conferenceMetric=metrics.find(a=>Q('.identity-metric-label',a)?.textContent==='Conference contributions');
  const conferences=Number(conferenceMetric?.querySelector('strong')?.textContent||0);
  const personal=Number(metrics.find(a=>Q('.identity-metric-label',a)?.textContent==='Personal conference presentations')?.querySelector('strong')?.textContent||0);
- const notes=['First author: '+pub.filter(x=>x.role==='First Author').length,service.length+' international journals','Verified gallery records','Mendeley Data','Includes team contributions','Personal presentations only','Separate from published work','ICASDS 2025'];
+ const notes=['First author: '+pub.filter(x=>x.role==='First Author').length,service.length+' international journals','Verified gallery records','Mendeley Data','Conference record','Personal presentations only','Separate from published work','ICASDS 2025'];
  metrics.forEach((a,i)=>{Q('.identity-metric-top',a)?.prepend(I(['book','shield','award','data','talk','talk','file','award'][i]));a.append(E('small','atlas-metric-note',notes[i]||''))});
  if(metricGrid&&ris){const n=E('div','atlas-current-line');n.append(E('strong','',String(ris.value)),E('span','','Research Interest Score · ResearchGate · recorded '+ris.date),L('Dated impact record','research-impact-trends.html#research-interest'));metricGrid.after(n)}
  Q('#peer-review-50-milestone .peer-review-milestone-copy')?.append(E('p','atlas-evidence-key','Historical milestone · current total: '+total+' completed invited reviews.'));

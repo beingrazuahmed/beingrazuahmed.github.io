@@ -3080,7 +3080,7 @@
           "Develop end-to-end analytical workflows encompassing data preparation, feature engineering, model development, validation, interpretation, and performance evaluation.",
           "Support survey-based and observational studies through study design, sampling, questionnaire development, data management, and statistical analysis.",
           "Build reproducible research workflows in Python and Jupyter Notebook and prepare publication-quality figures, tables, supplementary materials, technical documentation, and manuscripts.",
-          "Collaborate with supervisors and research teams throughout the research lifecycle, contributing to methodological development, analysis, interpretation, manuscript revision, and submission; outputs include four published/online peer-reviewed journal articles, one accepted/forthcoming article, eight conference contributions, one publicly deposited research dataset, and multiple ongoing interdisciplinary studies.",
+          "Collaborate with supervisors and research teams throughout the research lifecycle, contributing to methodological development, analysis, interpretation, manuscript revision, and submission; outputs include five published/online peer-reviewed journal articles, ten conference contributions, one publicly deposited research dataset, and multiple ongoing interdisciplinary studies.",
           "Developed a Flask-based prototype for automated diabetic-retinopathy grading by integrating Python model inference with an HTML- and CSS-based user interface."
         ]
       },
