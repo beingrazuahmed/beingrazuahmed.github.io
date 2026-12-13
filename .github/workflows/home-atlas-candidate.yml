@@ -71,6 +71,15 @@ jobs:
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8767/ >/dev/null
           node scripts/home-atlas-performance.cjs
+      - name: Paired production-like compressed transport benchmark
+        run: |
+          PORTFOLIO_GZIP_PORT=8768 node scripts/benchmark-gzip-server.cjs > /tmp/mra-atlas-gzip.log 2>&1 &
+          PORTFOLIO_GZIP_PORT=8769 node /tmp/mra-home-baseline/scripts/benchmark-gzip-server.cjs > /tmp/mra-base-gzip.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS --compressed http://127.0.0.1:8768/ >/dev/null
+          curl --retry 10 --retry-connrefused -fsS --compressed http://127.0.0.1:8769/ >/dev/null
+          curl -fsSI -H 'Accept-Encoding: gzip' http://127.0.0.1:8768/ | grep -qi '^Content-Encoding: gzip'
+          curl -fsSI -H 'Accept-Encoding: gzip' http://127.0.0.1:8769/ | grep -qi '^Content-Encoding: gzip'
+          HOME_ATLAS_TRANSPORT=gzip node scripts/home-atlas-performance.cjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
