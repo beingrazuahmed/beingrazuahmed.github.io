@@ -53,9 +53,17 @@ jobs:
           echo "Candidate artifact commit: $(git rev-parse HEAD)"
       - name: Compare protected baseline and candidate
         run: |
-          git diff --exit-code c3bbe2f838adc2fb04ede4dbcdeac34912581e5d -- profile-professional.css profile-professional.js
+          git diff --exit-code c3bbe2f838adc2fb04ede4dbcdeac34912581e5d -- profile-professional.css
+          git show c3bbe2f838adc2fb04ede4dbcdeac34912581e5d:profile-professional.js > /tmp/mra-profile-baseline.js
+          node <<'NODE'
+          const fs=require("node:fs"),assert=require("node:assert/strict");
+          const old=fs.readFileSync("/tmp/mra-profile-baseline.js","utf8");
+          const expected=old.replace("      conferences: '',","      conferences: ((data.conferences || []).length + new Set(accepted.map(paper => String(paper.event || paper.full || paper.id || '').trim().toLowerCase())).size) + ' conference events',");
+          assert.notEqual(old,expected);
+          assert.equal(fs.readFileSync("profile-professional.js","utf8"),expected,"Only the requested conference-event copy may change");
+          NODE
           git show c3bbe2f838adc2fb04ede4dbcdeac34912581e5d:profile.html > /tmp/mra-profile-baseline.html
-          node -e 'const fs=require("node:fs"),assert=require("node:assert/strict");const normalize=s=>s.replace(/((?:data|extra-data|v2-data|v2-app|script|profile-professional)\.js)\?v=[a-zA-Z0-9._-]+/g,"$1?v=canonical");assert.equal(normalize(fs.readFileSync("profile.html","utf8")),normalize(fs.readFileSync("/tmp/mra-profile-baseline.html","utf8")),"Profile markup changed beyond canonical asset pins");'
+          node -e 'const fs=require("node:fs"),assert=require("node:assert/strict");const normalize=s=>s.replace(/((?:data|extra-data|v2-data|v2-app|script|profile-professional)\.js)\?v=[a-zA-Z0-9._-]+/g,"$1?v=canonical");assert.equal(normalize(fs.readFileSync("profile.html","utf8")),normalize(fs.readFileSync("/tmp/mra-profile-baseline.html","utf8").replace("<strong data-count=\"conferences\">10</strong><span>Conference contributions</span>","<strong data-count=\"conferences\">10</strong><span>Conference contributions</span><small data-detail=\"conferences\">4 conference events</small>")),"Profile markup changed beyond canonical asset pins");'
           git worktree add --detach /tmp/mra-home-baseline c3bbe2f838adc2fb04ede4dbcdeac34912581e5d
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/mra-atlas-server.log 2>&1 &
           python3 -m http.server 8767 --bind 127.0.0.1 --directory /tmp/mra-home-baseline > /tmp/mra-baseline-server.log 2>&1 &

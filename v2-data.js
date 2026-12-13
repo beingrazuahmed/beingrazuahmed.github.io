@@ -2887,13 +2887,14 @@
   ];
 
   const conferenceContributionCount=(base.conferences||[]).reduce((sum,event)=>sum+(event.papers||event.items||[]).length,0)+(base.upcomingConferenceSubmissions||[]).filter(p=>/^accepted for oral presentation$/i.test(String(p.decisionStatus||p.status||'').trim())).length;
+  const conferenceEventCount=(base.conferences||[]).length+new Set((base.upcomingConferenceSubmissions||[]).filter(p=>/^accepted for oral presentation$/i.test(String(p.decisionStatus||p.status||'').trim())).map(p=>String(p.event||p.full||p.id||'').trim().toLowerCase())).size;
   const personalConferenceCount=(base.conferences||[]).flatMap(event=>event.papers||event.items||[]).filter(p=>p.presentedBy==='Md. Razu Ahmed').length;
   const compass = [
     { title: 'Research & Publications', href: 'publications.html', detail: 'Published, accepted and public-safe active research.' },
     { title: 'Projects & Prototypes', href: 'projects.html', detail: 'Research prototypes, analytical projects and reproducible workflows.' },
     { title: 'Academic Curriculum', href: 'academic.html', detail: '200-credit academic foundation, fieldwork, projects and coursework.' },
     { title: 'Experience & Mentorship', href: 'experience.html', detail: 'Research roles, mentorship and collaborative support.' },
-    { title: 'Conferences', href: 'conferences.html', detail: conferenceContributionCount+' contributions, '+personalConferenceCount+' personal presentations and conference evidence.' },
+    { title: 'Conferences', href: 'conferences.html', detail: conferenceEventCount+' conference events · '+conferenceContributionCount+' conference contributions' },
     { title: 'Recognition', href: 'recognition.html', detail: 'Awards, certificates and professional development.' },
     { title: 'Research Network', href: 'network.html', detail: 'Guidance, departmental seniors, collaborators and mentees.' },
     { title: 'Dashboard', href: 'dashboard-live.html?v=20260923-dashboardlive56', detail: 'Research, impact, service and collaboration analytics.' },

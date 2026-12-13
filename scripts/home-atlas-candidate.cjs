@@ -38,6 +38,8 @@ try{
  assert.equal(await risChip.locator('strong').textContent(),String(ris.value));
  assert.equal(await p.locator('.identity-metric-card').filter({hasText:'Accepted / forthcoming'}).count(),1);
  assert.equal(await p.locator('.atlas-affiliation').count(),1);
+ assert.equal(await p.locator('.identity-metric-card').filter({hasText:'Conference events'}).locator('strong').textContent(),'4');
+ assert.equal(await p.locator('.identity-metric-card').filter({hasText:'Conference contributions'}).locator('strong').textContent(),'10');
  assert.equal(await p.locator('.home-under-review-work .compact-output-card h4').count(),0,'No skipped pipeline heading levels');
  assert.equal(await p.locator('.academic-network-feature-card[aria-label],.academic-network-compact-card[aria-label]').count(),0,'Use visible network link text as accessible name');
  assert.equal(await p.locator('.atlas-plate').count(),5);
