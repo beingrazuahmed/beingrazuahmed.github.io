@@ -62,3 +62,23 @@ body[data-page=home] .atlas-pipeline{grid-template-columns:minmax(0,1fr);gap:.65
 @media(prefers-reduced-motion:reduce){body[data-page=home] .atlas-section *,body[data-page=home] .atlas-section *::before,body[data-page=home] .atlas-section *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){body[data-page=home] .atlas-status-track span,body[data-page=home] .atlas-service-track span{background:CanvasText;forced-color-adjust:none}}
 @media print{body[data-page=home] .atlas-dataset,body[data-page=home] .atlas-plate{break-inside:avoid}}
+
+/* Visual review: reduce excessive page length, without truncation or removing records. */
+body[data-page=home] #page-content.atlas-ready > .atlas-section{padding-block:clamp(2rem,3.4vw,3.75rem)}
+body[data-page=home] .atlas-ready .section-head{margin-bottom:1.4rem}
+body[data-page=home] .atlas-ready .feature-work-card{padding:clamp(.9rem,1.8vw,1.4rem);gap:.5rem}
+body[data-page=home] .atlas-ready .feature-work-card h3{margin:.35rem 0 .5rem}
+body[data-page=home] .atlas-ready .atlas-plate{padding:.6rem .75rem;min-height:0}
+body[data-page=home] .atlas-ready .atlas-plate svg{max-height:4.4rem}
+body[data-page=home] .atlas-ready .atlas-pub-meta{margin-top:.5rem}
+body[data-page=home] .atlas-ready .home-status-output-grid .compact-output-card{padding:1rem}
+body[data-page=home] .atlas-ready .identity-metrics-grid .identity-metric-card{min-height:0}
+body[data-page=home] .atlas-ready .hero-impact a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+body[data-page=home] .atlas-ready .atlas-facts div{display:flex;flex-direction:column-reverse}
+@media(max-width:760px){
+ body[data-page=home] #homeHero .hero-intro{font-size:.96rem;line-height:1.62}
+ body[data-page=home] #page-content.atlas-ready > .atlas-section{padding-block:2rem}
+ body[data-page=home] .atlas-ready .section-head{margin-bottom:1rem}
+ body[data-page=home] .atlas-ready .atlas-plate{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+ body[data-page=home] .atlas-ready .atlas-plate small{font-size:.73rem}
+}

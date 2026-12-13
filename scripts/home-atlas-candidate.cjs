@@ -33,11 +33,23 @@ try{
  for(const x of old.links)assert(current.links.includes(x),'Missing baseline link '+x);
  for(const x of old.images)assert(current.images.includes(x),'Missing baseline image '+x);
  assert.equal(await p.locator('.feature-work-card').count(),5);
+ const ris=await p.evaluate(()=>window.MRA_V2.impactMetrics.find(x=>x.label==='Research Interest Score'));
+ const risChip=p.locator('.hero-impact .impact-chip').filter({hasText:'Research Interest Score'});
+ assert.equal(await risChip.locator('strong').textContent(),String(ris.value));
+ assert.equal(await p.locator('.identity-metric-card').filter({hasText:'Accepted / forthcoming'}).count(),1);
  assert.equal(await p.locator('.atlas-plate').count(),5);
  assert.equal(await p.locator('.home-under-review-work .compact-output-card').count(),await p.evaluate(()=>window.MRA_V2.outputs.filter(x=>x.bucket==='under-review').length));
  assert.equal(await p.locator('.portfolio-compass-v3 .compass-card').count(),12);
  assert.equal(await p.locator('.atlas-service-track').count(),await p.evaluate(()=>window.MRA_V2.service.length));
  assert.equal(await p.locator('.atlas-network-index span').count(),5);
+ // Ensure all newly introduced same-origin document anchors actually resolve.
+ for(const href of current.links.filter(x=>!old.links.includes(x)&&!/^https?:|^mailto:|^tel:/.test(x))){
+   const url=new URL(href,candidate);const response=await c.request.get(url.href);assert(response.ok(),'New local link not found: '+href);
+   if(url.hash&&url.pathname.endsWith('.html')){
+     const target=await c.newPage();await target.goto(url.href);await target.waitForLoadState('domcontentloaded');
+     await target.waitForFunction(id=>!!document.getElementById(id),decodeURIComponent(url.hash.slice(1)),{timeout:20000});await target.close();
+   }
+ }
  const img=p.locator('.atlas-dataset img');await img.evaluate(async n=>{n.loading='eager';await n.decode()});assert.equal(await img.evaluate(n=>n.naturalWidth),1599);
  await p.locator('#atlas-visitor').selectOption('Journal editors');assert.equal(await p.locator('.atlas-compass-preferred').count(),3);await p.locator('#atlas-visitor').selectOption('All destinations');
  const disclosure=p.locator('#home-field-survey-evidence');

@@ -6,3 +6,5 @@ Home-only progressive presentation, scientific schematics, dataset figure, compl
 Original section sequence retained to reduce regressions. Shared headline, activity archive and compass copy not changed; home derives current values from the existing canonical data.
 Dataset processed-image and instance totals omitted pending reconciliation.
 Release only after actual rendered comparison and checks. Performance targets remain unverified.
+
+Visual review: actual scientific light/dark desktop and mobile screenshots were inspected. Candidate3 promotes dated RIS in the hero while retaining accepted-count detail, compresses vertical spacing and corrects dataset fact semantics. New same-origin link checks and a paired baseline/candidate Lighthouse comparison are release gates.

@@ -37,8 +37,19 @@ jobs:
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8767/ >/dev/null
           node scripts/home-atlas-candidate.cjs
+      - name: Install pinned Lighthouse
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3 lighthouse@12.5.1
+      - name: Paired homepage performance comparison
+        run: |
+          curl -fsS http://127.0.0.1:8765/ >/dev/null || (python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/mra-atlas-perf.log 2>&1 &)
+          curl -fsS http://127.0.0.1:8767/ >/dev/null || (python3 -m http.server 8767 --bind 127.0.0.1 --directory /tmp/mra-home-baseline >/tmp/mra-base-perf.log 2>&1 &)
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8767/ >/dev/null
+          node scripts/home-atlas-performance.cjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: home-atlas-comparison
-          path: quality-artifacts/home-atlas
+          path: |
+            quality-artifacts/home-atlas
+            quality-artifacts/home-atlas-performance
