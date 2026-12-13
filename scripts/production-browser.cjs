@@ -96,6 +96,20 @@ async function main(){
       return r.width<1||r.height<1||r.left < -1||r.right>document.documentElement.clientWidth+1||el.scrollWidth>el.clientWidth+2;
     }).map(el=>el.textContent.trim()));
     assert.deepEqual(clipped,[],'Home identity must be readable inside the viewport');
+    if(screen.width<=1080){
+      const controls=await page.locator('#site-header .nav-actions').evaluate(nav=>
+        [...nav.children].map(el=>el.getBoundingClientRect()).filter(r=>r.width)
+          .map(r=>[r.left,r.right,r.bottom]));
+      const top=await hero.evaluate(el=>el.getBoundingClientRect().top);
+      assert(controls.every(([left,right,bottom],i)=>left>=0&&right<=screen.width+1&&bottom<=top+1&&
+        (!i||left>=controls[i-1][1]-1)),'Compact controls must fit above the introduction');
+      assert(await page.locator('#site-header #floatingAskLaunch').isVisible());
+      const size=page.locator('#site-header #textSizeTrigger');
+      await size.click();
+      assert(await page.locator('#textSizePanel').isVisible());
+      await page.keyboard.press('Escape');
+      assert(await page.locator('#textSizePanel').isHidden());
+    }
     assert.match(await page.locator('.feature-work-card').first().innerText(),/Engineering Reports · 2026/);
     assert.deepEqual(await hero.locator('.rh-roles li').allTextContents(),
       ['Statistician','Data Scientist','Researcher','Peer Reviewer','Mentor']);

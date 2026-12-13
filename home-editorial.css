@@ -423,8 +423,24 @@ body[data-page="home"] main :is(section,details,article,div)[id] { scroll-margin
   .rh-records { justify-content:flex-start; }
 }
 @media (max-width:1080px) {
+  body[data-page="home"] #site-header { position:sticky; top:0; z-index:82; }
   body[data-page="home"] #site-header .nav-shell { grid-template-columns:auto minmax(0,1fr); }
   body[data-page="home"] #site-header .nav-actions { justify-self:end; }
+  body[data-page="home"] #site-header #floatingAskLaunch { position:static; box-shadow:none; }
+  body[data-page="home"] #site-header #floatingAskLaunch ~ .desktop-only { display:none; }
+  body[data-page="home"] #site-header :is(#textSizeTrigger, .icon-btn) {
+    width:44px; height:44px; min-width:44px; padding:0; border-radius:12px;
+    background:transparent; color:var(--ink); border:1px solid var(--rule); box-shadow:none;
+  }
+  body[data-page="home"] #site-header #textSizeTrigger:focus-visible {
+    outline:2px solid var(--blue); outline-offset:2px;
+  }
+  html body[data-page="home"] > #textSizePanel {
+    top:82px !important; bottom:auto !important;
+    right:calc(12px + var(--mra-control-inset-right)) !important;
+    max-height:calc(100dvh - 96px) !important;
+  }
+  body[data-page="home"] main :focus { scroll-margin-top:6rem; }
 }
 @media (max-width:760px) {
   body[data-page="home"] { --measure:min(90%,38rem); }
@@ -440,7 +456,7 @@ body[data-page="home"] main :is(section,details,article,div)[id] { scroll-margin
   .rh-opening .rh-intro { margin:.9rem auto 0; font-size:1rem; line-height:1.62; text-wrap:pretty; }
   .rh-opening .rh-lab { font-size:.88rem; line-height:1.55; text-wrap:balance; }
   .rh-actions { justify-content:center; }
-  .rh-opening .rh-open { justify-content:center; font-size:.79rem; line-height:1.5; margin:1rem auto 0; text-wrap:balance; width:fit-content; }
+  .rh-opening .rh-open { justify-content:center; font-size:.875rem; line-height:1.5; margin:1rem auto 0; text-wrap:balance; max-width:34ch; }
   .rh-open::before { display:none; }
   #homeHero .hero-impact { margin-top:1.65rem; grid-template-columns:repeat(2,minmax(0,1fr)); padding:0; }
   #homeHero .hero-impact .impact-chip { align-items:center; justify-content:start; gap:.2rem; padding:1.1rem .25rem; }
@@ -489,6 +505,7 @@ body[data-page="home"] main :is(section,details,article,div)[id] { scroll-margin
   #rh-compare { padding-inline:.48rem; font-size:.95rem; }
 }
 @media (max-width:390px) {
+  body[data-page="home"] #site-header .nav-actions { gap:clamp(4px,1.6vw,6px); }
   #homeHero .rh-actions a { font-size:.81rem; padding-inline:.55rem; }
   .rh-wrap .rh-heading .rh-label { font-size:.63rem; }
   #homeHero .rh-actions .rh-contact svg { display:none; }

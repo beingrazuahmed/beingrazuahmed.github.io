@@ -230,6 +230,32 @@
     target.scrollIntoView({block: 'start'});
   }
 
+  // The gutters can hold the floating controls on large screens only.
+  // Move the original buttons so keyboard events and dialog focus still work.
+  function fitControls() {
+    const actions = document.querySelector('#site-header .nav-actions');
+    const ask = document.querySelector('#floatingAskLaunch');
+    const size = document.querySelector('#textSizeTrigger');
+    if (!actions || !ask || !size) return;
+    const narrow = window.matchMedia('(max-width:1080px)');
+    const askSlot = document.createComment('Ask Razu');
+    const sizeSlot = document.createComment('Reading controls');
+    ask.before(askSlot);
+    size.before(sizeSlot);
+    const place = () => {
+      const focus = document.activeElement;
+      if (narrow.matches) {
+        actions.prepend(ask, size);
+      } else if (actions.contains(ask)) {
+        askSlot.after(ask);
+        sizeSlot.after(size);
+      }
+      if (focus === ask || focus === size) focus.focus({preventScroll:true});
+    };
+    place();
+    narrow.addEventListener('change', place);
+  }
+
   function present() {
     if (main.querySelector('.rh-front') || !d) return;
     const view = template.content.cloneNode(true);
@@ -256,6 +282,7 @@
     const previous = [...main.querySelectorAll(':scope > section.section:not(#publication-intelligence)')];
     main.querySelector('#homeHero').after(view);
     previous.forEach(el => el.remove());
+    fitControls();
     new MutationObserver(placePanels).observe(main, {childList:true});
     placePanels();
     // The home renderer can finish after DOMContentLoaded on touch screens.
