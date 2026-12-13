@@ -18,7 +18,16 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3
-      - run: npx playwright install --with-deps chromium
+      - name: Install Chromium and dependencies
+        run: |
+          # This isolated CI runner does not require Microsoft's package repository.
+          # Disable only that unrelated repository; Ubuntu signature checks remain active.
+          for file in /etc/apt/sources.list.d/*; do
+            if [ -f "$file" ] && grep -q 'packages.microsoft.com' "$file"; then
+              sudo mv "$file" "$RUNNER_TEMP/$(basename "$file").disabled"
+            fi
+          done
+          npx playwright install --with-deps chromium
       - name: Compare protected baseline and candidate
         run: |
           git diff --exit-code c3bbe2f838adc2fb04ede4dbcdeac34912581e5d -- profile.html profile-professional.css profile-professional.js
