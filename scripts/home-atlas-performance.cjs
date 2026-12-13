@@ -10,6 +10,9 @@ for(const [name,origin] of [['baseline','http://127.0.0.1:8767/'],['candidate','
   const run=spawnSync('npx',args,{encoding:'utf8',timeout:120000,env:{...process.env,CHROME_PATH:chromium.executablePath()}});
   if(run.status!==0)throw Error(name+' '+mode+' benchmark failed: '+String(run.stderr).slice(-1000));
   const r=JSON.parse(fs.readFileSync(file));if(r.runtimeError)throw Error(r.runtimeError.message);
+  const pickAudit=id=>{const a=r.audits[id];return a?{id,title:a.title,score:a.score,numericValue:a.numericValue,displayValue:a.displayValue,details:a.details}:null;};
+  const lcpDiagnostics=['largest-contentful-paint-element','lcp-breakdown-insight','lcp-discovery-insight','render-blocking-resources','render-blocking-insight','mainthread-work-breakdown','bootup-time','network-requests','critical-request-chains','network-dependency-tree-insight'].map(pickAudit).filter(Boolean);
+  fs.writeFileSync(dir+'/'+name+'-'+mode+'-diagnostics.json',JSON.stringify({name,mode,lcpDiagnostics},null,2));
   rows.push({name,mode,scores:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(100*v.score)])),lcp:r.audits['largest-contentful-paint'].numericValue,cls:r.audits['cumulative-layout-shift'].numericValue,tbt:r.audits['total-blocking-time'].numericValue,accessibilityFindings:Object.entries(r.audits).filter(([k,v])=>r.categories.accessibility.auditRefs.some(x=>x.id===k)&&v.score!==null&&v.score<1).map(([k,v])=>({id:k,title:v.title}))});
  }
 }
