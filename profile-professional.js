@@ -227,6 +227,12 @@
       if (item.left < frame.left || item.right > frame.right) {
         index.scrollLeft += item.left - frame.left - (frame.width - item.width) / 2;
       }
+    } else {
+      const sidebar = index.closest('.ra-index');
+      if (sidebar && sidebar.scrollHeight > sidebar.clientHeight) {
+        const item = current.link.getBoundingClientRect(), frame = sidebar.getBoundingClientRect();
+        if (item.top < frame.top || item.bottom > frame.bottom) sidebar.scrollTop += item.top - frame.top - (frame.height - item.height) / 2;
+      }
     }
   }
   let pending = false;

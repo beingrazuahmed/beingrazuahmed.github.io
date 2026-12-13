@@ -195,7 +195,7 @@ async function checkProfile(browser) {
     assert.deepEqual(await collaboration.locator('.ra-collab-links a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['research.html','network.html','cv.html#academic-application-centre']);
     const datasetFigure = p.locator('.ra-dataset-figure img');
     await datasetFigure.scrollIntoViewIfNeeded();
-    await datasetFigure.evaluate(img=>img.decode());
+    await datasetFigure.evaluate(async img=>{img.loading='eager';await img.decode();});
     assert.equal(await datasetFigure.evaluate(img=>img.naturalWidth),1599);
     assert.deepEqual(await p.locator('.ra-dataset-facts dd').allTextContents(),['720','16','Boxes + polygons']);
     assert.deepEqual(await p.locator('.ra-forecast-comparison dd').allTextContents(),['12.10%','18.67%']);
@@ -206,6 +206,17 @@ async function checkProfile(browser) {
     assert.equal(Number(await p.locator('[data-ris-value]').innerText()),Number(ris.value));
     assert((await p.locator('[data-ris-source]').innerText()).includes(ris.date));
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+    const expertise = await p.evaluate(()=>({methods:[...document.querySelectorAll('[data-expertise-methods] li')].map(x=>x.textContent),applications:[...document.querySelectorAll('[data-expertise-applications] li')].map(x=>x.textContent),expected:window.MRA_V2.research}));
+    assert.deepEqual(expertise.methods,expertise.expected.methods);
+    assert.deepEqual(expertise.applications,expertise.expected.applications);
+    const map=p.locator('.ra-expertise-map');
+    await map.locator('summary').press('Enter');
+    assert(await map.evaluate(el=>el.open));
+    assert(await map.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await map.locator('summary').press('Enter');
+    assert.equal(await p.locator('.ra-career-track [class="ra-career-current"]').count(),1);
+    assert.equal(await p.locator('#leadership-innovation .ra-leader-role svg').count(),4);
+    assert.equal(await p.locator('#leadership-innovation .ra-leader-evidence').count(),4);
     if ([320, 768, 1440].includes(width)) await checkPhotos(p);
     await p.locator('a[data-research-focus-entry]').press('Enter');
     await p.waitForURL(root + 'profile.html#profile-research-specializations');

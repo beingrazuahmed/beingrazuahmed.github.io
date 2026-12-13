@@ -1125,3 +1125,35 @@ body[data-page="profile"]:has(.ra-gallery[open]) { overflow: hidden; }
 @container (max-width: 34rem) { .ra-language-use-grid { grid-template-columns: minmax(0,1fr); } }
 @media (max-width: 480px) { .ra-profile .ra-dataset-facts { gap: .5rem; } .ra-dataset-facts dd { font-size: 1.1rem; } .ra-dataset-facts div:last-child dd { font-size: .83rem; } }
 @media print { .ra-research-visual,.ra-dataset-figure,.ra-dataset-facts { break-inside: avoid; } }
+
+/* Final profile harmonization: consistent editorial rhythm and explicit
+   separation of research methods, interests, appointments and evidence. */
+.ra-profile .ra-expertise-map { margin: 0 0 1.35rem; }
+.ra-expertise-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; }
+.ra-expertise-columns > div { min-width: 0; }
+.ra-profile .ra-expertise-columns h3 { font-size: 1rem; color: var(--blue); margin: 0 0 .65rem; }
+.ra-expertise-columns ul { display: grid; gap: .2rem; }
+.ra-expertise-columns li { border-bottom: 1px solid color-mix(in srgb,var(--rule) 65%,transparent); padding: .33rem 0; font-size: .85rem; line-height: 1.45; color: var(--copy); }
+.ra-profile .ra-expertise-note { margin-top: .8rem; color: var(--quiet); font-size: .78rem; line-height: 1.5; }
+.ra-profile .ra-career-track { margin-top: .55rem; }
+.ra-profile .ra-career-track > div { position: relative; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .24rem .7rem; align-items: baseline; padding: .65rem 0 .65rem 1.2rem; border-inline-start: 1px solid var(--rule); }
+.ra-career-track > div::before { content: ""; position: absolute; top: 1.05rem; left: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--quiet); box-shadow: 0 0 0 3px var(--paper); }
+.ra-career-track > .ra-career-current::before { background: var(--blue); }
+.ra-career-track dt { font-weight: 600; color: var(--ink); }
+.ra-career-current dt { color: var(--blue); }
+.ra-leader-role { display: flex; align-items: center; gap: .55rem; color: var(--blue); font-size: .74rem; line-height: 1.4; font-weight: 650; margin-bottom: .4rem; }
+.ra-leader-role svg { display: block; width: 1.6rem; height: 1.6rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ra-profile .ra-timeline .ra-leader-evidence { margin-top: .35rem; color: var(--quiet); font-size: .76rem; line-height: 1.5; }
+.ra-profile #leadership-innovation > .ra-service-heading { margin-bottom: 1.15rem; }
+.ra-nav-links a { min-width: 0; }
+.ra-index { scrollbar-gutter: stable; overscroll-behavior: contain; }
+@media (max-width: 940px),(max-height:540px) {
+  .ra-index { scrollbar-gutter: auto; overscroll-behavior: auto; }
+  .ra-nav-links { scroll-padding-inline: .75rem; }
+}
+@media (max-width: 700px) {
+  .ra-expertise-columns { grid-template-columns: minmax(0,1fr); gap: .9rem; }
+  .ra-profile .ra-career-track > div { grid-template-columns: minmax(0,1fr); }
+}
+@media (forced-colors:active) { .ra-career-track > div::before { background: CanvasText; forced-color-adjust:none; } .ra-leader-role svg { color:CanvasText; } }
+@media print { .ra-career-track > div,.ra-expertise-columns > div { break-inside:avoid; } }
