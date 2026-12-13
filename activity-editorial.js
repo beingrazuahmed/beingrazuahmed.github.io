@@ -43,11 +43,12 @@
   function latestActivity(){
     // Keep the source history intact: the public landing view is editorial, not a change log.
     const history=[...(D.latestUpdates||[])].sort((a,b)=>activityDateValue(b.date)-activityDateValue(a.date));
+    const latestService=history.find(item=>!item.archiveOnly&&item.type==='Scholarly Service'&&/^\d+ completed peer reviews/.test(item.title||''));
     const publicMilestones=history.filter(item=>{
       if(item.archiveOnly)return false;
       const type=String(item.type||'').toLowerCase(),title=String(item.title||'');
       if(type==='research impact'||type.includes('manuscript')||type.includes('acceptance'))return false;
-      if(type==='scholarly service')return /milestone surpassed/i.test(title);
+      if(type==='scholarly service')return item===latestService;
       if(type==='conference'&&/ICPS 2026:/i.test(title))return false;
       return ['publication','media coverage','conference','dataset','research data & code','professional development'].includes(type);
     });
