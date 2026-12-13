@@ -1,0 +1,103 @@
+name: One-time review-64 release candidate build
+on:
+  push:
+    branches: [release-candidate-20261213-review64]
+    paths: ['.github/workflows/release-candidate-20261213-review64.yml']
+permissions:
+  contents: write
+concurrency:
+  group: release-candidate-20261213-review64
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install pinned generators
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 playwright@1.51.1 jsdom@26.1.0
+          npx playwright install --with-deps chromium
+          python3 -m venv /tmp/portfolio-review64
+          /tmp/portfolio-review64/bin/pip install --disable-pip-version-check python-docx==1.2.0 pypdf==5.9.0 PyMuPDF==1.26.7 Pillow==11.3.0
+          if ! command -v libreoffice >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends libreoffice-writer fonts-liberation
+          fi
+      - name: Render the newly uploaded original certificate
+        run: |
+          set -euo pipefail
+          /tmp/portfolio-review64/bin/python - <<'PY'
+          from pathlib import Path
+          import fitz, re, json
+          from PIL import Image
+          pdf=Path('assets/recognition/eaai-reviewing-certificate-2026.pdf')
+          with fitz.open(pdf) as doc:
+              if doc.needs_pass and not doc.authenticate(''):
+                  raise SystemExit('The uploaded certificate requires a viewing password; no thumbnail generated.')
+              assert len(doc)==1
+              page=doc[0]
+              text=page.get_text()
+              print('Certificate text contains ten/10:',bool(re.search(r'\\b(?:10|ten)\\b',text,re.I)))
+              pix=page.get_pixmap(matrix=fitz.Matrix(1.7,1.7),colorspace=fitz.csRGB,alpha=False)
+              Image.frombytes('RGB',(pix.width,pix.height),pix.samples).save('assets/gallery/eaai-reviewing-certificate-2026.webp',format='WEBP',quality=91,method=6)
+          old='assets/gallery/eaai-reviewing-certificate-2026-document.svg'
+          new='assets/gallery/eaai-reviewing-certificate-2026.webp'
+          for name in ['data.js','asset-manifest.json','scripts/check-owner-citations.cjs']:
+              p=Path(name)
+              s=p.read_text(encoding='utf-8').replace(old,new)
+              if name.endswith('check-owner-citations.cjs'):
+                  s=s.replace("['"+new+"',500]","['"+new+"',10000]")
+              p.write_text(s,encoding='utf-8')
+          Path(old).unlink()
+          PY
+      - name: Rebuild current application downloads and online résumé
+        run: |
+          set -euo pipefail
+          /tmp/portfolio-review64/bin/python scripts/phase21-3-build-application.py
+          node scripts/phase21-3-ats-page.cjs --write
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('cv.html')
+          s=p.read_text(encoding='utf-8').replace('documents/application-2026-12-12/','documents/application-2026-12-13/').replace('12 December 2026','13 December 2026')
+          p.write_text(s,encoding='utf-8')
+          PY
+          /tmp/portfolio-review64/bin/python scripts/phase21-3-check-application.py
+      - name: Rebuild canonical renderer and cache versions
+        run: |
+          set -euo pipefail
+          bash scripts/regenerate-content-release.sh
+          node scripts/check-owner-citations.cjs
+          node scripts/portfolio.mjs check
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          /tmp/portfolio-review64/bin/python scripts/phase21-3-check-application.py
+          node scripts/phase21-3-ats-page.cjs --check
+          node - <<'JS'
+          const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),c={window:{}};
+          for(const f of ['data.js','extra-data.js','coursework-data.js','v2-data.js'])vm.runInNewContext(fs.readFileSync(f,'utf8'),c);
+          assert.equal(c.window.MRA_V2.service.find(x=>x.id==='eaai').reviews,10);
+          assert.equal(c.window.MRA_V2.service.reduce((s,x)=>s+x.reviews,0),64);
+          const home=fs.readFileSync('index.html','utf8');
+          assert(home.includes('hero-grid-premium')&&!home.includes('home-editorial.js')&&home.includes('<strong>64</strong><span>Peer Reviews</span>'));
+          console.log('Original homepage and canonical 64-review record verified.');
+          JS
+      - name: Commit reviewed generated outputs to candidate branch only
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = 'release-candidate-20261213-review64'
+          git add -u
+          git add documents/application-2026-12-13
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Build actual EAAI certificate preview and 13 December application downloads'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          git rev-parse HEAD
