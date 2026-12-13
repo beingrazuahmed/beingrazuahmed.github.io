@@ -1,0 +1,35 @@
+name: Homepage atlas candidate comparison
+on:
+  push:
+    branches: [homepage-intelligence-candidate-20261213]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.ref_name == 'homepage-intelligence-candidate-20261213'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3
+      - run: npx playwright install --with-deps chromium
+      - name: Compare protected baseline and candidate
+        run: |
+          git diff --exit-code c3bbe2f838adc2fb04ede4dbcdeac34912581e5d -- profile.html profile-professional.css profile-professional.js
+          git worktree add --detach /tmp/mra-home-baseline c3bbe2f838adc2fb04ede4dbcdeac34912581e5d
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/mra-atlas-server.log 2>&1 &
+          python3 -m http.server 8767 --bind 127.0.0.1 --directory /tmp/mra-home-baseline > /tmp/mra-baseline-server.log 2>&1 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8767/ >/dev/null
+          node scripts/home-atlas-candidate.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: home-atlas-comparison
+          path: quality-artifacts/home-atlas
