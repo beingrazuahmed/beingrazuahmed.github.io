@@ -237,6 +237,8 @@
     const ask = document.querySelector('#floatingAskLaunch');
     const size = document.querySelector('#textSizeTrigger');
     if (!actions || !ask || !size) return;
+    // Keep the named reading controls valid even when only Back to top remains.
+    size.closest('.accessibility-dock')?.setAttribute('role', 'group');
     const narrow = window.matchMedia('(max-width:1080px)');
     const askSlot = document.createComment('Ask Razu');
     const sizeSlot = document.createComment('Reading controls');
