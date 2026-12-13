@@ -88,6 +88,20 @@ async function checkProfile(browser) {
     }));
     assert.equal(reviews.chart, reviews.total);
     assert.equal(reviews.summary, reviews.total);
+    const service = p.locator('#profile-strengths');
+    assert.equal(Number((await service.locator('[data-review-total]').innerText()).replaceAll(',', '')), reviews.total);
+    const ledger = await service.evaluate(el => {
+      const data = window.MRA_V2.service.filter(j => Number(j.reviews) > 0).sort((a,b)=>b.reviews-a.reviews);
+      const rows = [...el.querySelectorAll('.ra-reviews li')];
+      return {
+        match: rows.length === data.length && rows.every((r,i)=>r.querySelector('.ra-service-journal-name').textContent===data[i].journal && Number(r.querySelector('strong').textContent.replaceAll(',',''))===Number(data[i].reviews)),
+        certificates: rows.every((r,i)=>(r.querySelector('a')?.getAttribute('href')||'')===(data[i].evidenceHref||'')),
+        publishers: [...new Set(data.map(j=>j.publisher))].every(pub=>el.querySelector('[data-review-publishers]').textContent.includes((pub==='Public Library of Science (PLOS)'?'PLOS':pub)+' · '+data.filter(j=>j.publisher===pub).reduce((n,j)=>n+Number(j.reviews),0))),
+        fits: [...rows,...el.querySelectorAll('.ra-mentorship-path li')].every(r=>r.scrollWidth<=r.clientWidth+1)
+      };
+    });
+    for (const [key, ok] of Object.entries(ledger)) assert(ok, 'Review and mentorship '+key+' at '+width);
+    assert.deepEqual(await service.locator('.ra-mentor-stage').allTextContents(), ['Question','Design','Analyse','Communicate']);
     if (!touch) {
       // Exercise a classic scrollbar gutter even when headless Chrome hides scrollbars.
       const overhang = await p.locator('#mraResearchConstellation').evaluate(canvas => {

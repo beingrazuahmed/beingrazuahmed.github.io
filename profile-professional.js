@@ -57,15 +57,38 @@
 
     const figure = profile.querySelector('.ra-reviews');
     const rows = figure.querySelector('ul');
+    rows.replaceChildren();
+    figure.querySelector('[data-review-total]').textContent = counts.reviews.toLocaleString('en');
+    figure.querySelector('[data-review-journals]').textContent = 'Across ' + journals.length + (journals.length === 1 ? ' journal' : ' journals');
+    const publishers = new Map();
     for (const journal of journals) {
       const row = document.createElement('li');
+      const identity = document.createElement('span');
+      identity.className = 'ra-service-journal';
+      const name = element('span', journal.journal);
+      name.className = 'ra-service-journal-name';
+      const meta = document.createElement('span');
+      meta.className = 'ra-service-journal-meta';
+      const publisher = journal.publisher || 'Publisher not specified';
+      const shortPublisher = publisher === 'Public Library of Science (PLOS)' ? 'PLOS' : publisher;
+      meta.append(element('span', shortPublisher));
+      if (journal.evidenceHref) {
+        const certificate = element('a', 'Certificate');
+        certificate.href = journal.evidenceHref;
+        certificate.setAttribute('aria-label', 'Reviewing certificate for ' + journal.journal);
+        meta.append(certificate);
+      }
+      identity.append(name, meta);
       const bar = document.createElement('span');
       bar.setAttribute('aria-hidden', 'true');
       bar.className = 'ra-measure';
       bar.style.setProperty('--amount', (100 * journal.reviews / journals[0].reviews) + '%');
-      row.append(element('span', journal.journal), bar, element('strong', journal.reviews));
+      row.append(identity, bar, element('strong', Number(journal.reviews).toLocaleString('en')));
       rows.append(row);
+      publishers.set(shortPublisher, (publishers.get(shortPublisher) || 0) + Number(journal.reviews));
     }
+    figure.querySelector('[data-review-publishers]').textContent = [...publishers]
+      .sort((a,b) => b[1] - a[1]).map(([name,total]) => name + ' · ' + total.toLocaleString('en')).join('   |   ');
     figure.hidden = !journals.length;
 
     // Refresh the static fallback lists from the same public records used by
