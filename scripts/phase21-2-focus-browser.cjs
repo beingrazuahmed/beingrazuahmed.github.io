@@ -136,6 +136,23 @@ async function checkProfile(browser) {
       assert(layout.overflow <= 1, label + ' overflow ' + layout.overflow);
       assert(!layout.overlap, label + ' portrait overlaps the name');
     }
+    const practice = p.locator('#profile-practice');
+    assert.deepEqual(await practice.locator('.ra-practice-name').allTextContents(), ['Rigorous validation','Interpretability','Decision relevance']);
+    assert.equal(await practice.locator('.ra-practice-art[aria-hidden="true"][focusable="false"]').count(),3);
+    assert.equal(await practice.locator('.ra-practice-evidence').count(),3);
+    assert(await practice.evaluate(el => [...el.querySelectorAll('.ra-practice-principle')].every(row => {
+      const bounds=el.getBoundingClientRect(), r=row.getBoundingClientRect(), art=row.querySelector('svg').getBoundingClientRect(), text=row.querySelector('dd').getBoundingClientRect();
+      return r.left>=bounds.left-1&&r.right<=bounds.right+1&&art.width>20&&text.width>0&&text.right<=bounds.right+1;
+    })), 'Research practice overflow at '+width);
+    for (const disclosure of await practice.locator('details').all()) {
+      const summary=disclosure.locator('summary');
+      await summary.press('Enter');
+      assert(await disclosure.evaluate(el=>el.open), 'Research practice disclosure must open with keyboard');
+      await summary.press('Enter');
+      assert(!await disclosure.evaluate(el=>el.open));
+    }
+    assert.equal(await practice.locator('.ra-resources a').count(),8);
+    assert.equal(await practice.locator('.ra-strengths dt').count(),6);
     if ([320, 768, 1440].includes(width)) await checkPhotos(p);
     await p.locator('a[data-research-focus-entry]').press('Enter');
     await p.waitForURL(root + 'profile.html#profile-research-specializations');

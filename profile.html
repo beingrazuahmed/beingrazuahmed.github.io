@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="research-focus.css?v=830147939e53">
 <link rel="stylesheet" href="publication-intelligence.css?v=20261209-stable-mount1">
 <link rel="stylesheet" href="floating-ask.css?v=18e6f56f140a">
-<link rel="stylesheet" href="profile-professional.css?v=b2080e9d8f1e">
+<link rel="stylesheet" href="profile-professional.css?v=a04b99e900bc">
 </head>
 <body data-page="profile"><a class="skip" href="#page-content">Skip to content</a>
 <header id="site-header"><noscript><nav class="ra-wrap ra-static-nav" aria-label="Portfolio"><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="contact.html">Contact</a></nav></noscript></header>
@@ -248,13 +248,38 @@
         </section>
         <section id="profile-practice" tabindex="-1" aria-labelledby="ra-practice">
           <h2 id="ra-practice">How I work</h2>
-          <dl class="ra-methods">
-            <div><dt>Rigorous validation</dt><dd>I check how the data were split, whether information leaked between training and testing, and how much the results vary. For forecasts, I keep observations in time order. For image grading, I use bootstrap samples to estimate uncertainty.</dd></div>
-            <div><dt>Interpretability</dt><dd>I use SHAP to examine how variables influence a prediction and Grad-CAM++ to see which image regions a model emphasises. Both help explain model behaviour. Establishing a cause requires a different study design.</dd></div>
-            <div><dt>Decision relevance</dt><dd>I ask what a better prediction would change. For a hospital preparing for dengue admissions, the size of a forecast error matters alongside the time available to act.</dd></div>
+          <p class="ra-practice-intro">My research is guided by three connected principles: credible evaluation, interpretable results and evidence that is useful for decisions.</p>
+          <dl class="ra-methods ra-practice-principles">
+            <div class="ra-practice-principle" data-principle="validation">
+              <dt>
+                <span class="ra-practice-figure" aria-hidden="true">
+                  <svg class="ra-practice-art" viewBox="0 0 72 58" width="72" height="58" aria-hidden="true" focusable="false"><path d="M9 8v40h56"/><path d="M13 43 24 30l10 6 10-16 16-8" stroke-dasharray="3 3" opacity=".45"/><path d="M13 43 24 34l10 3 10-13 16-7"/><path d="M40 8v40" stroke-dasharray="2 3" opacity=".65"/><g fill="currentColor" stroke="none"><circle cx="24" cy="34" r="2.1"/><circle cx="34" cy="37" r="2.1"/><circle cx="44" cy="24" r="2.1"/><circle cx="60" cy="17" r="2.1"/></g><path d="M46 7h15m-15 4h8" opacity=".5"/></svg>
+                </span>
+                <span class="ra-practice-heading"><span class="ra-practice-step" aria-hidden="true">01 / Evaluate</span><span class="ra-practice-name">Rigorous validation</span></span>
+              </dt>
+              <dd><p>I check how the data were split, whether information leaked between training and testing, and how much the results vary. For forecasts, I keep observations in time order. For image grading, I use bootstrap samples to estimate uncertainty.</p><a class="ra-practice-evidence" href="publications.html#output-dengue-forecast">Forecast validation in the dengue study<span aria-hidden="true"> ↗</span></a></dd>
+            </div>
+            <div class="ra-practice-principle" data-principle="interpretation">
+              <dt>
+                <span class="ra-practice-figure" aria-hidden="true">
+                  <svg class="ra-practice-art" viewBox="0 0 72 58" width="72" height="58" aria-hidden="true" focusable="false"><path d="M34 8v40" stroke-dasharray="2 3" opacity=".65"/><path d="M9 14h25m0 9h27M19 32h15m0 9h15" stroke-width="5" opacity=".24"/><g fill="currentColor" stroke="none"><circle cx="12" cy="14" r="2.7"/><circle cx="22" cy="14" r="2"/><circle cx="45" cy="23" r="2.3"/><circle cx="57" cy="23" r="3"/><circle cx="24" cy="32" r="2.7"/><circle cx="42" cy="41" r="2.3"/><circle cx="50" cy="41" r="2"/></g><path d="M8 51h56" opacity=".45"/></svg>
+                </span>
+                <span class="ra-practice-heading"><span class="ra-practice-step" aria-hidden="true">02 / Explain</span><span class="ra-practice-name">Interpretability</span></span>
+              </dt>
+              <dd><p>I use SHAP to examine how variables influence a prediction and Grad-CAM++ to see which image regions a model emphasises. Both help explain model behaviour. Establishing a cause requires a different study design.</p><a class="ra-practice-evidence" href="projects.html#dr-grading-project">Model interpretation in retinal imaging<span aria-hidden="true"> ↗</span></a></dd>
+            </div>
+            <div class="ra-practice-principle" data-principle="decision">
+              <dt>
+                <span class="ra-practice-figure" aria-hidden="true">
+                  <svg class="ra-practice-art" viewBox="0 0 72 58" width="72" height="58" aria-hidden="true" focusable="false"><path d="M8 9v39h56"/><path d="M9 27h55" stroke-dasharray="3 3" opacity=".55"/><path d="M12 41 21 34l9 3 9-15 10 3 12-13"/><path d="m48 10 13 2-2 12"/><circle cx="39" cy="22" r="3" fill="currentColor" stroke="none"/><path d="M39 25v23" stroke-dasharray="2 3" opacity=".6"/><path d="M46 43h15" opacity=".55"/></svg>
+                </span>
+                <span class="ra-practice-heading"><span class="ra-practice-step" aria-hidden="true">03 / Apply</span><span class="ra-practice-name">Decision relevance</span></span>
+              </dt>
+              <dd><p>I ask what a better prediction would change. For a hospital preparing for dengue admissions, the size of a forecast error matters alongside the time available to act.</p><a class="ra-practice-evidence" href="projects.html#dengue-bmc-project">Dengue forecasting project<span aria-hidden="true"> ↗</span></a></dd>
+            </div>
           </dl>
-          <details>
-            <summary id="profile-focus-practice-title">Research methods, code and data</summary>
+          <details class="ra-practice-disclosure">
+            <summary id="profile-focus-practice-title"><svg class="ra-practice-disclosure-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5-6 7 6 7m8-14 6 7-6 7M14 4l-4 16"/></svg><span>Research methods, code and data</span></summary>
             <p>I document data preparation and model comparisons in Python and Jupyter notebooks. Where permissions allow, I share code, data and notes on reproducing the analysis.</p>
             <ul class="ra-resources">
               <li><a href="research-methods.html">Statistical and computing methods</a></li>
@@ -267,8 +292,8 @@
               <li><a href="portfolio-guide.html">Portfolio reader guide</a></li>
             </ul>
           </details>
-          <details>
-            <summary>Working with a research team</summary>
+          <details class="ra-practice-disclosure">
+            <summary><svg class="ra-practice-disclosure-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="6" r="3"/><circle cx="4.5" cy="13" r="2.5"/><circle cx="19.5" cy="13" r="2.5"/><path d="M8 13v-1a4 4 0 0 1 8 0v1M1 21v-2a3.5 3.5 0 0 1 7 0v2m8 0v-2a3.5 3.5 0 0 1 7 0v2m-15 0h8"/></svg><span>Working with a research team</span></summary>
             <dl class="ra-strengths">
               <div><dt>Learning new methods</dt><dd>I have worked with speech recordings, retinal images, hospital records and survey responses. Each has required me to learn a different way to assess data quality.</dd></div>
               <div><dt>Research curiosity</dt><dd>I start with a question the data can answer. In our dengue study, that meant testing how much detail we needed to forecast national admissions.</dd></div>

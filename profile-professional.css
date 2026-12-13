@@ -859,3 +859,48 @@ body[data-page="profile"]:has(.ra-gallery[open]) { overflow: hidden; }
   .ra-interest-art { width: 58px; color: #143864; }
   .ra-interest-item :is(.ra-interest-art,.ra-interest-orbit) { transform: none !important; }
 }
+
+/* Research practice: an editorial evidence trail, using the same visual language
+   as Beyond Research. Illustrations are conceptual, not plots of study results. */
+.ra-profile #profile-practice { container-type: inline-size; }
+.ra-profile .ra-practice-intro { color: var(--copy); max-width: 68ch; margin-bottom: 1.35rem; text-wrap: pretty; }
+.ra-profile .ra-practice-principles { border-block: 1px solid var(--rule); }
+.ra-profile .ra-practice-principles > .ra-practice-principle {
+  display: grid; grid-template-columns: minmax(0, 13.6rem) minmax(0,1fr);
+  gap: .75rem clamp(.9rem, 3cqi, 2rem); align-items: start;
+  padding: 1.3rem 0; margin: 0;
+}
+.ra-practice-principles > .ra-practice-principle + .ra-practice-principle { border-top: 1px solid var(--rule); }
+.ra-practice-principle dt { display: flex; align-items: center; gap: .68rem; min-width: 0; }
+.ra-practice-figure {
+  display: grid; place-items: center; flex: none; width: 4rem; height: 3.6rem;
+  border: 1px solid color-mix(in srgb,var(--blue) 24%,var(--rule));
+  border-radius: .65rem; background: color-mix(in srgb,var(--blue) 4%,var(--paper));
+}
+.ra-practice-art { display: block; width: 3.25rem; height: auto; color: var(--blue); fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.ra-practice-heading { display: grid; gap: .2rem; min-width: 0; }
+.ra-practice-step { color: var(--quiet); font-size: .65rem; font-weight: 650; line-height: 1.4; letter-spacing: .085em; text-transform: uppercase; }
+.ra-practice-name { color: var(--ink); font-size: 1.04rem; line-height: 1.3; font-weight: 680; letter-spacing: -.015em; text-wrap: balance; }
+.ra-profile .ra-practice-principle dd { min-width: 0; color: var(--copy); font-size: .98rem; line-height: 1.65; }
+.ra-profile .ra-practice-principle dd p { margin: 0; text-wrap: pretty; }
+.ra-profile .ra-practice-evidence { display: inline-block; margin-top: .45rem; font-size: .85rem; font-weight: 600; line-height: 1.5; color: var(--blue); padding-block: .18rem; text-underline-offset: .2em; }
+.ra-profile #profile-practice .ra-practice-disclosure { margin-top: .75rem; }
+.ra-profile #profile-practice .ra-practice-disclosure:first-of-type { margin-top: 1.2rem; }
+.ra-profile .ra-practice-disclosure summary { display: flex; align-items: center; gap: .7rem; min-height: 46px; }
+.ra-practice-disclosure-icon { display: block; width: 1.15rem; height: 1.15rem; color: var(--blue); flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ra-profile .ra-practice-disclosure summary span { min-width: 0; }
+.ra-profile .ra-practice-disclosure .ra-resources { margin-top: .55rem; }
+@container (max-width: 37rem) {
+  .ra-profile .ra-practice-principles > .ra-practice-principle { grid-template-columns: minmax(0,1fr); gap: .65rem; padding-block: 1.15rem; }
+  .ra-practice-figure { width: 3.55rem; height: 3.2rem; }
+  .ra-practice-art { width: 2.9rem; }
+  .ra-practice-heading { gap: .14rem; }
+}
+@media (forced-colors: active) {
+  .ra-practice-figure { border-color: CanvasText; }
+  .ra-practice-art, .ra-practice-disclosure-icon { color: CanvasText; }
+}
+@media print {
+  .ra-practice-principle { break-inside: avoid; }
+  .ra-practice-figure { background: transparent; }
+}
