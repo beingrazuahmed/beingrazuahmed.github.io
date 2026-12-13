@@ -11,8 +11,13 @@ const svg=(d,view='0 0 24 24',cls='atlas-icon')=>{const n=document.createElement
 const I=k=>svg(icons[k]||icons.flow);
 const section=t=>A(':scope > section').find(s=>Q('h2',s)?.textContent.trim()===t);
 const links=(pairs)=>{const n=E('div','atlas-links');for(const [t,u] of pairs)n.append(L(t,u));return n};
-function enhance(){
- const D=window.MRA_V2;if(!D||!main||main.dataset.atlasReady||!Q('.selected-works-grid'))return;
+let enhancing=false;
+const portable=window.matchMedia('(max-width:1080px)').matches;
+// Yield between genuine independent render batches, not a fixed idle delay.
+const yieldForInput=()=>portable&&!document.hidden?(globalThis.scheduler?.yield?globalThis.scheduler.yield():new Promise(resolve=>setTimeout(resolve,0))):Promise.resolve();
+async function enhance(){
+ const D=window.MRA_V2;if(!D||!main||main.dataset.atlasReady||enhancing||!Q('.selected-works-grid'))return;
+ enhancing=true;
  const outputs=D.outputs||[],service=D.service||[],pub=outputs.filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset'),ris=(D.impactMetrics||[]).find(x=>x.label==='Research Interest Score'&&x.source==='ResearchGate'),total=service.reduce((n,x)=>n+Number(x.reviews||0),0);
  A(':scope > section').filter(s=>s.id!=='homeHero').forEach(s=>s.classList.add('atlas-section'));
  const role=Q('.hero-role-line');if(role&&!role.textContent.includes('Mentor'))role.append(' ',E('span','','·'),' Mentor');
@@ -27,6 +32,7 @@ function enhance(){
  metrics.forEach((a,i)=>{Q('.identity-metric-top',a)?.prepend(I(['book','shield','award','data','talk','talk','file','award'][i]));a.append(E('small','atlas-metric-note',notes[i]||''))});
  if(metricGrid&&ris){const n=E('div','atlas-current-line');n.append(E('strong','',String(ris.value)),E('span','','Research Interest Score · ResearchGate · recorded '+ris.date),L('Dated impact record','research-impact-trends.html#research-interest'));metricGrid.after(n)}
  Q('#peer-review-50-milestone .peer-review-milestone-copy')?.append(E('p','atlas-evidence-key','Historical milestone · current total: '+total+' completed invited reviews.'));
+ await yieldForInput();
  const plates={
  fastica:['M3 36h114M4 36c9 0 9-23 18-23s9 46 18 46 9-31 18-31 9 16 18 16 9-24 18-24 9 16 22 16','Controlled audio separation · schematic'],
  ckd:['M4 7h23v15H4zM4 29h23v15H4zM4 51h23v15H4zM27 14l27 22M27 36h27M27 58l27-22M54 23h25v26H54zM79 36h26m-5-5 5 5-5 5','Stacking workflow · schematic'],
@@ -40,26 +46,33 @@ function enhance(){
  });
  const ds=outputs.find(x=>x.outputKind==='dataset'||x.type==='Dataset'),wrap=Q('.home-published-dataset');
  if(ds&&wrap){const block=E('div','atlas-dataset'),fig=E('figure'),pic=E('img'),path='assets/academic/projects/pust-food-dataset/fig05-detection-segmentation-annotations.webp';pic.src=path;pic.alt='Published food detection and polygon annotation examples';pic.width=1599;pic.height=680;pic.loading='lazy';pic.decoding='async';const a=L('',path);a.setAttribute('aria-label','Open published food image annotation figure');a.append(pic);fig.append(a);const cap=E('figcaption','','Figure 5, Yeasmin et al. (2026), Data in Brief 69, 113262. WebP, no crop. ');cap.append(L('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));fig.append(cap);const side=E('div'),dl=E('dl','atlas-facts');for(const [k,v] of [['Original photographs',ds.originalImages],['Food classes',ds.classes]]){const row=E('div');row.append(E('dt','',k),E('dd','',String(v)));dl.append(row)}side.append(dl,E('p','atlas-evidence-key','Bounding boxes and polygons · published dataset version '+(ds.version||'2')),links([['Dataset DOI',ds.doi],['Published article','https://doi.org/10.1016/j.dib.2026.113262'],['Research case study','research-case-studies.html#cafeteria']]));block.append(fig,side);wrap.append(block)}
+ await yieldForInput();
  const pipeline=Q('.home-under-review-work .home-status-output-grid'),pending=outputs.filter(x=>x.bucket==='under-review');
  if(pipeline&&pending.length){for(const p of pending){if(A('a',pipeline).some(a=>a.hash==='#output-'+p.id))continue;const a=L('','publications.html?status=under-review#output-'+p.id,'compact-output-card'),top=E('div','compact-output-top');top.append(E('span','compact-output-status',p.status),E('span','compact-output-arrow','↗'));a.append(top,E('h3','',p.title),E('p','',p.venue||'Editorial-process record'));pipeline.append(a)}
  const summary=E('div','atlas-pipeline'),number=E('div');number.append(E('strong','',String(pending.length)),E('small','','Editorial-process manuscripts'));const panel=E('div'),track=E('div','atlas-status-track'),list=E('ul','atlas-status-legend'),counts=new Map();for(const p of pending)counts.set(p.status,(counts.get(p.status)||0)+1);for(const [status,n] of counts){const segment=E('span');segment.style.flex=String(n);track.append(segment);list.append(E('li','',n+' '+status))}track.setAttribute('aria-hidden','true');panel.append(track,list);summary.append(number,panel);pipeline.before(summary)}
+ await yieldForInput();
  const statement=section('Statistics, AI & decision-relevant evidence');if(statement){const grid=E('div','atlas-framework');for(const [key,t,s] of [['book','Statistical foundations','Study design · inference'],['flow','Predictive intelligence','Machine learning · deep learning'],['shield','Scientific credibility','Validation · reproducibility'],['eye','Decision relevance','Explainability · uncertainty']]){const n=E('div');n.append(I(key),E('strong','',t),E('small','',s));grid.append(n)}Q('.feature-band',statement)?.before(grid)}
  const themes=Q('.home-research-themes .research-theme-matrix');if(themes){themes.after(links([['Statistical learning','research-case-studies.html#ckd'],['Forecasting','research-case-studies.html#dengue'],['Audio signal processing','research-case-studies.html#fastica'],['Food computing','research-case-studies.html#cafeteria']]));const label=Q('.research-theme-column:nth-child(2) small',themes);if(label)label.textContent='Established areas & developing interests'}
  const evolution=Q('.research-evolution-track');if(evolution){const refs=[['FastICA study','publications.html#output-fastica'],['Dengue forecasting','publications.html#output-dengue-forecast'],['Current research direction','research.html']];A('.evolution-copy',evolution).forEach((n,i)=>{if(refs[i])n.append(links([refs[i]]))})}
  const leadership=Q('#home-leadership');if(leadership)A('h3',leadership).slice(0,2).forEach((h,i)=>h.prepend(I(i===0?'code':'talk'),' '));
+ await yieldForInput();
  const field=Q('.field-survey-card');if(field){const bridge=Q('.field-survey-conference-bridge',field);if(bridge){const details=E('details','atlas-disclosure'),content=E('div');details.id='home-field-survey-evidence';details.append(E('summary','','Conference and journal publication evidence'),content);bridge.before(details);let next=bridge;while(next){const after=next.nextElementSibling;content.append(next);next=after}}}
  const net=section('Research guidance & collaboration');if(net){const groups=new Map();for(const p of D.people||[])groups.set(p.group,(groups.get(p.group)||0)+1);const bar=E('div','atlas-network-index');for(const [group,n] of groups){const x=E('span');x.append(E('b','',String(n)+' '),group);bar.append(x)}Q('.section-head',net)?.after(bar)}
  const knowledge=Q('#knowledge-studio');if(knowledge)A('.knowledge-hub-card',knowledge).forEach((a,i)=>Q('.knowledge-hub-symbol',a)?.replaceChildren(I(i?'file':'book')));
+ await yieldForInput();
  const scholarly=section('Peer review & academic contribution');if(scholarly){const max=Math.max(1,...service.map(x=>Number(x.reviews)||0));A('.service-grid-v3 article',scholarly).forEach((n,i)=>{const rec=service[i];if(!rec)return;const bar=E('span','atlas-service-track'),fill=E('span');fill.style.width=(Number(rec.reviews)/max*100)+'%';bar.setAttribute('aria-hidden','true');bar.append(fill);Q('p',n)?.after(bar)});const line=E('div','atlas-current-line');line.append(E('strong','',String(total)),E('span','','Current record · '+service.length+' journals'),L('Historical milestone','#peer-review-50-milestone'));Q('.service-grid-v3',scholarly)?.after(line)}
  const news=Q('#research-in-the-news');if(news)Q('.section-head',news)?.after(E('p','atlas-evidence-key','Coverage classification: original science-news report · syndication · publisher-affiliated listing'));
  const feed=Q('.milestone-home-grid');if(feed&&ris&&!A('h3',feed).some(x=>x.textContent.includes('reaches '+ris.value))){const old=A('article',feed).find(x=>Q('h3',x)?.textContent.includes('Research Interest Score'));if(old)Q('h3',old).textContent+=' · historical observation';const item=E('article','activity-entry milestone-card atlas-activity-current'),meta=E('div','milestone-meta');meta.append(E('span','milestone-category','Research Impact'),E('time','',ris.date));item.append(meta,E('h3','','Research Interest Score reaches '+ris.value),E('p','','ResearchGate · recorded '+ris.date+'. This is a dated research-interest measure, not a citation count.'),L('View dated research impact observations →','research-impact-trends.html#research-interest','timeline-milestone-link'));const first=A('article',feed).find(n=>new Date(Q('time',n)?.textContent||'')<new Date(ris.date));if(first)first.before(item);else feed.append(item)}
+ await yieldForInput();
  const compass=Q('.portfolio-compass-v3');if(compass){const cards=A('.compass-card',compass),keys=['book','flow','talk','people','talk','award','people','chart','file','data','spark','file'];cards.forEach((a,i)=>{const mark=E('span','atlas-compass-mark');mark.append(I(keys[i]));a.prepend(mark);if(Q('h3',a)?.textContent==='Conferences'&&conferences)Q('p',a).textContent=events+' conference events · '+conferences+' conference contributions'});
  const toolbar=E('div','atlas-compass-toolbar'),label=E('label','','Explore by academic interest'),select=E('select');select.id='atlas-visitor';label.htmlFor=select.id;const choices={'All destinations':[],'Academic supervisors':['publications.html','academic.html','cv.html'],'Research collaborators':['projects.html','network.html','experience.html'],'Journal editors':['publications.html','experience.html','cv.html'],'Students & researchers':['resources.html','academic.html','experience.html']};for(const title of Object.keys(choices)){const op=E('option','',title);op.value=title;select.append(op)}toolbar.append(label,select,E('small','','Suggested pathways are highlighted; all destinations remain visible.'));compass.before(toolbar);select.addEventListener('change',()=>{const preferred=choices[select.value]||[];cards.forEach(a=>a.classList.toggle('atlas-compass-preferred',preferred.includes(a.getAttribute('href'))))})}
  const ask=Q('.research-intelligence-cta');if(ask)Q('div',ask)?.append(links([['Published research','publications.html?status=published'],['Research methods','research.html#research-methods-explorer'],['Peer-review record','experience.html#editorial-peer-review'],['Collaboration','contact.html']]));
  // Compact the original navigation and current-status cards using the new scoped layout.
  main.classList.add('atlas-ready');
  main.dataset.atlasReady='true';
+ enhancing=false;
 }
-document.addEventListener('mra:page-rendered',enhance);
-if(window.__MRA_PAGE_RENDERED__==='home')enhance();
+const start=()=>{enhance().catch(error=>{enhancing=false;console.error('Homepage atlas enhancement failed:',error)});};
+document.addEventListener('mra:page-rendered',start);
+if(window.__MRA_PAGE_RENDERED__==='home')start();
 })();
