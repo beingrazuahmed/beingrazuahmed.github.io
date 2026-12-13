@@ -87,6 +87,38 @@ async function main(){
     }
     await page.waitForURL('**/publications.html');await page.locator('#primaryNav a[aria-current="page"]').waitFor({state:'attached'});
    });
+   await test('Homepage identity, published evidence, comparison and navigation',async()=>{
+    await go('','#rh-compare');
+    await page.locator('#collection-selected-works').waitFor({state:'attached',timeout:12000});
+    const hero=page.locator('#homeHero');
+    assert.deepEqual(await hero.locator('.rh-roles li').allTextContents(),
+      ['Statistician','Data Scientist','Researcher','Peer Reviewer','Mentor']);
+    for (const href of ['profile.html','cv.html','contact.html']) {
+      assert(await hero.locator('a[href="'+href+'"]').isVisible(),href);
+    }
+    assert(await page.locator('.rh-news a[href="latest-activity.html"]').isVisible());
+    assert.equal(await page.locator('#rh-feed-list>li').count(),3);
+    const current=await page.evaluate(()=>window.MRA_V2.impactMetrics.find(m=>m.label==='Research Interest Score'));
+    assert.equal(await page.locator('.rh-score-link strong').textContent(),String(current.value));
+    assert.equal(await page.locator('.rh-score-link small').textContent(),current.date);
+    const csv=fs.readFileSync(path.join(root,'scientific-figures/dengue-wmape.csv'),'utf8').trim().split(/\r?\n/).slice(1);
+    const [baseline,...others]=csv.map(line=>line.split(',')[1]);
+    assert.equal(await page.locator('.rh-series strong').first().textContent(),baseline+'%');
+    for(const error of others){
+      await page.locator('#rh-compare').selectOption(error);
+      assert.equal(await page.locator('#rh-score').textContent(),error+'%');
+      assert((await page.locator('#rh-result').textContent()).includes((Number(error)-Number(baseline)).toFixed(2)+' percentage points'));
+    }
+    for (const id of ['rh-under-review','rh-methods','rh-survey','research-collaborators']) {
+      const summary=page.locator('#'+id+'>summary');
+      await summary.press('Enter');
+      assert(await summary.evaluate(s=>s.parentElement.open),id);
+      await summary.press('Enter');
+    }
+    assert.equal(await page.locator('#homeHero a.impact-chip').count(),4);
+    assert.equal(await page.locator('main h1').count(),1);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+   });
    await test('Homepage selected published works includes the AI employment article',async()=>{
     await go('','.selected-works-grid');
     const cards=page.locator('.selected-works-grid .feature-work-card');
