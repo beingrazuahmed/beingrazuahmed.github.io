@@ -91,6 +91,12 @@ async function main(){
     await go('','#rh-compare');
     await page.locator('#collection-selected-works').waitFor({state:'attached',timeout:12000});
     const hero=page.locator('#homeHero');
+    const clipped=await hero.locator('h1,.rh-roles li,.rh-actions a').evaluateAll(elements=>elements.filter(el=>{
+      const r=el.getBoundingClientRect();
+      return r.width<1||r.height<1||r.left < -1||r.right>document.documentElement.clientWidth+1||el.scrollWidth>el.clientWidth+2;
+    }).map(el=>el.textContent.trim()));
+    assert.deepEqual(clipped,[],'Home identity must be readable inside the viewport');
+    assert.match(await page.locator('.feature-work-card').first().innerText(),/Engineering Reports · 2026/);
     assert.deepEqual(await hero.locator('.rh-roles li').allTextContents(),
       ['Statistician','Data Scientist','Researcher','Peer Reviewer','Mentor']);
     for (const href of ['profile.html','cv.html','contact.html']) {

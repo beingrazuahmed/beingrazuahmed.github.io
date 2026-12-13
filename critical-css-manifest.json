@@ -19,9 +19,9 @@
     {
       "route": "index.html",
       "file": "critical-home.css",
-      "bytes": 52600,
-      "sha256": "0d9511e9564dd5c371d466866b59d50b40555019c97bba82c246fdae056c7e27",
-      "matchedRules": 437,
+      "bytes": 35640,
+      "sha256": "e2d11c1b788f3b86cfd1cad5463d2169d130f3ac5486ccca7eb15e0f8c5b2136",
+      "matchedRules": 279,
       "sourceBytes": 465071,
       "viewports": [
         "mobile",
@@ -29,10 +29,10 @@
         "tablet-landscape"
       ],
       "delivery": "inline",
-      "unminifiedBytes": 59911,
-      "whitespaceBytes": 54311,
-      "whitespaceGzipBytes": 10829,
-      "syntaxGzipBytes": 10648,
+      "unminifiedBytes": 40554,
+      "whitespaceBytes": 36886,
+      "whitespaceGzipBytes": 7471,
+      "syntaxGzipBytes": 7308,
       "prunedSelectorBranches": 0
     },
     {

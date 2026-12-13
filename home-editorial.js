@@ -72,7 +72,7 @@
       score.textContent = other.toFixed(2) + '%';
       // Both bars share a zero baseline and a fixed 20% maximum.
       bar.style.width = (other / 20 * 100) + '%';
-      result.textContent = 'Combining district forecasts reduced the error by ' + (other - district).toFixed(2) + ' percentage points.';
+      result.textContent = 'The district model’s error was ' + (other - district).toFixed(2) + ' percentage points lower.';
     };
     picker.addEventListener('change', change);
     change();
@@ -86,7 +86,7 @@
     const byName = label => records.find(r => r.label === label);
     const highlights = [
       ['Published journal articles', 'Journal articles', 'M4 3h12v17H4a2 2 0 0 1 0-4h12M2 18V5a2 2 0 0 1 2-2m2 5h6M6 11h4m10-5v15'],
-      ['Conference contributions', 'Conference Contributions', 'M3 4h18v12H3zM12 16v5m-4 0h8M7 12l3-3 3 2 4-4'],
+      ['Conference contributions', 'Conference contributions', 'M3 4h18v12H3zM12 16v5m-4 0h8M7 12l3-3 3 2 4-4'],
       ['Completed peer reviews', 'Peer reviews', 'M10 3H5v18h14V8l-5-5h-4M14 3v6h5M8 14l3 3 5-6'],
       ['Public research datasets', 'Public dataset', 'M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0m0 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0']
     ];
@@ -118,7 +118,7 @@
       'dengue-forecast': 'Forecasting dengue hospital admissions across Bangladesh'
     };
     for (const card of works) {
-      const id = card.hash.slice('#output-'.length);
+      const id = card.getAttribute('href').split('#output-')[1];
       const paper = d.outputs.find(x => x.id === id && x.bucket === 'published');
       if (!paper) continue;
       if (names[id]) card.querySelector('h3').textContent = names[id];
@@ -179,7 +179,7 @@
     view.querySelectorAll('.compass-card').forEach(card => {
       const i = d.compass.findIndex(c => c.href === card.getAttribute('href'));
       if (captions[i]) card.querySelector('p').textContent = captions[i];
-      if (card.pathname.endsWith('/conferences.html')) card.querySelector('p').textContent = 'Contributions and presentations';
+      if (card.getAttribute('href') === 'conferences.html') card.querySelector('p').textContent = 'Contributions and presentations';
       card.querySelector('.arrow').replaceChildren(node('b', '↗'));
       card.querySelector('.arrow').setAttribute('aria-hidden', 'true');
     });
@@ -206,6 +206,11 @@
       details.append(journal);
       details.hidden = false;
       if (location.hash === '#publication-intelligence' || location.hash === '#rh-indexing') reveal();
+    }
+    const annual = main.querySelector(':scope > #annual-report-shortcut');
+    if (annual) {
+      annual.querySelector('p')?.remove();
+      main.querySelector('#knowledge-studio').append(annual);
     }
     const shortcuts = [['.ci-shortcut', '#research-collaborators'], ['#ssi-shortcut', '#peer-review-50-milestone']];
     for (const [selector, destination] of shortcuts) {
@@ -237,7 +242,7 @@
     if (slots.some(([key, element]) => !element && ['works','directory','survey','network'].includes(key))) return;
     news(view);
     compare(view);
-    contextBeforeMount(view);
+    mediaLinks(view);
     for (const [key, element] of slots) {
       const slot = view.querySelector('[data-include="' + key + '"]');
       if (!element) { slot.closest('details').remove(); continue; }
@@ -263,7 +268,7 @@
     if (location.hash) reveal();
   }
 
-  function contextBeforeMount(view) {
+  function mediaLinks(view) {
     const labels = ['Scienmag', 'Bioengineer.org', 'Springer Medicine', 'Project coverage'];
     const press = main.querySelectorAll('#research-in-the-news article a');
     press.forEach((a,i) => view.querySelector('[data-media]').append(link(a.href, labels[i] || a.textContent)));
