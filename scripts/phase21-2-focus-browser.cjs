@@ -196,7 +196,23 @@ async function checkProfile(browser) {
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await p.locator('.ra-appointments summary').press('Enter');
     assert(await p.locator('[data-appointments]').isVisible());
+    const community = p.locator('#profile-engagement');
+    const affiliations = await community.evaluate(el => {
+      const records = window.MRA_V2.engagement;
+      const expected = role => records.filter(x=>x.startsWith(role+' · ')).map(x=>x.split(' · ').slice(1).join(' · '));
+      const actual = selector => [...el.querySelectorAll(selector+' li')].map(x=>x.textContent.trim());
+      return {members:JSON.stringify(actual('[data-memberships]'))===JSON.stringify(expected('Member')),partners:JSON.stringify(actual('[data-partners]'))===JSON.stringify(expected('Affiliate Partner')),fits:[...el.querySelectorAll('.ra-community-group')].every(x=>x.scrollWidth<=x.clientWidth+1),open:el.querySelector('details').open};
+    });
+    for (const [key,ok] of Object.entries(affiliations)) assert(ok, 'Community '+key+' at '+width);
+    const membershipDisclosure = community.locator('details').first();
+    await membershipDisclosure.locator('summary').press('Enter');
+    assert(!await membershipDisclosure.evaluate(el=>el.open));
+    await membershipDisclosure.locator('summary').press('Enter');
+    assert(await membershipDisclosure.evaluate(el=>el.open));
     await p.locator('#profile-engagement details').last().locator('summary').press('Enter');
+    assert(await community.locator('details').last().evaluate(el=>el.open));
+    assert.equal(await community.locator('.ra-community-archive img').count(),7);
+    assert(await community.locator('.ra-community-archive li').evaluateAll(rows=>rows.every(r=>r.scrollWidth<=r.clientWidth+1)));
     for (const thumbnail of await p.locator('.ra-archive img').all()) {
       await thumbnail.scrollIntoViewIfNeeded();
       await thumbnail.evaluate(img => img.decode());
