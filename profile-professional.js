@@ -63,7 +63,10 @@
       bar.setAttribute('aria-hidden', 'true');
       bar.className = 'ra-measure';
       bar.style.setProperty('--amount', (100 * journal.reviews / journals[0].reviews) + '%');
-      row.append(element('span', journal.journal), bar, element('strong', journal.reviews));
+      const name = element('a', journal.journal);
+      name.href = journal.evidenceHref || ('experience.html#reviewer-' + journal.id);
+      if (journal.evidenceHref) name.setAttribute('aria-label', journal.journal + ' reviewing certificate');
+      row.append(name, bar, element('strong', journal.reviews));
       rows.append(row);
     }
     figure.hidden = !journals.length;

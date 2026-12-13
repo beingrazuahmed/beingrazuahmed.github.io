@@ -43,11 +43,12 @@
   function latestActivity(){
     // Keep the source history intact: the public landing view is editorial, not a change log.
     const history=[...(D.latestUpdates||[])].sort((a,b)=>activityDateValue(b.date)-activityDateValue(a.date));
+    const serviceHighlight=history.find(item=>!item.archiveOnly && item.type==='Scholarly Service' && item.journalId);
     const publicMilestones=history.filter(item=>{
       if(item.archiveOnly)return false;
       const type=String(item.type||'').toLowerCase(),title=String(item.title||'');
       if(type==='research impact'||type.includes('manuscript')||type.includes('acceptance'))return false;
-      if(type==='scholarly service')return /milestone surpassed/i.test(title);
+      if(type==='scholarly service')return serviceHighlight ? item===serviceHighlight : /milestone surpassed/i.test(title);
       if(type==='conference'&&/ICPS 2026:/i.test(title))return false;
       return ['publication','media coverage','conference','dataset','research data & code','professional development'].includes(type);
     });
@@ -75,8 +76,9 @@
     const renderEditorialCard=(item,isFeatured=false)=>{
       const kind=activityCategory(item);
       const slug=[item.date,item.title||item.label].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-      const icpsFeature=isFeatured&&item===conferenceHighlight;
-      const title=displayTitles[item.title]||(/60-review milestone surpassed/.test(item.title||'')?'60 peer reviews completed':item.title||item.label||'Research update');
+      const icpsFeature=item===conferenceHighlight;
+      const journal=item===serviceHighlight && (D.service||[]).find(j=>j.id===item.journalId && j.evidenceAsset && j.evidenceHref && j.evidencePdf);
+      const title=journal ? reviews+' peer reviews across '+D.service.length+' journals' : displayTitles[item.title]||(/60-review milestone surpassed/.test(item.title||'')?'60 peer reviews completed':item.title||item.label||'Research update');
       const outputId=(item.href||'').match(/#output-([\w-]+)/)?.[1];
       const output=(D.outputs||[]).find(p=>p.id===outputId);
       const brief=publicationBriefs[outputId];
@@ -86,6 +88,7 @@
       if(item.title==='Nationwide dengue forecasting article published — BMC Public Health')detail='Evaluates one-week-ahead dengue hospital-admission forecasting across all 64 districts of Bangladesh.';
       if(/60-review milestone surpassed/.test(item.title||''))detail='More than 60 completed invited manuscript reviews across five international journals. The journal-wise reviewing record and certificates document this contribution.';
       if(brief&&output)detail=brief.summary;
+      if(journal)detail='I completed '+journal.reviews+' reviews for '+journal.journal+' between '+journal.since+' and December 2026. Elsevier recognised this contribution with a Certificate of Reviewing.';
       const dateValue=activityDateValue(item.date);
       const dateAttr=dateValue?` datetime="${new Date(dateValue).toISOString().slice(0,10)}"`:'';
       return `<article class="activity-entry editorial-milestone${isFeatured?' editorial-milestone-feature':''}${brief&&output?' editorial-publication':''}" id="activity-${esc(slug)}" data-activity-category="${esc(kind)}">
@@ -95,8 +98,9 @@
           ${brief?`<p class="editorial-research-topic">${esc(brief.topic)}</p>`:''}
           <h3>${esc(title)}</h3>${publicationContext?`<div class="editorial-publication-context">${esc(output.venue)} <span class="editorial-author-role">${esc(output.role||'')}</span></div>`:''}<p>${esc(detail)}</p>
           ${brief&&output?`<div class="editorial-research-evidence"><span>${esc(brief.label)}</span><p>${esc(brief.evidence)}</p><small>${esc(brief.citation)}</small></div>`:''}
-          <div class="editorial-card-actions">${item.href?`<a class="editorial-record-link" href="${esc(item.href)}">${brief?'Publication details':esc(item.linkLabel||'View related record')} <span aria-hidden="true">↗</span></a>`:''}${brief&&output?.doi?`<a class="editorial-source-link" href="${esc(output.doi)}" target="_blank" rel="noopener noreferrer">Read article <span aria-hidden="true">↗</span></a>`:''}</div>
+          <div class="editorial-card-actions">${item.href?`<a class="editorial-record-link" href="${esc(item.href)}">${brief?'Publication details':esc(item.linkLabel||'View related record')} <span aria-hidden="true">↗</span></a>`:''}${journal?`<a class="editorial-source-link" href="${esc(journal.evidencePdf)}">Certificate (PDF) <span aria-hidden="true">↗</span></a>`:''}${brief&&output?.doi?`<a class="editorial-source-link" href="${esc(output.doi)}" target="_blank" rel="noopener noreferrer">Read article <span aria-hidden="true">↗</span></a>`:''}</div>
         </div>
+        ${journal&&isFeatured?`<a class="editorial-certificate" href="${esc(journal.evidenceHref)}"><img src="${esc(journal.evidenceAsset)}" alt="${esc(journal.journal)} Certificate of Reviewing for Md. Razu Ahmed" width="842" height="595" decoding="async"><span>View in gallery ↗</span></a>`:''}
         ${icpsFeature?`<div class="editorial-conference-panel"><div class="editorial-conference-logos">${[icpsRecord?.eventLogo,icpsRecord?.hostLogo].filter(Boolean).map((logo,i)=>`<img src="${esc(logo)}" alt="${i===0?'ICPS 2026':'SUST'}" width="72" height="72" decoding="async">`).join('')}</div><span class="editorial-conference-name">ICPS 2026</span><p>2nd International Conference of Physical Sciences<br>10–12 December · SUST, Sylhet</p><div class="editorial-topic-list"><a href="conferences.html#icps-2026-submission-238">Heart disease · causal feature selection <span aria-hidden="true">↗</span></a><a href="conferences.html#icps-2026-submission-454">Sentiment analysis · RNN–BiLSTM <span aria-hidden="true">↗</span></a></div></div>`:''}
       </article>`;
     };

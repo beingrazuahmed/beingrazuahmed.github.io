@@ -40,7 +40,9 @@
         title = 'Our team presented research on heart disease and sentiment analysis at ICPS 2026';
         href = 'conferences.html#conference-upcoming-icps-2026';
       } else if (item.type === 'Scholarly Service') {
-        title = title.split(' — ')[0];
+        const journal = d.service.find(j => j.id === item.journalId);
+        title = journal ? journal.reviews + ' reviews for ' + journal.journal : title.split(' — ')[0];
+        if (journal?.evidenceHref) href = journal.evidenceHref;
       } else if (href.endsWith('#output-ai-employment')) {
         title = 'New paper on perceptions of AI and employment in Bangladesh';
       }
@@ -94,7 +96,7 @@
     const impact = main.querySelector('#homeHero .hero-impact');
     impact.replaceChildren(...highlights.map(([key, label, path]) => {
       const {count, href} = byName(key);
-      const a = link(href);
+      const a = link(key === 'Completed peer reviews' ? '#peer-review-record' : href);
       a.className = 'impact-chip';
       const caption = node('span', label === 'Public dataset' && count !== '1' ? 'Public datasets' : label);
       a.append(icon(path), node('strong', count), caption);
@@ -138,34 +140,88 @@
     }
   }
 
+  function reviewing(view) {
+    const journals = [...d.service].sort((a,b) => b.reviews - a.reviews);
+    const total = journals.reduce((n, j) => n + Number(j.reviews), 0);
+    view.querySelector('#rh-review-total').textContent = total + ' peer reviews across ' + journals.length + ' journals';
+    const list = view.querySelector('#rh-journals');
+    for (const j of journals) {
+      const li = node('li');
+      const journal = link('experience.html#reviewer-' + j.id, j.journal);
+      const track = node('span');
+      track.className = 'rh-count-line';
+      track.setAttribute('aria-hidden', 'true');
+      track.style.setProperty('--share', 100 * j.reviews / journals[0].reviews + '%');
+      li.append(journal, track, node('strong', j.reviews));
+      list.append(li);
+    }
+
+    // Every preview, caption and link comes from one journal record. Only
+    // journals with both a certificate and its gallery record are selectable.
+    const certificates = journals.filter(j => j.evidenceAsset && j.evidencePdf &&
+      d.gallery.some(g => g.verified && g.href === j.evidencePdf && g.asset === j.evidenceAsset &&
+        j.evidenceHref === 'gallery.html#' + g.id));
+    const figure = view.querySelector('#review-certificates');
+    if (!certificates.length) return;
+    const picker = figure.querySelector('select'), preview = figure.querySelector('img');
+    const gallery = figure.querySelector('#rh-proof-gallery'), pdf = figure.querySelector('#rh-proof-pdf');
+    const latest = (d.latestUpdates || []).find(e => e.journalId && certificates.some(c => c.id === e.journalId));
+    for (const j of certificates) {
+      const option = node('option', j.label + ' · ' + j.reviews + (j.reviews === 1 ? ' review' : ' reviews'));
+      option.value = j.id;
+      picker.append(option);
+    }
+    if (latest) picker.value = latest.journalId;
+    const display = () => {
+      const j = certificates.find(c => c.id === picker.value);
+      preview.parentElement.href = gallery.href = j.evidenceHref;
+      pdf.href = j.evidencePdf;
+      preview.alt = j.journal + ' Certificate of Reviewing for Md. Razu Ahmed';
+      preview.src = j.evidenceAsset;
+      figure.querySelector('#rh-proof-credit').textContent = j.journal + ' · ' + j.publisher;
+      gallery.setAttribute('aria-label', 'View in gallery, ' + j.journal);
+      pdf.setAttribute('aria-label', 'Open PDF, ' + j.journal + ' reviewing certificate');
+    };
+    picker.addEventListener('change', display);
+    display();
+    figure.hidden = false;
+  }
+
   function context(view) {
+    reviewing(view);
+    const practice = [
+      'I keep future observations out of model training and use bootstrap samples to measure uncertainty.',
+      'I use SHAP to examine how individual variables influence predictions and Grad-CAM++ to locate influential regions in medical images.',
+      'In dengue forecasting, I ask how much warning a hospital would have before admissions rise and how large the forecast error could be.'
+    ];
+    for (const [index, item] of d.research.principles.entries()) {
+      const block = node('div');
+      block.append(node('h3', item.title), node('p', practice[index] || item.detail));
+      view.querySelector('.rh-principles').append(block);
+    }
     for (const [heading, list] of [['Methods', d.research.methods], ['Applications', d.research.applications]]) {
       const col = node('div');
       col.append(node('h3', heading), node('p', list.join(' · ')));
       view.querySelector('.rh-method-list').append(col);
     }
     for (const item of d.research.evolution || []) {
-      const li = node('li');
-      li.append(node('strong', item.year), node('p', item.detail));
+      const li = node('li'), copy = node('div');
+      copy.append(node('h3',item.title), node('p', item.detail));
+      li.append(node('strong', item.year), copy);
       view.querySelector('#rh-trajectory ol').append(li);
     }
-    const total = d.service.reduce((n, j) => n + Number(j.reviews), 0);
-    view.querySelector('#rh-review-total').textContent = total + ' invited reviews across ' + d.service.length + ' journals';
-    for (const j of d.service) {
+    const roles = {
+      socionova: 'I led Team SocioNova and co-developed BazarBondhu AI, a grocery budgeting prototype, with Muhammad Ziaul Haque.',
+      'ai-navigator-ambassador': 'I represented the Department of Statistics and Data Science, PUST, in the AI Navigator programme.',
+      stat4change: 'I led Stat4Change in the Hult Prize OnCampus competition at PUST.',
+      ruac: 'I represented PUST at the International Agri-Art Festival and received a Certificate of Excellence.'
+    };
+    for (const item of d.leadership) {
       const li = node('li');
-      const journal = j.evidenceHref ? link(j.evidenceHref, j.journal) : node('span', j.journal);
-      if (j.evidenceHref) journal.setAttribute('aria-label', j.journal + ' reviewing certificate');
-      li.append(journal, node('strong', j.reviews));
-      view.querySelector('#rh-journals').append(li);
-    }
-    for (const item of d.leadership.slice(0, 2)) {
-      const p = node('p');
-      if (item.id === 'socionova') {
-        p.append('I led Team SocioNova and co-developed ', link(item.href, 'BazarBondhu AI'), ', a grocery budgeting prototype, with Muhammad Ziaul Haque.');
-      } else if (item.id === 'ai-navigator-ambassador') {
-        p.append('I represented my department as ', link(item.href, 'Course Ambassador'), ' for the ', link(item.secondaryHref, '2026 AI Navigator programme'), '.');
-      } else p.append(link(item.href, item.role), ' · ' + item.organization);
-      view.querySelector('#rh-roles').append(p);
+      li.append(node('small', item.period), link(item.href, item.role + ' · ' + item.organization),
+        node('p', roles[item.id] || item.description));
+      if (item.secondaryHref) li.append(link(item.secondaryHref, 'Programme certificate'));
+      view.querySelector('#rh-roles').append(li);
     }
     const m = d.peerReviewMilestone;
     if (m) {

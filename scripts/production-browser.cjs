@@ -155,7 +155,43 @@ async function main(){
    await test('Optimized homepage image delivery',async()=>{await go('','#homeHero');const img=page.locator('img.hero-portrait');assert.match(await img.getAttribute('src'),/razu-portrait-640\.webp$/);await img.evaluate(i=>i.decode());assert(await img.evaluate(i=>i.naturalWidth>0));const manifest=JSON.parse(fs.readFileSync(path.join(root,'assets/optimized/manifest.json'),'utf8'));assert.equal(manifest.length,2);for(const r of manifest){assert(r.optimizedBytes<r.originalBytes);assert.equal(fs.statSync(path.join(root,r.derivative)).size,r.optimizedBytes);assert.equal(fs.statSync(path.join(root,r.original)).size,r.originalBytes);}const fig=page.locator('.field-survey-workflow img');await fig.waitFor({state:'attached'});assert.equal(await fig.count(),1);assert.match(await fig.getAttribute('src'),/ai-employment-workflow-1000\.webp/);assert.equal(await fig.evaluate(i=>getComputedStyle(i).backgroundColor),'rgb(255, 255, 255)');assert.match(await fig.getAttribute('loading'),/lazy/);assert.match(await fig.locator('..').getAttribute('href'),/ai-job-market-field-survey-workflow\.png/);});
    await test('Collaboration default, filter and reset',async()=>{await go('network.html','#ci-profile-directory');const expectedProfiles=await page.evaluate(()=>window.MRA_V2.people.filter(p=>p.id!=='rezwan-babu'&&String(p.name||'').trim().toLowerCase()!=='rezwan babu').length);assert(expectedProfiles>0);assert.equal(await page.locator('.network-person-card').count(),expectedProfiles);assert.equal(await page.locator('.ci-disclosure').getAttribute('open'),null);assert(await page.locator('#ci-profile-directory').evaluate(el=>!!(el.compareDocumentPosition(document.getElementById('collaboration-intelligence'))&Node.DOCUMENT_POSITION_FOLLOWING)));await page.locator('.ci-disclosure > summary').click();await page.locator('#ciDetail h3').waitFor({state:'visible'});assert.match(await page.locator('#ciDetail').innerText(),/Shamim Reza/);await page.locator('#ciCategory').selectOption('published');await page.locator('.ci-secondary:has(#ciMatrix) > summary').click();assert.match(await page.locator('#ciMatrix').innerText(),/AI & employment/);await page.locator('#ciReset').click();assert.match(await page.locator('#ciDetail').innerText(),/Shamim Reza/);});
    await test('Direct collaborator selection',async()=>{await go('network.html?person=md-feroz-ali','#ciDetail');await page.locator('#ciDetail h3').waitFor({state:'visible'});assert.match(await page.locator('#ciDetail').innerText(),/Feroz Ali/);});
-   await test('Publisher filter and CSV download',async()=>{await go('experience.html','#ssiPublisher');await page.locator('#ssiPublisher').selectOption('Elsevier');assert.match(await page.locator('#ssiCount').innerText(),/38 completed reviews/);const [download]=await Promise.all([page.waitForEvent('download',{predicate:d=>d.suggestedFilename()==='razu-peer-review-journal-summary.csv',timeout:12000}),page.locator('#ssiExport').click()]);assert.equal(await download.failure(),null);});
+   await test('Peer review counts, journal certificates and current evidence',async()=>{
+    await go('','#rh-certificate');
+    const picker=page.locator('#rh-certificate');
+    const journals=await page.evaluate(()=>window.MRA_V2.service.map(j=>[j.id,j.reviews,j.evidencePdf,j.evidenceAsset,j.evidenceHref]));
+    const total=journals.reduce((n,j)=>n+j[1],0);
+    assert.equal(total,64);
+    assert.equal(journals.find(j=>j[0]==='eaai')[1],10);
+    assert.equal(await page.locator('#rh-review-total').textContent(),'64 peer reviews across 5 journals');
+    assert.equal(await page.locator('#homeHero a[href="#peer-review-record"] strong').textContent(),'64');
+    assert.equal(await page.locator('#rh-roles li').count(),4);
+    assert.equal(await page.locator('.rh-principles h3').count(),3);
+    assert.equal(await picker.inputValue(),'eaai');
+    assert.equal(await picker.locator('option').count(),4);
+    await picker.scrollIntoViewIfNeeded();
+    for(const [id,,pdf,asset,gallery] of journals.filter(j=>j[2])){
+      await picker.selectOption(id);
+      assert.equal(await page.locator('#rh-proof-pdf').getAttribute('href'),pdf);
+      assert.equal(await page.locator('#rh-proof-gallery').getAttribute('href'),gallery);
+      const img=page.locator('#rh-proof-image img');
+      assert.equal(await img.getAttribute('src'),asset);
+      await img.evaluate(i=>i.decode());
+      assert(await img.evaluate(i=>i.naturalWidth>0));
+    }
+    await picker.selectOption('eaai');
+    await page.locator('#peer-review-record').screenshot({path:path.join(output,screen.name+'-service.png')});
+    await go('profile.html','.ra-reviews a[href="gallery.html#eaai-reviewing-certificate-2026"]');
+    assert.equal(await page.locator('[data-count="reviews"]').textContent(),'64');
+    await go('latest-activity.html','#activityTimeline .editorial-certificate');
+    assert.match(await page.locator('#activityTimeline .editorial-milestone-feature').innerText(),/64 peer reviews/);
+    await go('experience.html','#reviewer-eaai');
+    assert.match(await page.locator('#reviewer-eaai').innerText(),/10 completed reviews/);
+    await go('gallery.html','#eaai-reviewing-certificate-2026');
+    const credential=page.locator('#eaai-reviewing-certificate-2026');
+    assert.match(await credential.innerText(),/ten completed manuscript reviews/);
+    assert(await credential.locator('a[href*="eaai-reviewing-certificate-2026.pdf"]').count());
+   });
+   await test('Publisher filter and CSV download',async()=>{await go('experience.html','#ssiPublisher');await page.locator('#ssiPublisher').selectOption('Elsevier');assert.match(await page.locator('#ssiCount').innerText(),/39 completed reviews/);const [download]=await Promise.all([page.waitForEvent('download',{predicate:d=>d.suggestedFilename()==='razu-peer-review-journal-summary.csv',timeout:12000}),page.locator('#ssiExport').click()]);assert.equal(await download.failure(),null);});
    await test('Annual report filter and download manifest',async()=>{await go('dashboard-live.html','#arFilter');await page.locator('#arFilter').selectOption('2');assert.equal(await page.locator('[data-ar-group]:visible').count(),1);await page.locator('#arFiles a').first().waitFor({timeout:12000});assert.equal(await page.locator('#arFiles a').count(),3);});
    await test('Official Scilit artwork decodes on publication and contact links',async()=>{
     const official='/assets/academic/logos/contact/scilit-official-icon.ico';
@@ -416,7 +452,7 @@ async function main(){
    });
    await test('Global search',async()=>{await go('search.html','#q');await page.locator('#q').fill('AI Navigator');assert.match(await page.locator('#results').innerText(),/AI Navigator/);await page.locator('#q').fill('zzzz-no-such-research-record');assert.match(await page.locator('#results').innerText(),/No matching public record/);});
    await test('Search shortcuts open Ask Razu responses',async()=>{verifiedAskLinksByViewport.set(screen.name,await verifySearchAskLinks(page,base));});
-   await test('Ask Razu retrieval',async()=>{await go('ask-razu.html','#askInput');await page.locator('#askInput').fill('How many peer reviews?');await page.locator('#askForm').evaluate(f=>f.requestSubmit());assert.match(await page.locator('#askAnswer').innerText(),/63 completed invited reviews/);});
+   await test('Ask Razu retrieval',async()=>{await go('ask-razu.html','#askInput');await page.locator('#askInput').fill('How many peer reviews?');await page.locator('#askForm').evaluate(f=>f.requestSubmit());assert.match(await page.locator('#askAnswer').innerText(),/64 completed invited reviews/);});
    await test('BazarBondhu sidebar containment',async()=>{
     await go('bazarbondhu-ai/','#income');
     const side=page.locator('.sidebar'),foot=side.locator('.side-foot');

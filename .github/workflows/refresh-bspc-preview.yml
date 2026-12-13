@@ -48,12 +48,17 @@ jobs:
           import re
           from PIL import Image
 
+          import json, subprocess
+          read_service = "global.window={}; require('./data.js'); console.log(JSON.stringify(window.PORTFOLIO_DATA.service))"
+          records = json.loads(subprocess.check_output(['node', '-e', read_service], text=True))
+          counts = {entry['id']: entry['reviews'] for entry in records}
           expected = [
-              ('bspc', 22, 'Biomedical Signal Processing and Control'),
-              ('eaai', 9, 'Engineering Applications of Artificial Intelligence'),
-              ('array', 6, 'Array')
+              ('bspc', counts['bspc'], 'Biomedical Signal Processing and Control'),
+              ('eaai', counts['eaai'], 'Engineering Applications of Artificial Intelligence'),
+              ('array', counts['array'], 'Array')
           ]
           for journal, count, title in expected:
+              assert isinstance(count, int) and count > 0, f'{journal}: invalid review count'
               txt = Path(f'/tmp/{journal}-certificate.txt').read_text(encoding='utf-8')
               assert re.search(r'Razu\s+Ahmed', txt, re.I), f'{journal}: recipient not found'
               assert re.search(r'\s+'.join(map(re.escape, title.split())), txt, re.I), f'{journal}: journal name not found'
@@ -83,17 +88,18 @@ jobs:
           vm.runInNewContext(fs.readFileSync('data.js', 'utf8'), ctx);
           const data = ctx.window.PORTFOLIO_DATA;
           const counts = Object.fromEntries(data.service.map(x => [x.id, x.reviews]));
-          assert.equal(counts.bspc, 22);
-          assert.equal(counts.eaai, 9);
-          assert.equal(counts.array, 6);
-          assert.equal(data.service.reduce((n, x) => n + x.reviews, 0), 63);
-          assert.equal(data.metrics.find(x => x.label === 'Completed Peer Reviews').value, 63);
+          const total = data.service.reduce((n, x) => n + x.reviews, 0);
+          assert.equal(data.metrics.find(x => x.label === 'Completed Peer Reviews').value, total);
+          assert.equal(Object.keys(counts).length, data.service.length);
           for (const id of ['bspc','eaai','array']) {
             const review = data.service.find(x => x.id === id);
             const gallery = data.gallery.find(x => x.id === id + '-reviewing-certificate-2026');
             assert(gallery && review && review.evidencePdf && gallery.href && gallery.asset);
+            assert.equal(gallery.href,review.evidencePdf);
+            assert.equal(gallery.asset,review.evidenceAsset);
+            assert.equal(review.evidenceHref,'gallery.html#'+gallery.id);
           }
-          console.log('Review records and certificate links validated: 63 total.');
+          console.log('Review records and certificate links validated', counts, total);
           JS
           if node scripts/portfolio.mjs check; then
             echo 'Full portfolio check passed.'
@@ -105,7 +111,7 @@ jobs:
           git add assets/gallery/bspc-reviewing-certificate-2026.webp assets/gallery/eaai-reviewing-certificate-2026.webp assets/gallery/array-reviewing-certificate-2026.webp
           if ! git diff --cached --quiet; then
             git diff --cached --check
-            git commit -m 'Refresh verified BSPC 22, EAAI 9 and Array 6 certificate previews'
+            git commit -m 'Refresh verified peer review certificate previews'
             git pull --rebase origin main
             git push origin HEAD:main
           else
