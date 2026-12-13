@@ -188,7 +188,9 @@ async function main(){
     await go('index.html','#homeHero');
     const chip=page.locator('#homeHero .impact-chip').filter({hasText:'Conference Contributions'});
     assert.equal(await chip.locator('strong').innerText(),'10');
-    await page.getByText('Personal conference presentations',{exact:true}).waitFor({state:'visible'});
+    const eventCard=page.locator('.identity-metric-card').filter({has:page.getByText('Conference events',{exact:true})});
+    await eventCard.waitFor({state:'visible'});
+    assert.equal(await eventCard.locator('strong').innerText(),'4');
     assert.equal(await page.getByText('Conference contributions (incl. accepted abstracts)',{exact:true}).count(),0);
     await go('academic.html','#academic-conferences');
     const stats=await page.locator('.academic-conference-metrics>div strong').allTextContents();
@@ -197,13 +199,13 @@ async function main(){
     await go('dashboard-live.html','#page-content');
     const dashboard=page.locator('article.card').filter({has:page.getByRole('heading',{name:'Conference record',exact:true})});
     await dashboard.waitFor();
-    assert.match(await dashboard.innerText(),/10 contributions \(8 prior \+ 2 completed co-authored oral contributions\) · 3 presentations/);
+    assert.match(await dashboard.innerText(),/4 conference events · 10 conference contributions/);
     await go('cv.html','#cvResearchRecord');
-    assert.match(await page.locator('#cvResearchRecord').innerText(),/10 conference contributions \(8 prior \+ 2 completed co-authored oral contributions\)/);
+    assert.match(await page.locator('#cvResearchRecord').innerText(),/4 conference events · 10 conference contributions/);
     await go('ask-razu.html','#askInput');
     await page.locator('#askInput').fill('How many conference contributions?');
     await page.locator('#askForm').evaluate(f=>f.requestSubmit());
-    assert.match(await page.locator('#askAnswer').innerText(),/10 conference contributions/);
+    assert.match(await page.locator('#askAnswer').innerText(),/4 conference events · 10 conference contributions/);
    });
    await test('Unified conference record order with ICPS first',async()=>{
     await go('conferences.html','#conference-upcoming-icps-2026');
@@ -232,15 +234,15 @@ async function main(){
       assert.doesNotMatch(await record.innerText(),/delivery not verified|not yet presented/);
     }
     assert.equal(await page.locator('#conference-overview .conference-group-card').count(),4);
-    const stats=await page.locator('.conference-profile-stats article').evaluateAll(cards=>cards.map(c=>({label:c.querySelector('span').textContent.trim(),value:c.querySelector('strong').textContent.trim(),detail:c.querySelector('small').textContent.trim()})));
+    const stats=await page.locator('.conference-profile-stats article').evaluateAll(cards=>cards.map(c=>({label:c.querySelector('span').textContent.trim(),value:c.querySelector('strong').textContent.trim(),detail:c.querySelector('small')?.textContent.trim()??''})));
     assert.deepEqual(stats.map(({label,value})=>({label,value})),[
       {label:'Conference events',value:'4'},
-      {label:'Contributions',value:'10'},
+      {label:'Conference contributions',value:'10'},
       {label:'Presented works',value:'3'},
       {label:'Conference award',value:'1'}
     ]);
     assert.equal(stats[0].detail,'Documented conference participation');
-    assert.equal(stats[1].detail,'8 prior · 2 completed co-authored oral contributions');
+    assert.equal(stats[1].detail,'','No redundant breakdown in the headline contribution metric');
     assert.match(stats[2].detail,/Completed/);
     const overlap=await page.locator('#conference-upcoming-icps-2026').evaluate(card=>{
       const n=card.querySelector(':scope>.conference-record-number').getBoundingClientRect();
