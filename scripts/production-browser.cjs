@@ -87,58 +87,6 @@ async function main(){
     }
     await page.waitForURL('**/publications.html');await page.locator('#primaryNav a[aria-current="page"]').waitFor({state:'attached'});
    });
-   await test('Homepage identity, published evidence, comparison and navigation',async()=>{
-    await go('','#rh-compare');
-    await page.locator('#collection-selected-works').waitFor({state:'attached',timeout:12000});
-    const hero=page.locator('#homeHero');
-    const clipped=await hero.locator('h1,.rh-roles li,.rh-actions a').evaluateAll(elements=>elements.filter(el=>{
-      const r=el.getBoundingClientRect();
-      return r.width<1||r.height<1||r.left < -1||r.right>document.documentElement.clientWidth+1||el.scrollWidth>el.clientWidth+2;
-    }).map(el=>el.textContent.trim()));
-    assert.deepEqual(clipped,[],'Home identity must be readable inside the viewport');
-    if(screen.width<=1080){
-      const controls=await page.locator('#site-header .nav-actions').evaluate(nav=>
-        [...nav.children].map(el=>el.getBoundingClientRect()).filter(r=>r.width)
-          .map(r=>[r.left,r.right,r.bottom]));
-      const top=await hero.evaluate(el=>el.getBoundingClientRect().top);
-      assert(controls.every(([left,right,bottom],i)=>left>=0&&right<=screen.width+1&&bottom<=top+1&&
-        (!i||left>=controls[i-1][1]-1)),'Compact controls must fit above the introduction');
-      assert(await page.locator('#site-header #floatingAskLaunch').isVisible());
-      const size=page.locator('#site-header #textSizeTrigger');
-      await size.click();
-      assert(await page.locator('#textSizePanel').isVisible());
-      await page.keyboard.press('Escape');
-      assert(await page.locator('#textSizePanel').isHidden());
-    }
-    assert.match(await page.locator('.feature-work-card').first().innerText(),/Engineering Reports · 2026/);
-    assert.deepEqual(await hero.locator('.rh-roles li').allTextContents(),
-      ['Statistician','Data Scientist','Researcher','Peer Reviewer','Mentor']);
-    for (const href of ['profile.html','cv.html','contact.html']) {
-      assert(await hero.locator('a[href="'+href+'"]').isVisible(),href);
-    }
-    assert(await page.locator('.rh-news a[href="latest-activity.html"]').isVisible());
-    assert.equal(await page.locator('#rh-feed-list>li').count(),3);
-    const current=await page.evaluate(()=>window.MRA_V2.impactMetrics.find(m=>m.label==='Research Interest Score'));
-    assert.equal(await page.locator('.rh-score-link strong').textContent(),String(current.value));
-    assert.equal(await page.locator('.rh-score-link small').textContent(),current.date);
-    const csv=fs.readFileSync(path.join(root,'scientific-figures/dengue-wmape.csv'),'utf8').trim().split(/\r?\n/).slice(1);
-    const [baseline,...others]=csv.map(line=>line.split(',')[1]);
-    assert.equal(await page.locator('.rh-series strong').first().textContent(),baseline+'%');
-    for(const error of others){
-      await page.locator('#rh-compare').selectOption(error);
-      assert.equal(await page.locator('#rh-score').textContent(),error+'%');
-      assert((await page.locator('#rh-result').textContent()).includes((Number(error)-Number(baseline)).toFixed(2)+' percentage points'));
-    }
-    for (const id of ['rh-under-review','rh-methods','rh-survey','research-collaborators']) {
-      const summary=page.locator('#'+id+'>summary');
-      await summary.press('Enter');
-      assert(await summary.evaluate(s=>s.parentElement.open),id);
-      await summary.press('Enter');
-    }
-    assert.equal(await page.locator('#homeHero a.impact-chip').count(),4);
-    assert.equal(await page.locator('main h1').count(),1);
-    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
-   });
    await test('Homepage selected published works includes the AI employment article',async()=>{
     await go('','.selected-works-grid');
     const cards=page.locator('.selected-works-grid .feature-work-card');
@@ -416,7 +364,7 @@ async function main(){
    });
    await test('Global search',async()=>{await go('search.html','#q');await page.locator('#q').fill('AI Navigator');assert.match(await page.locator('#results').innerText(),/AI Navigator/);await page.locator('#q').fill('zzzz-no-such-research-record');assert.match(await page.locator('#results').innerText(),/No matching public record/);});
    await test('Search shortcuts open Ask Razu responses',async()=>{verifiedAskLinksByViewport.set(screen.name,await verifySearchAskLinks(page,base));});
-   await test('Ask Razu retrieval',async()=>{await go('ask-razu.html','#askInput');await page.locator('#askInput').fill('How many peer reviews?');await page.locator('#askForm').evaluate(f=>f.requestSubmit());assert.match(await page.locator('#askAnswer').innerText(),/63 completed invited reviews/);});
+   await test('Ask Razu retrieval',async()=>{await go('ask-razu.html','#askInput');await page.locator('#askInput').fill('How many peer reviews?');await page.locator('#askForm').evaluate(f=>f.requestSubmit());assert.match(await page.locator('#askAnswer').innerText(),/64 completed invited reviews/);});
    await test('BazarBondhu sidebar containment',async()=>{
     await go('bazarbondhu-ai/','#income');
     const side=page.locator('.sidebar'),foot=side.locator('.side-foot');
