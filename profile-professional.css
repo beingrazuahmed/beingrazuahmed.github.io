@@ -957,3 +957,58 @@ body[data-page="profile"]:has(.ra-gallery[open]) { overflow: hidden; }
 @media print {
   .ra-service-ledger li,.ra-mentorship-path li { break-inside: avoid; }
 }
+
+/* Academic credentials and communication: quiet editorial records, with
+   documented exam-year wording and no invented proficiency scores. */
+.ra-profile #profile-communication { container-type: inline-size; }
+.ra-education-part + .ra-education-part { margin-top: 1.9rem; padding-top: 1.7rem; border-top: 1px solid var(--rule); }
+.ra-profile .ra-education-part > p { color: var(--copy); font-size: .99rem; line-height: 1.7; }
+.ra-education-ledger { margin-top: 1.3rem; border-block: 1px solid var(--rule); }
+.ra-education-institution { display: flex; align-items: center; gap: .8rem; padding-block: .9rem; }
+.ra-education-institution svg { display: block; width: 1.9rem; height: 1.9rem; flex: none; color: var(--blue); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ra-education-institution div { display: grid; min-width: 0; gap: .12rem; }
+.ra-education-institution strong { color: var(--ink); font-size: .94rem; font-weight: 640; line-height: 1.4; }
+.ra-education-institution span { color: var(--quiet); font-size: .82rem; line-height: 1.45; }
+.ra-degree-list li { display: grid; grid-template-columns: 3.2rem minmax(0,1fr) auto; align-items: center; gap: .8rem; padding-block: .95rem; border-top: 1px solid var(--rule); }
+.ra-degree-monogram { display: grid; place-items: center; width: 3.2rem; min-height: 3.2rem; border-radius: .65rem; color: var(--blue); border: 1px solid color-mix(in srgb,var(--blue) 26%,var(--rule)); background: color-mix(in srgb,var(--blue) 5%,var(--paper)); font-family: var(--display); font-size: .9rem; font-weight: 700; }
+.ra-degree-copy { display: grid; min-width: 0; gap: .18rem; }
+.ra-degree-stage { color: var(--quiet); font-size: .68rem; line-height: 1.35; font-weight: 650; text-transform: uppercase; letter-spacing: .07em; }
+.ra-degree-title { color: var(--ink); font-size: .96rem; line-height: 1.45; font-weight: 640; }
+.ra-degree-date { color: var(--quiet); font-size: .8rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.ra-degree-moi { display: flex; align-items: center; gap: .35rem; color: var(--blue); font-size: .76rem; line-height: 1.4; font-weight: 620; }
+.ra-degree-moi svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ra-profile .ra-language-ledger { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0; margin: 1.05rem 0; padding-block: .85rem; border-block: 1px solid var(--rule); }
+.ra-language-ledger > div { display: grid; grid-template-columns: 2.9rem minmax(0,1fr); gap: .12rem .72rem; align-items: center; min-width: 0; }
+.ra-language-ledger > div + div { border-left: 1px solid var(--rule); padding-inline-start: 1rem; }
+.ra-language-symbol { display: grid; place-items: center; grid-row: span 2; width: 2.9rem; height: 2.9rem; border: 1px solid color-mix(in srgb,var(--blue) 26%,var(--rule)); border-radius: .65rem; background: color-mix(in srgb,var(--blue) 5%,var(--paper)); color: var(--blue); font-size: 1.2rem; line-height: 1; font-weight: 650; }
+.ra-language-ledger dt { font-size: .99rem; line-height: 1.45; }
+.ra-language-ledger dd { font-size: .84rem; line-height: 1.45; }
+.ra-moi-summary { display: flex; align-items: center; gap: .65rem; min-width: 0; }
+.ra-moi-summary svg,.ra-moi-documents svg { display: block; width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; color: var(--blue); }
+.ra-profile .ra-moi-path { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem; margin-top: .95rem; }
+.ra-moi-path li { display: grid; gap: .12rem; padding-left: .8rem; border-left: 2px solid var(--rule); }
+.ra-moi-path li span,.ra-moi-path li small { color: var(--quiet); font-size: .79rem; line-height: 1.4; }
+.ra-moi-path li strong { color: var(--ink); font-size: .94rem; line-height: 1.4; }
+.ra-profile .ra-moi-documents { margin-top: .95rem; }
+.ra-moi-documents li { border-top: 1px solid var(--rule); }
+.ra-moi-documents li:last-child { border-bottom: 1px solid var(--rule); }
+.ra-profile .ra-moi-documents a { display: flex; align-items: center; gap: .68rem; min-height: 3.1rem; padding-block: .7rem; font-size: .88rem; text-decoration: none; }
+.ra-moi-documents a > span:nth-child(2) { flex: 1; min-width: 0; }
+.ra-moi-documents a strong,.ra-moi-documents a small { display: block; line-height: 1.45; }
+.ra-moi-documents a small { color: var(--quiet); font-size: .77rem; font-weight: 500; }
+.ra-moi-documents a:hover strong { text-decoration: underline; }
+.ra-moi-arrow { flex: none; color: var(--blue); }
+@container (max-width: 34rem) {
+  .ra-degree-list li { grid-template-columns: 2.8rem minmax(0,1fr); gap: .38rem .75rem; }
+  .ra-degree-monogram { width: 2.8rem; min-height: 2.8rem; grid-row: 1 / span 2; align-self: start; }
+  .ra-degree-moi { grid-column: 2; }
+  .ra-profile .ra-language-ledger { grid-template-columns: minmax(0,1fr); gap: .75rem; }
+  .ra-language-ledger > div + div { border-left: 0; border-top: 1px solid var(--rule); padding: .75rem 0 0; }
+}
+@media (forced-colors: active) {
+  .ra-degree-monogram,.ra-language-symbol { border-color: CanvasText; color: CanvasText; }
+  .ra-education-institution svg,.ra-moi-summary svg,.ra-moi-documents svg { color: CanvasText; }
+}
+@media print {
+  .ra-degree-list li,.ra-language-ledger > div,.ra-moi-documents li { break-inside: avoid; }
+}

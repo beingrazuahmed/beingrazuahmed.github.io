@@ -167,6 +167,25 @@ async function checkProfile(browser) {
     }
     assert.equal(await practice.locator('.ra-resources a').count(),8);
     assert.equal(await practice.locator('.ra-strengths dt').count(),6);
+    const education = p.locator('#profile-communication');
+    const academic = await education.evaluate(el => {
+      const data = window.MRA_V2;
+      const degrees = [...el.querySelectorAll('.ra-degree-list li')];
+      const languages = [...el.querySelectorAll('.ra-language-ledger > div')];
+      return {
+        degrees: degrees.length===2 && degrees.every((r,i)=>r.querySelector('.ra-degree-title').textContent===data.education[i].degree&&r.querySelector('.ra-degree-date').textContent===data.education[i].year),
+        language: languages.length===data.languages.length&&languages.every(r=>data.languages.some(l=>l.id===r.dataset.language&&r.querySelector('dd').textContent===l.level)),
+        documents: data.languageProfile.moi.documents.every(d=>[...el.querySelectorAll('.ra-moi-documents a')].some(a=>a.getAttribute('href')===d.href)),
+        fits: [...degrees,...languages].every(r=>r.scrollWidth<=r.clientWidth+1)
+      };
+    });
+    for (const [key,ok] of Object.entries(academic)) assert(ok,'Education and languages '+key+' at '+width);
+    const moi=education.locator('.ra-education-evidence');
+    await moi.locator('summary').press('Enter');
+    assert(await moi.evaluate(el=>el.open));
+    assert.equal(await moi.locator('.ra-moi-documents a:visible').count(),2);
+    await moi.locator('summary').press('Enter');
+    assert(!await moi.evaluate(el=>el.open));
     if ([320, 768, 1440].includes(width)) await checkPhotos(p);
     await p.locator('a[data-research-focus-entry]').press('Enter');
     await p.waitForURL(root + 'profile.html#profile-research-specializations');
