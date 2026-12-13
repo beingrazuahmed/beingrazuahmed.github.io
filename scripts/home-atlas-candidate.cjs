@@ -40,7 +40,11 @@ try{
  assert.equal(await p.locator('.atlas-network-index span').count(),5);
  const img=p.locator('.atlas-dataset img');await img.evaluate(async n=>{n.loading='eager';await n.decode()});assert.equal(await img.evaluate(n=>n.naturalWidth),1599);
  await p.locator('#atlas-visitor').selectOption('Journal editors');assert.equal(await p.locator('.atlas-compass-preferred').count(),3);await p.locator('#atlas-visitor').selectOption('All destinations');
- await p.locator('.atlas-disclosure summary').press('Enter');assert(await p.locator('.atlas-disclosure').evaluate(n=>n.open));await p.locator('.atlas-disclosure summary').press('Enter');
+ const disclosure=p.locator('#home-field-survey-evidence');
+ assert.equal(await disclosure.count(),1,'One outer field-survey evidence disclosure');
+ const summary=disclosure.locator(':scope > summary');
+ assert.equal(await summary.count(),1);
+ await summary.press('Enter');assert(await disclosure.evaluate(n=>n.open));await summary.press('Enter');assert(!(await disclosure.evaluate(n=>n.open)));
  for(const theme of themes)for(const mode of ['light','dark']){
  await p.evaluate(({theme,mode})=>{localStorage.setItem('mra-theme',theme);localStorage.setItem('mra-mode',mode)},{theme,mode});await p.reload();await ready(p,true);
  assert.equal(await p.locator('html').getAttribute('data-theme'),theme);assert.equal(await p.locator('html').getAttribute('data-mode'),mode);
