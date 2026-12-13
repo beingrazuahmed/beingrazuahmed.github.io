@@ -16,13 +16,13 @@
     "docs/phase17-11-ask-source-policy.json": "b5bbb859d8fef6b05d8feaf33ab48853c3f0a6193ce16505b27744dbd1ffe92e",
     "documents/data-hub-v1.json": "a26730ece8e77bc248356a7e012ff861532c237e88cae4b32fc33724a9b1642d",
     "extra-data.js": "bdd6bd400e21d520b656d5fbfdc7018bf12721ba44e6b29f42b202c7b394025f",
-    "publications.html": "bd956adb708ef9cf0cd601ce97a87cc49535f76d80be681552dbc75236d0e37b",
+    "publications.html": "7ba46e979e5434c003468376bc099c844e6aa813a8e939470e099ec76f0d09ff",
     "quality-artifacts/phase18-29-scientific-computing.json": "e5305a2aafaed7e55169023120d0f582dcb1a65fd1bc94b2fb81fc786a8329d4",
     "scripts/data-hub-v1.cjs": "3533958c5bc1521a858cf94e3cf536a5e53ab812f9e507208558b285c1e5ed23",
     "scripts/phase18-29-scientific-computing.py": "afd0ff4f45b7c736f63b5b04d29b7c6ecc284911bc0ead6c56783d2eace17028",
     "scripts/phase19-4-citation-exports.cjs": "4f4d8a6c172927f48954cfb2c8bac2ce12e92069a42ca6af37ae5d0d370b6dd8",
     "scripts/phase19-5-reproducibility.cjs": "2d6ca805e42631b6b19e9b7c2d6571ddef37e78befe2c9ef0128bf43c1276635",
-    "v2-data.js": "d1057d71e0f2e278a13c014dcc0dc75e0613d734be6c0cb586dfcf771b19d0af"
+    "v2-data.js": "c6ff046ff65e0cca2ea1e00316b765020699d9898c830bf0265b482cabd5ca56"
   },
   "files": [
     {
