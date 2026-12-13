@@ -255,7 +255,7 @@ async function main(){
   const preview='assets/gallery/data-in-brief-reviewing-certificate-2026.webp';
   for(const [file,minSize] of [[original,10000],[cover,1000],[preview,10000],
     ['assets/recognition/eaai-reviewing-certificate-2026.pdf',10000],
-    ['assets/gallery/eaai-reviewing-certificate-2026-document.svg',500],
+    ['assets/gallery/eaai-reviewing-certificate-2026.webp',10000],
     ['assets/recognition/array-reviewing-certificate-2026.pdf',10000],
     ['assets/gallery/array-reviewing-certificate-2026.webp',10000],
     ['assets/recognition/bspc-reviewing-certificate-2026.pdf',10000],
