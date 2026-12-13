@@ -1,7 +1,7 @@
 window.PORTFOLIO_DATA = {
   profile: {
     name: "Md. Razu Ahmed",
-    roles: ["Statistician", "Data Scientist", "Researcher", "Peer Reviewer"],
+    roles: ["Statistician", "Data Scientist", "Researcher", "Peer Reviewer", "Mentor"],
     focus: "Machine Learning · Explainable AI · Public Health & Biomedical Data Science",
     intro: "I am Md. Razu Ahmed, a statistician, data scientist, researcher, and peer reviewer working at the intersection of statistical learning, artificial intelligence, public health, and biomedical data science. I develop rigorous, reproducible, and interpretable analytical workflows that connect statistical methodology with machine learning and deep learning to address real-world problems in health, medical imaging, infectious-disease forecasting, natural language processing, and intelligent food systems.",
     principle: "My research emphasizes methodological rigor, leakage-aware validation, explainability, reproducibility, and evidence that can support meaningful real-world decisions.",
@@ -15,7 +15,7 @@ window.PORTFOLIO_DATA = {
   metrics: [
     { label: "Published / Online", value: 5, note: "Peer-reviewed journal articles" },
     { label: "Accepted / Forthcoming", value: 0, note: "Peer-reviewed journal articles" },
-    { label: "Conference Contributions", value: 8, note: "3 presentations delivered" },
+    { label: "Conference Contributions", value: 10, note: "3 personal presentations; includes completed team contributions" },
     { label: "Public Dataset", value: 1, note: "Mendeley Data" },
     { label: "Completed Peer Reviews", value: 64, note: "Across 5 journals" }
   ],

@@ -787,7 +787,7 @@
     const status=x.outputKind==='dataset'||x.type==='Dataset'?'dataset':x.bucket==='accepted'?'accepted':x.bucket==='under-review'?'under-review':'published';
     return `<a class="compact-output-card" href="publications.html?status=${esc(status)}#output-${esc(id)}">
       <div class="compact-output-top"><span class="compact-output-status">${esc(x.status||x.bucket||'Research')}</span><span class="compact-output-arrow" aria-hidden="true">↗</span></div>
-      <h4>${esc(x.title||'Untitled research output')}</h4>
+      <h3>${esc(x.title||'Untitled research output')}</h3>
       <p>${esc(x.journal||x.venue||'')}${x.bucket==='under-review'&&x.publisher?` <span class="compact-output-publisher">· ${esc(x.publisher)}</span>`:''}</p>
     </a>`;
   }
@@ -842,12 +842,12 @@
       const name=esc(p.name||'Research collaborator');
       const institutionName=esc(institution(p.affiliation));
       const profession=esc(role(p));
-      if(isFeatured)return '<a class="academic-network-feature-card" href="'+href+'" aria-label="View network profile of '+name+'">'+
+      if(isFeatured)return '<a class="academic-network-feature-card" href="'+href+'">'+
         '<div class="academic-network-feature-top"><span class="academic-network-eyebrow">'+group+'</span><span class="academic-network-number" aria-hidden="true">'+String(index+1).padStart(2,'0')+'</span></div>'+
         '<div class="academic-network-feature-person">'+portrait(p)+'<div class="academic-network-feature-identity"><h4>'+name+'</h4><p>'+profession+'</p></div></div>'+
         '<div class="academic-network-feature-foot"><span title="'+esc(p.affiliation||institutionName)+'">'+institutionName+'</span><span class="academic-network-arrow" aria-hidden="true">↗</span></div>'+
         '</a>';
-      return '<a class="academic-network-compact-card" href="'+href+'" aria-label="View network profile of '+name+'">'+
+      return '<a class="academic-network-compact-card" href="'+href+'">'+
         portrait(p)+'<span class="academic-network-compact-copy"><span class="academic-network-compact-group">'+group+'</span><strong>'+name+'</strong>'+
         '<span class="academic-network-compact-role">'+profession+'</span>'+
         '<span class="academic-network-compact-institution" title="'+esc(p.affiliation||institutionName)+'">'+institutionName+'</span></span>'+
@@ -997,7 +997,8 @@
     const publishedDataset=outputs.find(x=>x.outputKind==='dataset'||x.type==='Dataset');
     const acceptedOutputs=outputs.filter(x=>x.bucket==='accepted');
     const reviewPriority=['dr','dengue-forecast','hcv','beyond-burden'];
-    const reviewOutputs=reviewPriority.map(id=>outputs.find(x=>x.id===id&&x.bucket==='under-review')).filter(Boolean);
+    const reviewOutputs=outputs.filter(x=>x.bucket==='under-review').sort((a,b)=>{const rank=x=>reviewPriority.includes(x.id)?reviewPriority.indexOf(x.id):reviewPriority.length;return rank(a)-rank(b);});
+    const ris=(D.impactMetrics||[]).find(x=>x.label==='Research Interest Score'&&x.source==='ResearchGate');
     return `<section class="hero hero-home" id="homeHero">
       <div class="container hero-container">
         <div class="hero-shell">
@@ -1010,15 +1011,16 @@
                 <span class="hero-name-primary">Md. Razu</span>
                 <span class="hero-name-accent">Ahmed</span>
               </h1>
-              <div class="hero-subline hero-role-line">Statistician <span>·</span> Data Scientist <span>·</span> Researcher <span>·</span> Peer Reviewer</div>
+              <div class="hero-subline hero-role-line">${(p.roles||[]).map(esc).join(' <span>·</span> ')}</div>
               <p class="hero-intro">I am a statistician, data scientist, and interdisciplinary data researcher working across statistical learning, artificial intelligence, public health, and biomedical data science. My work develops rigorous, reproducible, and interpretable analytical workflows that combine statistical methodology with machine learning to address real-world research questions.</p>
+              <p class="atlas-affiliation">Deep Statistical Learning and Research (DSLR) Lab · Department of Statistics and Data Science, PUST</p>
               <div class="hero-status-line"><span class="live-dot"></span><strong>Portfolio online</strong><span class="clock" data-clock>Dhaka · UTC+06:00</span></div>
               <div class="hero-opportunity"><span class="hero-collab-dot"></span><strong>Open to PhD opportunities</strong><span>Research collaborations · academic partnerships</span></div>
               <div class="cta-row hero-actions"><a class="btn primary hero-primary" href="research.html">Explore Research <span aria-hidden="true">↗</span></a><a class="btn" href="cv.html">View CV</a><a class="btn hero-collab" href="contact.html">Collaborate</a></div>
               <div class="hero-secondary-links"><a href="ask-razu.html">Ask Razu AI</a><span>·</span><a href="dashboard-live.html?v=20260923-dashboardlive56">Research Dashboard</a><span>·</span><a href="experience.html#dslr-lab-research-assistant">DSLR Lab</a><span>·</span><a href="experience.html#ircb-research-assistant">Research Experience</a></div>
               <div class="hero-impact" aria-label="Research profile highlights">
                 <div class="impact-chip"><strong>${outputs.filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length}</strong><span>Published / Online</span></div>
-                <div class="impact-chip"><strong>${acceptedOutputs.length}</strong><span>Accepted / Forthcoming</span></div>
+                ${ris?`<div class="impact-chip" title="ResearchGate · recorded ${esc(ris.date)}"><strong>${esc(ris.value)}</strong><span><a href="research-impact-trends.html#research-interest">Research Interest Score</a></span></div>`:`<div class="impact-chip"><strong>${acceptedOutputs.length}</strong><span>Accepted / Forthcoming</span></div>`}
                 <div class="impact-chip"><strong>${(D.service||[]).reduce((sum,item)=>sum+Number(item.reviews||0),0)}</strong><span>Peer Reviews</span></div>
                 <div class="impact-chip"><strong>${totalConferenceContributions()}</strong><span>Conference Contributions</span></div>
               </div>
@@ -1155,7 +1157,7 @@
 
     <section class="section alt"><div class="container">
       ${sectionHead('Latest activity','Academic highlights','Selected publications, research achievements and scholarly contributions.')}
-      <div class="milestone-grid milestone-home-grid">${activityFeed().slice(0,3).map(item=>activityCard(item)).join('')}</div><div class="section-action"><a class="section-text-link" href="latest-activity.html">View all ${activityFeed().length} activities →</a></div>
+      <div class="milestone-grid milestone-home-grid">${activityFeed().slice(0,4).map(item=>activityCard(item)).join('')}</div><div class="section-action"><a class="section-text-link" href="latest-activity.html">View all ${activityFeed().length} activities →</a></div>
     </div></section>
 
     <section class="section"><div class="container">

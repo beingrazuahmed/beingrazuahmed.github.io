@@ -2,7 +2,6 @@
 body[data-page=home] .atlas-section .section-head{border-top:1px solid var(--line);padding-top:1.2rem}
 body[data-page=home] .atlas-section .section-head h2{letter-spacing:-.035em;text-wrap:balance}
 body[data-page=home] .atlas-icon{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--accent-2)}
-body[data-page=home] .atlas-affiliation{font-size:.84rem;line-height:1.5;color:var(--muted);margin:.45rem 0}
 body[data-page=home] .atlas-metric-note{font-size:.76rem;line-height:1.5;color:var(--muted)}
 body[data-page=home] .atlas-current-line{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:baseline;border-top:1px solid var(--line);padding-top:.8rem;margin-top:1rem;font-size:.82rem;color:var(--muted)}
 body[data-page=home] .atlas-current-line strong{font-size:1.25rem;color:var(--text);font-variant-numeric:tabular-nums}
@@ -73,12 +72,13 @@ body[data-page=home] .atlas-ready .atlas-plate svg{max-height:4.4rem}
 body[data-page=home] .atlas-ready .atlas-pub-meta{margin-top:.5rem}
 body[data-page=home] .atlas-ready .home-status-output-grid .compact-output-card{padding:1rem}
 body[data-page=home] .atlas-ready .identity-metrics-grid .identity-metric-card{min-height:0}
-body[data-page=home] .atlas-ready .hero-impact a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 body[data-page=home] .atlas-ready .atlas-facts div{display:flex;flex-direction:column-reverse}
 @media(max-width:760px){
- body[data-page=home] #homeHero .hero-intro{font-size:.96rem;line-height:1.62}
  body[data-page=home] #page-content.atlas-ready > .atlas-section{padding-block:2rem}
  body[data-page=home] .atlas-ready .section-head{margin-bottom:1rem}
  body[data-page=home] .atlas-ready .atlas-plate{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
  body[data-page=home] .atlas-ready .atlas-plate small{font-size:.73rem}
 }
+
+/* Match the original compact card typography with corrected heading semantics. */
+body[data-page=home] .compact-output-card h3{margin:16px 0 8px;color:var(--text);font-size:12.8px;line-height:1.42;letter-spacing:-.015em}

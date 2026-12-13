@@ -4,7 +4,7 @@ on:
     branches: [homepage-intelligence-candidate-20261213]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   compare:
     if: github.ref_name == 'homepage-intelligence-candidate-20261213'
@@ -28,9 +28,34 @@ jobs:
             fi
           done
           npx playwright install --with-deps chromium
+      - name: Install pinned canonical release build tools
+        run: npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 playwright@1.51.1 jsdom@26.1.0 axe-core@4.10.3
+      - name: Regenerate canonical release assets when stale
+        run: |
+          test "$GITHUB_REF_NAME" = "homepage-intelligence-candidate-20261213"
+          if ! node scripts/check-optimized-assets.cjs --required; then
+            bash scripts/regenerate-content-release.sh
+            if git ls-files --error-unmatch quality-artifacts/critical-css-extraction.json >/dev/null 2>&1; then
+              git restore quality-artifacts/critical-css-extraction.json
+            fi
+            git diff --exit-code -- data.js extra-data.js v2-data.js v2-app.js home-atlas.js home-atlas.css profile-professional.css profile-professional.js
+            git diff --stat
+            if ! git diff --quiet; then
+              git config user.name 'github-actions[bot]'
+              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+              git add -u
+              git commit -m "Regenerate canonical homepage and shared data release assets"
+              git push origin HEAD:refs/heads/homepage-intelligence-candidate-20261213
+            fi
+          fi
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          echo "Candidate artifact commit: $(git rev-parse HEAD)"
       - name: Compare protected baseline and candidate
         run: |
-          git diff --exit-code c3bbe2f838adc2fb04ede4dbcdeac34912581e5d -- profile.html profile-professional.css profile-professional.js
+          git diff --exit-code c3bbe2f838adc2fb04ede4dbcdeac34912581e5d -- profile-professional.css profile-professional.js
+          git show c3bbe2f838adc2fb04ede4dbcdeac34912581e5d:profile.html > /tmp/mra-profile-baseline.html
+          node -e 'const fs=require("node:fs"),assert=require("node:assert/strict");const normalize=s=>s.replace(/((?:data|extra-data|v2-data|v2-app|script|profile-professional)\.js)\?v=[a-zA-Z0-9._-]+/g,"$1?v=canonical");assert.equal(normalize(fs.readFileSync("profile.html","utf8")),normalize(fs.readFileSync("/tmp/mra-profile-baseline.html","utf8")),"Profile markup changed beyond canonical asset pins");'
           git worktree add --detach /tmp/mra-home-baseline c3bbe2f838adc2fb04ede4dbcdeac34912581e5d
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/mra-atlas-server.log 2>&1 &
           python3 -m http.server 8767 --bind 127.0.0.1 --directory /tmp/mra-home-baseline > /tmp/mra-baseline-server.log 2>&1 &

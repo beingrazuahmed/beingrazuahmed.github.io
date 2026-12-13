@@ -108,16 +108,20 @@ async function main(){
  manifest.routeStyles=routeStyles;
  console.log(JSON.stringify({routeStyles},null,2));
 
- const chips=[[outputs.filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length,'Published / Online'],[outputs.filter(x=>x.bucket==='accepted').length,'Accepted / Forthcoming'],[(D.service||[]).reduce((sum,item)=>sum+Number(item.reviews||0),0),'Peer Reviews'],[(D.conferences||[]).reduce((sum,event)=>sum+(event.papers||event.items||[]).length,0)+(D.upcomingConferenceSubmissions||[]).filter(p=>/^accepted for oral presentation$/i.test(String(p.decisionStatus||p.status||'').trim())).length,'Conference Contributions']];
- const homeMarkup=read('index.html');
- // Match the complete existing metric container, including any previously generated chips.
+ // Derive the first-painted hero's records, identity and affiliation from the same renderer.
+ let homeMarkup=read('index.html');
  const impactStart=homeMarkup.indexOf('<div class="hero-impact" '),impactEnd=homeMarkup.indexOf('</div>\n<div class="portrait-stage',impactStart);
  assert(impactStart>=0&&impactEnd>impactStart,'Static homepage metric anchor missing');
- const region=homeMarkup.slice(impactStart,impactEnd);
- const closing=region.lastIndexOf('</div>');
- assert(closing>=0,'Metric container missing closing tag');
- const metricHtml='<div class="hero-impact" aria-label="Research profile highlights">'+chips.map(([n,label])=>'<div class="impact-chip"><strong>'+n+'</strong><span>'+label+'</span></div>').join('')+'</div>\n';
- write('index.html',homeMarkup.slice(0,impactStart)+metricHtml+homeMarkup.slice(impactEnd));
+ const canonicalImpact=renderedRoutes.home.match(/<div class="hero-impact" [\s\S]*?(?=\s*<\/div>\s*<div class="portrait-stage)/)?.[0];
+ assert(canonicalImpact&&canonicalImpact.includes('Conference Contributions'),'Canonical hero metrics missing');
+ const metricHtml=canonicalImpact.trim().replace(/>\s+</g,'><')+'\n';
+ homeMarkup=homeMarkup.slice(0,impactStart)+metricHtml+homeMarkup.slice(impactEnd);
+ for(const pattern of [/<div class="hero-subline hero-role-line">[\s\S]*?<\/div>/,/<p class="atlas-affiliation">[\s\S]*?<\/p>/]){
+  const canonical=renderedRoutes.home.match(pattern)?.[0];
+  assert(canonical&&pattern.test(homeMarkup),'Static hero identity anchor missing');
+  homeMarkup=homeMarkup.replace(pattern,()=>canonical);
+ }
+ write('index.html',homeMarkup);
  // Generate the actual first-painted header from the canonical renderer, not a duplicate design.
  const navStart=source.indexOf('  const nav = ['),headerEnd=source.indexOf('  function header(){',navStart);
  assert(navStart>=0&&headerEnd>navStart,'Canonical navigation template missing');

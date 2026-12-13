@@ -37,6 +37,9 @@ try{
  const risChip=p.locator('.hero-impact .impact-chip').filter({hasText:'Research Interest Score'});
  assert.equal(await risChip.locator('strong').textContent(),String(ris.value));
  assert.equal(await p.locator('.identity-metric-card').filter({hasText:'Accepted / forthcoming'}).count(),1);
+ assert.equal(await p.locator('.atlas-affiliation').count(),1);
+ assert.equal(await p.locator('.home-under-review-work .compact-output-card h4').count(),0,'No skipped pipeline heading levels');
+ assert.equal(await p.locator('.academic-network-feature-card[aria-label],.academic-network-compact-card[aria-label]').count(),0,'Use visible network link text as accessible name');
  assert.equal(await p.locator('.atlas-plate').count(),5);
  assert.equal(await p.locator('.home-under-review-work .compact-output-card').count(),await p.evaluate(()=>window.MRA_V2.outputs.filter(x=>x.bucket==='under-review').length));
  assert.equal(await p.locator('.portfolio-compass-v3 .compass-card').count(),12);
@@ -67,6 +70,6 @@ try{
  assert.deepEqual(errors,[]);await c.close();
  console.log('Preserved original links, images and sections at '+width+'px; all 8 theme/mode combinations passed.');
  }
- const nojs=await b.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});const p=await nojs.newPage();await p.goto(candidate);assert(await p.locator('#homeHero h1').isVisible());assert(await p.locator('#homeHero .hero-role-line').innerText().then(x=>x.includes('Mentor')));await nojs.close();
+ const nojs=await b.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});const p=await nojs.newPage();await p.goto(candidate);assert(await p.locator('#homeHero h1').isVisible());assert(await p.locator('#homeHero .hero-role-line').innerText().then(x=>x.includes('Mentor')));assert.equal(await p.locator('.hero-impact .impact-chip').filter({hasText:'Research Interest Score'}).count(),1);assert.equal(await p.locator('.atlas-affiliation').count(),1);await nojs.close();
  console.log(JSON.stringify({runs,baselineContentPreserved:true,errors:0}));
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
