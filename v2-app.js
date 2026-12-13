@@ -787,7 +787,7 @@
     const status=x.outputKind==='dataset'||x.type==='Dataset'?'dataset':x.bucket==='accepted'?'accepted':x.bucket==='under-review'?'under-review':'published';
     return `<a class="compact-output-card" href="publications.html?status=${esc(status)}#output-${esc(id)}">
       <div class="compact-output-top"><span class="compact-output-status">${esc(x.status||x.bucket||'Research')}</span><span class="compact-output-arrow" aria-hidden="true">↗</span></div>
-      <h4>${esc(x.title||'Untitled research output')}</h4>
+      <h3>${esc(x.title||'Untitled research output')}</h3>
       <p>${esc(x.journal||x.venue||'')}${x.bucket==='under-review'&&x.publisher?` <span class="compact-output-publisher">· ${esc(x.publisher)}</span>`:''}</p>
     </a>`;
   }
@@ -842,12 +842,12 @@
       const name=esc(p.name||'Research collaborator');
       const institutionName=esc(institution(p.affiliation));
       const profession=esc(role(p));
-      if(isFeatured)return '<a class="academic-network-feature-card" href="'+href+'" aria-label="View network profile of '+name+'">'+
+      if(isFeatured)return '<a class="academic-network-feature-card" href="'+href+'">'+
         '<div class="academic-network-feature-top"><span class="academic-network-eyebrow">'+group+'</span><span class="academic-network-number" aria-hidden="true">'+String(index+1).padStart(2,'0')+'</span></div>'+
         '<div class="academic-network-feature-person">'+portrait(p)+'<div class="academic-network-feature-identity"><h4>'+name+'</h4><p>'+profession+'</p></div></div>'+
         '<div class="academic-network-feature-foot"><span title="'+esc(p.affiliation||institutionName)+'">'+institutionName+'</span><span class="academic-network-arrow" aria-hidden="true">↗</span></div>'+
         '</a>';
-      return '<a class="academic-network-compact-card" href="'+href+'" aria-label="View network profile of '+name+'">'+
+      return '<a class="academic-network-compact-card" href="'+href+'">'+
         portrait(p)+'<span class="academic-network-compact-copy"><span class="academic-network-compact-group">'+group+'</span><strong>'+name+'</strong>'+
         '<span class="academic-network-compact-role">'+profession+'</span>'+
         '<span class="academic-network-compact-institution" title="'+esc(p.affiliation||institutionName)+'">'+institutionName+'</span></span>'+
@@ -947,12 +947,12 @@
     const categories=[['All Activities',updates.length],...kinds.map(name=>[name,updates.filter(x=>activityCategory(x)===name).length]).filter(x=>x[1]>0)];
     const published=(D.outputs||[]).filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length;
     const reviews=(D.service||[]).reduce((n,x)=>n+Number(x.reviews||0),0);
-    const conferenceCount=(D.upcomingConferenceSubmissions||[]).filter(p=>p.presentationStatus==='Oral Presentation Completed').length;
+    const conferenceCount=totalConferenceContributions();
     const featured=updates.find(x=>activityCategory(x)==='Publications');
     const cards=featured?[featured,...updates.filter(x=>x!==featured)]:updates;
     return `${pageHero('Latest Activity','Selected research achievements, scholarly contributions and academic milestones.')}
     <section class="section milestone-showcase"><div class="container">
-      <div class="milestone-intro"><div><span class="section-kicker">Research in progress and impact</span><h2>Academic highlights</h2><p>Publications, scientific dissemination and contributions to the research community.</p></div><div class="milestone-impact"><a href="publications.html?status=published"><strong>${published}</strong><span>Journal articles</span></a><a href="experience.html#editorial-peer-review"><strong>${reviews}</strong><span>Peer reviews</span></a><a href="conferences.html#conference-upcoming-icps-2026"><strong>${conferenceCount}</strong><span>Completed ICPS oral contributions</span></a></div></div>
+      <div class="milestone-intro"><div><span class="section-kicker">Research in progress and impact</span><h2>Academic highlights</h2><p>Publications, scientific dissemination and contributions to the research community.</p></div><div class="milestone-impact"><a href="publications.html?status=published"><strong>${published}</strong><span>Journal articles</span></a><a href="experience.html#editorial-peer-review"><strong>${reviews}</strong><span>Peer reviews</span></a><a href="conferences.html"><strong>${conferenceCount}</strong><span>Conference contributions</span></a></div></div>
       <div class="milestone-toolbar"><div class="activity-filter-list" role="group" aria-label="Filter milestones by category">${categories.map(([name,count])=>`<button type="button" class="activity-filter${name==='All Activities'?' is-active':''}" data-activity-filter="${esc(name)}" aria-pressed="${name==='All Activities'?'true':'false'}">${esc(name==='All Activities'?'All milestones':name)}</button>`).join('')}</div><div class="milestone-search"><label class="activity-search-label" for="activitySearch">Search milestones</label><input type="search" class="search-input" id="activitySearch" placeholder="Search milestones…" autocomplete="off"></div></div>
       <div class="activity-results-row milestone-results"><p id="activityCount" aria-live="polite">Showing ${updates.length} milestones</p><button type="button" class="activity-clear" id="activityReset">Clear filters</button></div>
       <div class="activity-timeline milestone-grid" id="activityTimeline">${cards.map(item=>activityCard(item,item===featured)).join('')}</div>
@@ -964,6 +964,7 @@
   const acceptedConferenceAbstracts=()=> (D.upcomingConferenceSubmissions||[]).filter(p=>/^accepted for oral presentation$/i.test(String(p.decisionStatus||p.status||'').trim()));
   const priorConferencePapers=()=> (D.conferences||[]).flatMap(g=>g.papers||g.items||[]);
   const totalConferenceContributions=()=>priorConferencePapers().length+acceptedConferenceAbstracts().length;
+  const totalConferenceEvents=()=> (D.conferences||[]).length+new Set(acceptedConferenceAbstracts().map(p=>String(p.event||p.full||p.id||'').trim().toLowerCase())).size;
   function academicIdentityCards(){
     const papers=(D.conferences||[]).flatMap(event=>event.papers||[]);
     const outputs=D.outputs||[];
@@ -973,7 +974,7 @@
       {label:'Documented certificates',value:(D.gallery||[]).filter(g=>g.verified&&g.evidenceType==='Certificate').length,href:'recognition.html#recognition-credentials',mark:'03'},
       {label:'Public research datasets',value:(D.datasets||[]).length,href:'publications.html?status=dataset',mark:'04'},
       {label:'Conference contributions',value:totalConferenceContributions(),href:'conferences.html',mark:'05'},
-      {label:'Personal conference presentations',value:papers.filter(p=>p.presentedBy==='Md. Razu Ahmed').length,href:'conferences.html',mark:'06'},
+      {label:'Conference events',value:totalConferenceEvents(),href:'conferences.html',mark:'06'},
       {label:'Accepted / forthcoming',value:outputs.filter(x=>x.bucket==='accepted').length,href:'publications.html?status=accepted',mark:'07'},
       {label:'JSR research award',value:(D.gallery||[]).filter(g=>g.verified&&g.id==='icasds-2025-jsr-award-certificate').length,href:'gallery.html#icasds-2025-jsr-award-certificate',mark:'08'}
     ];
@@ -997,7 +998,8 @@
     const publishedDataset=outputs.find(x=>x.outputKind==='dataset'||x.type==='Dataset');
     const acceptedOutputs=outputs.filter(x=>x.bucket==='accepted');
     const reviewPriority=['dr','dengue-forecast','hcv','beyond-burden'];
-    const reviewOutputs=reviewPriority.map(id=>outputs.find(x=>x.id===id&&x.bucket==='under-review')).filter(Boolean);
+    const reviewOutputs=outputs.filter(x=>x.bucket==='under-review').sort((a,b)=>{const rank=x=>reviewPriority.includes(x.id)?reviewPriority.indexOf(x.id):reviewPriority.length;return rank(a)-rank(b);});
+    const ris=(D.impactMetrics||[]).find(x=>x.label==='Research Interest Score'&&x.source==='ResearchGate');
     return `<section class="hero hero-home" id="homeHero">
       <div class="container hero-container">
         <div class="hero-shell">
@@ -1010,15 +1012,16 @@
                 <span class="hero-name-primary">Md. Razu</span>
                 <span class="hero-name-accent">Ahmed</span>
               </h1>
-              <div class="hero-subline hero-role-line">Statistician <span>·</span> Data Scientist <span>·</span> Researcher <span>·</span> Peer Reviewer</div>
+              <div class="hero-subline hero-role-line">${(p.roles||[]).map(esc).join(' <span>·</span> ')}</div>
               <p class="hero-intro">I am a statistician, data scientist, and interdisciplinary data researcher working across statistical learning, artificial intelligence, public health, and biomedical data science. My work develops rigorous, reproducible, and interpretable analytical workflows that combine statistical methodology with machine learning to address real-world research questions.</p>
+              <p class="atlas-affiliation">Deep Statistical Learning and Research (DSLR) Lab · Department of Statistics and Data Science, PUST</p>
               <div class="hero-status-line"><span class="live-dot"></span><strong>Portfolio online</strong><span class="clock" data-clock>Dhaka · UTC+06:00</span></div>
               <div class="hero-opportunity"><span class="hero-collab-dot"></span><strong>Open to PhD opportunities</strong><span>Research collaborations · academic partnerships</span></div>
               <div class="cta-row hero-actions"><a class="btn primary hero-primary" href="research.html">Explore Research <span aria-hidden="true">↗</span></a><a class="btn" href="cv.html">View CV</a><a class="btn hero-collab" href="contact.html">Collaborate</a></div>
               <div class="hero-secondary-links"><a href="ask-razu.html">Ask Razu AI</a><span>·</span><a href="dashboard-live.html?v=20260923-dashboardlive56">Research Dashboard</a><span>·</span><a href="experience.html#dslr-lab-research-assistant">DSLR Lab</a><span>·</span><a href="experience.html#ircb-research-assistant">Research Experience</a></div>
               <div class="hero-impact" aria-label="Research profile highlights">
                 <div class="impact-chip"><strong>${outputs.filter(x=>x.bucket==='published'&&x.outputKind!=='dataset'&&x.type!=='Dataset').length}</strong><span>Published / Online</span></div>
-                <div class="impact-chip"><strong>${acceptedOutputs.length}</strong><span>Accepted / Forthcoming</span></div>
+                ${ris?`<div class="impact-chip" title="ResearchGate · recorded ${esc(ris.date)}"><strong>${esc(ris.value)}</strong><span><a href="research-impact-trends.html#research-interest">Research Interest Score</a></span></div>`:`<div class="impact-chip"><strong>${acceptedOutputs.length}</strong><span>Accepted / Forthcoming</span></div>`}
                 <div class="impact-chip"><strong>${(D.service||[]).reduce((sum,item)=>sum+Number(item.reviews||0),0)}</strong><span>Peer Reviews</span></div>
                 <div class="impact-chip"><strong>${totalConferenceContributions()}</strong><span>Conference Contributions</span></div>
               </div>
@@ -1155,7 +1158,7 @@
 
     <section class="section alt"><div class="container">
       ${sectionHead('Latest activity','Academic highlights','Selected publications, research achievements and scholarly contributions.')}
-      <div class="milestone-grid milestone-home-grid">${activityFeed().slice(0,3).map(item=>activityCard(item)).join('')}</div><div class="section-action"><a class="section-text-link" href="latest-activity.html">View all ${activityFeed().length} activities →</a></div>
+      <div class="milestone-grid milestone-home-grid">${activityFeed().slice(0,4).map(item=>activityCard(item)).join('')}</div><div class="section-action"><a class="section-text-link" href="latest-activity.html">View all ${activityFeed().length} activities →</a></div>
     </div></section>
 
     <section class="section"><div class="container">
@@ -2323,7 +2326,7 @@
         ${sectionHead('Conference portfolio','Research dissemination & scholarly communication','Conference activity is organized by event, authorship role and source evidence so each contribution remains easy to verify and explore.')}
         <div class="conference-profile-stats" aria-label="Conference portfolio summary">
           <article><strong>${conferenceEventCount}</strong><span>Conference events</span><small>Documented conference participation</small></article>
-          <article><strong>${conferenceContributionCount}</strong><span>Contributions</span><small>${conferencePapers.length} prior · ${acceptedUpcoming.filter(p=>p.presentationStatus==='Oral Presentation Completed').length} completed co-authored oral contributions</small></article>
+          <article><strong>${conferenceContributionCount}</strong><span>Conference contributions</span></article>
           <article><strong>${presentedWorks.length}</strong><span>Presented works</span><small>Completed · presenting author</small></article>
           <article><strong>${conferenceAwards}</strong><span>Conference award</span><small>JSR poster recognition</small></article>
         </div>
@@ -3110,7 +3113,7 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
           ${publicationBrandLink({label:'Mendeley Data',url:'https://data.mendeley.com/datasets/fn6yhzjz83/2'})}
           ${publicationBrandLink({label:'PlumX Metrics',url:'https://plu.mx/plum/a/?doi=10.17632/fn6yhzjz83&theme=plum-bigben-theme'})}
           <a class="dashboard-plumx-detail" href="${esc('https://plu.mx/plum/a/?doi=10.17632/fn6yhzjz83&theme=plum-bigben-theme')}" target="_blank" rel="noopener noreferrer" aria-label="Explore the PUST Cafeteria dataset on PlumX Metrics">View PlumX impact record <span aria-hidden="true">↗</span></a>
-        </div></aside></div></section><section class="section alt"><div class="container">${sectionHead('Portfolio analytics','Research distribution')}<div class="grid grid-3"><article class="card"><h3>Publication status</h3><p>${publishedArticles} published articles · ${publishedDatasets} published dataset · ${accepted} accepted/forthcoming · ${editorial} in the editorial process${preparing?` · ${preparing} in preparation`:''}.</p></article><article class="card"><h3>Conference record</h3><p>${totalConferenceContributions()} contributions (${priorConferencePapers().length} prior + ${acceptedConferenceAbstracts().filter(p=>p.presentationStatus==='Oral Presentation Completed').length} completed co-authored oral contributions) · ${(D.conferences||[]).flatMap(e=>e.papers||[]).filter(p=>p.presentedBy==='Md. Razu Ahmed').length} presentations · ${(D.gallery||[]).filter(g=>g.verified&&g.id==='icasds-2025-jsr-award-certificate').length} JSR Award.</p></article><article class="card"><h3>Scholarly service</h3><p>${(D.service||[]).reduce((n,x)=>n+Number(x.reviews||0),0)} completed invited reviews across ${(D.service||[]).length} journals.</p></article><article class="card"><h3>Professional development</h3><p>${(D.training||[]).length} training records · ${(D.gallery||[]).filter(g=>g.verified&&g.evidenceType==='Certificate').length} documented certificates.</p><a href="recognition.html#recognition-training">Explore training &amp; certifications →</a></article></div>${academicIdentityCards()}<div class="section-action"><a class="section-text-link" href="latest-activity.html#academic-record-timeline">Explore academic record timeline ↗</a> · <a class="section-text-link" href="publications.html#citation-export">Citation export centre ↗</a></div></div></section>`;
+        </div></aside></div></section><section class="section alt"><div class="container">${sectionHead('Portfolio analytics','Research distribution')}<div class="grid grid-3"><article class="card"><h3>Publication status</h3><p>${publishedArticles} published articles · ${publishedDatasets} published dataset · ${accepted} accepted/forthcoming · ${editorial} in the editorial process${preparing?` · ${preparing} in preparation`:''}.</p></article><article class="card"><h3>Conference record</h3><p>${totalConferenceEvents()} conference events · ${totalConferenceContributions()} conference contributions · ${(D.gallery||[]).filter(g=>g.verified&&g.id==='icasds-2025-jsr-award-certificate').length} JSR Award.</p></article><article class="card"><h3>Scholarly service</h3><p>${(D.service||[]).reduce((n,x)=>n+Number(x.reviews||0),0)} completed invited reviews across ${(D.service||[]).length} journals.</p></article><article class="card"><h3>Professional development</h3><p>${(D.training||[]).length} training records · ${(D.gallery||[]).filter(g=>g.verified&&g.evidenceType==='Certificate').length} documented certificates.</p><a href="recognition.html#recognition-training">Explore training &amp; certifications →</a></article></div>${academicIdentityCards()}<div class="section-action"><a class="section-text-link" href="latest-activity.html#academic-record-timeline">Explore academic record timeline ↗</a> · <a class="section-text-link" href="publications.html#citation-export">Citation export centre ↗</a></div></div></section>`;
   }
 
   function askRazu(){if(typeof window.MRA_ASK_APP==='function')return window.MRA_ASK_APP();return `${pageHero('Ask Razu AI','Research Intelligence for My Academic Portfolio')}<section class="section"><div class="container"><article class="card"><h3>Hi, I’m Ask Razu AI.</h3><p>I can help you explore Md. Razu Ahmed’s research, publications, datasets, methodologies, academic background, peer-review service, conference work, collaborations and current research directions. My answers are grounded in the verified information available in this portfolio.</p><div class="search-wrap"><input class="search-input" id="askInput" placeholder="Ask about research, methods, coursework, conferences or collaborators…"></div><div class="pill-row" style="margin-top:14px">${['Research','Publications','Methods','Experience','Collaborators','Metrics','Coursework','Conferences','Training'].map(x=>`<button class="filter askPrompt" data-q="${x}">${x}</button>`).join('')}</div><div id="askAnswer" class="card" style="margin-top:18px"><strong>Try:</strong> “Which studies used SHAP?”, “Show first-author papers”, “What machine-learning coursework did Razu take?”, or “Who collaborated on dengue?”</div></article></div></section>`;}

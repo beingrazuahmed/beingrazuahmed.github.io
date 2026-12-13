@@ -48,11 +48,13 @@ function audit(D,base,models){
  }
  const snap=models.snapshot;for(const [k,v] of Object.entries(counts))record('intelligence-count',snap[k]===v,k+': expected '+v+' got '+snap[k]);
  record('citation-count',models.citationCount===pub.length+datasets.length,'Published articles + datasets');
- const metric=(rows,label,value,code)=>{const matches=arr(rows).filter(x=>x.label===label);record(code,matches.length===1&&Number(matches[0].value)===value,label+': expected '+value+' got '+(matches[0]?.value??'missing'));};
- for(const [label,k] of [['Published / Online','published'],['Accepted / Forthcoming','accepted'],['Conference Contributions','contributions'],['Public Dataset','datasets'],['Completed Peer Reviews','reviews']])metric(base.metrics,label,counts[k],'base-metric');
- for(const [label,k] of [['Published / Online Articles','published'],['Accepted / Forthcoming','accepted'],['Editorial Process','editorial'],['Conference Contributions','contributions'],['Completed Peer Reviews','reviews'],['Public Dataset','datasets'],['Documented Certificates','certificates'],['Conference Presentations','presentations']])metric(D.quickProfile,label,counts[k],'quick-profile-metric');
  const completed=arr(D.upcomingConferenceSubmissions).filter(p=>p.presentationStatus==='Oral Presentation Completed');
  const acceptedICPS=arr(D.upcomingConferenceSubmissions).filter(p=>/^accepted for oral presentation$/i.test(String(p.decisionStatus||p.status||'').trim()));
+ // Public headline includes accepted oral contributions; historical and completed-only totals remain separately audited.
+ const headlineCounts={...counts,contributions:counts.contributions+acceptedICPS.length};
+ const metric=(rows,label,value,code)=>{const matches=arr(rows).filter(x=>x.label===label);record(code,matches.length===1&&Number(matches[0].value)===value,label+': expected '+value+' got '+(matches[0]?.value??'missing'));};
+ for(const [label,k] of [['Published / Online','published'],['Accepted / Forthcoming','accepted'],['Conference Contributions','contributions'],['Public Dataset','datasets'],['Completed Peer Reviews','reviews']])metric(base.metrics,label,headlineCounts[k],'base-metric');
+ for(const [label,k] of [['Published / Online Articles','published'],['Accepted / Forthcoming','accepted'],['Editorial Process','editorial'],['Conference Contributions','contributions'],['Completed Peer Reviews','reviews'],['Public Dataset','datasets'],['Documented Certificates','certificates'],['Conference Presentations','presentations']])metric(D.quickProfile,label,headlineCounts[k],'quick-profile-metric');
  record('conference-completion-count',snap.completedCoauthoredConferencePresentations===completed.length,'Recorded co-authored deliveries');
  record('conference-accepted-count',snap.acceptedConferenceAbstracts===acceptedICPS.length,'Accepted abstracts including delivered contributions');
  for(const p of completed)record('conference-completion-evidence',!!p.presentationDate&&!!p.presentationHref&&acceptedICPS.some(x=>x.id===p.id),p.id+' completion date and source');
@@ -87,6 +89,8 @@ const result=audit(D,base,models);
 if(process.argv.includes('--self-test')){
  const dup=clone(D);dup.outputs.push(clone(dup.outputs[0]));assert(audit(dup,base,models).findings.some(x=>x.code==='output-id'));
  const drift=clone(base);drift.metrics.find(x=>x.label==='Completed Peer Reviews').value+=1;assert(audit(D,drift,models).findings.some(x=>x.code==='base-metric'));
+ const conferenceDrift=clone(base);conferenceDrift.metrics.find(x=>x.label==='Conference Contributions').value-=1;assert(audit(D,conferenceDrift,models).findings.some(x=>x.code==='base-metric'&&x.detail.startsWith('Conference Contributions:')));
+ const conferenceQuickDrift=clone(D);conferenceQuickDrift.quickProfile.find(x=>x.label==='Conference Contributions').value=String(Number(conferenceQuickDrift.quickProfile.find(x=>x.label==='Conference Contributions').value)+1);assert(audit(conferenceQuickDrift,base,models).findings.some(x=>x.code==='quick-profile-metric'&&x.detail.startsWith('Conference Contributions:')));
  const invalid=clone(D);invalid.service[0].reviews=-1;assert(audit(invalid,base,models).findings.some(x=>x.code==='review-count'));
  const mismatch=clone(D);mismatch.quickProfile.find(x=>x.label==='Published / Online Articles').value='9999';assert(audit(mismatch,base,models).findings.some(x=>x.code==='quick-profile-metric'));
  const fixture=clone(D);const article=fixture.outputs.find(x=>x.id==='dib'),dataset=fixture.outputs.find(x=>x.id==='pust-cafeteria-dataset');assert(article&&dataset,'Expected existing related research objects');

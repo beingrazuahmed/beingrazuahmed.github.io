@@ -2886,12 +2886,15 @@
     { title: 'Decision Relevance', detail: 'Analyses framed around useful evidence, real-world uncertainty and responsible downstream interpretation.' }
   ];
 
+  const conferenceContributionCount=(base.conferences||[]).reduce((sum,event)=>sum+(event.papers||event.items||[]).length,0)+(base.upcomingConferenceSubmissions||[]).filter(p=>/^accepted for oral presentation$/i.test(String(p.decisionStatus||p.status||'').trim())).length;
+  const conferenceEventCount=(base.conferences||[]).length+new Set((base.upcomingConferenceSubmissions||[]).filter(p=>/^accepted for oral presentation$/i.test(String(p.decisionStatus||p.status||'').trim())).map(p=>String(p.event||p.full||p.id||'').trim().toLowerCase())).size;
+  const personalConferenceCount=(base.conferences||[]).flatMap(event=>event.papers||event.items||[]).filter(p=>p.presentedBy==='Md. Razu Ahmed').length;
   const compass = [
     { title: 'Research & Publications', href: 'publications.html', detail: 'Published, accepted and public-safe active research.' },
     { title: 'Projects & Prototypes', href: 'projects.html', detail: 'Research prototypes, analytical projects and reproducible workflows.' },
     { title: 'Academic Curriculum', href: 'academic.html', detail: '200-credit academic foundation, fieldwork, projects and coursework.' },
     { title: 'Experience & Mentorship', href: 'experience.html', detail: 'Research roles, mentorship and collaborative support.' },
-    { title: 'Conferences', href: 'conferences.html', detail: 'Eight contributions, three presentations and conference evidence.' },
+    { title: 'Conferences', href: 'conferences.html', detail: conferenceEventCount+' conference events · '+conferenceContributionCount+' conference contributions' },
     { title: 'Recognition', href: 'recognition.html', detail: 'Awards, certificates and professional development.' },
     { title: 'Research Network', href: 'network.html', detail: 'Guidance, departmental seniors, collaborators and mentees.' },
     { title: 'Dashboard', href: 'dashboard-live.html?v=20260923-dashboardlive56', detail: 'Research, impact, service and collaboration analytics.' },
@@ -2975,7 +2978,7 @@
     brand: {
       monogram: 'MRA',
       name: 'Md. Razu Ahmed',
-      headline: 'Statistician | Data Scientist | Researcher | Peer Reviewer',
+      headline: (base.profile?.roles||['Statistician','Data Scientist','Researcher','Peer Reviewer','Mentor']).join(' | '),
       subline: 'Statistics · Data Science · Artificial Intelligence · Research',
       tagline: 'Advancing Rigorous, Explainable, and Reproducible Data-Driven Research'
     },
@@ -2992,7 +2995,7 @@
       { value: String(acceptedArticles.length), label: 'Accepted / Forthcoming' },
       { value: String((base.manuscripts || []).length), label: 'Editorial Process' },
       { value: String((extra.ongoing || []).length), label: 'In Preparation' },
-      { value: String((base.conferences||[]).reduce((sum,event)=>sum+(event.papers||[]).length,0)), label: 'Conference Contributions' },
+      { value: String(conferenceContributionCount), label: 'Conference Contributions' },
       { value: String((base.service||[]).reduce((sum,item)=>sum+Number(item.reviews||0),0)), label: 'Completed Peer Reviews' },
       { value: String((base.datasets||[]).length), label: 'Public Dataset' },
       { value: String((base.gallery||[]).filter(g=>g.verified&&g.evidenceType==='Certificate').length), label: 'Documented Certificates' },
@@ -3078,7 +3081,7 @@
           "Develop end-to-end analytical workflows encompassing data preparation, feature engineering, model development, validation, interpretation, and performance evaluation.",
           "Support survey-based and observational studies through study design, sampling, questionnaire development, data management, and statistical analysis.",
           "Build reproducible research workflows in Python and Jupyter Notebook and prepare publication-quality figures, tables, supplementary materials, technical documentation, and manuscripts.",
-          "Collaborate with supervisors and research teams throughout the research lifecycle, contributing to methodological development, analysis, interpretation, manuscript revision, and submission; outputs include four published/online peer-reviewed journal articles, one accepted/forthcoming article, eight conference contributions, one publicly deposited research dataset, and multiple ongoing interdisciplinary studies.",
+          "Collaborate with supervisors and research teams throughout the research lifecycle, contributing to methodological development, analysis, interpretation, manuscript revision, and submission; outputs include five published/online peer-reviewed journal articles, ten conference contributions, one publicly deposited research dataset, and multiple ongoing interdisciplinary studies.",
           "Developed a Flask-based prototype for automated diabetic-retinopathy grading by integrating Python model inference with an HTML- and CSS-based user interface."
         ]
       },
