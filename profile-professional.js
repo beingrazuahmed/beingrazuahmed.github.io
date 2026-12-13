@@ -55,6 +55,13 @@
       node.textContent = detail[node.dataset.detail];
     }
 
+    const ris = (data.impactMetrics || []).find(m => m.label === 'Research Interest Score' && m.source === 'ResearchGate');
+    const impact = profile.querySelector('.ra-impact-note');
+    if (impact && ris && Number.isFinite(Number(ris.value)) && ris.date) {
+      impact.querySelector('[data-ris-value]').textContent = Number(ris.value).toLocaleString('en', {maximumFractionDigits: 2});
+      impact.querySelector('[data-ris-source]').textContent = 'ResearchGate · recorded ' + ris.date;
+      impact.hidden = false;
+    }
     const figure = profile.querySelector('.ra-reviews');
     const rows = figure.querySelector('ul');
     rows.replaceChildren();

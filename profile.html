@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="research-focus.css?v=830147939e53">
 <link rel="stylesheet" href="publication-intelligence.css?v=20261209-stable-mount1">
 <link rel="stylesheet" href="floating-ask.css?v=18e6f56f140a">
-<link rel="stylesheet" href="profile-professional.css?v=dbf35122a477">
+<link rel="stylesheet" href="profile-professional.css?v=d8533cd8d432">
 </head>
 <body data-page="profile"><a class="skip" href="#page-content">Skip to content</a>
 <header id="site-header"><noscript><nav class="ra-wrap ra-static-nav" aria-label="Portfolio"><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="contact.html">Contact</a></nav></noscript></header>
@@ -127,12 +127,14 @@
         <strong data-count="reviews">64</strong><span>Peer reviews</span><small data-detail="reviews">Across 5 journals</small>
       </a></li>
     </ul>
+    <div class="ra-impact-note" hidden><svg class="ra-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M7 16l5-5 4 2 5-7"/></svg><div><strong data-ris-value></strong><span>Research Interest Score</span><small data-ris-source></small></div><a href="https://www.researchgate.net/profile/Md-Razu-Ahmed-3">ResearchGate profile</a></div>
     <div class="ra-layout">
       <nav class="ra-index" aria-label="Navigate profile">
         <p>On this page</p>
         <div class="ra-nav-links">
           <a href="#profile-identity">Research profile</a>
           <a data-research-focus-entry="" aria-label="Research specializations" href="#profile-research-specializations">Research specializations</a>
+          <a href="#profile-featured-dataset">Featured dataset</a>
           <a href="#profile-selected-research">AI and employment</a>
           <a href="#profile-practice">How I work</a>
           <a href="#profile-strengths">Review &amp; mentorship</a>
@@ -146,6 +148,7 @@
       <div class="ra-sections">
         <section id="profile-identity" tabindex="-1" aria-labelledby="ra-about">
           <h2 id="ra-about">Research profile</h2>
+          <p class="ra-research-scope">My research integrates statistical learning, artificial intelligence and interdisciplinary data science to develop rigorous, interpretable and reproducible analytical workflows. My work spans biomedical data science, infectious-disease forecasting, natural language processing, computer vision and intelligent food systems, alongside the signal-processing and medical-imaging studies described below.</p>
           <div class="ra-journey">
             <div>
               <p>I joined the Deep Statistical Learning and Research (DSLR) Lab in 2023 while studying statistics at Pabna University of Science and Technology (PUST). I worked there as an undergraduate and then a graduate research assistant before starting my current role in May 2026.</p>
@@ -176,6 +179,7 @@
         </section>
         <section id="profile-research-specializations" tabindex="-1" aria-labelledby="profile-specialization-title">
           <h2 id="profile-specialization-title">Research Specializations</h2>
+          <p class="ra-research-scope">From statistical foundations to applied evidence: selected studies, their methods and the limits of their findings.</p>
           <article class="focus-area" id="interpretable-prediction">
             <svg class="ra-plot" aria-hidden="true" viewBox="0 0 56 44">
               <path d="M4 3v37h49M9 34 50 7"/>
@@ -184,6 +188,7 @@
             <div>
               <h3>Statistical learning and interpretation</h3>
               <p>We combined predictions from several models to identify chronic kidney disease. The evaluation used the UCI dataset and a separate simulation. Because preprocessing may have allowed information to pass between folds, the reported scores need independent validation.</p>
+              <figure class="ra-research-visual"><ol class="ra-method-flow" role="list"><li>Individual models</li><li>Stack predictions</li><li>Evaluate results</li></ol><figcaption>Conceptual stacking workflow; not an independent validation result.</figcaption></figure>
               <ul class="ra-citations">
                 <li data-record="ckd"><a href="publications.html#output-ckd">Chronic kidney disease prediction study</a><span><b>First author</b> · <cite>International Journal of Statistical Sciences</cite> · 2025</span></li>
               </ul>
@@ -197,6 +202,10 @@
             <div>
               <h3>Public-health forecasting</h3>
               <p>We added one-week-ahead forecasts from all 64 districts to estimate dengue admissions across Bangladesh. This approach had the lowest national error over 52 weeks in 2025, although the difference from the competing forecasts was statistically inconclusive.</p>
+              <figure class="ra-research-visual ra-forecast-comparison">
+                <dl><div><dt>District-informed LightGBM</dt><dd>12.10%</dd><meter min="0" max="20" value="12.10" aria-hidden="true"></meter></div><div><dt>Direct national LightGBM</dt><dd>18.67%</dd><meter min="0" max="20" value="18.67" aria-hidden="true"></meter></div></dl>
+                <figcaption>2025 national forecast error (wMAPE); lower is better. Two of four approaches shown. Statistical superiority was not established.</figcaption>
+              </figure>
               <ul class="ra-citations">
                 <li data-record="dengue-forecast"><a href="publications.html#output-dengue-forecast">District-informed and national forecasting study</a><span><b>Second author</b> · <cite>BMC Public Health</cite> · 2026</span></li>
               </ul>
@@ -210,11 +219,13 @@
             <div>
               <h3>Statistical methods for signals and images</h3>
               <p>In our controlled speech experiment, FastICA recovered individual voices more clearly than PCA and non-negative matrix factorisation. In a separate computer vision project, we documented 720 original photographs of meals at PUST, with bounding boxes and polygons for 16 food classes.</p>
+              <figure class="ra-research-visual"><ol class="ra-method-flow" role="list"><li>Align speech</li><li>Mix signals</li><li>Compare methods</li></ol><figcaption>Controlled audio separation experiment comparing FastICA, PCA and mono NMF.</figcaption></figure>
               <ul class="ra-citations">
                 <li data-record="fastica"><a href="publications.html#output-fastica">FastICA audio separation study</a><span><b>First author</b> · <cite>Engineering Reports</cite> · 2026</span></li>
                 <li data-record="dib"><a href="publications.html#output-dib">Cafeteria imaging data article</a><span><b>Second author</b> · <cite>Data in Brief</cite> · 2026</span></li>
                 <li data-record="pust-cafeteria-dataset"><a href="publications.html#output-pust-cafeteria-dataset">Cafeteria image dataset, version 2</a><span><b>Second contributor</b> · <cite>Mendeley Data</cite> · 2026</span></li>
               </ul>
+              <div class="ra-links"><a href="research-case-studies.html#fastica">Audio separation case study</a><a href="#profile-featured-dataset">Explore the cafeteria dataset</a></div>
             </div>
           </article>
           <div class="ra-links ra-browse">
@@ -222,6 +233,18 @@
             <a href="publications.html">Publications and data</a>
             <a href="https://orcid.org/0009-0001-8646-1881">ORCID iD</a>
           </div>
+        </section>
+        <section id="profile-featured-dataset" tabindex="-1" aria-labelledby="ra-dataset-title">
+          <p class="ra-overline">Featured research resource · Data in Brief</p>
+          <h2 id="ra-dataset-title">PUST Cafeteria Food Image Dataset</h2>
+          <p>Teaching a computer what is on the plate: our dataset gives computer-vision researchers photographs of Bangladeshi meals with labels for where each food item is and what shape it takes.</p>
+          <p class="ra-dataset-role"><strong>My contribution:</strong> methodology, data curation, validation and visualization, among the roles credited in the article.</p>
+          <figure class="ra-dataset-figure">
+            <a href="assets/academic/projects/pust-food-dataset/fig05-detection-segmentation-annotations.webp" aria-label="Open full published annotation figure"><img src="assets/academic/projects/pust-food-dataset/fig05-detection-segmentation-annotations.webp" width="1599" height="680" loading="lazy" decoding="async" alt="Published examples of cafeteria meal photographs with coloured bounding boxes and polygons tracing individual food items"></a>
+            <figcaption>Figure 5 from Yeasmin, Ahmed, Kundu, Mauya and Reza (2026), <cite>Data in Brief</cite> 69, 113262. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. WebP version; no crop.</figcaption>
+          </figure>
+          <dl class="ra-dataset-facts"><div><dt>Original meal photos</dt><dd>720</dd></div><div><dt>Food classes</dt><dd>16</dd></div><div><dt>Annotation types</dt><dd>Boxes + polygons</dd></div></dl>
+          <div class="ra-links"><a href="https://data.mendeley.com/datasets/fn6yhzjz83/2">Open dataset V2</a><a href="https://doi.org/10.1016/j.dib.2026.113262">Read the article</a><a href="research-case-studies.html#cafeteria">Research case study</a></div>
         </section>
         <section id="profile-selected-research" tabindex="-1" aria-labelledby="ra-study">
           <p class="ra-overline">Featured study · First author</p>
@@ -248,7 +271,7 @@
         </section>
         <section id="profile-practice" tabindex="-1" aria-labelledby="ra-practice">
           <h2 id="ra-practice">How I work</h2>
-          <p class="ra-practice-intro">My research is guided by three connected principles: credible evaluation, interpretable results and evidence that is useful for decisions.</p>
+          <p class="ra-practice-intro">My research is guided by three connected principles: credible evaluation, interpretable results and evidence that is useful for decisions. Reproducibility, clear baselines and responsible interpretation underpin each stage.</p>
           <dl class="ra-methods ra-practice-principles">
             <div class="ra-practice-principle" data-principle="validation">
               <dt>
@@ -368,19 +391,23 @@
               <summary><span class="ra-moi-summary"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 2h10l4 4v16H5zM15 2v5h4M8 11h8m-8 4h5"/><path d="m13 18 2 2 4-5"/></svg><span>Medium of instruction (MOI) documents</span></span></summary>
               <p>I studied in Bangla at SSC and HSC level under the Rajshahi Board. PUST issued the following records for my university degrees.</p>
               <ul class="ra-moi-path" role="list" aria-label="Academic medium of instruction">
-                <li><span>SSC &amp; HSC</span><strong>Bangla</strong><small>Rajshahi Board</small></li>
-                <li><span>B.Sc. &amp; M.S.</span><strong>English</strong><small>PUST</small></li>
+                <li><span>Secondary School Certificate (SSC)</span><strong>Bangla</strong><small>Rajshahi Board · Secondary</small></li>
+                <li><span>Higher Secondary Certificate (HSC)</span><strong>Bangla</strong><small>Rajshahi Board · Higher Secondary</small></li>
+                <li><span>Bachelor of Science (B.Sc. Hons.) in Statistics</span><strong>English</strong><small>PUST · Undergraduate</small></li>
+                <li><span>Master of Science (M.S.) in Statistics</span><strong>English</strong><small>PUST · Postgraduate</small></li>
               </ul>
               <ul class="ra-moi-documents" role="list" aria-label="Official university MOI records">
                 <li><a href="assets/gallery/originals/bsc-medium-of-instruction-english-pust-2024.jpg"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 2h10l4 4v16H5zM15 2v5h4M8 11h8m-8 4h8m-8 4h4"/></svg><span><strong>B.Sc. English MOI · 2024</strong><small>Official PUST document</small></span><span class="ra-moi-arrow" aria-hidden="true">↗</span></a></li>
                 <li><a href="assets/gallery/originals/ms-medium-of-instruction-english-pust-2025.jpg"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 2h10l4 4v16H5zM15 2v5h4M8 11h8m-8 4h8m-8 4h4"/></svg><span><strong>M.S. English MOI · 2025</strong><small>Official PUST document</small></span><span class="ra-moi-arrow" aria-hidden="true">↗</span></a></li>
               </ul>
             </details>
+            <details class="ra-language-use"><summary>Language use in research and academic life</summary><div class="ra-language-use-grid"><div><h3>Bangla</h3><p>Native language used across formal, interpersonal, participant-facing and community communication in Bangladesh.</p><ul class="ra-list"><li>Native spoken and written communication across formal and everyday contexts</li><li>Field and participant-facing communication in Bangladesh-based survey and public-health research</li><li>Comfortable explaining statistical and research concepts in Bangla when communicating with students and local audiences</li></ul></div><div><h3>English</h3><p>Professional academic and research language, supported by English-medium instruction throughout both university degrees in Statistics at PUST.</p><ul class="ra-list"><li>Used throughout degree-level lectures, examinations, laboratory/applied coursework and supervised research projects</li><li>Primary language for manuscript preparation, scholarly correspondence and research documentation</li><li>Used for conference presentations, peer-review activity and communication within multidisciplinary research collaborations</li></ul></div></div></details>
             <div class="ra-links ra-browse"><a href="languages.html">Language profile</a></div>
           </div>
         </section>
         <section id="leadership-innovation" tabindex="-1" aria-labelledby="ra-leadership">
           <h2 id="ra-leadership">Leadership &amp; innovation</h2>
+          <div class="ra-service-heading"><svg class="ra-service-emblem" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><path d="M13 28c0-6-7-7-7-15a14 14 0 0 1 28 0c0 8-7 9-7 15H13Zm2 5h10m-8 4h6M20 6v10m-5-5h10"/></svg><div><span class="ra-service-kicker">Applied innovation</span><h3>From team leadership to academic outreach</h3></div></div>
           <div class="ra-leadership-grid">
           <ol class="ra-timeline">
             <li>
@@ -557,7 +584,7 @@
 <script src="extra-data.js?v=2572fb8a77a0"></script>
 <script src="coursework-data.js?v=array-8e42f5fc4c61"></script>
 <script src="v2-data.js?v=7d3612ae4d15"></script>
-<script src="profile-professional.js?v=d173031b14f1"></script>
+<script src="profile-professional.js?v=b3703a20cdcf"></script>
 <script src="research-focus-entry.js?v=5dc40c55df49"></script>
 <script src="v2-app.js?v=6ecf4891f097"></script>
 <script src="visitor-analytics.js?v=20261203-opt-in" defer data-analytics-src="https://static.cloudflareinsights.com/beacon.min.js"></script>
