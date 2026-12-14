@@ -8,10 +8,12 @@ const base='http://127.0.0.1:8765/';
   const page=await browser.newPage({viewport:{width,height},colorScheme:mode,reducedMotion:'reduce'});
   await page.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
   for(const route of pages){
+   console.log('CHECK '+width+' '+route);
    await page.goto(base+route,{waitUntil:'domcontentloaded'});
+   if(route==='dashboard.html')await page.waitForURL('**/dashboard-live.html*');
    const launch=page.locator('#floatingAskLaunch'),top=page.locator('#backToTop');
    await launch.waitFor({state:'visible',timeout:15000});await top.waitFor({state:'attached',timeout:15000});
-   await page.waitForFunction(()=>{const e=document.querySelector('#floatingAskLaunch');return e?.getAttribute('aria-expanded')==='false'&&getComputedStyle(e).position==='fixed'&&document.querySelector('link[href*="portfolio-controls.css"]')?.sheet;},null,{timeout:15000});
+   try{await page.waitForFunction(()=>{const e=document.querySelector('#floatingAskLaunch');return e?.dataset.mraAskBound==='true'&&e.getAttribute('aria-expanded')==='false'&&getComputedStyle(e).position==='fixed'&&!!document.querySelector('link[href*="portfolio-controls.css"]')?.sheet;},null,{timeout:15000});}catch(error){console.error('CONTROL DIAGNOSTICS',route,await page.evaluate(()=>{const e=document.getElementById('floatingAskLaunch');return {url:location.href,loaded:window.__MRA_GLOBAL_CONTROLS__,bound:e?.dataset.mraAskBound,expanded:e?.getAttribute('aria-expanded'),position:e&&getComputedStyle(e).position,styles:[...document.querySelectorAll('link[href*="portfolio-controls"]')].map(x=>({url:x.href,loaded:!!x.sheet})),scripts:[...document.scripts].map(x=>x.src).filter(x=>/floating-ask|portfolio-controls|owner-emphasis/.test(x))};}));throw error;}
    assert.equal(await launch.count(),1,route+' launcher');assert.equal(await top.count(),1,route+' scroll button');
    const hit=el=>el.evaluate(e=>{const r=e.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return r.width>=44&&r.height>=44&&r.x>=0&&r.y>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&!!h&&(h===e||e.contains(h));});
    assert(await hit(launch),route+' visible hit target');

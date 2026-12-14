@@ -3,7 +3,8 @@
   const launch=document.getElementById('floatingAskLaunch');
   const panel=document.getElementById('floatingAskPanel');
   const close=document.getElementById('floatingAskClose');
-  if(!launch||!panel||!close||typeof panel.showModal!=='function')return;
+  if(!launch||!panel||!close||typeof panel.showModal!=='function'||launch.dataset.mraAskBound==='true')return;
+  launch.dataset.mraAskBound='true';
   launch.setAttribute('aria-haspopup','dialog');
   launch.setAttribute('aria-controls',panel.id);
   launch.setAttribute('aria-expanded','false');
