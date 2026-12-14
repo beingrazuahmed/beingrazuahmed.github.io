@@ -67,6 +67,23 @@ def verify(old):
             orig["run"] = orig["run"].replace(CHECKER + "\n", "")
             new = {"name": CHECK, "uses": ACTION, "with": {"policy": spec["policy"]}}
             steps.insert(steps.index(orig) + 1, new)
+            # Reviewed 2026-12-14 CI resilience amendment: only retry the
+            # identical pinned browser installation, never the checks themselves.
+            # All other caller fields remain subject to exact baseline comparison.
+            install = "npx playwright install --with-deps chromium"
+            retry = (
+                "for attempt in 1 2 3; do\n"
+                f"  if {install}; then break; fi\n"
+                '  if [ "$attempt" -eq 3 ]; then exit 1; fi\n'
+                '  echo "::warning::Browser dependency installation failed; retrying ($attempt/3)"\n'
+                "  sleep $((attempt * 10))\n"
+                "done\n"
+            )
+            for job, step_name in (("browser", "Install test tools"),
+                                   ("lighthouse", "Install benchmark tools")):
+                step = only(expected["jobs"][job]["steps"], lambda x: x.get("name") == step_name)
+                assert step["run"].count(install + "\n") == 1
+                step["run"] = step["run"].replace(install + "\n", retry)
         assert current == expected, f"{name}: unexpected change to caller behavior"
         uses = [s for j in current["jobs"].values() for s in j["steps"] if s.get("uses") == ACTION]
         assert uses == [new]

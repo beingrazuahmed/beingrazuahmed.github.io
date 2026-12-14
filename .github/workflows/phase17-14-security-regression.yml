@@ -65,6 +65,25 @@ jobs:
       - name: Install the reviewed browser-test version
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          # Hosted Ubuntu runners already provide Chromium system libraries.
+          # Install the pinned browser and prove that it launches before invoking apt.
+          # Other engines (or a missing library) still use the full dependency installer.
+          if [ "$PHASE172_ENGINE" = chromium ]; then
+            npx playwright install chromium
+            if node -e 'const {chromium}=require("playwright"); (async()=>{const b=await chromium.launch();try{const p=await b.newPage();await p.goto("about:blank");}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1})'; then
+              echo "Pinned Chromium launched successfully with hosted runner libraries"
+              exit 0
+            fi
+            echo "::warning::Chromium launch requires additional system dependencies"
+          fi
+          # On this disposable runner only, remove the unrelated Microsoft package
+          # feed from apt's source list when it is isolated in a dedicated file.
+          # Ubuntu sources and signature verification remain unchanged.
+          for source in /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; do
+            if [ -f "$source" ] && grep -Fq 'https://packages.microsoft.com/ubuntu/24.04/prod' "$source" && ! grep -E 'https?://' "$source" | grep -Fv 'https://packages.microsoft.com/ubuntu/24.04/prod' | grep -q .; then
+              sudo mv "$source" "$source.disabled"
+            fi
+          done
           for attempt in 1 2 3; do
             if npx playwright install --with-deps "$PHASE172_ENGINE"; then break; fi
             if [ "$attempt" -eq 3 ]; then exit 1; fi
