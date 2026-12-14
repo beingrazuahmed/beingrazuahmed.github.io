@@ -4,6 +4,11 @@ on:
     branches: [main, 'release-fix/home-controls-ris-20261214']
     paths:
       - '.github/workflows/rebuild-synchronized-release.yml'
+      - 'portfolio-controls.js'
+      - 'portfolio-controls.css'
+      - 'floating-ask.js'
+      - 'scripts/portfolio-global-controls.cjs'
+      - 'scripts/refresh-content-versions.cjs'
   workflow_dispatch:
 permissions:
   contents: read
