@@ -21,6 +21,9 @@ async function openPage(browser,route,viewport,mode){
  const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:2,hasTouch:true,isMobile:true,reducedMotion:'no-preference'});
  await context.addInitScript(()=>{window.__MRA_CRITICAL_EXTRACTION__=true;});
  const page=await context.newPage();
+ // Keep the live Dhaka clock identical across the full and critical CSS snapshots.
+ // Only Date is fixed in this test; browser timers and rendering remain real.
+ await page.clock.setFixedTime(new Date('2026-12-14T05:45:00Z'));
  await page.route('**/*',r=>{try{const u=new URL(r.request().url());if(u.origin!==new URL(base).origin)return r.abort();}catch{}return r.continue();});
  await page.goto(new URL(route,base).href,{waitUntil:'load',timeout:30000});
  await waitForShell(page);
