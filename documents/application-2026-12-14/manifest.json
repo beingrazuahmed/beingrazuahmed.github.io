@@ -5,22 +5,22 @@
     {
       "name": "academic-cv.docx",
       "bytes": 43639,
-      "sha256": "bf569b0ff0eb102a7e66ea0f908bc993b948246171d25569672fc85c20c587ab"
+      "sha256": "090b220ed47117ccd4eac8fb6c2effe4a236dfb06817bcd3f7cff0e03ab8d2a0"
     },
     {
       "name": "academic-cv.pdf",
       "bytes": 104202,
-      "sha256": "28e0b901472ff39e68bb444d39e88818f7372d05972e77f6501e05540c29c8ae"
+      "sha256": "2277f1fd01c44049c491ff178db14f688c387050324ae2f8b2cc7d5f0329f06d"
     },
     {
       "name": "ats-resume.docx",
       "bytes": 40930,
-      "sha256": "0d0f22ede6304db32f2ef4ffcb5cfbffca6b101eb19166feea0a5afa1d1237ab"
+      "sha256": "2ed6c5ede81dc9ba772bdf8f6d3235b171c52bddf6c3efbb55072922ce0ef94f"
     },
     {
       "name": "ats-resume.pdf",
       "bytes": 73868,
-      "sha256": "e02be277129b5d1e168078b1aa93c423099e597c845142f7ba627013275c717b"
+      "sha256": "7e02cb726c8a77bdc3e562489798ea5f85528ce82677aab5b35bf5c0aa18068b"
     }
   ]
 }
