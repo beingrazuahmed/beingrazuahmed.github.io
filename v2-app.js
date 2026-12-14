@@ -930,7 +930,7 @@
           <ul class="peer-review-milestone-journals">${m.journals.map(j=>`<li><strong>${esc(j.reviews)}</strong><span>${esc(j.name)}</span></li>`).join("")}</ul>
           <div class="peer-review-milestone-actions">
             <a class="btn primary" href="experience.html#editorial-peer-review">View reviewing record <span aria-hidden="true">↗</span></a>
-            <a class="peer-review-milestone-text-link" href="gallery.html#bspc-reviewing-certificate-2026">BSPC reviewing certificate <span aria-hidden="true">↗</span></a>
+            <a class="peer-review-milestone-text-link" href="experience.html#scholarly-service-intelligence">Journal-wise review evidence <span aria-hidden="true">↗</span></a>
             <a class="peer-review-milestone-text-link" href="latest-activity.html#activity-16-nov-2026-50-completed-peer-reviews-scholarly-service-milestone">Milestone archive <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -3920,10 +3920,10 @@ ${g.id==='icrast-2025'?`<section class="conference-source-hub" aria-label="ICRAS
     const records=[
       {id:'elsevier-certified-peer-reviewer-2026',url:'assets/recognition/elsevier-certified-peer-reviewer-2026.pdf',name:'Certified Peer Reviewer Course'},
       {id:'elsevier-becoming-peer-reviewer-2026',url:'assets/recognition/elsevier-becoming-peer-reviewer-2026.pdf',name:'Becoming a Peer Reviewer'},
-      {id:'bspc-reviewing-certificate-2026',url:'assets/recognition/bspc-reviewing-certificate-2026.pdf?v=bspc-review21-5f1333a183d0',name:'Biomedical Signal Processing and Control Certificate of Reviewing'},
+      {id:'bspc-reviewing-certificate-2026',url:'assets/recognition/bspc-reviewing-certificate-2026.pdf?v=20261210-bspc22-certificate',name:'Biomedical Signal Processing and Control Certificate of Reviewing'},
       {id:'data-in-brief-reviewing-certificate-2026',url:'assets/academic/journals/data-in-brief/data-in-brief-reviewing-certificate-2026.pdf?v=dib-20261106-review1',name:'Data in Brief Certificate of Reviewing'},
-      {id:'array-reviewing-certificate-2026',url:'assets/recognition/array-reviewing-certificate-2026.pdf?v=20261207-array6-certificate',name:'Array Certificate of Reviewing'},
-      {id:'eaai-reviewing-certificate-2026',url:'assets/recognition/eaai-reviewing-certificate-2026.pdf?v=20261201-eaai8-certificate',name:'Engineering Applications of Artificial Intelligence Certificate of Reviewing'},
+      {id:'array-reviewing-certificate-2026',url:'assets/recognition/array-reviewing-certificate-2026.pdf?v=20261214-array7-certificate',name:'Array Certificate of Reviewing'},
+      {id:'eaai-reviewing-certificate-2026',url:'assets/recognition/eaai-reviewing-certificate-2026.pdf?v=20261213-eaai10-certificate',name:'Engineering Applications of Artificial Intelligence Certificate of Reviewing'},
       {id:'elsevier-research-design-2026',url:'assets/recognition/elsevier-research-design-certificate-2026.pdf?v=rd-c7664bf6a341',name:'Research Design'}
     ];
     const previews=[];

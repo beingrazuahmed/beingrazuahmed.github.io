@@ -9,6 +9,7 @@ const base='http://127.0.0.1:8765/';
   await page.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
   for(const route of pages){
    console.log('CHECK '+width+' '+route);
+   const faults=[];const onError=e=>faults.push(e.message);page.on('pageerror',onError);
    await page.goto(base+route,{waitUntil:'domcontentloaded'});
    if(route==='dashboard.html')await page.waitForURL('**/dashboard-live.html*');
    const launch=page.locator('#floatingAskLaunch'),top=page.locator('#backToTop');
@@ -26,10 +27,12 @@ const base='http://127.0.0.1:8765/';
    }
    if(['index.html','profile.html'].includes(route)){
     const canvas=page.locator('#mraResearchConstellation');await canvas.waitFor({state:'visible'});
-    assert(await canvas.evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return s.position==='fixed'&&s.maskImage==='none'&&+s.opacity>=.6&&r.width>=innerWidth-1&&r.height>=innerHeight-1&&el.getContext('2d').getImageData(0,0,el.width,el.height).data.some((v,i)=>i%4===3&&v>0);}),route+' full viewport painted network');
+    assert(await canvas.evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return s.position==='fixed'&&s.maskImage==='none'&&+s.opacity>=.6&&r.width>=document.documentElement.clientWidth-1&&r.width<=document.documentElement.clientWidth+1&&r.height>=document.documentElement.clientHeight-1&&el.getContext('2d').getImageData(0,0,el.width,el.height).data.some((v,i)=>i%4===3&&v>0);}),route+' full viewport painted network');
     fs.mkdirSync('quality-artifacts/global-controls',{recursive:true});
     await page.screenshot({path:'quality-artifacts/global-controls/'+route.replace('.html','')+'-'+width+'-'+mode+'.png'});
    }
+   assert.deepEqual(faults,[],route+' unexpected browser errors');page.off('pageerror',onError);
+   assert.equal(await page.locator('body > .accessibility-dock').getAttribute('role'),'group');
    console.log('PASS '+width+' '+route);
   }
   await page.close();

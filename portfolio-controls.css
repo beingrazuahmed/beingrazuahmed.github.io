@@ -14,7 +14,7 @@ html body>.accessibility-dock .accessibility-fab:focus-visible{outline:3px solid
 @media(max-width:760px){html body>.accessibility-dock{right:calc(12px + env(safe-area-inset-right,0px))!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}}
 @media(max-width:480px){html body>#floatingAskLaunch{width:48px;height:48px}html body>#floatingAskLaunch .mra-ask-orb{width:38px;height:38px}}
 /* Restore the original network behind the redesigned surfaces. */
-html body:is([data-page="home"],[data-page="profile"]).has-mra-constellation>#mraResearchConstellation{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:0!important;opacity:.95!important;mask-image:none!important;-webkit-mask-image:none!important;pointer-events:none!important}
+html body:is([data-page="home"],[data-page="profile"]).has-mra-constellation>#mraResearchConstellation{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;opacity:.95!important;mask-image:none!important;-webkit-mask-image:none!important;pointer-events:none!important}
 html body[data-page="home"].has-mra-constellation #homeHero{background:radial-gradient(circle at 83% 18%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 29%),linear-gradient(135deg,color-mix(in srgb,var(--bg) 35%,transparent),color-mix(in srgb,var(--surface-2) 22%,transparent))!important}
 html body[data-page="profile"].has-mra-constellation #page-content{background:transparent!important}
 @media(max-width:720px){html body:is([data-page="home"],[data-page="profile"]).has-mra-constellation>#mraResearchConstellation{opacity:.82!important}}

@@ -82,3 +82,25 @@ body[data-page=home] .atlas-ready .atlas-facts div{display:flex;flex-direction:c
 
 /* Match the original compact card typography with corrected heading semantics. */
 body[data-page=home] .compact-output-card h3{margin:16px 0 8px;color:var(--text);font-size:12.8px;line-height:1.42;letter-spacing:-.015em}
+
+/* Public dataset: one substantial record with a restrained, uncropped evidence figure.
+   The baseline single-card grid also fills its container before atlas enhancement. */
+body[data-page=home] .home-published-dataset>.more-outputs-grid{grid-template-columns:minmax(0,1fr)}
+body[data-page=home] .home-published-dataset .compact-output-card{min-height:0;padding:clamp(1rem,2.1vw,1.5rem);gap:.65rem;text-decoration:none}
+body[data-page=home] .home-published-dataset .compact-output-card h3{font-size:clamp(1.05rem,1.55vw,1.35rem);line-height:1.4;margin:0;overflow-wrap:anywhere;text-wrap:pretty}
+body[data-page=home] .home-published-dataset .compact-output-status{font-size:.72rem;letter-spacing:.045em}
+body[data-page=home] .home-published-dataset .compact-output-card p{font-size:.88rem;line-height:1.5;margin:0}
+body[data-page=home] .home-published-dataset:has(>.atlas-dataset){display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-areas:"heading heading" "record evidence" "details evidence";gap:.8rem 1.5rem;align-items:start}
+body[data-page=home] .home-published-dataset:has(>.atlas-dataset)>.more-outputs-head{grid-area:heading;margin-bottom:0}
+body[data-page=home] .home-published-dataset:has(>.atlas-dataset)>.more-outputs-grid{grid-area:record;min-width:0}
+body[data-page=home] .home-published-dataset>.atlas-dataset{display:contents}
+body[data-page=home] .home-published-dataset .atlas-dataset>div{grid-area:details;min-width:0}
+body[data-page=home] .home-published-dataset .atlas-dataset figure{grid-area:evidence;justify-self:center;align-self:center;width:100%;max-width:22rem;min-width:0;padding:.65rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-sizing:border-box}
+body[data-page=home] .home-published-dataset .atlas-dataset img{max-width:100%;height:auto;object-fit:contain}
+body[data-page=home] .home-published-dataset .atlas-dataset figcaption{font-size:.72rem;line-height:1.5;overflow-wrap:anywhere}
+body[data-page=home] .home-published-dataset .atlas-facts{gap:.65rem}
+body[data-page=home] .home-published-dataset .atlas-links{margin:.65rem 0 0}
+@media(max-width:760px){
+ body[data-page=home] .home-published-dataset:has(>.atlas-dataset){grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "record" "evidence" "details";gap:.85rem}
+ body[data-page=home] .home-published-dataset .atlas-dataset figure{max-width:21rem}
+}

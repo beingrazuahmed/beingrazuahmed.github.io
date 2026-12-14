@@ -11,7 +11,7 @@ async function verifySearchAskLinks(page,base){
     const response=await page.goto(new URL('search.html',base).href);
     assert.equal(response.status(),200);
     const href='ask-razu.html#command='+fragment;
-    const link=page.locator('a[href="'+href+'"]');
+    const link=page.locator('#search-main a[href="'+href+'"]');
     assert.equal(await link.count(),1,href);
     await link.click();
     const target=new URL(href,base);

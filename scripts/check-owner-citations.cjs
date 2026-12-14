@@ -40,7 +40,7 @@ async function main(){
   const pages=htmlFiles();
   const standalonePolicies=['copyright.html','terms.html'];
   for(const file of standalonePolicies) assert(pages.includes(file),'Missing standalone policy page: '+file);
-  const version='20261214-global-controls1';
+  const version='20261214-global-controls3';
   for(const file of pages){
     const markup=text(file);
     // Standalone policy pages are intentionally independent of portfolio renderers.
@@ -179,7 +179,7 @@ async function main(){
   }
   const intel=intelligenceContext.window.MRA_INTELLIGENCE, snapshot=intel.snapshot();
   assert.equal(snapshot.published,5);assert.equal(snapshot.datasets,1);assert.equal(snapshot.certificates,25);
-  assert.equal(snapshot.reviews,64);assert.equal(snapshot.contributions,8);assert.equal(snapshot.completedCoauthoredConferencePresentations,2);assert.equal(snapshot.acceptedConferenceAbstracts-snapshot.completedCoauthoredConferencePresentations,0);assert.equal(snapshot.acceptedConferenceAbstracts,2);assert.equal(snapshot.presentations,3);
+  assert.equal(snapshot.reviews,65);assert.equal(snapshot.contributions,8);assert.equal(snapshot.completedCoauthoredConferencePresentations,2);assert.equal(snapshot.acceptedConferenceAbstracts-snapshot.completedCoauthoredConferencePresentations,0);assert.equal(snapshot.acceptedConferenceAbstracts,2);assert.equal(snapshot.presentations,3);
   assert(intel.rank('LightGBM').some(x=>/dengue/i.test(x.title)));
   assert(intel.rank('AI Navigator',{type:'Certificate'}).some(x=>/AI Navigator/.test(x.title)));
   assert.equal(intel.rank('zzzznonexistentquery').length,0);
@@ -208,7 +208,7 @@ async function main(){
       'Gallery certificate caption contains website-maintenance wording: '+g.id);
     assert(g.caption.includes('Certificate of Reviewing'),'Gallery caption must identify the credential: '+g.id);
   });
-  assert.equal((dataContext.window.PORTFOLIO_DATA.metrics||[]).find(m=>m.label==='Completed Peer Reviews')?.value,64,
+  assert.equal((dataContext.window.PORTFOLIO_DATA.metrics||[]).find(m=>m.label==='Completed Peer Reviews')?.value,65,
     'Overview peer review metric must match the editorial service total');
   const service=dataContext.window.PORTFOLIO_DATA.service||[];
   const dibReview=service.find(x=>x.id==='data-in-brief');
@@ -218,6 +218,8 @@ async function main(){
   assert(milestoneData.includes('50 completed peer reviews — Scholarly Service Milestone'), 'The milestone must appear in the activity archive');
   assert(milestoneRender.includes('id="peer-review-50-milestone"'), 'The milestone card is missing from portfolio rendering');
   assert(milestoneRender.includes('Scholarly Service'), 'Scholarly service activity category is missing');
+  const milestoneCard=milestoneRender.slice(milestoneRender.indexOf('function peerReviewMilestoneCard()'),milestoneRender.indexOf('function latestActivity()'));
+  assert(milestoneCard.includes('experience.html#scholarly-service-intelligence')&&!milestoneCard.includes('gallery.html#bspc-reviewing-certificate-2026'),'Historical milestone evidence must be journal-neutral');
   const bspcReview=service.find(x=>x.id==='bspc');
   assert(dibReview&&bspcReview,'Data in Brief and BSPC reviewer records must both exist');
   assert.equal(dibReview.journal,'Data in Brief');
@@ -230,10 +232,10 @@ async function main(){
   assert.equal(bspcReview.reviews,22);
   const arrayReview=service.find(r=>r.id==="array");
   assert(arrayReview,"Array reviewer record must exist");
-  assert.equal(arrayReview.reviews,6,"Array must show 6 reviews");
-  assert(arrayReview.recognition.includes("6 completed reviews"));
-  assert(arrayReview.evidencePdf.includes("array6-certificate"));
-  assert(arrayReview.evidenceAsset.includes("array6-certificate"));
+  assert.equal(arrayReview.reviews,7,"Array must show 7 reviews");
+  assert(arrayReview.recognition.includes("7 completed reviews"));
+  assert(arrayReview.evidencePdf.includes("array7-certificate"));
+  assert(arrayReview.evidenceAsset.includes("array7-certificate"));
 
   const eaaiReview=service.find(r=>r.id==="eaai");
   assert(eaaiReview,"EAAI reviewer record must exist");
@@ -244,8 +246,8 @@ async function main(){
   assert(bspcReview.evidenceAsset.includes('bspc22-certificate'));
   assert(eaaiReview.evidencePdf.includes("eaai10-certificate"));
   assert(eaaiReview.evidenceAsset.includes("eaai10-certificate"));
-  assert.equal(service.reduce((total,r)=>total+Number(r.reviews||0),0),64,
-    'The total number of invited peer reviews must be 64');
+  assert.equal(service.reduce((total,r)=>total+Number(r.reviews||0),0),65,
+    'The total number of invited peer reviews must be 65');
   assert.equal(service.length,5,'Exactly five journals have review records');
   assert(dibReview.artwork.endsWith('/data-in-brief-cover.jpg'));
   assert(dibReview.evidencePdf.includes('data-in-brief-reviewing-certificate-2026.pdf'));
@@ -270,7 +272,7 @@ async function main(){
     'BSPC certificate must accurately recognize 22 completed manuscript reviews');
   const arrayGallery=allGallery.find(g=>g.id==='array-reviewing-certificate-2026');
   const eaaiGallery=allGallery.find(g=>g.id==='eaai-reviewing-certificate-2026');
-  assert(arrayGallery?.verified && /six completed manuscript reviews/.test(arrayGallery.caption));
+  assert(arrayGallery?.verified && /seven completed manuscript reviews/.test(arrayGallery.caption));
   assert(eaaiGallery?.verified && /ten completed manuscript reviews/.test(eaaiGallery.caption));
   assert((extra.latestUpdates||[]).some(item=>item.title?.includes('61 completed peer reviews')),'Retain 61-review milestone');
   assert((extra.latestUpdates||[]).some(item=>item.title?.includes('59 completed peer reviews')),'Retain the 59-review milestone in activity history');
@@ -340,7 +342,7 @@ async function main(){
   assert(!v2DataSource.includes("{ value: '44', label: 'Completed Peer Reviews' }"),
     'At-a-glance metric must derive from the current editorial records');
   assert(app.includes("j.reviews+' for '+j.journal"),'Assistant must derive journal review breakdown');
-  assert((extra.latestUpdates||[]).some(item=>item.title?.includes('64 completed peer reviews')),'New 64-review milestone must be visible');
+  assert((extra.latestUpdates||[]).some(item=>item.title?.includes('65 completed peer reviews')),'New 65-review milestone must be visible');
   assert(app.includes('data-in-brief-reviewing-certificate-2026.pdf'),
     'DIB certificate PDF must be connected in the public gallery');
 
@@ -646,9 +648,9 @@ async function main(){
   const siContext={window:{}};
   for(const file of ['data.js','extra-data.js','coursework-data.js','v2-data.js','scholarly-service-intelligence.js','research-intelligence.js'])vm.runInNewContext(text(file),siContext,{filename:file});
   const si=siContext.window.MRA_SCHOLARLY_SERVICE,sm=si.build();
-  assert.equal(sm.total,64);assert.equal(sm.journals.length,5);assert.equal(sm.publishers.length,2);assert.equal(sm.certifiedCount,4);assert.equal(sm.certifiedReviews,39);
-  assert.equal(sm.publishers.find(x=>x.name==='Elsevier').reviews,39);
-  assert.deepEqual(Array.from(sm.snapshots,x=>x.count),[50,53,55,58,59,61,63,64]);assert.equal(sm.appointments[0].id,'plos-one');
+  assert.equal(sm.total,65);assert.equal(sm.journals.length,5);assert.equal(sm.publishers.length,2);assert.equal(sm.certifiedCount,4);assert.equal(sm.certifiedReviews,40);
+  assert.equal(sm.publishers.find(x=>x.name==='Elsevier').reviews,40);
+  assert.deepEqual(Array.from(sm.snapshots,x=>x.count),[50,53,55,58,59,61,63,64,65]);assert.equal(sm.appointments[0].id,'plos-one');
   assert.equal(si.csv(sm).trim().split('\r\n').length,6);
   assert(siContext.window.MRA_INTELLIGENCE.rank('Scholarly Service Intelligence').some(x=>x.href==='experience.html#scholarly-service-intelligence'));
   const siDom=new JSDOM('<body data-page="experience"><main id="page-content"><section id="editorial-peer-review"><div class="container"><div class="editorial-journal-grid"></div></div></section></main></body>',{runScripts:'outside-only',url:'https://beingrazuahmed.github.io/experience.html'});
@@ -656,12 +658,12 @@ async function main(){
   assert.equal(siDom.window.document.querySelectorAll('.ssi-journal').length,5);
   const publisherSelect=siDom.window.document.querySelector('#ssiPublisher');publisherSelect.value='Elsevier';publisherSelect.dispatchEvent(new siDom.window.Event('change'));
   assert.equal(siDom.window.document.querySelectorAll('.ssi-journal').length,4);
-  assert(/39 completed reviews/.test(siDom.window.document.querySelector('#ssiCount').textContent));
+  assert(/40 completed reviews/.test(siDom.window.document.querySelector('#ssiCount').textContent));
   siDom.window.close();console.log('PASS scholarly service: '+sm.total+' reviews, '+sm.journals.length+' journals, '+sm.snapshots.length+' milestones');
   const arContext={window:{}};
   for(const f of ['data.js','extra-data.js','coursework-data.js','v2-data.js','annual-report-data.js'])vm.runInNewContext(text(f),arContext,{filename:f});
   const ar=arContext.window.MRA_ANNUAL_REPORT.build(),am=Object.fromEntries(ar.metrics),ac=Object.fromEntries(ar.cumulative);
-  assert(ar.dateValid);assert.equal(am['Published journal articles'],4);assert.equal(ac['Published journal articles'],5);assert.equal(am['Conference contributions'],6);assert.equal(am['Presentations delivered'],1);assert.equal(am['Upcoming accepted abstracts'],0);assert.equal(am['Completed review assignments'],64);assert.equal(am['Public dataset releases'],1);assert.equal(am['Accepted / forthcoming articles'],0);
+  assert(ar.dateValid);assert.equal(am['Published journal articles'],4);assert.equal(ac['Published journal articles'],5);assert.equal(am['Conference contributions'],6);assert.equal(am['Presentations delivered'],1);assert.equal(am['Upcoming accepted abstracts'],0);assert.equal(am['Completed review assignments'],65);assert.equal(am['Public dataset releases'],1);assert.equal(am['Accepted / forthcoming articles'],0);
   assert.equal(ac['Conference contributions'],10);assert.equal(ac['Documented certificates'],25);assert(am['Dated certificate records']<=25);
   console.log('PASS annual report metrics: '+JSON.stringify(am));
   console.log('PASS collaboration: '+ci.summary.people+' people; '+ci.summary.works+' records; '+ci.summary.coauthors+' named contributors; '+ci.summary.profiles+' full profiles');
