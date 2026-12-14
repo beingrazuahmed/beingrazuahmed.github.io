@@ -1,5 +1,5 @@
 window.PORTFOLIO_EXTRA = {
-  lastUpdated: "13 December 2026",
+  lastUpdated: "14 December 2026",
   impactMetrics: [
     { label: "Google Scholar citations", value: 2, source: "Google Scholar", date: "15 September 2026" },
     { label: "ResearchGate citations", value: 5, source: "ResearchGate", date: "15 September 2026" },
@@ -22,6 +22,7 @@ window.PORTFOLIO_EXTRA = {
     ]
   },
   latestUpdates: [
+    {"date":"14 Dec 2026","type":"Scholarly Service","title":"65 completed peer reviews — Array reaches 7","detail":"65 completed invited manuscript reviews across five journals: PLOS ONE (25), Biomedical Signal Processing and Control (22), Engineering Applications of Artificial Intelligence (10), Array (7) and Data in Brief (1). The Array Certificate of Reviewing confirms seven completed reviews.","href":"experience.html#editorial-peer-review","linkLabel":"Explore peer-review service and certificates"},
     {"date":"13 Dec 2026","type":"Research Impact","title":"Research Interest Score reaches 19.4","detail":"ResearchGate Research Interest Score: 19.4 points, recorded on 13 December 2026 from the portfolio owner’s update; this is not a citation count.","href":"research-impact-trends.html#research-interest","linkLabel":"View dated research impact observations"},
     {"date":"13 Dec 2026","type":"Scholarly Service","title":"64 completed peer reviews — EAAI reaches 10","detail":"64 completed invited manuscript reviews across five journals: PLOS ONE (25), Biomedical Signal Processing and Control (22), Engineering Applications of Artificial Intelligence (10), Array (6) and Data in Brief (1). The portfolio owner supplied a replacement EAAI Certificate of Reviewing.","href":"experience.html#editorial-peer-review","linkLabel":"Explore peer-review service and certificates"},
     {"date":"12 Dec 2026","type":"Research Impact","title":"Research Interest Score reaches 17.4","detail":"ResearchGate Research Interest Score: 17.4 points, recorded on 12 December 2026 from the portfolio owner’s update; this is not a citation count.","href":"research-impact-trends.html#research-interest","linkLabel":"View dated research impact observations"},
