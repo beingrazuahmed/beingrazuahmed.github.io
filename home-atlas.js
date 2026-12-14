@@ -2,6 +2,25 @@
 (()=>{
 'use strict';
 if(document.body.dataset.page!=='home')return;
+// Static reading dock works before below-fold rendering and hands off to the canonical settings handler.
+const earlyTop=document.querySelector('body > .accessibility-dock[data-mra-static-dock] #backToTop');
+if(earlyTop&&earlyTop.dataset.mraReadingReady!=='true'){
+ const syncTop=()=>{
+  const offset=window.scrollY||window.pageYOffset||document.scrollingElement?.scrollTop||0;
+  const show=offset>Math.min(360,window.innerHeight*.4);
+  earlyTop.classList.toggle('is-visible',show);
+  earlyTop.tabIndex=show?0:-1;
+  earlyTop.setAttribute('aria-hidden',String(!show));
+ };
+ const earlyClick=event=>{
+  if(event.detail===0){const target=document.querySelector('main h1')||document.querySelector('main');if(target){const had=target.hasAttribute('tabindex');if(!had)target.setAttribute('tabindex','-1');target.focus({preventScroll:true});if(!had)target.addEventListener('blur',()=>target.removeAttribute('tabindex'),{once:true});}}
+  const reduced=document.documentElement.dataset.motion==='reduced'||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  try{window.scrollTo({top:0,left:0,behavior:reduced?'auto':'smooth'});}catch{window.scrollTo(0,0);}
+  if(reduced&&document.scrollingElement)document.scrollingElement.scrollTop=0;
+ };
+ window.addEventListener('scroll',syncTop,{passive:true});earlyTop.addEventListener('click',earlyClick);syncTop();
+ earlyTop.__mraEarlyCleanup=()=>{window.removeEventListener('scroll',syncTop);earlyTop.removeEventListener('click',earlyClick);delete earlyTop.__mraEarlyCleanup;};
+}
 const main=document.getElementById('page-content');
 const Q=(s,r=main)=>r.querySelector(s), A=(s,r=main)=>Array.from(r.querySelectorAll(s));
 const E=(t,c,v)=>{const n=document.createElement(t);if(c)n.className=c;if(v!==undefined)n.textContent=v;return n};

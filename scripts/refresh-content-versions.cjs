@@ -13,9 +13,16 @@ let count=0;
 for(const name of files){
  const file=path.join(root,name),before=fs.readFileSync(file,'utf8');
  pattern.lastIndex=0;
- if(!pattern.test(before))continue;
+ if(!pattern.test(before)&&!before.includes('owner-emphasis.js?v='))continue;
  if(listOnly){process.stdout.write(name+'\0');continue;}
- const after=before.replace(pattern,(_,prefix,asset,quote)=>prefix+'?v='+versions[asset]+quote);
+ let after=before.replace(pattern,(_,prefix,asset,quote)=>prefix+'?v='+versions[asset]+quote).replace(/owner-emphasis\.js\?v=20261105-owner-citations1/g,'owner-emphasis.js?v=20261214-global-controls1');
+ // Static assistant routes have an explicit, deterministic control entry point.
+ if(!name.includes('/')&&after.includes('id="floatingAskLaunch"')){
+  const controlStyle='<link rel="stylesheet" href="portfolio-controls.css?v=20261214-global-controls2">';
+  const controlScript='<script src="portfolio-controls.js?v=20261214-global-controls2" defer></script>';
+  if(!after.includes('href="portfolio-controls.css?'))after=after.replace('</head>',controlStyle+'</head>');
+  if(!after.includes('src="portfolio-controls.js?'))after=after.replace('</body>',controlScript+'</body>');
+ }
  if(after!==before){fs.writeFileSync(file,after);count++;}
 }
 if(!listOnly)console.log('Refreshed canonical asset versions in '+count+' HTML consumers.');

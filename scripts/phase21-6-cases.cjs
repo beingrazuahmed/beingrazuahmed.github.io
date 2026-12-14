@@ -97,7 +97,7 @@ const html=`<!doctype html>
 <link rel="stylesheet" href="${asset('research-catalogue.css')}">
 <link rel="stylesheet" href="${asset('research-skip.css')}">
 <link rel="stylesheet" href="${asset('research-case-studies.css')}">
-<script src="owner-emphasis.js?v=20261105-owner-citations1" defer></script>
+<script src="owner-emphasis.js?v=20261214-global-controls1" defer></script>
 </head>
 <body>
 <a class="research-skip" href="#case-main">Skip to case studies</a>

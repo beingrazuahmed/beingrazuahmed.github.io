@@ -72,6 +72,18 @@ async function main(){
     assert.equal(await page.evaluate(()=>typeof window.MRA_KNOWLEDGE?.preview),'function');
     assert(await page.locator('#resource-latest-notes a[href="notes.html"]').count());
    });
+   await test('Homepage floating controls and current ResearchGate score',async()=>{
+    await go('','#homeHero');
+    await page.waitForFunction(()=>window.__MRA_PAGE_RENDERED__==='home');
+    const launch=page.locator('#floatingAskLaunch'),top=page.locator('#backToTop'),dock=page.locator('body > .accessibility-dock');
+    assert.equal(await dock.count(),1);assert.equal(await top.count(),1);assert.equal(await launch.count(),1);
+    const expected=await page.evaluate(()=>window.MRA_V2.impactMetrics.find(x=>x.label==='Research Interest Score').value);
+    assert.equal(await page.locator('.hero-impact .impact-chip').filter({hasText:'Research Interest Score'}).locator('strong').innerText(),String(expected));
+    await page.evaluate(()=>window.scrollTo(0,Math.min(900,document.documentElement.scrollHeight-innerHeight)));
+    await top.waitFor({state:'visible'});await launch.click();await page.locator('#floatingAskPanel').waitFor({state:'visible'});
+    await page.locator('#floatingAskClose').click();await top.click();
+    await page.waitForFunction(()=>window.scrollY<5);
+   });
    await test('Responsive primary navigation',async()=>{
     await go('','#primaryNav');const menu=page.locator('#menuBtn'),panel=page.locator('#mobilePanel');
     if(screen.width<=1080){

@@ -94,6 +94,11 @@
         "date": "2026-12-12",
         "value": 17.4,
         "revision": "bebb46d4f35a93c80ffbe7f81215b5957412d00c"
+      },
+      {
+        "date": "2026-12-13",
+        "value": 19.4,
+        "revision": "2b8e90b2293aa51f29cb67a82ed327bd288b1df4"
       }
     ],
     "sameDateSuperseded": [

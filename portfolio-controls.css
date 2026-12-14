@@ -1,0 +1,23 @@
+/* Shared controls independent of deferred route styles. */
+html body>#floatingAskLaunch{box-sizing:border-box;position:fixed!important;z-index:479!important;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));display:grid;place-items:center;width:52px;height:52px;min-width:0;min-height:0;padding:4px;border:1px solid #527b99;border-radius:50%;background:linear-gradient(145deg,#142f46,#102135 78%);color:#f3faff;text-decoration:none;visibility:visible;opacity:1;pointer-events:auto;box-shadow:0 5px 18px #081e3c44}
+html body>#floatingAskLaunch .mra-ask-orb{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#b5eeff;background:radial-gradient(circle at 35% 30%,#277e9b,#132c47 70%)}
+html body>#floatingAskLaunch svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.1}
+html body>#floatingAskLaunch svg .mra-ask-orb-core{fill:#c5f8ff;stroke:none}
+html body>#floatingAskLaunch .mra-ask-launch-copy,html body>#floatingAskLaunch .mra-ask-launch-arrow{display:none}
+html body>.accessibility-dock{position:fixed!important;z-index:480!important;right:calc(16px + env(safe-area-inset-right,0px))!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;display:grid;gap:10px;pointer-events:auto}
+html body>.accessibility-dock .accessibility-fab{box-sizing:border-box;width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line,#9ab0c1);border-radius:16px;background:var(--surface,#f6fbff);color:var(--text,#102033);box-shadow:0 8px 24px #18436517;cursor:pointer;touch-action:manipulation}
+html body>.accessibility-dock #textSizeTrigger:disabled{visibility:hidden;pointer-events:none}
+html body>.accessibility-dock #backToTop:not(.is-visible){visibility:hidden;opacity:0;pointer-events:none}
+html body>.accessibility-dock #backToTop.is-visible{visibility:visible;opacity:1;pointer-events:auto}
+html body>.accessibility-dock #backToTop svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body>.accessibility-dock .accessibility-fab:focus-visible{outline:3px solid var(--accent,#1766a1);outline-offset:3px}
+@media(max-width:760px){html body>.accessibility-dock{right:calc(12px + env(safe-area-inset-right,0px))!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}}
+@media(max-width:480px){html body>#floatingAskLaunch{width:48px;height:48px}html body>#floatingAskLaunch .mra-ask-orb{width:38px;height:38px}}
+/* Restore the original network behind the redesigned surfaces. */
+html body:is([data-page="home"],[data-page="profile"]).has-mra-constellation>#mraResearchConstellation{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:0!important;opacity:.95!important;mask-image:none!important;-webkit-mask-image:none!important;pointer-events:none!important}
+html body[data-page="home"].has-mra-constellation #homeHero{background:radial-gradient(circle at 83% 18%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 29%),linear-gradient(135deg,color-mix(in srgb,var(--bg) 35%,transparent),color-mix(in srgb,var(--surface-2) 22%,transparent))!important}
+html body[data-page="profile"].has-mra-constellation #page-content{background:transparent!important}
+@media(max-width:720px){html body:is([data-page="home"],[data-page="profile"]).has-mra-constellation>#mraResearchConstellation{opacity:.82!important}}
+@media(prefers-reduced-motion:reduce){html body:is([data-page="home"],[data-page="profile"]).has-mra-constellation>#mraResearchConstellation{opacity:.68!important}}
+html[data-ask-embedded="true"] body>#floatingAskLaunch,html[data-ask-embedded="true"] body>.accessibility-dock{display:none!important}
+@media print{html body>#floatingAskLaunch,html body>.accessibility-dock,html body>#mraResearchConstellation{display:none!important}}

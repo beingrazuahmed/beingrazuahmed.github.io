@@ -3,7 +3,8 @@
   const launch=document.getElementById('floatingAskLaunch');
   const panel=document.getElementById('floatingAskPanel');
   const close=document.getElementById('floatingAskClose');
-  if(!launch||!panel||!close||typeof panel.showModal!=='function')return;
+  if(!launch||!panel||!close||typeof panel.showModal!=='function'||launch.dataset.mraAskBound==='true')return;
+  launch.dataset.mraAskBound='true';
   launch.setAttribute('aria-haspopup','dialog');
   launch.setAttribute('aria-controls',panel.id);
   launch.setAttribute('aria-expanded','false');
@@ -32,7 +33,7 @@
     panel.classList.remove('is-conversation');
     if(restore)start.focus({preventScroll:true});
   }
-  if(start&&conversation&&host&&status&&back&&intro&&topics){
+  if(start&&conversation&&host&&status&&back&&intro&&topics&&!panel.hasAttribute('data-mra-full-page-only')){
     start.hidden=false;
     back.addEventListener('click',()=>resetConversation(true));
     start.addEventListener('click',()=>{
