@@ -95,7 +95,12 @@ async function enhance(){
   if(ds)highlights.append(highlight('data',outputs.filter(x=>x.outputKind==='dataset'||x.type==='Dataset').length,'Open research data','Public, annotated food-image resource · reusable research evidence','publications.html?status=dataset'));
   highlights.append(highlight('talk',conferences,'Conference contributions',events+' conference events · scientific dissemination','conferences.html'));
   if(head){const kicker=Q('.section-kicker',head);if(kicker)kicker.textContent='Selected academic record';const desc=Q('p',head);if(desc)desc.textContent='Explore the published research, open scientific resources and conference contributions that shape my academic work.';head.after(highlights)}
-  const latest=E('div','atlas-activity-heading');latest.append(E('h3','','Latest activity'),E('p','','A curated view of recent developments across distinct areas of academic work.'));feed.before(latest);
+  const originalSection=feed.closest('section'),archive=host&&Q('.section-action',host);
+  const activitySection=E('section','section atlas-section atlas-activity-section');activitySection.id='home-latest-activity';activitySection.setAttribute('aria-labelledby','home-latest-activity-heading');
+  const activityContainer=E('div','container'),latest=E('header','atlas-activity-heading section-head'),intro=E('div'),heading=E('h2','','Latest activity');heading.id='home-latest-activity-heading';
+  intro.append(E('span','section-kicker','Research & scholarly news'),heading,E('p','','Recent developments in research, scholarly service and academic engagement.'));
+  latest.append(intro,L('Explore full activity archive ↗','latest-activity.html','atlas-activity-archive'));
+  if(originalSection&&host){originalSection.id=originalSection.id||'home-academic-highlights';originalSection.classList.add('atlas-academic-highlights');activitySection.append(activityContainer);activityContainer.append(latest,feed);if(archive)activityContainer.append(archive);originalSection.after(activitySection)}else{feed.before(latest)}
   const original=A('article',feed),seen=new Set(),chosen=[];
   const dates=x=>{const d=Date.parse(x.date);return Number.isFinite(d)?d:0};
   const updates=[...(D.latestUpdates||[])].filter(x=>!x.archiveOnly).sort((a,b)=>dates(b)-dates(a));
@@ -111,9 +116,16 @@ async function enhance(){
     a.id='activity-'+slug;a.dataset.activityCategory=kind;a.classList.add('atlas-activity-story');if(i===0)a.classList.add('atlas-activity-lead');
     const top=E('div','atlas-story-top'),icon=E('span','atlas-story-icon');icon.append(I(iconMap[kind]||'spark'));top.append(icon,E('span','atlas-story-category',kind));
     const time=E('time','atlas-story-date',item.date||'');
-    const heading=E('h3','',title),detail=E('p','atlas-story-detail',item.detail||item.description||'');
+    // Use brief editorial headlines on home; preserve original titles and complete detail in the archive.
+    let storyTitle=title,storyDetail=item.detail||item.description||'',metric=null;
+    if(kind==='Scholarly Service'&&/completed peer reviews/i.test(title)&&total){metric=String(total);storyTitle='Completed peer reviews';storyDetail='Invited manuscript evaluations across '+service.length+' international journals. Explore the current journal-wise record and reviewing certificates.'}
+    if(kind==='Research Impact'&&ris&&/Research Interest Score/i.test(title)){metric=String(ris.value);storyTitle='Research Interest Score';storyDetail='Latest recorded ResearchGate research-interest observation. This is not a citation count.'}
+    if(kind==='Conference'&&/presentation completed/i.test(title)){storyTitle='Research dissemination';storyDetail=title.replace(/^.*?:\s*/,'').replace(/\s*—\s*Paper\s*\d+$/i,'').replace(/oral presentation completed/i,'study presented')+'. '+(item.detail||'').split('. ').find(s=>s.includes('second author')||s.includes('research team'))?.replace(/\.$/,'')+'.';if(storyDetail.includes('undefined'))storyDetail=item.detail||title}
+    if(kind==='Publication'){const id=(item.href||'').split('#output-')[1],record=pub.find(p=>p.id===id);if(record){storyTitle=record.id==='ai-employment'?'AI and employment in Bangladesh':record.id==='dengue-forecast'?'Nationwide dengue forecasting':record.title;storyDetail=record.venue+' · '+record.role+'. '+record.summary}}
+    const heading=E('h3','',storyTitle),detail=E('p','atlas-story-detail',storyDetail);
     const foot=E('div','atlas-story-foot');foot.append(time);if(item.href)foot.append(L(item.linkLabel||'View related record',item.href,'timeline-milestone-link'));
-    a.replaceChildren(top,heading,detail,foot);fragment.append(a);
+    const copy=E('div','atlas-story-copy');if(metric!==null)copy.append(E('strong','atlas-story-metric',metric));copy.append(heading,detail);
+    a.replaceChildren(top,copy,foot);fragment.append(a);
    });
    feed.replaceChildren(fragment);feed.classList.add('atlas-editorial-feed');
   }

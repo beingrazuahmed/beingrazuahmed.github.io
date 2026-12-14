@@ -155,3 +155,20 @@ body[data-page=home] .atlas-highlight:focus-visible,body[data-page=home] .atlas-
 @media(prefers-reduced-motion:reduce){body[data-page=home] .atlas-highlight{transition:none}body[data-page=home] .atlas-highlight:hover{transform:none}}
 html[data-motion=reduced] body[data-page=home] .atlas-highlight{transition:none;transform:none}
 @media print{body[data-page=home] .atlas-highlight,body[data-page=home] .atlas-activity-story,body[data-page=home] .atlas-graphic-abstract{break-inside:avoid}}
+
+/* Standalone homepage news section, independent from academic highlights. */
+body[data-page=home] .atlas-academic-highlights .atlas-highlight-grid{margin-bottom:0}
+body[data-page=home] .atlas-activity-section .atlas-activity-heading{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem 2rem;padding:0;border:0;margin-bottom:1.4rem}
+body[data-page=home] .atlas-activity-section .atlas-activity-heading h2{margin:.25rem 0 .45rem}
+body[data-page=home] .atlas-activity-archive{color:var(--accent-2);font-size:.85rem;font-weight:750;text-decoration:underline;text-underline-offset:4px}
+body[data-page=home] .atlas-activity-section .atlas-editorial-feed{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-auto-rows:auto;gap:.85rem}
+body[data-page=home] .atlas-activity-section .atlas-activity-lead{grid-row:span 3;grid-column:1;justify-content:space-between;padding:clamp(1.25rem,3vw,2.5rem);border-top:1px solid var(--line);background:radial-gradient(ellipse at top right,var(--glow),transparent 55%),linear-gradient(150deg,var(--surface),var(--surface-2))}
+body[data-page=home] .atlas-activity-section .atlas-activity-story:not(.atlas-activity-lead){grid-column:2}
+body[data-page=home] .atlas-story-copy{min-width:0}
+body[data-page=home] .atlas-story-metric{display:block;font-size:clamp(2.1rem,4vw,3.2rem);line-height:1.05;color:var(--accent-2);letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin-bottom:.35rem}
+body[data-page=home] .atlas-activity-lead .atlas-story-metric{font-size:clamp(4rem,8vw,7.5rem);letter-spacing:-.07em}
+body[data-page=home] .atlas-activity-section .atlas-activity-lead h3{font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.15}
+body[data-page=home] .atlas-activity-section .atlas-story-detail{margin-top:.4rem;overflow-wrap:anywhere}
+body[data-page=home] .atlas-activity-section .atlas-activity-lead .atlas-story-detail{font-size:1rem;max-width:34ch}
+body[data-page=home] .atlas-activity-section .section-action{margin-top:1.25rem}
+@media(max-width:760px){body[data-page=home] .atlas-activity-section .atlas-editorial-feed{grid-template-columns:minmax(0,1fr)}body[data-page=home] .atlas-activity-section .atlas-activity-story:not(.atlas-activity-lead),body[data-page=home] .atlas-activity-section .atlas-activity-lead{grid-column:1;grid-row:auto}body[data-page=home] .atlas-activity-section .atlas-activity-lead{gap:1rem}}
