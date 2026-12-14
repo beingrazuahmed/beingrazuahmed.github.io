@@ -1,0 +1,85 @@
+name: Cancel six obsolete December 7 runs
+on:
+  push:
+    branches: [maintenance/clear-stale-runs-20261214]
+    paths: ['.github/workflows/clear-stale-runs-20261214.yml']
+permissions:
+  contents: read
+  actions: write
+jobs:
+  clear:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Cancel only the six explicitly reviewed stale run IDs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "beingrazuahmed/beingrazuahmed.github.io"
+          test "$GITHUB_REF" = "refs/heads/maintenance/clear-stale-runs-20261214"
+          targets=(
+            47899853114:c77b8fe1c8c9d0d814df4001c66a1c12d905f1a5
+            47899853145:c77b8fe1c8c9d0d814df4001c66a1c12d905f1a5
+            47899842298:6d4bfff7d325e391dfc8637f478dd337cf875e7e
+            47899833836:2aef228d84fc97e4466bad50b573e6915b12468b
+            47899834023:2aef228d84fc97e4466bad50b573e6915b12468b
+            47899760776:c77b8fe1c8c9d0d814df4001c66a1c12d905f1a5
+          )
+          base="repos/$GITHUB_REPOSITORY/actions/runs"
+          main_sha=$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)
+          failed=0
+          for target in "${targets[@]}"; do
+            id="${target%%:*}"
+            expected="${target#*:}"
+            record=$(gh api "$base/$id")
+            actual=$(jq -r .head_sha <<< "$record")
+            date=$(jq -r .created_at <<< "$record")
+            status=$(jq -r .status <<< "$record")
+            if [[ "$actual" != "$expected" || "$actual" == "$main_sha" || "$date" != 2026-12-07T* ]]; then
+              echo "::error::Safety guard rejected $id"
+              failed=1
+              continue
+            fi
+            if [[ "$status" == completed ]]; then
+              echo "$id already completed; no mutation"
+              continue
+            fi
+            if [[ "$status" != queued ]]; then
+              echo "::error::Unexpected status $status for $id; not cancelled"
+              failed=1
+              continue
+            fi
+            if gh api --method POST "$base/$id/cancel"; then
+              echo "Cancellation requested: $id"
+            else
+              echo "::warning::Normal cancellation rejected for $id"
+            fi
+          done
+          for target in "${targets[@]}"; do
+            id="${target%%:*}"
+            for attempt in $(seq 1 6); do
+              status=$(gh api "$base/$id" --jq .status)
+              [[ "$status" == completed ]] && break
+              sleep 3
+            done
+            if [[ "$status" == queued ]]; then
+              record=$(gh api "$base/$id")
+              if [[ "$(jq -r .head_sha <<< "$record")" == "${target#*:}" && "$(jq -r .created_at <<< "$record")" == 2026-12-07T* && "$(jq -r .head_sha <<< "$record")" != "$main_sha" && "$(jq -r .status <<< "$record")" == queued ]]; then
+                gh api --method POST "$base/$id/force-cancel" || true
+              fi
+            fi
+          done
+          for target in "${targets[@]}"; do
+            id="${target%%:*}"
+            for attempt in $(seq 1 5); do
+              record=$(gh api "$base/$id")
+              status=$(jq -r .status <<< "$record")
+              [[ "$status" == completed ]] && break
+              sleep 3
+            done
+            echo "$id: $status / $(jq -r .conclusion <<< "$record")"
+            [[ "$status" == completed ]] || failed=1
+          done
+          exit "$failed"
