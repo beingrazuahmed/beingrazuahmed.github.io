@@ -23,8 +23,23 @@ const base='http://127.0.0.1:8765/';
    await launch.click();await page.locator('#floatingAskPanel').waitFor({state:'visible'});
    await page.locator('#floatingAskClose').click();await top.click();
    await page.waitForFunction(()=>window.scrollY<5);
+   // Dataset layout is checked after the deferred atlas stylesheet and record mount.
+   const dataset=page.locator('.home-published-dataset');
+   await dataset.locator('.atlas-dataset figure').waitFor({state:'attached'});
+   await page.waitForFunction(()=>{const e=document.querySelector('.home-published-dataset>.atlas-dataset');return e&&getComputedStyle(e).display==='contents'});
+   const layout=await dataset.evaluate(e=>{
+     const bounds=n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,right:r.right,bottom:r.bottom}};
+     const card=e.querySelector('.compact-output-card'),figure=e.querySelector('figure'),img=figure.querySelector('img');
+     return {outer:bounds(e),card:bounds(card),figure:bounds(figure),img:bounds(img),title:parseFloat(getComputedStyle(card.querySelector('h3')).fontSize),src:img.getAttribute('src'),fit:getComputedStyle(img).objectFit,link:figure.querySelector('a').getAttribute('href')};
+   });
+   assert(layout.title>=16,'Dataset title is too small at '+width+' '+mode);
+   assert(layout.card.x>=layout.outer.x-1&&layout.card.right<=layout.outer.right+1&&layout.figure.right<=layout.outer.right+1,'Dataset content overflows at '+width+' '+mode);
+   if(width>760){assert(layout.card.width>=layout.figure.width*1.3,'Dataset record must have the larger column at '+width);assert(layout.figure.x>layout.card.x,'Supporting figure must be beside record at '+width);}
+   else{assert(layout.card.width>=layout.outer.width-2,'Mobile dataset record must span its column');assert(layout.figure.y>=layout.card.bottom-1,'Mobile figure must follow record');}
+   assert(layout.figure.width<=352+1,'Dataset figure is too large');
+   assert(layout.fit==='contain'&&layout.src===layout.link,'Full annotation figure and link must remain intact');
    await page.close();
-   console.log('PASS '+width+'px '+mode+': 19.4, floating assistant and back-to-top');
+   console.log('PASS '+width+'px '+mode+': 19.4, floating assistant, back-to-top and balanced dataset layout');
   }
  }
  // Deliberately withhold the optimized renderer, proving the static controls do not rely on it.

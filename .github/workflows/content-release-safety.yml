@@ -51,6 +51,13 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 playwright@1.51.1 jsdom@26.1.0
           npx playwright install --with-deps chromium
+      - name: Verify responsive homepage layout and navigation
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/home-layout.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          node scripts/home-floating-controls.cjs
       - name: Independently verify reproducible ICPS extracts
         if: hashFiles('scripts/build-icps-proceedings.py') != ''
         run: |
