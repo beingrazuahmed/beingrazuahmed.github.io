@@ -49,7 +49,12 @@ jobs:
       - name: Install test tools
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 axe-core@4.10.3
-          npx playwright install --with-deps chromium
+          for attempt in 1 2 3; do
+            if npx playwright install --with-deps chromium; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            echo "::warning::Browser dependency installation failed; retrying ($attempt/3)"
+            sleep $((attempt * 10))
+          done
       - name: Serve checked-out site
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/portfolio-server.log 2>&1 &
@@ -79,7 +84,12 @@ jobs:
       - name: Install benchmark tools
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1 lighthouse@12.5.1
-          npx playwright install --with-deps chromium
+          for attempt in 1 2 3; do
+            if npx playwright install --with-deps chromium; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            echo "::warning::Browser dependency installation failed; retrying ($attempt/3)"
+            sleep $((attempt * 10))
+          done
       - name: Serve checked-out site
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/portfolio-server.log 2>&1 &

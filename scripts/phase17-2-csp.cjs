@@ -2,6 +2,10 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const origin = 'http://127.0.0.1:8765';
+// Use source data rather than a historical count when verifying the public answer.
+const reviewContext = {window:{}};
+require('node:vm').runInNewContext(fs.readFileSync('data.js','utf8'),reviewContext,{filename:'data.js',timeout:5000});
+const expectedReviews = reviewContext.window.PORTFOLIO_DATA.service.reduce((n,j)=>n+Number(j.reviews),0);
 const basic = "base-uri 'none'; object-src 'none'; form-action 'self'";
 const figure = "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'";
 const pages = [
@@ -65,7 +69,7 @@ const { chromium, firefox, webkit } = require('playwright');
       const input = page.locator('#askInput');
       await input.fill('How many peer reviews has Razu completed?');
       await page.locator('#askForm').evaluate(form => form.requestSubmit());
-      await page.waitForFunction(() => /58/.test(document.querySelector('#askAnswer')?.textContent || ''));
+      await page.waitForFunction(count => (document.querySelector('#askAnswer')?.textContent || '').includes(count+' completed invited reviews'),expectedReviews);
       await noViolations();
 
       await open(2,'scientific-figures/');

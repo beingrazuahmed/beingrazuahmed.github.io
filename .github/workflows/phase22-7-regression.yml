@@ -72,7 +72,12 @@ jobs:
       - name: Install pinned test-only browser tools
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1 jsdom@26.1.0 axe-core@4.10.3
-          npx playwright install --with-deps --only-shell chromium
+          for attempt in 1 2 3; do
+            if npx playwright install --with-deps --only-shell chromium; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            echo "::warning::Browser dependency installation failed; retrying ($attempt/3)"
+            sleep $((attempt * 10))
+          done
       - name: Replay loopback checks with no requests to production
         env:
           SUITE: ${{ matrix.suite }}

@@ -5,6 +5,12 @@ const {chromium}=require('playwright');
 const {verifySearchAskLinks}=require('./check-search-ask-links.cjs');
 const root=path.resolve(__dirname,'..'),base=process.env.PORTFOLIO_TEST_ORIGIN||'http://127.0.0.1:8765/',canonical='https://beingrazuahmed.github.io/';
 // Serve the test helper from a virtual same-origin URL; do not relax page CSP.
+// Derive expected counts from the canonical record, independent of the rendered UI.
+const reviewContext={window:{}};
+require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'data.js'),'utf8'),reviewContext,{filename:'data.js',timeout:5000});
+const canonicalReviews=reviewContext.window.PORTFOLIO_DATA.service;
+const elsevierReviews=canonicalReviews.filter(j=>j.publisher==='Elsevier');
+const elsevierTotal=elsevierReviews.reduce((n,j)=>n+Number(j.reviews),0);
 const axeUrl=new URL('/__portfolio-test-only__/axe.min.js',base).href;
 const axePath=require.resolve('axe-core/axe.min.js');
 const output=path.join(root,'quality-artifacts');fs.mkdirSync(output,{recursive:true});
@@ -131,7 +137,7 @@ async function main(){
     assert.equal(result.reduced,'0s');
     assert.equal(await page.locator('.ra-nav-links a[href="#profile-interests"]').innerText(),'Personal interests');
    });
-   await test('Publisher filter and CSV download',async()=>{await go('experience.html','#ssiPublisher');await page.locator('#ssiPublisher').selectOption('Elsevier');assert.match(await page.locator('#ssiCount').innerText(),/39 completed reviews/);const [download]=await Promise.all([page.waitForEvent('download',{predicate:d=>d.suggestedFilename()==='razu-peer-review-journal-summary.csv',timeout:12000}),page.locator('#ssiExport').click()]);assert.equal(await download.failure(),null);});
+   await test('Publisher filter and CSV download',async()=>{await go('experience.html','#ssiPublisher');await page.locator('#ssiPublisher').selectOption('Elsevier');assert.equal((await page.locator('#ssiCount').innerText()).trim(),elsevierReviews.length+' journals · '+elsevierTotal+' completed reviews');const [download]=await Promise.all([page.waitForEvent('download',{predicate:d=>d.suggestedFilename()==='razu-peer-review-journal-summary.csv',timeout:12000}),page.locator('#ssiExport').click()]);assert.equal(await download.failure(),null);});
    await test('Annual report filter and download manifest',async()=>{await go('dashboard-live.html','#arFilter');await page.locator('#arFilter').selectOption('2');assert.equal(await page.locator('[data-ar-group]:visible').count(),1);await page.locator('#arFiles a').first().waitFor({timeout:12000});assert.equal(await page.locator('#arFiles a').count(),3);});
    await test('Official Scilit artwork decodes on publication and contact links',async()=>{
     const official='/assets/academic/logos/contact/scilit-official-icon.ico';
