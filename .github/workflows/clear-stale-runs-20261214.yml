@@ -1,4 +1,4 @@
-name: Cancel six obsolete December 7 runs
+name: Remove six empty obsolete run records
 on:
   push:
     branches: [maintenance/clear-stale-runs-20261214]
@@ -9,16 +9,18 @@ permissions:
 jobs:
   clear:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 4
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Cancel only the six explicitly reviewed stale run IDs
+      - name: Remove only reviewed empty stale records and verify absence
         shell: bash
         run: |
           set -euo pipefail
           test "$GITHUB_REPOSITORY" = "beingrazuahmed/beingrazuahmed.github.io"
           test "$GITHUB_REF" = "refs/heads/maintenance/clear-stale-runs-20261214"
+          base="repos/$GITHUB_REPOSITORY/actions/runs"
+          main_sha=$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)
           targets=(
             47899853114:c77b8fe1c8c9d0d814df4001c66a1c12d905f1a5
             47899853145:c77b8fe1c8c9d0d814df4001c66a1c12d905f1a5
@@ -27,8 +29,6 @@ jobs:
             47899834023:2aef228d84fc97e4466bad50b573e6915b12468b
             47899760776:c77b8fe1c8c9d0d814df4001c66a1c12d905f1a5
           )
-          base="repos/$GITHUB_REPOSITORY/actions/runs"
-          main_sha=$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)
           failed=0
           for target in "${targets[@]}"; do
             id="${target%%:*}"
@@ -37,49 +37,26 @@ jobs:
             actual=$(jq -r .head_sha <<< "$record")
             date=$(jq -r .created_at <<< "$record")
             status=$(jq -r .status <<< "$record")
-            if [[ "$actual" != "$expected" || "$actual" == "$main_sha" || "$date" != 2026-12-07T* ]]; then
-              echo "::error::Safety guard rejected $id"
+            jobs=$(gh api "$base/$id/jobs" --jq .total_count)
+            artifacts=$(gh api "$base/$id/artifacts" --jq .total_count)
+            if [[ "$actual" != "$expected" || "$actual" == "$main_sha" || "$date" != 2026-12-07T* || "$status" != queued || "$jobs" != 0 || "$artifacts" != 0 ]]; then
+              echo "::error::Safety guard rejected $id; no deletion"
               failed=1
               continue
             fi
-            if [[ "$status" == completed ]]; then
-              echo "$id already completed; no mutation"
-              continue
-            fi
-            if [[ "$status" != queued ]]; then
-              echo "::error::Unexpected status $status for $id; not cancelled"
-              failed=1
-              continue
-            fi
-            if gh api --method POST "$base/$id/cancel"; then
-              echo "Cancellation requested: $id"
+            if gh api --method DELETE "$base/$id"; then
+              echo "Deleted empty stale run $id"
             else
-              echo "::warning::Normal cancellation rejected for $id"
+              echo "::error::GitHub rejected deletion of $id"
+              failed=1
             fi
           done
           for target in "${targets[@]}"; do
             id="${target%%:*}"
-            for attempt in $(seq 1 6); do
-              status=$(gh api "$base/$id" --jq .status)
-              [[ "$status" == completed ]] && break
-              sleep 3
-            done
-            if [[ "$status" == queued ]]; then
-              record=$(gh api "$base/$id")
-              if [[ "$(jq -r .head_sha <<< "$record")" == "${target#*:}" && "$(jq -r .created_at <<< "$record")" == 2026-12-07T* && "$(jq -r .head_sha <<< "$record")" != "$main_sha" && "$(jq -r .status <<< "$record")" == queued ]]; then
-                gh api --method POST "$base/$id/force-cancel" || true
-              fi
+            code=$(gh api --include "$base/$id" 2>/dev/null | sed -n '1{s/\r$//;p;}' || true)
+            echo "Verification $id: $code"
+            if [[ "$code" != *" 404 "* && "$code" != *" 404" ]]; then
+              failed=1
             fi
-          done
-          for target in "${targets[@]}"; do
-            id="${target%%:*}"
-            for attempt in $(seq 1 5); do
-              record=$(gh api "$base/$id")
-              status=$(jq -r .status <<< "$record")
-              [[ "$status" == completed ]] && break
-              sleep 3
-            done
-            echo "$id: $status / $(jq -r .conclusion <<< "$record")"
-            [[ "$status" == completed ]] || failed=1
           done
           exit "$failed"
