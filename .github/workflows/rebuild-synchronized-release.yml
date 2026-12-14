@@ -1,7 +1,7 @@
 name: Rebuild synchronized production release
 on:
   push:
-    branches: [main, 'content-update/ris-19-4-20261213']
+    branches: [main, 'release-fix/home-controls-ris-20261214']
     paths:
       - '.github/workflows/rebuild-synchronized-release.yml'
   workflow_dispatch:
@@ -64,6 +64,14 @@ jobs:
           python3 -I scripts/check-public-boundary.py
           python3 -I scripts/check-ask-source-policy.py
           git diff --check
+      - name: Verify restored controls and historical impact timeline
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/home-controls.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          node scripts/home-floating-controls.cjs
+          node scripts/phase19-7-impact-trends-browser.cjs
       - name: Restrict the generated release to known outputs
         shell: bash
         run: |
@@ -82,7 +90,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          case "$GITHUB_REF_NAME" in main|content-update/ris-19-4-20261213) ;; *) exit 1 ;; esac
+          case "$GITHUB_REF_NAME" in main|release-fix/home-controls-ris-20261214) ;; *) exit 1 ;; esac
           test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
           if git diff --cached --quiet; then echo 'No generated changes required'; exit 0; fi
           git config user.name 'github-actions[bot]'

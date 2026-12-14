@@ -160,10 +160,10 @@
       </div>
       <p class="tiny appearance-shortcuts">Shortcuts: <span class="kbd">/</span> search · <span class="kbd">H</span> home · <span class="kbd">T</span> appearance · <span class="kbd">Esc</span> close</p>
     </aside>
-      <div class="accessibility-dock" aria-label="Reading controls">
+      ${document.querySelector('body > .accessibility-dock[data-mra-static-dock]')?'':`<div class="accessibility-dock" aria-label="Reading controls">
         <button class="accessibility-fab text-size-trigger" id="textSizeTrigger" type="button" aria-label="Text size controls" aria-expanded="false" aria-controls="textSizePanel" title="Text size"><span aria-hidden="true">AA</span></button>
         <button class="accessibility-fab back-to-top" id="backToTop" type="button" aria-label="Back to top" title="Back to top" tabindex="-1" aria-hidden="true"><svg class="back-to-top-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7.5 14.5 4.5-4.5 4.5 4.5"/></svg></button>
-      </div>
+      </div>`}
       <aside class="text-size-panel" id="textSizePanel" hidden aria-label="Text size controls">
         <div class="text-size-panel-head"><strong>Text size</strong><button type="button" class="text-size-close" id="textSizeClose" aria-label="Close text size controls">×</button></div>
         <div class="text-size-options" role="group" aria-label="Choose text size">
@@ -314,6 +314,8 @@
     document.addEventListener('click',e=>{if(panel&&!panel.hidden&&!panel.contains(e.target)&&e.target!==trigger)closePanel();});
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
 
+    topBtn?.__mraEarlyCleanup?.();
+    if(trigger)trigger.disabled=false;
     const updateTopButton=()=>{
       if(!topBtn)return;
       const offset=window.scrollY||window.pageYOffset||document.scrollingElement?.scrollTop||0;
@@ -339,6 +341,7 @@
       if(reduced && document.scrollingElement)document.scrollingElement.scrollTop=0;
     });
     window.addEventListener('scroll',updateTopButton,{passive:true});
+    if(topBtn)topBtn.dataset.mraReadingReady='true';
     updateTopButton();
     apply();
   }
