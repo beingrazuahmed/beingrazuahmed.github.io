@@ -79,3 +79,6 @@
     initialize();
   }
 })();
+
+// Shared visitor controls, loaded locally on portfolio pages; not in the standalone demo or embedded assistant.
+(()=>{const entry=document.currentScript;if(!entry?.src||window.self!==window.top)return;const base=new URL('.',entry.src);if(new URL('.',location.href).href!==base.href)return;const s=document.createElement('script');s.src=new URL('portfolio-controls.js?v=20261214-global-controls1',base).href;s.defer=true;document.head.append(s);})();

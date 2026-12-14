@@ -38,7 +38,7 @@ h1,h2{color:#173a56}h1{margin:0}h2{font-size:1.1rem;border-bottom:1px solid #d3d
 p{line-height:1.5}button{cursor:pointer}
 @media print{@page{size:A4;margin:13mm}body{background:#fff}header{display:none}.paper{width:100%;margin:0;padding:0}.paper p{font-size:10pt}h2{break-after:avoid}p{break-inside:avoid}}
 </style>
-<script src="owner-emphasis.js?v=20261105-owner-citations1" defer></script>
+<script src="owner-emphasis.js?v=20261214-global-controls1" defer></script>
 </head>
 <body>
 <header><a href="cv.html#academic-application-centre">CV and résumé downloads</a><a href="cv.html#application-review">Application review checklist</a><button type="button" onclick="window.print()">Print résumé</button></header>

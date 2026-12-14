@@ -72,6 +72,8 @@ jobs:
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
           node scripts/home-floating-controls.cjs
           node scripts/phase19-7-impact-trends-browser.cjs
+          node scripts/portfolio-global-controls.cjs
+          node scripts/check-owner-citations.cjs
       - name: Restrict the generated release to known outputs
         shell: bash
         run: |
@@ -101,5 +103,7 @@ jobs:
         if: always()
         with:
           name: synchronized-release-evidence
-          path: quality-artifacts/critical-css-extraction.json
+          path: |
+            quality-artifacts/critical-css-extraction.json
+            quality-artifacts/global-controls/
           if-no-files-found: warn

@@ -40,7 +40,7 @@ async function main(){
   const pages=htmlFiles();
   const standalonePolicies=['copyright.html','terms.html'];
   for(const file of standalonePolicies) assert(pages.includes(file),'Missing standalone policy page: '+file);
-  const version='20261105-owner-citations1';
+  const version='20261214-global-controls1';
   for(const file of pages){
     const markup=text(file);
     // Standalone policy pages are intentionally independent of portfolio renderers.
@@ -151,7 +151,7 @@ async function main(){
   vm.runInNewContext(extraData,extraContext,{filename:'extra-data.js'});
   const extra=extraContext.window.PORTFOLIO_EXTRA||{};
   const score=extra.impactMetrics.find(m=>m.label==='Research Interest Score');
-  assert.equal(score.value,17.4);assert.equal(score.date,'12 December 2026');assert.equal(score.source,'ResearchGate');
+  assert.equal(score.value,19.4);assert.equal(score.date,'13 December 2026');assert.equal(score.source,'ResearchGate');
   const footerDate=Date.parse(extra.lastUpdated||'');
   const activityDates=(extra.latestUpdates||[]).map(item=>Date.parse(item.date||'')).filter(Number.isFinite);
   assert(Number.isFinite(footerDate)&&activityDates.every(date=>date<=footerDate),

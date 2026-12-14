@@ -32,7 +32,7 @@
     panel.classList.remove('is-conversation');
     if(restore)start.focus({preventScroll:true});
   }
-  if(start&&conversation&&host&&status&&back&&intro&&topics){
+  if(start&&conversation&&host&&status&&back&&intro&&topics&&!panel.hasAttribute('data-mra-full-page-only')){
     start.hidden=false;
     back.addEventListener('click',()=>resetConversation(true));
     start.addEventListener('click',()=>{
