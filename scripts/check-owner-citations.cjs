@@ -40,7 +40,7 @@ async function main(){
   const pages=htmlFiles();
   const standalonePolicies=['copyright.html','terms.html'];
   for(const file of standalonePolicies) assert(pages.includes(file),'Missing standalone policy page: '+file);
-  const version='20261214-global-controls1';
+  const version='20261214-global-controls3';
   for(const file of pages){
     const markup=text(file);
     // Standalone policy pages are intentionally independent of portfolio renderers.

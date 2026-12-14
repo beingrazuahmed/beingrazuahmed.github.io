@@ -103,16 +103,11 @@ async function checkProfile(browser) {
     for (const [key, ok] of Object.entries(ledger)) assert(ok, 'Review and mentorship '+key+' at '+width);
     assert.deepEqual(await service.locator('.ra-mentor-stage').allTextContents(), ['Question','Design','Analyse','Communicate']);
     if (!touch) {
-      // Exercise a classic scrollbar gutter even when headless Chrome hides scrollbars.
-      const overhang = await p.locator('#mraResearchConstellation').evaluate(canvas => {
-        const body = document.body;
-        const previous = body.style.width;
-        body.style.width = 'calc(100% - 15px)';
-        const extra = canvas.getBoundingClientRect().right - body.getBoundingClientRect().right;
-        body.style.width = previous;
-        return extra;
-      });
-      assert(overhang <= 1, 'Profile canvas wider than the available layout by ' + overhang + 'px');
+      // A fixed decorative layer is viewport-relative, not body-relative.
+      // Measure the actual scrollbar-excluded viewport rather than shrinking only the body.
+      const overhang = await p.locator('#mraResearchConstellation').evaluate(canvas =>
+        canvas.getBoundingClientRect().right - document.documentElement.clientWidth);
+      assert(overhang <= 1, 'Profile canvas wider than the available viewport by ' + overhang + 'px');
     }
     for (const [theme, mode, scale] of [['scientific','light',100], ['executive','dark',110],
                                        ['quantum','light',120], ['mono','dark',120]]) {

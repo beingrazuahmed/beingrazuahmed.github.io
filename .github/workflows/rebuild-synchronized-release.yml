@@ -1,7 +1,7 @@
 name: Rebuild synchronized production release
 on:
   push:
-    branches: [main, 'release-fix/home-controls-ris-20261214']
+    branches: [main, 'release-fix/post-release-20261214']
     paths:
       - '.github/workflows/rebuild-synchronized-release.yml'
       - 'portfolio-controls.js'
@@ -51,6 +51,8 @@ jobs:
           node scripts/phase19-6-preservation.cjs --write
           node scripts/phase20-2-identifiers.cjs
           node scripts/phase20-3-scholarly-metadata.cjs --check
+          node scripts/phase22-4-index-release.cjs --write-receipt
+          node scripts/phase22-4-index-release.cjs --check
           node scripts/phase20-4-evidence-graph.cjs --write
           node scripts/data-hub-v1.cjs --check
           node scripts/phase19-1-research-catalogue.cjs --check
@@ -86,7 +88,7 @@ jobs:
           while IFS= read -r -d '' f; do
             case "$f" in
               *.html|optimized-assets-manifest.json|critical-css-manifest.json|critical-home.css|critical-publications.css|critical-dashboard.css|v2-home-data.optimized.js|v2-app.home.optimized.js|v2-app.publications.optimized.js|v2-app.dashboard.optimized.js|v2-app.network.optimized.js|v2*.benchmark.optimized.css) git add -- "$f" ;;
-              documents/research-impact-series-v1.json|documents/data-hub-v1.json|documents/research-citations.bib|documents/research-citations.csl.json|documents/research-catalogue.csv|documents/reproducibility-index-v1.json|documents/research-preservation-manifest-v1.json|documents/research-downloads-sha256.txt|documents/research-evidence-graph-v1.json|quality-artifacts/phase19-2-editorial-status.json|quality-artifacts/phase18-32-career-evidence.json) git add -- "$f" ;;
+              documents/research-impact-series-v1.json|documents/data-hub-v1.json|documents/research-citations.bib|documents/research-citations.csl.json|documents/research-catalogue.csv|documents/reproducibility-index-v1.json|documents/research-preservation-manifest-v1.json|documents/research-downloads-sha256.txt|documents/research-evidence-graph-v1.json|quality-artifacts/phase19-2-editorial-status.json|quality-artifacts/phase18-32-career-evidence.json|quality-artifacts/phase22-4-public-index-release.json) git add -- "$f" ;;
               quality-artifacts/critical-css-extraction.json) ;;
               *) echo "Unexpected generated change: $f"; exit 1 ;;
             esac
@@ -97,7 +99,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          case "$GITHUB_REF_NAME" in main|release-fix/home-controls-ris-20261214) ;; *) exit 1 ;; esac
+          case "$GITHUB_REF_NAME" in main|release-fix/post-release-20261214) ;; *) exit 1 ;; esac
           test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
           if git diff --cached --quiet; then echo 'No generated changes required'; exit 0; fi
           git config user.name 'github-actions[bot]'
