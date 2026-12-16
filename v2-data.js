@@ -171,7 +171,7 @@
         }
       ],
       sharedEditorial: [
-        { title: 'BS-CCFS: Bootstrap-Stable Consensus Feature Selection Across Multiple Causal Discovery Algorithms for Interpretable Heart Disease Prediction', journal: 'PLOS ONE', publisher: 'PLOS', detail: 'Submitted 2 November 2026 · Status: Editor Invited (7 November 2026) · Md. Razu Ahmed is second author; peer review not yet confirmed.' },
+        { title: 'BS-CCFS: Bootstrap-Stable Consensus Feature Selection Across Multiple Causal Discovery Algorithms for Interpretable Heart Disease Prediction', journal: 'PLOS ONE', publisher: 'PLOS', detail: 'Submitted 2 November 2026 · Status: Under Review (observed 16 December 2026) · Md. Razu Ahmed is second author; no editorial decision or acceptance claimed.' },
         { title: 'A Deep Learning and Handcrafted Feature Fusion Framework for Automated Diabetic Retinopathy Grading from Retinal Fundus Images', journal: 'Measurement', publisher: 'Elsevier', detail: 'Under Review.' },
         { title: 'Comparative Evaluation of Hybrid MICE–Median Missing-Value Reconstruction and Downstream Hepatitis C Prediction Using Machine Learning', journal: 'BMC Medical Informatics and Decision Making', publisher: 'BMC · Springer Nature', detail: 'Under Review.' },
         { title: 'Food Detection for Automated Cafeteria Billing: A Comparative Evaluation of RT-DETR, YOLO, and Faster R-CNN with a Controlled Pix2Pix GAN Augmentation Experiment', journal: 'Discover Artificial Intelligence', publisher: 'Springer Nature' },
@@ -248,7 +248,7 @@
         }
       ],
       sharedEditorial: [
-        { title: 'BS-CCFS: Bootstrap-Stable Consensus Feature Selection Across Multiple Causal Discovery Algorithms for Interpretable Heart Disease Prediction', journal: 'PLOS ONE', publisher: 'PLOS', detail: 'Submitted 2 November 2026 · Status: Editor Invited (7 November 2026) · Md. Razu Ahmed is second author; peer review not yet confirmed.' }
+        { title: 'BS-CCFS: Bootstrap-Stable Consensus Feature Selection Across Multiple Causal Discovery Algorithms for Interpretable Heart Disease Prediction', journal: 'PLOS ONE', publisher: 'PLOS', detail: 'Submitted 2 November 2026 · Status: Under Review (observed 16 December 2026) · Md. Razu Ahmed is second author; no editorial decision or acceptance claimed.' }
       ],
       shared: [],
       email: 'sabba.ruhi@pust.ac.bd',
@@ -334,7 +334,7 @@
       ],
       sharedAccepted: [],
       sharedEditorial: [
-        { title: 'BS-CCFS: Bootstrap-Stable Consensus Feature Selection Across Multiple Causal Discovery Algorithms for Interpretable Heart Disease Prediction', journal: 'PLOS ONE', publisher: 'PLOS', detail: 'Submitted 2 November 2026 · Status: Editor Invited (7 November 2026) · Md. Razu Ahmed is second author; peer review not yet confirmed.' }
+        { title: 'BS-CCFS: Bootstrap-Stable Consensus Feature Selection Across Multiple Causal Discovery Algorithms for Interpretable Heart Disease Prediction', journal: 'PLOS ONE', publisher: 'PLOS', detail: 'Submitted 2 November 2026 · Status: Under Review (observed 16 December 2026) · Md. Razu Ahmed is second author; no editorial decision or acceptance claimed.' }
       ],
       shared: [],
       email: 'aminul@ru.ac.bd',
@@ -1024,7 +1024,7 @@
         }
       ],
       sharedEditorial: [
-        { title: 'BS-CCFS: Bootstrap-Stable Consensus Feature Selection Across Multiple Causal Discovery Algorithms for Interpretable Heart Disease Prediction', journal: 'PLOS ONE', publisher: 'PLOS', detail: 'Submitted 2 November 2026 · Status: Editor Invited (7 November 2026) · Md. Razu Ahmed is second author; peer review not yet confirmed.' },
+        { title: 'BS-CCFS: Bootstrap-Stable Consensus Feature Selection Across Multiple Causal Discovery Algorithms for Interpretable Heart Disease Prediction', journal: 'PLOS ONE', publisher: 'PLOS', detail: 'Submitted 2 November 2026 · Status: Under Review (observed 16 December 2026) · Md. Razu Ahmed is second author; no editorial decision or acceptance claimed.' },
         {
           title: 'A Deep Learning and Handcrafted Feature Fusion Framework for Automated Diabetic Retinopathy Grading from Retinal Fundus Images',
           journal: 'Measurement',
