@@ -104,11 +104,11 @@ async function enhance(){
   const original=A('article',feed),seen=new Set(),chosen=[];
   const dates=x=>{const d=Date.parse(x.date);return Number.isFinite(d)?d:0};
   const updates=[...(D.latestUpdates||[])].filter(x=>!x.archiveOnly).sort((a,b)=>dates(b)-dates(a));
-  const allowed=new Set(['Scholarly Service','Research Impact','Conference','Publication','Professional Development','Research Data & Code','Media Coverage']);
+  const allowed=new Set(['Manuscript','Scholarly Service','Research Impact','Conference','Publication','Professional Development','Research Data & Code','Media Coverage']);
   for(const item of updates){const kind=item.type||'Research update';if(!allowed.has(kind)||seen.has(kind))continue;seen.add(kind);chosen.push(item);if(chosen.length===4)break}
   if(chosen.length){
    const fragment=document.createDocumentFragment();
-   const iconMap={'Scholarly Service':'shield','Research Impact':'chart','Conference':'talk','Publication':'book','Professional Development':'award','Research Data & Code':'data','Media Coverage':'file'};
+   const iconMap={'Manuscript':'file','Scholarly Service':'shield','Research Impact':'chart','Conference':'talk','Publication':'book','Professional Development':'award','Research Data & Code':'data','Media Coverage':'file'};
    chosen.forEach((item,i)=>{
     const title=item.title||item.label||'Research update',kind=item.type||'Research update';
     const slug=[item.date,title].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');

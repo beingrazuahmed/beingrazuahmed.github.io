@@ -1,0 +1,118 @@
+name: Build and validate BS-CCFS status release candidate
+on:
+  push:
+    branches: [release/bsccfs-under-review-20261216]
+    paths: ['data.js', '.github/workflows/bsccfs-status-release-candidate.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bsccfs-status-release-candidate
+  cancel-in-progress: false
+jobs:
+  regenerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install existing pinned release dependencies
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts esbuild@0.25.5 terser@5.39.0 postcss@8.5.6 playwright@1.51.1 jsdom@26.1.0
+          npx playwright install --with-deps chromium
+      - name: Rebuild current academic application package
+        run: |
+          python3 -m venv /tmp/current-application
+          /tmp/current-application/bin/pip install -q python-docx==1.2.0 pypdf==7.3.1
+          if ! command -v libreoffice >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq libreoffice-writer fonts-liberation poppler-utils; fi
+          export PATH="/tmp/current-application/bin:$PATH"
+          bash scripts/refresh-current-application.sh
+          bash scripts/check-current-application.sh
+      - name: Rebuild from canonical data and renderer
+        run: |
+          node scripts/phase19-7-impact-trends.cjs --write
+          bash scripts/regenerate-content-release.sh
+          node scripts/check-publication-intelligence.cjs
+          node scripts/check-optimized-assets.cjs --required
+          node scripts/check-critical-css.cjs --required
+          git diff --check
+      - name: Regenerate reviewed public evidence and check exact parity
+        run: |
+          node scripts/data-hub-v1.cjs --write
+          node scripts/phase19-1-research-catalogue.cjs --write
+          node scripts/phase19-2-editorial-status.cjs --write-report
+          node scripts/phase19-3-research-relationships.cjs --write
+          node scripts/phase19-4-citation-exports.cjs --write
+          node scripts/phase19-5-reproducibility.cjs --write
+          node scripts/phase19-6-preservation.cjs --write
+          node scripts/phase20-2-identifiers.cjs
+          node scripts/phase20-3-scholarly-metadata.cjs --check
+          node scripts/phase22-4-index-release.cjs --write-receipt
+          node scripts/phase22-4-index-release.cjs --check
+          node scripts/phase20-4-evidence-graph.cjs --write
+          node scripts/data-hub-v1.cjs --check
+          node scripts/phase19-1-research-catalogue.cjs --check
+          node scripts/phase19-2-editorial-status.cjs --check
+          node scripts/phase19-3-research-relationships.cjs --check
+          node scripts/phase19-4-citation-exports.cjs --check
+          node scripts/phase19-5-reproducibility.cjs --check
+          node scripts/phase19-6-preservation.cjs --check
+          node scripts/phase19-7-impact-trends.cjs --check
+          node scripts/phase20-4-evidence-graph.cjs --check
+          python3 -I scripts/phase20-5-crawler.py
+          node scripts/phase18-32-career-evidence.cjs --write-report
+          node scripts/phase18-32-career-evidence.cjs --check
+          node scripts/phase18-33-multimodal-fallbacks.cjs --check
+          python3 scripts/phase17-3-dependency-inventory.py --check
+          python3 -I scripts/check-public-boundary.py
+          python3 -I scripts/check-ask-source-policy.py
+          git diff --check
+      - name: Verify restored controls and historical impact timeline
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/home-controls.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          node scripts/home-floating-controls.cjs
+          node scripts/phase19-7-impact-trends-browser.cjs
+          node scripts/portfolio-global-controls.cjs
+          node scripts/check-owner-citations.cjs
+      - name: Restrict the generated release to known outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' f; do
+            case "$f" in
+              *.html|optimized-assets-manifest.json|critical-css-manifest.json|critical-home.css|critical-publications.css|critical-dashboard.css|v2-home-data.optimized.js|v2-app.home.optimized.js|v2-app.publications.optimized.js|v2-app.dashboard.optimized.js|v2-app.network.optimized.js|v2*.benchmark.optimized.css) git add -- "$f" ;;
+              documents/research-impact-series-v1.json|documents/data-hub-v1.json|documents/research-citations.bib|documents/research-citations.csl.json|documents/research-catalogue.csv|documents/reproducibility-index-v1.json|documents/research-preservation-manifest-v1.json|documents/research-downloads-sha256.txt|documents/research-evidence-graph-v1.json|quality-artifacts/phase19-2-editorial-status.json|quality-artifacts/phase18-32-career-evidence.json|quality-artifacts/phase22-4-public-index-release.json) git add -- "$f" ;;
+              assets/gallery/bspc-reviewing-certificate-2026.webp|assets/gallery/eaai-reviewing-certificate-2026.webp|assets/gallery/array-reviewing-certificate-2026.webp|documents/application-2026-12-16/*|'documents/Md. Razu Ahmed CV.pdf') git add -- "$f" ;;
+              quality-artifacts/critical-css-extraction.json) ;;
+              *) echo "Unexpected generated change: $f"; exit 1 ;;
+            esac
+          done < <(git diff --name-only -z; git ls-files --others --exclude-standard -z -- documents/application-2026-12-16/)
+          git diff --cached --check
+          git diff --cached --stat
+      - name: Publish exact validated generated release if the current branch has not changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$GITHUB_REF_NAME" in release/bsccfs-under-review-20261216) ;; *) exit 1 ;; esac
+          test "$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)" = "$GITHUB_SHA"
+          if git diff --cached --quiet; then echo 'No generated changes required'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Regenerate validated BS-CCFS status release outputs"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synchronized-release-evidence
+          path: |
+            quality-artifacts/critical-css-extraction.json
+            quality-artifacts/global-controls/
+          if-no-files-found: warn

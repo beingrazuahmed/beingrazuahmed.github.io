@@ -133,10 +133,10 @@ async function main(){
 
   const heartManuscript=(dataContext.window.PORTFOLIO_DATA.manuscripts||[]).find(m=>m.id==='bs-ccfs-heart-disease');
   assert(heartManuscript,'Heart disease manuscript must be present in the main publications data');
-  assert.equal(heartManuscript.status,'Editor Invited','Current PLOS ONE status badge must not remain Submitted');
+  assert.equal(heartManuscript.status,'Under Review','Current PLOS ONE status badge must not remain Submitted');
   assert.equal(heartManuscript.submittedDate,'2 November 2026','Preserve the original submission date');
   assert.equal(heartManuscript.role,'Second Author');
-  assert(heartManuscript.highlight.includes('7 November 2026'),'The editorial status date must be shown');
+  assert(heartManuscript.highlight.includes('16 December 2026'),'The editorial status date must be shown');
   const icrast=(dataContext.window.PORTFOLIO_DATA.conferences||[]).find(c=>c.id==='icrast-2025');
   assert(icrast,'ICRAST 2025 conference record must exist');
   assert.equal(icrast.papers.find(p=>p.paperId==='440').relatedOutputId,'ai-employment');
@@ -367,7 +367,7 @@ async function main(){
   const heartHtml=dataContext.window.MRA_HEART_CASE();
   assert(heartHtml.includes('BS-CCFS: Bootstrap-Stable Consensus Feature Selection'),
     'Full official heart disease research title missing');
-  assert(heartHtml.includes('Editor Invited · PLOS ONE · 7 Nov 2026'),'Heart manuscript must display its current Editor Invited status');
+  assert(heartHtml.includes('Under Review · PLOS ONE · 16 Dec 2026'),'Heart manuscript must display its current Under Review status');
   assert(heartHtml.includes('Submitted to PLOS ONE:</strong> 2 November 2026'),'Original heart manuscript submission date must be preserved');
   assert(heartHtml.includes('PLOS ONE')&&!heartHtml.includes('published article · DOI'),
     'Submission must not be represented as a peer-reviewed publication DOI');
