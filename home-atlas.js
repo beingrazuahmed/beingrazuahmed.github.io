@@ -88,19 +88,13 @@ async function enhance(){
  // Homepage is a curated showcase; the dedicated activity page retains the full chronological archive.
  const feed=Q('.milestone-home-grid');
  if(feed){
-  const host=feed.closest('.container'),head=host&&Q('.section-head',host);
-  const highlights=E('div','atlas-highlight-grid');
-  const highlight=(key,value,title,description,href)=>{const a=L('',href,'atlas-highlight');const icon=E('span','atlas-highlight-icon');icon.append(I(key));const number=E('strong','atlas-highlight-number',String(value));a.append(icon,number,E('h3','',title),E('p','',description),E('span','atlas-highlight-link','Explore record ↗'));return a};
-  highlights.append(highlight('book',pub.length,'Published research',pub.filter(x=>x.role==='First Author').length+' first-author articles · interdisciplinary journal research','publications.html?status=published'));
-  if(ds)highlights.append(highlight('data',outputs.filter(x=>x.outputKind==='dataset'||x.type==='Dataset').length,'Open research data','Public, annotated food-image resource · reusable research evidence','publications.html?status=dataset'));
-  highlights.append(highlight('talk',conferences,'Conference contributions',events+' conference events · scientific dissemination','conferences.html'));
-  if(head){const kicker=Q('.section-kicker',head);if(kicker)kicker.textContent='Selected academic record';const desc=Q('p',head);if(desc)desc.textContent='Explore the published research, open scientific resources and conference contributions that shape my academic work.';head.after(highlights)}
+  const host=feed.closest('.container');
   const originalSection=feed.closest('section'),archive=host&&Q('.section-action',host);
   const activitySection=E('section','section atlas-section atlas-activity-section');activitySection.id='home-latest-activity';activitySection.setAttribute('aria-labelledby','home-latest-activity-heading');
   const activityContainer=E('div','container'),latest=E('header','atlas-activity-heading section-head'),intro=E('div'),heading=E('h2','','Latest activity');heading.id='home-latest-activity-heading';
   intro.append(E('span','section-kicker','Research & scholarly news'),heading,E('p','','Recent developments in research, scholarly service and academic engagement.'));
   latest.append(intro,L('Explore full activity archive ↗','latest-activity.html','atlas-activity-archive'));
-  if(originalSection&&host){originalSection.id=originalSection.id||'home-academic-highlights';originalSection.classList.add('atlas-academic-highlights');activitySection.append(activityContainer);activityContainer.append(latest,feed);if(archive)activityContainer.append(archive);originalSection.after(activitySection)}else{feed.before(latest)}
+  if(originalSection&&host){activitySection.append(activityContainer);activityContainer.append(latest,feed);if(archive)activityContainer.append(archive);originalSection.replaceWith(activitySection)}else{const oldHead=host&&Q('.section-head',host);if(oldHead)oldHead.replaceWith(latest);else feed.before(latest)}
   const original=A('article',feed),seen=new Set(),chosen=[];
   const dates=x=>{const d=Date.parse(x.date);return Number.isFinite(d)?d:0};
   const updates=[...(D.latestUpdates||[])].filter(x=>!x.archiveOnly).sort((a,b)=>dates(b)-dates(a));
