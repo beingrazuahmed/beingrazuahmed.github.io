@@ -10,7 +10,7 @@ const base='http://127.0.0.1:8765/';
    await page.goto(base);
    const launch=page.locator('#floatingAskLaunch'),top=page.locator('#backToTop');
    await launch.waitFor({state:'visible'});
-   assert.equal(await page.locator('.hero-impact .impact-chip').filter({hasText:'Research Interest Score'}).locator('strong').textContent(),'19.5');
+   assert.equal(await page.locator('.hero-impact .impact-chip').filter({hasText:'Research Interest Score'}).locator('strong').textContent(),'19.6');
    await page.waitForFunction(()=>window.__MRA_PAGE_RENDERED__==='home');
    assert.equal(await page.locator('body > .accessibility-dock').count(),1);
    assert.equal(await launch.count(),1);assert.equal(await top.count(),1);
@@ -39,7 +39,7 @@ const base='http://127.0.0.1:8765/';
    assert(layout.figure.width<=352+1,'Dataset figure is too large');
    assert(layout.fit==='contain'&&layout.src===layout.link,'Full annotation figure and link must remain intact');
    await page.close();
-   console.log('PASS '+width+'px '+mode+': 19.5, floating assistant, back-to-top and balanced dataset layout');
+   console.log('PASS '+width+'px '+mode+': 19.6, floating assistant, back-to-top and balanced dataset layout');
   }
  }
  // Deliberately withhold the optimized renderer, proving the static controls do not rely on it.
@@ -48,7 +48,7 @@ const base='http://127.0.0.1:8765/';
  await page.goto(base);
  await page.waitForFunction(()=>typeof document.getElementById('backToTop')?.__mraEarlyCleanup==='function');
  assert.equal(await page.locator('#floatingAskLaunch').isVisible(),true);
- assert.equal(await page.locator('.hero-impact .impact-chip').filter({hasText:'Research Interest Score'}).locator('strong').textContent(),'19.5');
+ assert.equal(await page.locator('.hero-impact .impact-chip').filter({hasText:'Research Interest Score'}).locator('strong').textContent(),'19.6');
  assert(await page.evaluate(()=>document.documentElement.scrollHeight-innerHeight>240),'Static home must have scrollable content at this mobile viewport');
  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
  await page.locator('#backToTop').waitFor({state:'visible'});await page.locator('#backToTop').click();

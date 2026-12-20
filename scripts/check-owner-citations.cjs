@@ -151,7 +151,7 @@ async function main(){
   vm.runInNewContext(extraData,extraContext,{filename:'extra-data.js'});
   const extra=extraContext.window.PORTFOLIO_EXTRA||{};
   const score=extra.impactMetrics.find(m=>m.label==='Research Interest Score');
-  assert.equal(score.value,19.5);assert.equal(score.date,'19 December 2026');assert.equal(score.source,'ResearchGate');
+  assert.equal(score.value,19.6);assert.equal(score.date,'20 December 2026');assert.equal(score.source,'ResearchGate');
   const footerDate=Date.parse(extra.lastUpdated||'');
   const activityDates=(extra.latestUpdates||[]).map(item=>Date.parse(item.date||'')).filter(Number.isFinite);
   assert(Number.isFinite(footerDate)&&activityDates.every(date=>date<=footerDate),
