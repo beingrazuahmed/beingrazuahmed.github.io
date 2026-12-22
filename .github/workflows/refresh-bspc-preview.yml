@@ -1,13 +1,6 @@
 name: Refresh Peer Review Certificate Previews
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/refresh-bspc-preview.yml'
-      - 'assets/recognition/bspc-reviewing-certificate-2026.pdf'
-      - 'assets/recognition/eaai-reviewing-certificate-2026.pdf'
-      - 'assets/recognition/array-reviewing-certificate-2026.pdf'
   workflow_dispatch:
 
 permissions:
@@ -50,8 +43,8 @@ jobs:
 
           expected = [
               ('bspc', 22, 'Biomedical Signal Processing and Control'),
-              ('eaai', 10, 'Engineering Applications of Artificial Intelligence'),
-              ('array', 7, 'Array')
+              ('eaai', 11, 'Engineering Applications of Artificial Intelligence'),
+              ('array', 9, 'Array')
           ]
           for journal, count, title in expected:
               txt = Path(f'/tmp/{journal}-certificate.txt').read_text(encoding='utf-8')
@@ -84,16 +77,16 @@ jobs:
           const data = ctx.window.PORTFOLIO_DATA;
           const counts = Object.fromEntries(data.service.map(x => [x.id, x.reviews]));
           assert.equal(counts.bspc, 22);
-          assert.equal(counts.eaai, 10);
-          assert.equal(counts.array, 7);
-          assert.equal(data.service.reduce((n, x) => n + x.reviews, 0), 65);
-          assert.equal(data.metrics.find(x => x.label === 'Completed Peer Reviews').value, 65);
+          assert.equal(counts.eaai, 11);
+          assert.equal(counts.array, 9);
+          assert.equal(data.service.reduce((n, x) => n + x.reviews, 0), 68);
+          assert.equal(data.metrics.find(x => x.label === 'Completed Peer Reviews').value, 68);
           for (const id of ['bspc','eaai','array']) {
             const review = data.service.find(x => x.id === id);
             const gallery = data.gallery.find(x => x.id === id + '-reviewing-certificate-2026');
             assert(gallery && review && review.evidencePdf && gallery.href && gallery.asset);
           }
-          console.log('Review records and certificate links validated: 65 total.');
+          console.log('Review records and certificate links validated: 68 total.');
           JS
           if node scripts/portfolio.mjs check; then
             echo 'Full portfolio check passed.'
@@ -105,7 +98,7 @@ jobs:
           git add assets/gallery/bspc-reviewing-certificate-2026.webp assets/gallery/eaai-reviewing-certificate-2026.webp assets/gallery/array-reviewing-certificate-2026.webp
           if ! git diff --cached --quiet; then
             git diff --cached --check
-            git commit -m 'Refresh verified BSPC 22, EAAI 10 and Array 7 certificate previews'
+            git commit -m 'Refresh verified BSPC 22, EAAI 11 and Array 9 certificate previews'
             git pull --rebase origin main
             git push origin HEAD:main
           else

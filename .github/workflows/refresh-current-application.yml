@@ -3,8 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'data.js'
-      - 'extra-data.js'
+      # data.js and extra-data.js are handled by the synchronized release workflow.
       - 'coursework-data.js'
       - 'v2-data.js'
       - 'publication-intelligence.js'

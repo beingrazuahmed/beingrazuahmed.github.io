@@ -14,6 +14,8 @@ on:
       - 'extra-data.js'
       - 'v2-app.js'
       - 'assets/recognition/array-reviewing-certificate-2026.pdf'
+      - 'assets/recognition/eaai-reviewing-certificate-2026.pdf'
+      - 'assets/recognition/bspc-reviewing-certificate-2026.pdf'
   workflow_dispatch:
 permissions:
   contents: read
@@ -62,8 +64,8 @@ jobs:
 
           expected = [
               ('bspc', 22, 'Biomedical Signal Processing and Control'),
-              ('eaai', 10, 'Engineering Applications of Artificial Intelligence'),
-              ('array', 7, 'Array')
+              ('eaai', 11, 'Engineering Applications of Artificial Intelligence'),
+              ('array', 9, 'Array')
           ]
           for journal, count, title in expected:
               txt = Path(f'/tmp/{journal}-certificate.txt').read_text(encoding='utf-8')
@@ -139,15 +141,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          application_dir="documents/application-$(date -d "$(node scripts/phase21-3-application-data.cjs | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")).date')" +%F)"
           while IFS= read -r -d '' f; do
             case "$f" in
               *.html|optimized-assets-manifest.json|critical-css-manifest.json|critical-home.css|critical-publications.css|critical-dashboard.css|v2-home-data.optimized.js|v2-app.home.optimized.js|v2-app.publications.optimized.js|v2-app.dashboard.optimized.js|v2-app.network.optimized.js|v2*.benchmark.optimized.css) git add -- "$f" ;;
               documents/research-impact-series-v1.json|documents/data-hub-v1.json|documents/research-citations.bib|documents/research-citations.csl.json|documents/research-catalogue.csv|documents/reproducibility-index-v1.json|documents/research-preservation-manifest-v1.json|documents/research-downloads-sha256.txt|documents/research-evidence-graph-v1.json|quality-artifacts/phase19-2-editorial-status.json|quality-artifacts/phase18-32-career-evidence.json|quality-artifacts/phase22-4-public-index-release.json) git add -- "$f" ;;
-              assets/gallery/bspc-reviewing-certificate-2026.webp|assets/gallery/eaai-reviewing-certificate-2026.webp|assets/gallery/array-reviewing-certificate-2026.webp|documents/application-2026-12-14/*|'documents/Md. Razu Ahmed CV.pdf') git add -- "$f" ;;
+              assets/gallery/bspc-reviewing-certificate-2026.webp|assets/gallery/eaai-reviewing-certificate-2026.webp|assets/gallery/array-reviewing-certificate-2026.webp|"$application_dir"/*|'documents/Md. Razu Ahmed CV.pdf') git add -- "$f" ;;
               quality-artifacts/critical-css-extraction.json) ;;
               *) echo "Unexpected generated change: $f"; exit 1 ;;
             esac
-          done < <(git diff --name-only -z; git ls-files --others --exclude-standard -z -- documents/application-2026-12-14/)
+          done < <(git diff --name-only -z; git ls-files --others --exclude-standard -z -- "$application_dir/")
           git diff --cached --check
           git diff --cached --stat
       - name: Publish exact validated generated release if the current branch has not changed

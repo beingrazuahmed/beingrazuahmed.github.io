@@ -400,7 +400,7 @@ async function main(){
    });
    await test('Global search',async()=>{await go('search.html','#q');await page.locator('#q').fill('AI Navigator');assert.match(await page.locator('#results').innerText(),/AI Navigator/);await page.locator('#q').fill('zzzz-no-such-research-record');assert.match(await page.locator('#results').innerText(),/No matching public record/);});
    await test('Search shortcuts open Ask Razu responses',async()=>{verifiedAskLinksByViewport.set(screen.name,await verifySearchAskLinks(page,base));});
-   await test('Ask Razu retrieval',async()=>{await go('ask-razu.html','#askInput');await page.locator('#askInput').fill('How many peer reviews?');await page.locator('#askForm').evaluate(f=>f.requestSubmit());assert.match(await page.locator('#askAnswer').innerText(),/65 completed invited reviews/);});
+   await test('Ask Razu retrieval',async()=>{await go('ask-razu.html','#askInput');await page.locator('#askInput').fill('How many peer reviews?');await page.locator('#askForm').evaluate(f=>f.requestSubmit());assert.match(await page.locator('#askAnswer').innerText(),/68 completed invited reviews/);});
    await test('BazarBondhu sidebar containment',async()=>{
     await go('bazarbondhu-ai/','#income');
     const side=page.locator('.sidebar'),foot=side.locator('.side-foot');

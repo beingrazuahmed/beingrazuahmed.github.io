@@ -179,7 +179,7 @@ async function main(){
   }
   const intel=intelligenceContext.window.MRA_INTELLIGENCE, snapshot=intel.snapshot();
   assert.equal(snapshot.published,5);assert.equal(snapshot.datasets,1);assert.equal(snapshot.certificates,25);
-  assert.equal(snapshot.reviews,65);assert.equal(snapshot.contributions,8);assert.equal(snapshot.completedCoauthoredConferencePresentations,2);assert.equal(snapshot.acceptedConferenceAbstracts-snapshot.completedCoauthoredConferencePresentations,0);assert.equal(snapshot.acceptedConferenceAbstracts,2);assert.equal(snapshot.presentations,3);
+  assert.equal(snapshot.reviews,68);assert.equal(snapshot.contributions,8);assert.equal(snapshot.completedCoauthoredConferencePresentations,2);assert.equal(snapshot.acceptedConferenceAbstracts-snapshot.completedCoauthoredConferencePresentations,0);assert.equal(snapshot.acceptedConferenceAbstracts,2);assert.equal(snapshot.presentations,3);
   assert(intel.rank('LightGBM').some(x=>/dengue/i.test(x.title)));
   assert(intel.rank('AI Navigator',{type:'Certificate'}).some(x=>/AI Navigator/.test(x.title)));
   assert.equal(intel.rank('zzzznonexistentquery').length,0);
@@ -208,7 +208,7 @@ async function main(){
       'Gallery certificate caption contains website-maintenance wording: '+g.id);
     assert(g.caption.includes('Certificate of Reviewing'),'Gallery caption must identify the credential: '+g.id);
   });
-  assert.equal((dataContext.window.PORTFOLIO_DATA.metrics||[]).find(m=>m.label==='Completed Peer Reviews')?.value,65,
+  assert.equal((dataContext.window.PORTFOLIO_DATA.metrics||[]).find(m=>m.label==='Completed Peer Reviews')?.value,68,
     'Overview peer review metric must match the editorial service total');
   const service=dataContext.window.PORTFOLIO_DATA.service||[];
   const dibReview=service.find(x=>x.id==='data-in-brief');
@@ -232,22 +232,22 @@ async function main(){
   assert.equal(bspcReview.reviews,22);
   const arrayReview=service.find(r=>r.id==="array");
   assert(arrayReview,"Array reviewer record must exist");
-  assert.equal(arrayReview.reviews,7,"Array must show 7 reviews");
-  assert(arrayReview.recognition.includes("7 completed reviews"));
-  assert(arrayReview.evidencePdf.includes("array7-certificate"));
-  assert(arrayReview.evidenceAsset.includes("array7-certificate"));
+  assert.equal(arrayReview.reviews,9,"Array must show 9 reviews");
+  assert(arrayReview.recognition.includes("9 completed reviews"));
+  assert(arrayReview.evidencePdf.includes("array9-certificate"));
+  assert(arrayReview.evidenceAsset.includes("array9-certificate"));
 
   const eaaiReview=service.find(r=>r.id==="eaai");
   assert(eaaiReview,"EAAI reviewer record must exist");
-  assert.equal(eaaiReview.reviews,10,"EAAI must show 10 reviews");
-  assert(eaaiReview.recognition.includes("10 completed reviews"));
+  assert.equal(eaaiReview.reviews,11,"EAAI must show 11 reviews");
+  assert(eaaiReview.recognition.includes("11 completed reviews"));
   assert(bspcReview.recognition.includes('22 completed reviews'));
   assert(bspcReview.evidencePdf.includes('bspc22-certificate'));
   assert(bspcReview.evidenceAsset.includes('bspc22-certificate'));
-  assert(eaaiReview.evidencePdf.includes("eaai10-certificate"));
-  assert(eaaiReview.evidenceAsset.includes("eaai10-certificate"));
-  assert.equal(service.reduce((total,r)=>total+Number(r.reviews||0),0),65,
-    'The total number of invited peer reviews must be 65');
+  assert(eaaiReview.evidencePdf.includes("eaai11-certificate"));
+  assert(eaaiReview.evidenceAsset.includes("eaai11-certificate"));
+  assert.equal(service.reduce((total,r)=>total+Number(r.reviews||0),0),68,
+    'The total number of invited peer reviews must be 68');
   assert.equal(service.length,5,'Exactly five journals have review records');
   assert(dibReview.artwork.endsWith('/data-in-brief-cover.jpg'));
   assert(dibReview.evidencePdf.includes('data-in-brief-reviewing-certificate-2026.pdf'));
@@ -272,8 +272,8 @@ async function main(){
     'BSPC certificate must accurately recognize 22 completed manuscript reviews');
   const arrayGallery=allGallery.find(g=>g.id==='array-reviewing-certificate-2026');
   const eaaiGallery=allGallery.find(g=>g.id==='eaai-reviewing-certificate-2026');
-  assert(arrayGallery?.verified && /seven completed manuscript reviews/.test(arrayGallery.caption));
-  assert(eaaiGallery?.verified && /ten completed manuscript reviews/.test(eaaiGallery.caption));
+  assert(arrayGallery?.verified && /nine completed manuscript reviews/.test(arrayGallery.caption));
+  assert(eaaiGallery?.verified && /eleven completed manuscript reviews/.test(eaaiGallery.caption));
   assert((extra.latestUpdates||[]).some(item=>item.title?.includes('61 completed peer reviews')),'Retain 61-review milestone');
   assert((extra.latestUpdates||[]).some(item=>item.title?.includes('59 completed peer reviews')),'Retain the 59-review milestone in activity history');
   assert((extra.latestUpdates||[]).some(item=>item.title?.includes('AI')&&/publish/i.test(item.title)),'Published AI article must appear in activity history');
@@ -342,7 +342,7 @@ async function main(){
   assert(!v2DataSource.includes("{ value: '44', label: 'Completed Peer Reviews' }"),
     'At-a-glance metric must derive from the current editorial records');
   assert(app.includes("j.reviews+' for '+j.journal"),'Assistant must derive journal review breakdown');
-  assert((extra.latestUpdates||[]).some(item=>item.title?.includes('65 completed peer reviews')),'New 65-review milestone must be visible');
+  assert((extra.latestUpdates||[]).some(item=>item.title?.includes('68 completed peer reviews')),'New 68-review milestone must be visible');
   assert(app.includes('data-in-brief-reviewing-certificate-2026.pdf'),
     'DIB certificate PDF must be connected in the public gallery');
 
@@ -648,9 +648,9 @@ async function main(){
   const siContext={window:{}};
   for(const file of ['data.js','extra-data.js','coursework-data.js','v2-data.js','scholarly-service-intelligence.js','research-intelligence.js'])vm.runInNewContext(text(file),siContext,{filename:file});
   const si=siContext.window.MRA_SCHOLARLY_SERVICE,sm=si.build();
-  assert.equal(sm.total,65);assert.equal(sm.journals.length,5);assert.equal(sm.publishers.length,2);assert.equal(sm.certifiedCount,4);assert.equal(sm.certifiedReviews,40);
-  assert.equal(sm.publishers.find(x=>x.name==='Elsevier').reviews,40);
-  assert.deepEqual(Array.from(sm.snapshots,x=>x.count),[50,53,55,58,59,61,63,64,65]);assert.equal(sm.appointments[0].id,'plos-one');
+  assert.equal(sm.total,68);assert.equal(sm.journals.length,5);assert.equal(sm.publishers.length,2);assert.equal(sm.certifiedCount,4);assert.equal(sm.certifiedReviews,43);
+  assert.equal(sm.publishers.find(x=>x.name==='Elsevier').reviews,43);
+  assert.deepEqual(Array.from(sm.snapshots,x=>x.count),[50,53,55,58,59,61,63,64,65,68]);assert.equal(sm.appointments[0].id,'plos-one');
   assert.equal(si.csv(sm).trim().split('\r\n').length,6);
   assert(siContext.window.MRA_INTELLIGENCE.rank('Scholarly Service Intelligence').some(x=>x.href==='experience.html#scholarly-service-intelligence'));
   const siDom=new JSDOM('<body data-page="experience"><main id="page-content"><section id="editorial-peer-review"><div class="container"><div class="editorial-journal-grid"></div></div></section></main></body>',{runScripts:'outside-only',url:'https://beingrazuahmed.github.io/experience.html'});
@@ -663,7 +663,7 @@ async function main(){
   const arContext={window:{}};
   for(const f of ['data.js','extra-data.js','coursework-data.js','v2-data.js','annual-report-data.js'])vm.runInNewContext(text(f),arContext,{filename:f});
   const ar=arContext.window.MRA_ANNUAL_REPORT.build(),am=Object.fromEntries(ar.metrics),ac=Object.fromEntries(ar.cumulative);
-  assert(ar.dateValid);assert.equal(am['Published journal articles'],4);assert.equal(ac['Published journal articles'],5);assert.equal(am['Conference contributions'],6);assert.equal(am['Presentations delivered'],1);assert.equal(am['Upcoming accepted abstracts'],0);assert.equal(am['Completed review assignments'],65);assert.equal(am['Public dataset releases'],1);assert.equal(am['Accepted / forthcoming articles'],0);
+  assert(ar.dateValid);assert.equal(am['Published journal articles'],4);assert.equal(ac['Published journal articles'],5);assert.equal(am['Conference contributions'],6);assert.equal(am['Presentations delivered'],1);assert.equal(am['Upcoming accepted abstracts'],0);assert.equal(am['Completed review assignments'],68);assert.equal(am['Public dataset releases'],1);assert.equal(am['Accepted / forthcoming articles'],0);
   assert.equal(ac['Conference contributions'],10);assert.equal(ac['Documented certificates'],25);assert(am['Dated certificate records']<=25);
   console.log('PASS annual report metrics: '+JSON.stringify(am));
   console.log('PASS collaboration: '+ci.summary.people+' people; '+ci.summary.works+' records; '+ci.summary.coauthors+' named contributors; '+ci.summary.profiles+' full profiles');
