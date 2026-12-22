@@ -1,8 +1,8 @@
 {
   "phase": "19.2",
-  "checked_cards": 13,
+  "checked_cards": 12,
   "policy_backed_publications": 3,
-  "checks_passed": 51,
+  "checks_passed": 49,
   "checks": [
     "fastica: card has one canonical record, identical stage and title",
     "fastica: classification does not overstate publication",
@@ -24,8 +24,6 @@
     "hcv: classification does not overstate publication",
     "beyond-burden: card has one canonical record, identical stage and title",
     "beyond-burden: classification does not overstate publication",
-    "food-billing: card has one canonical record, identical stage and title",
-    "food-billing: classification does not overstate publication",
     "sentiment: card has one canonical record, identical stage and title",
     "sentiment: classification does not overstate publication",
     "academic-performance: card has one canonical record, identical stage and title",
@@ -122,13 +120,6 @@
     },
     {
       "id": "beyond-burden",
-      "kind": "article",
-      "bucket": "under-review",
-      "label": "Under Review",
-      "doi": null
-    },
-    {
-      "id": "food-billing",
       "kind": "article",
       "bucket": "under-review",
       "label": "Under Review",

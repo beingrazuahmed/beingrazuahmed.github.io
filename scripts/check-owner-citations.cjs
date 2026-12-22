@@ -658,7 +658,7 @@ async function main(){
   assert.equal(siDom.window.document.querySelectorAll('.ssi-journal').length,5);
   const publisherSelect=siDom.window.document.querySelector('#ssiPublisher');publisherSelect.value='Elsevier';publisherSelect.dispatchEvent(new siDom.window.Event('change'));
   assert.equal(siDom.window.document.querySelectorAll('.ssi-journal').length,4);
-  assert(/40 completed reviews/.test(siDom.window.document.querySelector('#ssiCount').textContent));
+  assert(/43 completed reviews/.test(siDom.window.document.querySelector('#ssiCount').textContent));
   siDom.window.close();console.log('PASS scholarly service: '+sm.total+' reviews, '+sm.journals.length+' journals, '+sm.snapshots.length+' milestones');
   const arContext={window:{}};
   for(const f of ['data.js','extra-data.js','coursework-data.js','v2-data.js','annual-report-data.js'])vm.runInNewContext(text(f),arContext,{filename:f});

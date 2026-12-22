@@ -294,30 +294,6 @@
       ]
     },
     {
-      "id": "food-billing",
-      "domain": "food-computing",
-      "domainEvidence": {
-        "field": "title",
-        "term": "Food Detection for Automated Cafeteria Billing"
-      },
-      "methods": [
-        {
-          "family": "vision-models",
-          "role": "investigated-method",
-          "evidence": [
-            {
-              "field": "tags",
-              "term": "RT-DETR"
-            },
-            {
-              "field": "tags",
-              "term": "GAN"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "sentiment",
       "domain": "language",
       "domainEvidence": {
