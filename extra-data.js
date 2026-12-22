@@ -1,13 +1,13 @@
 window.PORTFOLIO_EXTRA = {
-  lastUpdated: "22 December 2026",
+  lastUpdated: "23 December 2026",
   impactMetrics: [
     { label: "Google Scholar citations", value: 2, source: "Google Scholar", date: "15 September 2026" },
     { label: "ResearchGate citations", value: 5, source: "ResearchGate", date: "15 September 2026" },
     { label: "Research Interest Score", value: 19.6, source: "ResearchGate", date: "20 December 2026" },
     { label: "h-index", value: 1, source: "Google Scholar / ResearchGate", date: "15 September 2026" },
-    { label: "Usage", value: 1477, source: "Mendeley Data", date: "8 December 2026" },
-    { label: "Views", value: 439, source: "Mendeley Data", date: "8 December 2026" },
-    { label: "Downloads", value: 1038, source: "Mendeley Data", date: "8 December 2026" }
+    { label: "Usage", value: 1713, source: "Mendeley Data", date: "23 December 2026" },
+    { label: "Views", value: 513, source: "Mendeley Data", date: "23 December 2026" },
+    { label: "Downloads", value: 1200, source: "Mendeley Data", date: "23 December 2026" }
   ],
   peerReviewMilestone: {
     achieved: "16 November 2026", date: "16 Nov 2026", count: 50, journalCount: 5,
@@ -22,6 +22,7 @@ window.PORTFOLIO_EXTRA = {
     ]
   },
   latestUpdates: [
+    {"date":"23 Dec 2026","type":"Research Impact","title":"Cafeteria dataset usage reaches 1,713 events","detail":"PlumX Metrics reports 1,200 Mendeley Data downloads and 513 views, totaling 1,713 usage events, as supplied by the portfolio owner on 23 December 2026. These are events, not unique visitors; the metric refers to the unversioned dataset DOI.","href":"research-impact-trends.html#dataset-usage","linkLabel":"View dated dataset usage observations"},
     {"date":"22 Dec 2026","type":"Scholarly Service","title":"68 completed peer reviews — Array reaches 9 and EAAI reaches 11","detail":"68 completed invited manuscript reviews across five journals: PLOS ONE (25), Biomedical Signal Processing and Control (22), Engineering Applications of Artificial Intelligence (11), Array (9) and Data in Brief (1). The replacement Elsevier Certificates of Reviewing confirm 11 EAAI and 9 Array reviews.","href":"experience.html#editorial-peer-review","linkLabel":"Explore peer-review service and certificates"},
     {"date":"20 Dec 2026","type":"Research Impact","title":"Research Interest Score reaches 19.6","detail":"ResearchGate Research Interest Score: 19.6 points, recorded on 20 December 2026 from the portfolio owner’s update; this is not a citation count.","href":"research-impact-trends.html#research-interest","linkLabel":"View dated research impact observations"},
     {"date":"19 Dec 2026","type":"Research Impact","title":"Research Interest Score reaches 19.5","detail":"ResearchGate Research Interest Score: 19.5 points, recorded on 19 December 2026 from the portfolio owner’s update; this is not a citation count.","href":"research-impact-trends.html#research-interest","linkLabel":"View dated research impact observations"},
