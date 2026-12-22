@@ -1,23 +1,10 @@
 name: Refresh current academic CV and résumé
 on:
-  push:
-    branches: [main]
-    paths:
-      # data.js and extra-data.js are handled by the synchronized release workflow.
-      - 'coursework-data.js'
-      - 'v2-data.js'
-      - 'publication-intelligence.js'
-      - '.gitattributes'
-      - 'scripts/refresh-current-application.sh'
-      - 'scripts/check-current-application.sh'
-      - 'scripts/application-data.cjs'
-      - 'scripts/phase21-3-*'
-      - '.github/workflows/refresh-current-application.yml'
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: current-academic-application-refresh
+  group: synchronized-production-release
   cancel-in-progress: false
 jobs:
   build:

@@ -7,7 +7,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: review-certificate-previews-main
+  group: synchronized-production-release
   cancel-in-progress: false
 
 jobs:
