@@ -11,10 +11,10 @@
     "scripts/optimization-experiment.cjs": "fd500dea64fac49507dbffdd79cc756dae868c28d747f3e16c3c3728686351de",
     "scripts/prepare-optimized-release.cjs": "11d38e70b1f12da801ecfa1dda66684d48b74e9a7165dfe880f8a93bc07b557e",
     "scripts/prepare-renderer-release.cjs": "4d754e9fa504f54e926d197a47b8fc665cec050a0d875602ba6f889cef455c9a",
-    "data.js": "06b8a3a04837494859a91c33c88c98e8765b676e6a004bec0d07ab995a4c4172",
-    "extra-data.js": "5a71c39eb4f432582a7cd683e9f206eaaf7e7702781a3dc001ed0cddde4b5e93",
+    "data.js": "3234e9c25224425ad210f81d4576aacfd83afd12590ffc0ef11a99e7d0594798",
+    "extra-data.js": "c41e101112dfed54b59853877ff4b8c727f644b0ecf9e9c9d160dd6e893ba55c",
     "coursework-data.js": "66aa23a384f333e0429bcfe6c6f5206fb53143ceba502d7a719e2b94733f2135",
-    "v2-data.js": "dedc284799f6f30f85f37ee275578c110eb76d828bfde05b4ec3fc3d7f4d37b0",
+    "v2-data.js": "dc28fb75d57f62703c161562d4a79e53ae8451a4d88538729e98dbdc4ad0dc8c",
     "collaboration-intelligence.js": "72a137dd60380f2b61fdc08d909afd6d1518313dcb40b65ca022554b2f7c0d05",
     "scholarly-service-intelligence.js": "5457aef0c861e65d77b7c9700a71690b720ceb2535e3671860a7e62224b6b02d",
     "annual-report-data.js": "f3d4f21ef4503e0aed45646983b88dfe75b61fcc1572c6a40a6e1623fd6867a0",
@@ -77,9 +77,9 @@
   ],
   "homeData": {
     "output": "v2-home-data.optimized.js",
-    "sha256": "4c2149ce9821178e15bfd2f1bf004660d6f3fb3f24c8f029d6bf3d80a1520953",
-    "outputBytes": 235852,
-    "sourceBytes": 386837,
+    "sha256": "1b81f545a7af00480eb88b6b4c8250cc09a3c96c102ba7f8c43cdba1c6f16c79",
+    "outputBytes": 235703,
+    "sourceBytes": 386524,
     "profileCount": 16,
     "renderParity": true,
     "collaborationParity": true,
@@ -100,8 +100,8 @@
   },
   "publicationsPrerender": {
     "route": "publications.html",
-    "sha256": "7b13fed516f221c04c4e6703f329e4b1d9d0997486d1279f8623955220fd5c81",
-    "bytes": 76092,
+    "sha256": "7b470700d7c8478a867f0a0fb931acb1feac225acc20baabd3420f4c0c6227b4",
+    "bytes": 75257,
     "canonicalParity": true
   },
   "routeStyles": [
